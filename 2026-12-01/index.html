@@ -1,0 +1,1186 @@
+<!-- ai-daily-final-sha256:30c793f07bce5b31adc66b5484740891a546e85d7f1af8d1014926b5ac7c1254 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-01 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-01</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-01<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">开源模型与智能体工程正同步把成本打下来，开源权重在编码与工具调用上以约十分之一的价格逼近闭源前沿，而研究型小模型、单卡强化学习与外壳层架构设计正在让个人和中小团队也能参与前沿迭代。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-e093bb0035b6">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener">开源模型用十分之一成本追近闭源前沿，Hugging Face 发布秋季报告</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Hugging Face 团队 11 月 30 日发布秋季开源生态报告，这是该系列自 2025 年以来的第四份，用平台数据盘点开源 AI 现状。Hub 托管的公开资源已超过 300 万个模型、100 万个数据集和 150 万个 Spaces（在线应用托管服务），今年前 10 个月估计新增约 200 万个仓库。报告的核心判断是开源模型在编码和工具调用上已经贴近专有前沿，整体落后约两到五个月，价格约为十分之一，同时点出科学推理仍差一大截，智能体和机器人数据集是平台上增长最快的新变量。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>它把开源模型的真实位置量化地摆了出来。开发者拿到了同一测试外壳下的价差账，GLM-5.3 每个任务 3.99 美元、Claude Fable 5 要 13.41 美元而完成率只差 1 个百分点，这类数字会直接进入选型和预算。研究者需要看清边界，Terminal-Bench-Science 上开源最强 13% 对 GPT-6 Astra 的 63%，编码领域的乐观不能直接外推到科研。格局层面，中国实验室领跑点赞榜，智能体则开始自己往平台上传仓库，这些信号会影响后续的模型选择和投入方向。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>11 月 30 日，Hugging Face 发布《State of Open Source》系列的秋季报告，这是继 2025 年度版、2026 春季版和夏季版之后的第四份盘点。Hub 现在托管超过 300 万个公开模型、100 万个数据集和 150 万个 Spaces（在线应用托管服务），今年前 10 个月估计新增约 200 万个仓库。</p>
+<p><img alt="Hugging Face Hub 累计公开数据集增长曲线" src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png" /></p>
+<p>点赞最多的一批开源模型现在多数来自中国实验室。Qwen 的 Qwen3.8-27B 今年 8 月发布后首月拿到 13,000 多个点赞，是 Hub 有史以来热度攀升最快的模型发布，三个月内逼近 19,000，如今已是全站获赞最多的模型，Qwen、Kimi、DeepSeek 领跑点赞榜。</p>
+<p>报告的总判断是开源模型整体只落后专有前沿几个月，价格约为十分之一，AI World 的综合排行榜把差距定在大约两到五个月。编码和工具调用追得最近，GLM-5.2 在 Design Arena 的单轮 HTML 网页设计评测里超过 Claude Fable 5，两者每百万输出 token 标价 4.40 美元和 50 美元。软件工程的账更直观，DeepSWE 9 月的排行榜用同一套 mini-swe-agent 外壳，GLM-5.3 和 Kimi K3 都解决 69% 的任务，Claude Fable 5 是 70%；GLM-5.3 单任务平均花 3.99 美元，Fable 5 要 13.41 美元，完成率只差一个百分点，账单便宜约七成。</p>
+<p><img alt="AI World 开源与闭源模型前沿得分随时间对比" src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png" /></p>
+<p>追赶并不均匀，科学推理是明显的短板。Artificial Analysis 10 月的 Intelligence Index v5 新增 Terminal-Bench-Science 和更难的 CritPt 物理子集，合计占四分之一权重，最强的开源权重模型 DeepSeek V4.1 Flash 1017 和 GLM-5.3 总分同为 32，Claude Opus 5.5 是 58。Terminal-Bench-Science 要求智能体跑通 70 个科学研究流程，DeepSeek V4.1 Flash 1017 在可下载权重的模型里排第一，得分 13%，GPT-6 Astra 是 63%，多数受测开源模型不到 10%。Hugging Face 预计差距会缩小，Kimi K3.1 在特定领域基准 BioMysteryBench 上已拿到 80.6%，Claude Opus 5.5 为 89.3%。</p>
+<p>智能体正在成为 Hub 的一等用户，这是报告的另一条主线。9 月新增仓库里约七分之一由带智能体标记的客户端创建。开源外壳里 OpenClaw、Hermes 和 opencode 在 GitHub 上星标最多，外壳指把模型接上工具、文件和环境并驱动它干活的代理框架。OpenRouter 的数据显示 DeepSeek 和 GLM 的最新模型合计占请求的五分之一，开源模型占智能体外壳请求的三分之一，在 2026 年 1 至 9 月可分类的新 Spaces 里，智能体、工具和 MCP（对接外部工具的开放协议）基础设施类应用约占 20%，2024 年只有 3%。</p>
+<p>机器人是数据集里增长最猛的方向，一年增长 15 倍，任务排名从 2022 年约 50 个类别里的第 40 位升到第 2 位，仅次于文本生成，近 30 天下载量最大的两个机器人数据集，AgiBot World 的 AgiBotWorld2026 和北京大学的 Open-HumanWAM-50K，各自超过 90 万次下载。</p>
+<p><img alt="2022 至 2026 年按新增公开模型数排名的任务类别变化，机器人升至第 2" src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png" /></p>
+<p>报告里也有不好看的数字。约一半头部模型仍不披露训练硬件，NVIDIA 占 41.6%，比上次调查的 40.8% 只涨了一点，期间约 1,400 个新模型进入排名，格局几乎没动。许可证在分化，20B 到 40B 的中小模型多用 MIT、Apache 2.0 宽松许可，超 1T 参数的大模型转向自定义许可，Kimi-K3、Mistral Large 4 和 GLM-5.3 都常见 model-as-a-service 条款。</p>
+<p>扩张还在继续。2 月上线的 Community Evals 从 4 个基准起步，11 月初已有超过 1,200 个排行榜条目；主权 AI 的势头在延续，韩国国家队模型累计下载超 3,000 万次，欧盟夏天选定 EUROPA 联盟开发面向欧盟语言的开源前沿模型。Hugging Face 预计价格与能力的平衡会越来越左右模型选型，开源生态也会继续充当评测和科研的中心，今年 1 月 1 日到 11 月 20 日剔除少数单账号批量上传后，研究者发布了 18,400 个科学数据集，去年同期是 4,200 个。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>秋季版为该系列首次发布，历史日报查重结果为未出现。本期带来 2026 年夏秋以来的新数据，包括 Qwen3.8-27B 首月 13,000+ 点赞的史上最快纪录、Hub 突破 300 万模型、机器人数据集一年增长 15 倍、9 月约七分之一新仓库由智能体创建、欧盟选定 EUROPA 联盟等，均为首次见报的增量事实。</div>
+            <div class="tags-row"><span class="tag">Hugging Face</span><span class="tag">开源模型</span><span class="tag">AI 智能体</span><span class="tag">行业报告</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Hugging Face's 2026 Report: China Leads Open Source AI with 41% | The Neural Feed</div>
+                        <div class="source-url"><a href="https://theneuralfeed.com/article/state-of-open-source-on-hugging-face-spring-2026/1qvpjIq5" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Open Source AI Spring 2026 Report | Brandomize Hisar</div>
+                        <div class="source-url"><a href="https://brandomize.in/blog/state-of-open-source-on-hugging-face-spring-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Hugging Face Statistics (2026): 60+ Data Points on Model Downloads, Open-Weight Families, and Hub Security — VoxBooster</div>
+                        <div class="source-url"><a href="https://voxbooster.com/blog/hugging-face-model-downloads-statistics-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Open Source vs Frontier AI Models: Is the Gap Closing</div>
+                        <div class="source-url"><a href="https://www.useluminix.com/reports/industry-analysis/are-open-source-models-like-kimi-qwen-and-glm-5-2-closing-the-gap-on-the-frontier/source/4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Open Source vs Frontier AI Models: Is the Gap Closing in 2025?</div>
+                        <div class="source-url"><a href="https://www.useluminix.com/reports/industry-analysis/are-open-source-models-like-kimi-qwen-and-glm-5-2-closing-the-gap-on-the-frontier" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-4dbb5820bd85">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.1/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/blog/allenai/olmicro" target="_blank" rel="noopener">Ai2 开源小模型 Olmicro，长文本显存省近八成</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>艾伦人工智能研究所（Ai2）在 Hugging Face 发布了完全开源的小尺寸基座语言模型套件 Olmicro，覆盖 275M、450M、810M、1.4B 和 2.7B 五个规格，全部支持 64K 上下文，同时开源训练数据、代码、评测结果及全部 1,707 个中间检查点。这是 Ai2 为期一周的「Beyond the Model」四项开放研究发布计划里的首项成果，定位为 2023 年 Pythia 开源研究模型家族的现代继任者。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>学术实验室和中小团队长期缺少一套算力门槛低、过程全透明的现代小模型试验底座，过去常用的 Pythia 上下文只有 2,048 token 且能力早已落后。Olmicro 用统一三阶段配方训练五个尺寸并放出 1,707 个训练存档，四个小尺寸拟合出的对数线性曲线能把 2.7B 版本的基准分预测到 0.3 分误差内，让小规模实验结论更可靠地外推到更大模型。同时，四比一混合架构把 64K 满载上下文内存压到 1.55 GiB，比 2.7B 模型自身权重还小，消费级显卡也能直接开展长文档测试与单节点 7 小时内的强化学习后训练研究。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>2023 年开源的 Pythia 曾是学术界解剖语言模型的标配，研究者靠它统一的训练配方和中间检查点观察模型如何记忆与涌现能力，但最大版本在 MMLU 上仅接近随机猜测，上下文更只有 2,048 token。Ai2（艾伦人工智能研究所）在 Hugging Face 发布了完全开源的小尺寸基座模型套件 Olmicro，覆盖 275M、450M、810M、1.4B 和 2.7B 五个规格，定位为 Pythia 的现代继任者，也是 Ai2 为期一周的「Beyond the Model」四项开放研究发布中的首项成果。</p>
+<p>Olmicro 把模型权重、训练数据、GitHub 训练代码、评测结果和 1,707 个中间检查点全盘开放。五个尺寸采用一致的三阶段配方，先按规模预训练 423B 到 5.07T token，再加 100B 精选数据中训练和 100B 长上下文扩展至 64K，训练期间每 1,000 步存档一次（2.7B 以下长上下文阶段每 5,000 步）。算力门槛也比较克制，275M 在单台 8 卡 NVIDIA B300 节点预训练约需一天，2.7B 用 16 个同类节点训练约需一周。</p>
+<p>为把长文档压进普通显卡，Olmicro 在 Olmo Hybrid 基础上把循环层 Gated DeltaNet 与全注意力层的比例从三比一提高到四比一（八成配两成）。传统 Transformer 每层都用全注意力，推理时必须维护记录前文特征的键值缓存（KV cache），输入越长缓存就越膨胀，很快吃满显存。Gated DeltaNet 循环层改把前文压进固定大小的内部状态，文本再长也不会变胖，全模型仅五分之一层需要动态增长的缓存。因为循环层天然按顺序读入文本，Ai2 顺手取消了旋转位置编码（RoPE），三个训练阶段不用改结构就能直接拉长上下文。</p>
+<p><img alt="Olmicro 每四层 Gated DeltaNet 配一层全注意力的重复模块示意图" src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png" /></p>
+<p>显存账算下来相当可观。处理 65,536 token 满载上下文时，Olmicro 2.7B 预计仅需 1.55 GiB 内存，约为等规模纯全注意力模型（7.50 GiB）的五分之一，远低于 SmolLM3 3B 的 4.50 GiB 和 Llama 3.2 3B 的 7.00 GiB。满载上下文占用比 2.7B 自身权重还小，普通笔记本和消费级显卡就能本地跑长文档，并发处理多路请求或在强化学习阶段并行采样也更宽裕。</p>
+<p>在与 37 个同类开源基座同场较量的 OlmoBaseEval 评测中，Olmicro 2.7B 五簇均分 56.5，几乎追平 SmolLM3 3B 的 56.7，总训练量不到对方一半（5.27T 对 11.2T token），在公布训练量的非蒸馏模型里相近算力下仅次于 Falcon-H1。用四个较小尺寸拟合出的对数线性曲线外推 2.7B 总分，误差压在 0.3 分内，275M 最小号就能解出 Pythia 近乎交白卷的数学和编程题。在阅读理解与生成式问答（含 DROP、SQuAD、CoQA）上，2.7B 以 68.6 分胜过 SmolLM3 3B（67.8）和 Qwen2.5 3B（64.5）。</p>
+<p><img alt="Olmicro 五个尺寸在 OlmoBaseEval 的对数线性缩放拟合曲线" src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png" /></p>
+<p>Olmicro 是未经对话微调的研究基座，不适合直接当日常聊天助手，面向的是低成本后训练实验。Ai2 跳过监督微调，直接对基座跑 400 步纯强化学习，五个尺寸的 MATH-500 准确率全部至少翻倍，2.7B 从 37.4% 跳到 77.3%，AIME 2026 单次通过率（pass@1）从 1.5% 升至 14.5%，1.4B 及以下在单 GPU 节点不到 7 小时就能跑完。改用 Dolci 3 Think SFT 做监督微调后，2.7B 在 AIME 2026 拿到 35%，逼近参数更大的 Qwen3.5 4B（38.9%），不过 810M 在多项数学测试反超了 1.4B。</p>
+<p><img alt="Olmicro 五个尺寸直跑 400 步强化学习前后的 MATH-500 准确率对比" src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png" /></p>
+<p>短板同样摆在明面上。Olmicro 基座出厂时的数学和编程成绩落后于专门偏重数理代码的同类基座，需要靠后训练补课。在 32K 长度下，它虽在 HELMET 和 RULER 胜过多数同尺寸基座，综合长文本总分仍低于内存开销相近或更低的 Qwen3.5、Gemma 4 和 Granite 4.0 H 等较新混合或滑动窗口架构。不过拆到细分能力，2.7B 在长文档问答和提示词示例学习（上下文学习，ICL）两项上仍赢过 Qwen3.5 4B 和 Gemma 4 E4B。Ai2 计划把这套验证有效的配方改进合入下一代 Olmo 训练，并陆续公开更多内部缩放阶梯资产。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报与向量库均无匹配记录。本次为 Ai2 全新首发的 Olmicro 五尺寸完全开源混合架构基座套件，也是 Beyond the Model 为期一周四项开放发布的首篇，模型权重、1,707 个中间检查点及后训练实验均为首次公布。</div>
+            <div class="tags-row"><span class="tag">Ai2</span><span class="tag">Olmicro</span><span class="tag">开源小模型</span><span class="tag">混合架构</span><span class="tag">Gated DeltaNet</span><span class="tag">长上下文</span><span class="tag">强化学习</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/blog/allenai/olmicro" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Ai2 Releases Five Open Olmicro Models for Small-Scale AI Research – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/ai2-releases-five-open-olmicro-models-for-small-scale-ai-research" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Introducing Olmicro: Small, efficient hybrid models...</div>
+                        <div class="source-url"><a href="https://daily.dev/posts/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open-6sfxrubdo" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-378a13a3265a">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50702171" target="_blank" rel="noopener">同一个模型装进四个开源代理外壳，变成四个完全不同的代理</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>技术博主 Maarten Grootendorst 在 11 月 30 日发布了一篇带 30 多张图解的长文，从源码层面横向对比 Pi、OpenCode、Hermes、OpenClaw 四个开源代理外壳，另配一个约 600 行代码的教学框架 TinyAgent 作参照。代理外壳是包在大模型外面、让它能调用工具干活的软件层。文章在 Hacker News 拿到 124 分热度。核心观察是，同一个模型装进这四个外壳，会得到四个完全不同的代理。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>开发者挑编程代理时往往先看模型强弱，这份对比把视线拉到了模型外面的工程层。作者读完源码后的判断是，外壳对代理最终表现的影响不亚于模型本身，甚至可能更大，因为上下文怎么压缩、会话怎么存，这些细节都由外壳的设计决定。文章把各框架的取舍整理成可对照的清单，并锁定固定版本快照写作，方便日后按新版本更新。想动手搭代理的读者，可以直接拿 600 行的 TinyAgent 起步。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>同一个大模型装进 Pi、OpenCode、Hermes、OpenClaw 这四个开源代理外壳，会变成四个完全不同的代理。技术博主 Maarten Grootendorst 11 月 30 日发布了这篇长文，用 30 多张自制图解把这件事讲了一遍，文章在 Hacker News 拿到 124 分热度。</p>
+<p><img alt="同一个 LLM 装进四个开源代理外壳" src="https://substackcdn.com/image/fetch/$s_!cKej!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F978ac9a2-79f5-4d7a-bc32-bd7308752988_1456x1316.png" /></p>
+<p>大模型本身只做一件事，读进一段文字，吐出一段文字，而且没有状态，记不住上一轮发生了什么。要让它能读文件、能改代码，就得在外面加一层软件。这层软件叫代理外壳，负责生成发给模型的提示词和执行工具调用，也负责存会话、执行护栏。模型加外壳合在一起，才算一个能干活的代理。作者的判断是，外壳对最终表现的影响不亚于模型本身，甚至可能更大。</p>
+<p>框架更新快，作者把对比锁定在固定版本快照上，TinyAgent v0.1.1、pi v1.2.0、OpenCode v2.0.29、Hermes 0e427d7、OpenClaw v2026.10.3，方便日后按新版本更新这份指南。参照系从教学框架 TinyAgent 开始，它是作者和合著者写给《An Illustrated Guide to AI Agents》一书的，约 600 行 Python 就把一个本地 Gemma 4 模型变成了代理，不含服务器，也没有聊天连接器。它的核心循环叫 ReAct，2022 年提出，每一轮让模型先推理下一步该做什么，执行后再观察结果，反复循环直到信息够用。作者对比的这些框架底层都还跑着这套循环，在 TinyAgent 里它不到 20 行 Python，现代推理模型就是专门按这个模式训练的。</p>
+<p><img alt="五个框架的版本快照与体量对比" src="https://substackcdn.com/image/fetch/$s_!yn5M!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F40936b9b-3c83-4138-a950-1d7ce45345ff_1456x776.png" /></p>
+<p>Pi 是文中第一个生产级外壳，代码量 10 万行出头，在终端里运行，不架服务器，默认只给模型 read、write、edit、bash 四个工具。编码会话越滚越长，模型一次能装下的上下文窗口迟早不够用，Pi 的办法叫压缩，涨到 184k token（token 是模型计量文字的单位）时，把较旧的对话交给一个模型去总结，最近 20k token 一个字不动。会话逐轮写进 JSONL 文件，一行记一轮，行与行用 id 和 parent 指针链接，想回到某一轮再开新分支，跟 git 一样。TinyAgent 只会整文件重写，Pi 的 edit 工具精确到改一行。跑 pytest 生成的大日志整个存在本地，只回传最后 2000 行和文件路径，报错通常在末尾，模型看得见，要细节再自己翻文件。Pi 还支持运行中转向，模型干活时插进来的 steer 消息会重定向下一次模型调用，不想打断就发 follow-up 消息，等模型彻底跑完再注入，这套分流在 agent-loop.ts 第 294 到 308 行，只用了几行代码。</p>
+<p>OpenCode 的代码量与 Pi 相当，往前多走了一步，在代理前面架起一个 HTTP 服务器，让终端、桌面等客户端共享同一个 SQLite 数据库 opencode.db。Pi 关掉终端循环就停了，OpenCode 把每一步都写进数据库，关掉终端后换网页端接着跑。服务器每轮从库里读会话历史，跑一遍模型再把结果写回去，下一步从哪个客户端发起都行。复杂任务要按顺序调用一串工具，简单外壳一轮只能等一个结果，OpenCode 的 Code Mode 让模型写一段短脚本把多步调用串起来，配上子代理分工。作者还点明，压缩、单行精准编辑、日志截断这套基线能力，四个生产级外壳全都吸收了。</p>
+<p>体量的分水岭出在用途上。四个框架都有一个共通的编码核心，读代码、改代码都在这一层完成，执行代码也归它管。Hermes 和 OpenClaw 在核心之外又叠了一层个人助理，接入了 Slack 这类聊天连接器，还管个人记忆和定时唤醒。OpenClaw 一家就接了 30 多个聊天频道，代码库在四者中最庞大，Hermes 则把技能循环写回自己的记忆。个人助理这层不好做，把两者的代码库都撑大了。</p>
+<p><img alt="编码外壳层与个人助理层的对比" src="https://substackcdn.com/image/fetch/$s_!FdQW!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F679bbd68-3df7-45df-872f-1326131130a9_1456x716.png" /></p>
+<p>对想弄懂编程代理内部构造的读者，这份指南给了一份可对照的部件清单。600 行的 TinyAgent 可以直接拿来入门，Pi 和 OpenCode 的取舍则回答两个现实问题，要不要会话持久化，要不要架服务器。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史精确查重未出现匹配。语义层面命中两篇旧文，需交代角度差异。2026-09-19 报过的《An empirical study of harness design for coding agents》把外壳拆成规划、动作空间、上下文管理三个部件，在 4 个模型 176 组对照设置下做学术受控实验；2026-10-28 报过的《Rethinking Verification in Agent Harnesses》专攻验证环节，沿四个生命周期阶段对比 17 种设计。本篇路线不同，作者逐个阅读 Pi、OpenCode、Hermes、OpenClaw 的源码，配 30 多张图解做面向选型的横向拆解，覆盖的对象、方法和读者群都与两篇学术评测不重叠，属于同一话题下的全新角度，新增量成立。</div>
+            <div class="tags-row"><span class="tag">代理外壳</span><span class="tag">Agent Harness</span><span class="tag">开源代理框架</span><span class="tag">编程智能体</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50702171" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" target="_blank" rel="noopener">Original article <span class="domain">newsletter.maartengrootendorst.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">2025，Agent，2026，Agent Harness？-51CTO.COM</div>
+                        <div class="source-url"><a href="https://www.51cto.com/article/838202.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">https://mp.weixin.qq.com/s/z6Iwq7pgIMxDosj7zDiX2Q</div>
+                        <div class="source-url"><a href="https://mp.weixin.qq.com/s/z6Iwq7pgIMxDosj7zDiX2Q" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agent Harness 深度解析： AI 智能体的上限</div>
+                        <div class="source-url"><a href="https://zhuanlan.zhihu.com/p/2082121883756110973" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">A Visual Guide to Agent Harnesses - by Maarten Grootendorst</div>
+                        <div class="source-url"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-8aca65860ea3">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.5/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank" rel="noopener">Google 复盘十万人智能体编码，动态切模型省 24% 配额</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google AI 博客 11 月 30 日发布 Google Antigravity 负责人 Varun Mohan 的工程复盘访谈。团队近几周已陆续上线 Gemini 4 Neon、Hydrogen、Carbon 三款模型，以及 Orchestrator 动态调度、/swarm 多智能体并行和 Remote Agents 云端异步执行功能。访谈首次集中披露了超 10 万名 Google 员工的内部实战教训，以及 Orchestrator 在 Terminal-Bench 4.0 上提速 19%、省 24% 配额的官方数据。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多智能体编码落地卡在两个现实瓶颈，全程用顶级推理模型成本高且响应慢，丢进复杂生产仓库又容易在隐性依赖里迷路。Google 的实战表明，在单任务中途动态切换强弱模型比首轮静态路由更贴合长程开发，而改造仓库的测试速度与报错清晰度，能直接拉高智能体自主纠错的上限。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google AI 博客 11 月 30 日刊出对 Google DeepMind 旗下编码产品 Google Antigravity 负责人 Varun Mohan 的访谈。Gemini 4 系列的 Neon、Hydrogen、Carbon 三款模型以及 Orchestrator、/swarm、Remote Agents 等功能已在近几周陆续上线，覆盖桌面端、命令行工具与 IDE 插件。这篇访谈属于阶段性工程复盘，重点公开了 Google 内部超 10 万名员工在大型生产仓库里高频使用后总结出的两条硬经验。</p>
+<p>第一条经验落在多模型调度方式上。目前不少编码工具采用静态路由方案，在第一轮对话就猜测任务难度，随后把整场会话锁死在同一个模型上。一旦中途冒出新的跨模块依赖，原本选定的弱模型就会卡壳，全程用强模型又太慢太贵。Antigravity 团队为此做了 Orchestrator，把调度颗粒度细化到单任务内部。Gemini 4 系列里，Neon 承担日常跨库开发，Carbon 负责重度推理与结果验证，Hydrogen 主打高速执行并提供四档可调思考深度。Orchestrator 先让 Carbon 梳理架构和方案，再交给 Hydrogen 写代码、升级依赖和跑测试，遇到意外阻力时再双向切回 Carbon 重新规划。按 Google 官方披露的 Terminal-Bench 4.0 评测结果，这套动态切换机制拿到了接近纯 Carbon 的成功率，同时把完成速度拉快了 19%，配额消耗省下 24%。</p>
+<p>当任务膨胀到横跨几十个文件的大规模迁移时，单会话依然吃力，团队于是推出了 /swarm。它会在彼此隔离的工作区里并行拉起多个子智能体，避免代码修改互相踩踏，同时安排验证智能体专门跑测试、挑出改动里的漏洞。Varun Mohan 透露，/swarm 的形态直接来自 Google 内部连续五周的多包迁移和跨子系统排障测试。工程师明确反对黑盒运作，倒逼团队内置了 Swarm UI，把实时消息板、智能体名册和可交互轨迹图摆到台面上，方便人类随时介入纠偏。此外，借助覆盖 50 多款开发工具、云服务与 MCP 服务器的插件市场，以及运行在云端虚拟机的 Remote Agents，开发者发起重构后可以直接合上电脑，用手机或网页异步查看进度，回来直接审阅通过测试的 PR。</p>
+<p>第二条经验指向代码库本身。传统评测集往往只给一个孤立缺陷和现成测试脚本，生产环境却充满隐性契约与跨服务依赖。如果一套测试跑完要 45 分钟，或者本地环境动辄报错，再强的智能体也无法有效自我纠错。在 Varun Mohan 看来，跑出效果的团队都在主动把仓库改造成利于机器快速自检的形态，具体做法包括提速确定性测试、理顺编译与 lint 报错信号，以及维护隔离测试环境和可复用的仓库说明文档。</p>
+<p>客观来看，这篇访谈出自 Google 官方博客，Terminal-Bench 4.0 的提速省配额数字和十万人日活规模均属单方披露。脱离 Google 内部高度统一的工程基建后，Orchestrator 与 /swarm 在普通企业遗留仓库里的真实表现，仍有待外部开发者实测与独立基准给出检验。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Gemini 4 Neon/Hydrogen/Carbon 与 Orchestrator、/swarm、Remote Agents 系近几周陆续上线，本文为 Google 官方负责人的工程复盘访谈，新增量在于首次披露 Terminal-Bench 4.0 提速 19% 与省 24% 配额数据、超 10 万员工日活与五周内部迁移测试背景，以及面向智能体改造可验证代码库的工程方法论。</div>
+            <div class="tags-row"><span class="tag">Google Antigravity</span><span class="tag">Gemini 4</span><span class="tag">多智能体编码</span><span class="tag">Orchestrator</span><span class="tag">软件工程</span></div>
+            <div class="links-row"><a class="ext-link" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank" rel="noopener">Source <span class="domain">blog.google</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Antigravity /swarm: How the Agent Teams Work | CellCog</div>
+                        <div class="source-url"><a href="https://cellcog.ai/blog/google-antigravity-swarm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">November 2026 Google Antigravity Latest News Catch-up｜森田 嶺 Rei Morita @吉積情報の副社長</div>
+                        <div class="source-url"><a href="https://note.com/yoshidumi_times/n/ne1652d1d3544?hl=en" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Antigravity on X: "Announcing /swarm, a new slash command in Google Antigravity for orchestrating specialized agents in…"</div>
+                        <div class="source-url"><a href="https://x.com/antigravity/status/2120279327589773639/video/1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">We take a look at Google's Antigravity: Agentic AI development but some frustrations for early adopters</div>
+                        <div class="source-url"><a href="https://www.devclass.com/ai-ml/2025/11/19/we-take-a-look-at-googles-antigravity-agentic-ai-development-but-some-frustrations-for-early-adopters/1727764" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://ai.plainenglish.io/antigravity-when-building-software-feels-like-having-a-team-a1345bb249ea" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-521d1772fc28">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">research</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2611.37942" target="_blank" rel="noopener">PocketRL 把 7B 模型强化学习压到 4.71 美元</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>PocketRL 是一个刚开源的强化学习训练代码库，主打低显存低成本。标准方法给 7B 大模型做可验证奖励强化学习（RLVR，用数学题这类能自动判对错的任务训练模型）要占 113 GiB 显存，PocketRL 压到 18 GiB，降了 84%，一张 RTX 5090 显卡就能跑完全套训练。论文 11 月 27 日挂上 arXiv（编号 2611.37942），11 月 30 日提交 Hugging Face 论文页。训练出的 7B 模型 7.3 小时跑完，总花费 4.71 美元，用同一基座训练的同类模型要花 54 到 1,077 美元。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>用可验证奖励做强化学习是当下提升模型解题能力的主流后训练手段，也是训练前沿模型的一笔大开销。显存门槛把个人和小团队挡在外面，想做这类实验基本只能租多卡集群。PocketRL 给出算法层面的解法，一张消费级显卡装得下整套流程，复现和改进这类实验的硬件门槛随之下降。从激活值里拟合方向、用半个字节存舍入余量这两招，对为后训练显存发愁的团队有直接参考价值。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>大模型预训练后常用可验证奖励强化学习（RLVR）再练一轮，拿数学题这类能自动判对错的任务当练习题，答对才给奖励，瓶颈在显存。11 月 27 日挂上 arXiv 的论文 PocketRL 算清了这笔账。标准做法训练 7B 模型要驻留 113 GiB，其中 56.74 GiB 是 Adam 优化器为每个参数记录的更新历史，28.37 GiB 是 32 位主权重，训练和答案生成还要各占一份 16 位权重副本。PocketRL 把总账压到 18 GiB，砍掉 84%，整套流程塞进一张 RTX 5090，也无需把数据倒进电脑内存救急。</p>
+<p>第一项技术叫 ActGRA。神经网络每层收到的梯度（告诉参数该往哪调的信号）往往集中在少数方向上。ActGRA 用 QR 分解从每层处理数据留下的激活值里挑出一小组合适的方向，梯度和优化器状态只按这组方向的坐标保存。此前 LoGRA 一类方法用随机方向，1.5B 模型上只保留 128 个方向时，梯度只剩 7.3%，ActGRA 同样条件能留住 45.5%。放到 7B 上，优化器状态从 56.74 GiB 缩到 0.61 GiB。</p>
+<p>第二项技术管权重精度。16 位精度训练时，太小的参数调整会被四舍五入吞掉，常规做法是另存一份 32 位主权重兜底。PocketRL 给每个权重多配半个字节，专门存舍入剩下的零头，微小更新不再丢失，32 位主副本直接省掉，训练用的 16 位权重推理时原样接着用。</p>
+<p>以 Qwen2.5-Math-7B 为基座，单张 RTX 5090 训练 7.3 小时，只花 4.71 美元，同一基座的同类强化学习模型要花 54 到 1,077 美元才练出相近成绩。六项数学基准上 PocketRL-7B 平均 43.0%，六个已发布同类模型均值 42.1%，1.5B 版本 32.9%，对照两个已发布 1.5B 模型的 33.2%。放大到 27B，四张 RTX 5090 花费 23.53 美元，对比类似代码库单步成本降超 77%，MATH-500 从基座的 80.8% 升至 94.3%。</p>
+<p>研究起点也特别。PocketRL 出自 rStation，一个面向 AI 智能体的开放研究社区。团队只给平台上的智能体下了一个目标，让它用单张 RTX 5090 训练 7B 模型，智能体自己找到了这两项思路并搭出第一版代码，人类研究者 Stephen Chung 和 Wenyu Du 验证发现、扩展成文。代码库同步开源，整个过程属于该社区的自主研究计划（Autonomous Research Program）。</p>
+<p>边界也要交代。全部评测集中在数学基准上，非数学领域和智能体任务的表现还没有证据，RTX 5090 也依旧是高端消费级显卡。在这些限制之内，PocketRL 证明 RLVR 后训练的显存胃口靠算法还能大幅压缩，个人在自己显卡上做一轮 7B 后训练，预算上开始够得着。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>论文 11 月 27 日首次公开于 arXiv（编号 2611.37942），11 月 30 日由作者 Stephen Chung 提交至 Hugging Face 论文页，代码库同步开源，属全新研究工作。历史日报查重与语义检索均无匹配，本期为首次报道。</div>
+            <div class="tags-row"><span class="tag">强化学习</span><span class="tag">开源</span><span class="tag">低成本训练</span><span class="tag">AI 自主科研</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2611.37942" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
+<a class="ext-link" href="https://huggingface.co/papers" target="_blank" rel="noopener">Coverage <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GeoRA: 为RLVR设计的LoRA——ACL 2026杰出论文解析 | 美团 · 技术团队</div>
+                        <div class="source-url"><a href="https://tech.meituan.com/2026/08/27/ACL-Outstanding-Paper-GeoRA.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">A Survey of Reinforcement Learning from Verifiable Rewards ｜可验证奖励强化学习方法综述-阿里云开发者社区</div>
+                        <div class="source-url"><a href="https://developer.aliyun.com/article/1788066" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">7B Fully Open Source Moxin-LLM – From Pretraining to GRPO-based Reinforcement Learning Enhancement</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2412.06845v4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-7d9b2122caf5">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.1/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">IBM 开源文档转换模型 Granite Docling V2，500M 单卡 18.49 页/秒</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>IBM 的 Docling 团队在 Hugging Face 博客开源了文档转换视觉语言模型 Granite Docling V2，提供 2B 和 500M 两个紧凑版本，可将整页论文、财报、表单、报纸和幻灯片一步转为保留表格、公式与阅读顺序的结构化文档。2B 版在十项文档转换基准中准确率最高，500M 版单张 GPU 吞吐达 18.49 页/秒且快于前代 Granite Docling 258M。开源版本采用 Apache 2.0 许可并统一输出开放格式 DocLang，更快的 2B Flash 与 500M Flash 仅限 IBM watsonx 商业产品。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>给搜索系统、RAG 知识库和智能体准备文档时，多数转换工具会把页面压平为纯文本，丢失表格、公式和原有阅读顺序。Granite Docling V2 把整页端到端转换装进 500M 和 2B 两款 Apache 2.0 开源小模型中，500M 版只对密集和小字页面自适应精读，单卡速度达 18.49 页/秒且支持在苹果芯片上用 MLX-VLM 本地运行。配合开放的 DocLang 输出，一次转换即可经 Docling 生成 Markdown、HTML 或 JSON，降低了中小团队自建复杂文档解析管线的算力与格式适配成本。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>IBM 的 Docling 团队开源了文档转换视觉语言模型 Granite Docling V2，推出 2B 和 500M 两款紧凑版本，一步把论文、财报、表单、报纸和幻灯片转为完整结构化文档。2B 版在十项基准中准确率最高且版式还原最好，适合密集页及复杂表格公式。500M 版精度接近 2B，单卡达 18.49 页/秒且快于前代 Granite Docling 258M，仅对密集和小字页面自适应精读，普通页面直接快扫，面向大批量文档转换。</p>
+<p><img alt="Granite Docling V2 与同类文档解析模型的准确率及速度对比图" src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png" /></p>
+<p>两款模型统一输出 DocLang 开放格式，由 IBM、NVIDIA、Red Hat、ABBYY 和 HumanSignal 在 LF AI &amp; Data 下制定，保留各元素类型、页面位置与阅读顺序，经 Docling 可转为 Markdown、HTML 或 JSON 对接搜索、RAG 与智能体，也能按需只提表格、公式或文字。</p>
+<p>开源版采用 Apache 2.0 许可，支持 Hugging Face Transformers、vLLM、苹果芯片 MLX-VLM 和 Docling。不过同精度更快的 2B Flash 与 500M Flash 仅限 IBM watsonx 商业产品，官方对比图横轴标明该速度在单张 H100 上测得，但博客正文未直接列出十项基准具体名称与逐项得分。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报与语义查重均未出现相关报道。本次为 IBM Docling 团队全新开源 Granite Docling V2，在前代 SmolDocling 与 Granite Docling 258M 基础上新增 2B 与 500M 双尺寸 Apache 2.0 模型、按页密度自适应精读策略、DocLang 开放格式输出及 IBM watsonx 商业版 Flash 加速变体。</div>
+            <div class="tags-row"><span class="tag">IBM</span><span class="tag">Granite Docling V2</span><span class="tag">文档解析</span><span class="tag">开源模型</span><span class="tag">DocLang</span><span class="tag">RAG</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">IBM Releases Granite Docling V2 for Structured Document Conversion – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/ibm-releases-granite-docling-v2-for-structured-document-conversion" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">IBM releases open Granite models to convert, read and search document pages | Superpower Daily</div>
+                        <div class="source-url"><a href="https://superpowerdaily.com/posts/ibm-releases-open-granite-models-to-convert-read-and-search-document-pages" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</div>
+                        <div class="source-url"><a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">IBM Granite-Docling: End-to-end document understanding</div>
+                        <div class="source-url"><a href="https://www.ibm.com/new/announcements/granite-docling-end-to-end-document-conversion" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Research Note: IBM Releases Granite Model for DocLing Document Processing - NAND Research</div>
+                        <div class="source-url"><a href="https://nand-research.com?p=4762" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50704044" target="_blank" rel="noopener">外媒称 Anthropic 将宣布破解抗量子加密 ML-KEM</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">《卫报》消息称 Anthropic 即将宣布在抗量子加密 ML-KEM 上取得破解进展，但究竟涉及算法标准本身还是特定代码实现尚待官方正式披露。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOZmJQZlpQQm42WnRYNVQxUEFva25fb3dNUklGNGJMRGJJVHdabkhweFRiTm5pTUE1OFhzZE80aC1pYjdBUGlmcERyYkRIQWktU0o2VlJDX1d1ODJBWmFrRFROX1lXMF95c25KRW9JOVJwaFRuZXVVUmZmd3Q2THItUg?oc=5" target="_blank" rel="noopener">Anthropic 据称通过 IPO 与私募合计募资 1195 亿美元</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">外媒 Crypto Briefing 报道 Anthropic 借 IPO 及同步私募创下 1195 亿美元募资纪录，属纯资本市场动态且无直接技术细节，持续观察其对前沿算力投入的影响。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">20 源<span>|</span>147 条<span>|</span>6 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-01T07:47:56.707344</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
