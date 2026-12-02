@@ -1,0 +1,1544 @@
+<!-- ai-daily-final-sha256:23f95ad07d856488ba096e0fd8e5ce9ad8bf4baee3307a8421b75c22402e4275 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-03 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-03</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-03<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">实时语音智能体集中跨过可用门槛：Google 发布首音频延迟 0.39 秒的 Gemini 4 Live 并大幅压低语音 API 价格，Qwen 同日曝光可边说边干活的全双工 Qwen-Audio-3.1-Live，OpenAI 把常驻智能体 Dots 从 100 美元档下放到 20 美元 Plus 档。智能体能力从旗舰演示走向大众可部署，是今天整期的共同主线。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-38f6f8f085b3">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">community</span><span class="score-tag">评分 10.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50732125" target="_blank" rel="noopener">谷歌 Gemini 4 Live 首音频延迟 0.39 秒，语音智能体跨过可用门槛</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 2 日，Google 发布实时语音模型 Gemini 4 Live 和实时语音翻译模型 Gemini 4 Live Translate，分别接替上代的 Gemini 3.8 Live 和 Gemini 3.5 Live Translate。Gemini 4 Live 把首音频延迟，也就是用户说完话到听到模型第一声回应的等待，从 1 秒以上压到 0.39 秒，快 3 倍以上，官方公布的 Tau Voice v2 基准得分从 65.1% 升至 79.6%，并向开发者提供可配置的思考层级、自定义声音复刻和主动视频。Gemini 4 Live Translate 覆盖 70 多种语言，把翻译启动等待从 3 秒以上降到 2 秒以内，并新增自动回声消除。两个模型正在 Google AI Studio 和 Gemini Live API 推出，当天就可在 Gemini 应用、Google Translate 和 AI Studio 试用，12 月 10 日将随内置 Gemini 的智能眼镜落地。
+
+![Google 发布文章头图，写着 Introducing Gemini 4 Live & Gemini 4 Live Translate](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__l.width-2200.format-webp.webp)</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>实时语音智能体长期卡在一个取舍上，反应快的模型应付不了查订单、核政策这类多步任务，聪明的模型又让用户在尴尬的沉默里干等，只能反复听垫场话。Gemini 4 Live 用一个模型把两边都拿下，简单对话保持即时回应，复杂任务调高思考预算后在后台处理，期间模型先口头向用户确认收到，让对话自然继续。官方公布的 API 定价为音频输入 $3/1M tokens（约 $0.005/分钟）、输出 $12/1M（约 $0.018/分钟），语音智能体的使用成本落到可以按分钟核算的区间，这类应用开始从发布会演示走向可部署的商用产品。开发者还同时拿到 2,000 多个生产级预设语音、带口头同意验证的自定义声音复刻和主动视频接口，客服、口语翻译、无障碍辅助都能在同一套 API 上搭建。智能体能力从旗舰演示走向大众可部署是今天的行业主线，同日 OpenAI 也把常驻智能体 Dots 下放到了 20 美元的 Plus 档。
+
+![Tau Voice v2 语音智能体基准准确率官方评测图](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A_Gemini_4_Live__benchmark__T.height-1210.format-webp.webp)</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 2 日，Google 发布实时语音模型 Gemini 4 Live 和实时语音翻译模型 Gemini 4 Live Translate，分别接替上代的 Gemini 3.8 Live 和 Gemini 3.5 Live Translate。Gemini 4 Live 把首音频延迟，也就是用户说完话到听到模型第一声回应的等待，从 1 秒以上压到 0.39 秒，快 3 倍以上，官方公布的 Tau Voice v2 基准得分从 65.1% 升至 79.6%，并向开发者提供可配置的思考层级、自定义声音复刻和主动视频。Gemini 4 Live Translate 覆盖 70 多种语言，把翻译启动等待从 3 秒以上降到 2 秒以内，并新增自动回声消除。两个模型正在 Google AI Studio 和 Gemini Live API 推出，当天就可在 Gemini 应用、Google Translate 和 AI Studio 试用，12 月 10 日将随内置 Gemini 的智能眼镜落地。</p>
+<p><img alt="Google 发布文章头图，写着 Introducing Gemini 4 Live &amp; Gemini 4 Live Translate" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__l.width-2200.format-webp.webp" /></p>
+<p>实时语音智能体长期卡在一个取舍上，反应快的模型应付不了查订单、核政策这类多步任务，聪明的模型又让用户在尴尬的沉默里干等，只能反复听垫场话。Gemini 4 Live 用一个模型把两边都拿下，简单对话保持即时回应，复杂任务调高思考预算后在后台处理，期间模型先口头向用户确认收到，让对话自然继续。官方公布的 API 定价为音频输入 $3/1M tokens（约 $0.005/分钟）、输出 $12/1M（约 $0.018/分钟），语音智能体的使用成本落到可以按分钟核算的区间，这类应用开始从发布会演示走向可部署的商用产品。开发者还同时拿到 2,000 多个生产级预设语音、带口头同意验证的自定义声音复刻和主动视频接口，客服、口语翻译、无障碍辅助都能在同一套 API 上搭建。智能体能力从旗舰演示走向大众可部署是今天的行业主线，同日 OpenAI 也把常驻智能体 Dots 下放到了 20 美元的 Plus 档。</p>
+<p><img alt="Tau Voice v2 语音智能体基准准确率官方评测图" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A_Gemini_4_Live__benchmark__T.height-1210.format-webp.webp" /></p>
+<p>Gemini 的实时语音产品线此前已迭代两代，上代对话模型 Gemini 3.8 Live 的首音频延迟在 1 秒以上，上代翻译模型 Gemini 3.5 Live Translate 今年 6 月发布，同样主打 70 多种语言的近实时语音翻译，这次换代把对话和翻译两条线一起推到 Gemini 4 这一代。看懂发布里的数字需要几个概念。思考层级是给模型配置的推理深度，调低就能快问快答，调高则用更多计算换多步任务的可靠性。帕累托前沿的说法借自经济学，指在被测模型里没有任何对手能同时做到更快且更准，模型落在这条线上，说明速度与质量的组合在被测对象里暂时无人超越。翻译成绩来自官方运行的自动化基准，覆盖 FLORAS、ACL 60/60 和 MCIF 三个数据集的 1,500 条语音片段、12 个语言对，用 S2S AutoMQM 评翻译的准确与流畅，用 UTMOSv2 和 WavLM 系列分别量语音自然度、输出与原说话人音色的接近程度以及中途的音色漂移，延迟拆成翻译开始前的初始等待 Start Offset 和跟读中的词级滞后 S2S YAAL 两项，官方称 Gemini 4 Live Translate 在被测模型中启动最快，音色与原说话人最接近，语音输出也保持稳定，处于翻译质量与延迟的帕累托前沿。</p>
+<p><img alt="翻译质量与翻译启动等待时间对比的官方基准图" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/S2ST_Gemini_4_Live_Translate__b.height-1210.format-webp_RvGwlll.webp" /></p>
+<p>• Gemini 4 Live 的首音频延迟从 Gemini 3.8 Live 的 1 秒以上降到 0.39 秒，官方称快 3 倍以上
+• 官方公布的 Tau Voice v2 基准得分为 79.6%，上代 Gemini 3.8 Live 为 65.1%，高思考档位处于速度与推理质量的帕累托前沿
+• 思考层级可配置，需要多步工具调用时模型先口头确认收到，再在后台继续完成任务
+• Gemini 4 Live Translate 覆盖 70 多种语言，翻译启动等待从 3 秒以上降到 2 秒以内，自动回声消除避免模型把扬声器播出的翻译再拾进去重翻
+• 英语与印地语这类语序差异大的语言对上，整体翻译准确率提升
+• 官方翻译基准覆盖 FLORAS、ACL 60/60 和 MCIF 三个数据集的 1,500 条语音片段、12 个语言对
+• 开发者在 Google AI Studio 和 Gemini Live API 可用 2,000 多个生产级预设语音，Tier 3 项目可申请带口头同意验证和安全护栏的自定义声音复刻
+• Gemini 应用新增美国、英国、印度、印尼、韩国和巴西本地口音的语音
+• 主动视频让模型分析实时摄像头或屏幕画面并在场景变化时开口，为盲人和低视力用户连线受训人工视觉解说员的 Aira 正在受信任测试者中试用原型
+• 官方称 Gemini 4 Live 在 OmniInteract 与 ProactiveVideoQA 两个基准上领先于已报告成绩的流式系统
+• API 定价为音频输入 $3/1M tokens（约 $0.005/分钟）、输出 $12/1M（约 $0.018/分钟）
+• Antigravity 桌面端和 CLI 用 Gemini 4 Live 提供原生语音模式，可免手讨论思路、发起多文件任务和调试，中途打断纠偏、口头批准常规步骤都可以，高影响操作仍需点击确认
+• Gemini 4 Live 已可用在 Gemini 应用并在 Search 推出中，Search Live 将在数周内全球推出，语音回答旁配实时生成的可视图文
+• Translate 版本推向 Google Translate 与 Google Meet，手机版可连任意耳机听 70 多种语言的实时翻译，Meet 侧面向符合条件的 Google AI 订阅用户和 Workspace 客户
+• 两个模型 12 月 10 日随内置 Gemini 的智能眼镜落地，官方示例包括对照活动海报核对日程和免手听懂外语导游的实时翻译，还将进入 Gemini for business</p>
+<p>先看数字的口径。Tau Voice v2 得分和翻译基准都由 Google 自己运行，对比模型的分数取自对方论文或官方博客的自报数值；考按指令在视频流里找特定时刻的 ProactiveVideoQA 只在 WEB 和 EGO 两个子集上评测，两者占全数据集 82.7% 的轮次，其余子集因合规限制省略，评测时还为文字提示合成了音频来模拟音视频输入。帕累托前沿的成立范围同样仅限当次被评测的模型。</p>
+<p>几项承诺自带边界条件。Antigravity 里高影响操作仍需点击确认，语音批准只覆盖常规步骤；自定义声音复刻只对 Tier 3 项目开放；主动视频在 Gemini Live API 里还是预览状态；Google Meet 的新翻译只面向符合条件的 Google AI 订阅用户和 Workspace 客户。消息当天在 Hacker News 拿到 114 分热度，VentureBeat 等媒体同步报道，本次抓取的讨论记录里没有收录具体评论，社区的真实反馈要看产品铺开之后。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>全新一代首发，Gemini 4 Live 与 Gemini 4 Live Translate 分别接替 Gemini 3.8 Live 和 Gemini 3.5 Live Translate，延迟、基准成绩与新能力均为首次公布，与今年 6 月 Gemini 3.5 Live Translate 的历史报道只是同一产品线的换代关系。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini</span><span class="tag">实时语音智能体</span><span class="tag">语音翻译</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://news.ycombinator.com/item?id=50732125" target="_blank" rel="noopener"><span class="event-role">社区讨论</span><span class="event-title">Gemini 4 Live and Gemini 4 Live Translate</span><span class="event-domain">news.ycombinator.com</span></a><a class="event-source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener"><span class="event-role">原始发布</span><span class="event-title">Gemini 4 Live and Gemini 4 Live Translate</span><span class="event-domain">blog.google</span></a><a class="event-source" href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x</span><span class="event-domain">venturebeat.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">谷歌发布Gemini 4 Live系列语音模型_凤凰网</div>
+                        <div class="source-url"><a href="https://tech.ifeng.com/c/8yXWZhw7oHU" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">0x小师妹 on X: "谷歌刚在 API 端正式上线了 Gemini 4 Live 和专门的 Gemini 4 Live Translate 同传模型，支持 70 多种语言的实时语音互译。这次核心提升在响应速度和复杂推理上。…"</div>
+                        <div class="source-url"><a href="https://x.com/0xshimei/status/2128180057957081510" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">谷歌发布Gemini 4 Live系列语音模型_搜狐网</div>
+                        <div class="source-url"><a href="https://m.sohu.com/a/1109571168_114760?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini 4 Live & Gemini 4 Live Translate: Real-time AI</div>
+                        <div class="source-url"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">如何在 Android 上充分利用 Gemini Live 的完整指南：技巧和竅門</div>
+                        <div class="source-url"><a href="https://zh-tw.androidsis.com/%E5%A6%82%E4%BD%95%E5%9C%A8-Android-%E4%B8%8A%E5%85%85%E5%88%86%E5%88%A9%E7%94%A8-Gemini-Live-%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8A%80%E5%B7%A7%E5%92%8C%E7%AB%85%E9%96%80" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-073df83ef782">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">tools</span><span class="score-tag">评分 9.3/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/" target="_blank" rel="noopener">OpenAI 常驻智能体 Dots 下放 Plus 档，月费直降 80 美元</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 于 12 月 2 日宣布，把 9 月首发的常驻智能体 Dots 开放给 ChatGPT Plus 订阅用户，欧洲经济区、英国和瑞士的用户同步获得使用资格，商业版与高级版套餐也在推出中。Dots 本次新增活动视图、密码管理器代登录和钱包购物，预告了专属邮箱，移动端改版也带来 Dots 专属标签页。据 The Verge 报道，Dots 的入手门槛从每月 100 美元的 Pro 档降到 20 美元的 Plus 档，每月直降 80 美元。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>TechCrunch 在报道中披露，ChatGPT 目前有 12 亿周活跃用户，付费订阅用户超过 1 亿。把一个能替人办事的常驻智能体放进 20 美元的大众订阅档，等于把它从旗舰演示推向日常工具。活动视图提供的监控与随时停止能力，也回应了把密码和支付交给智能体时的控制顾虑。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 于 12 月 2 日宣布，把常驻智能体 Dots 开放给 ChatGPT Plus 订阅用户，欧洲经济区、英国和瑞士的用户也一并纳入开放范围。据 The Verge 报道，Dots 此前仅随每月 100 美元起的 Pro 档等套餐提供，如今 20 美元的 Plus 档也能用上，入手门槛每月直降 80 美元。旗舰档位里的常驻智能体，就此迈进大众订阅。</p>
+<p>Dots 是 OpenAI 在 9 月首发的常驻智能体，你关掉聊天窗口后它仍能在后台继续干活，当时的对手是 Instinct、Meta 的 Muse、Fo 这些热门 AI 助手。它有一台专属虚拟计算机，相当于在云端的一台电脑，可以自己抓取信息、执行任务，还会从用户与 ChatGPT 和 Codex 的历史对话里记住偏好。插件生态超过 10,000 个，覆盖 Slack、Google Drive、Gmail、OpenTable、Figma、Atlassian、Instacart 等服务，能替用户在餐厅订位、下单买菜，也可以按指定主题代写邮件，还会盯住页面和账号，发现更新、日程变动或降价就主动提醒。</p>
+<p>本次更新补上了几项实用能力。新的活动视图让用户能看清 Dots 正在做什么，不放心时随时把任务停掉；Dots 还可以通过 1Password 这类密码管理器拿到凭据，替用户登录网站；美国本土的 Plus 用户则能让 Dots 使用 ChatGPT 的钱包功能直接下单购物。把密码和支付交给智能体，前提是随时看得清它在做什么，活动视图给的正是这层监督。</p>
+<p><img alt="OpenAI 预告的 Dots 活动视图界面" src="https://techcrunch.com/wp-content/uploads/2026/12/Activity-view-coming-soon.jpeg" /></p>
+<p>预告里更远的一步是专属邮箱。OpenAI 说 Dots 很快会拥有自己的邮箱地址，能在线程里帮忙管理日程，读用户转发的邮件，还能加入会议、主动回答问题。ChatGPT 已经有会议录制功能，但只提供会后的摘要和洞察；OpenAI 想让 Dots 在会议进行中就提供实时辅助。</p>
+<p><img alt="OpenAI 展示 Dots 协助安排家庭日程的示例" src="https://techcrunch.com/wp-content/uploads/2026/12/Family-scheduling.jpeg" /></p>
+<p>移动端也在改版。此前处于测试中的新 ChatGPT 界面把应用重组为 Home、Dots、Explore 三个标签页，常用功能可以固定到标签栏，先面向 Pro、Plus 和 Business 用户推出，拥有 Dot 或有资格创建 Dot 的 Pro 用户最早用上。OpenAI 同时披露，ChatGPT 目前有 12 亿周活跃用户，付费订阅用户超过 1 亿；Dots 也在向商业版和高级版套餐推出。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Dots 于 2026 年 9 月首发，本次是订阅档位从 Pro 下放到 Plus、地域扩展至欧洲经济区、英国、瑞士，并叠加活动视图、代登录、钱包购物与专属邮箱预告，属于既有产品的重大扩展。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">ChatGPT</span><span class="tag">Dots</span><span class="tag">常驻智能体</span><span class="tag">AI Agent</span><span class="tag">订阅</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">OpenAI rolls out Dots agent to ChatGPT Plus</span><span class="event-domain">techcrunch.com</span></a><a class="event-source" href="https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">OpenAI just dropped the cost of Dots by $80 a month</span><span class="event-domain">www.theverge.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT Dots Mobile Tab: Plus & Business (Nov 2026) | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/chatgpt-dots-mobile-tab-plus-business-rollout-november-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT Dots Come to Plus and Business Standard - i10X News</div>
+                        <div class="source-url"><a href="https://i10x.ai/news/chatgpt-dots-plus-business-standard-new-mobile-design" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT App Update Introduces Dedicated Dots Tab And New Navigation: Details Inside</div>
+                        <div class="source-url"><a href="https://in.mashable.com/tech/116485/chatgpt-app-update-introduces-dedicated-dots-tab-and-new-navigation-details-inside" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Can You Safely Give OpenAI Dots Your Passwords? | AIToolsRecap</div>
+                        <div class="source-url"><a href="https://aitoolsrecap.com/Blog/openai-dots-passwords-credentials-security-permissions-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Launches ChatGPT Wallet, Letting 'Dots' AI Agents Make Purchases on Users' Behalf | Traders Agency</div>
+                        <div class="source-url"><a href="https://tradersagency.com/blog/openai-launches-chatgpt-wallet-letting-dots-ai-agents-make-purchases-on-users-behalf" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-622a06fa28d8">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener">艾伦人工智能研究所开源 MolmoWeb 2，部分基准反超闭源模型</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>艾伦人工智能研究所（AllenAI）今日在官方博客发布视觉网页智能体系列 MolmoWeb 2，一次放出从 4B 到 27B 的三个规格模型权重，连同约 34,000 条浏览轨迹的训练数据集 MolmoWebMix 2、技术报告、数据生成管线、训练代码和评测框架。模型基于多模态底座 Qwen3.5，先经两阶段监督微调，再到真实网站上用强化学习继续训练。官方博客公布的评测里，27B 模型在 Odysseys 上的完美完成率为 46.0%，超过 Claude Opus 4.6 的报告值 44.5%。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>最能干的网页智能体多数闭源，研究者看不清它们怎么学，开发者也没法把它们的配方搬到自己的网站和领域。MolmoWeb 2 把「在真实网站上靠自身经验继续变强」的完整训练路线公开出来，研究者和开发者第一次可以照着复现，也可以直接在权重上继续训练自己需要的智能体。安全侧的发现同样值得借鉴，只用约 4K 条拒绝示例就把有害请求拒绝率从 61.9% 提到 95.5%，这份拒绝能力在不奖励安全行为的强化学习阶段后仍然保持。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>艾伦人工智能研究所（AllenAI）今日在官方博客发布视觉网页智能体系列 MolmoWeb 2，一次放出三个规格的模型权重，从紧凑的 4B 到最强的 27B。它像人一样读取页面、点击、输入和滚动，可以接下「在西雅图 Resy 上找两家周六晚七点能订到四人桌的国会山餐厅，顺便比较菜系、价位和评分」这样的活，也可以做调研，比如查清一个开源大模型有什么能力，再顺着线索找到它的代码仓库、看清它在 GitHub 上的人气。开发者可以从这些现成智能体起步，把它们适配到自己在意的网站和工作流。</p>
+<p>目前最能干的网页智能体多数闭源，研究者看不清它们怎么学，开发者也难把它们搬到新场景。前代 MolmoWeb 展示了智能体如何从示范中学习，MolmoWeb 2 在这条线上补上另一半，公开了智能体如何在真实网站上靠自身经验继续变强的完整配方。它以同时处理图像和文本的多模态模型 Qwen3.5 为底座，先经两阶段监督微调（拿示范轨迹教模型模仿）打下浏览基本功，随后进入强化学习阶段。强化学习让智能体自己去试做任务，由充当评判的模型 judge 判断每次任务有没有成功完成，智能体根据这些反馈在试错中逐步改进。模型权重、训练数据和技术报告之外，数据生成管线、训练代码和评测框架也一并开源，方便在自己的机器上把 MolmoWeb 2 搭起来。</p>
+<p>在真实网站上训练有实际麻烦，页面加载有快有慢，任务耗时也长短不一。团队改用异步强化学习，让模型从已经完成的尝试中学习，其他浏览器会话继续在后台运行，官方博客公布这一改动让每步训练约比同步方案快 3 倍。judge 的用法也改得更省，很多网页智能体的做法是对每张截图单独调用一次模型，这里的 judge 单次调用就能评完一整个浏览过程。</p>
+<p>支撑训练的 MolmoWebMix 2 数据集约含 34,000 条浏览轨迹，每条记录智能体完成一项任务的完整动作序列。相比原版，它把任务铺到更多公开可访问的网站上，用 GLM-5.3-Flash 重新生成了原数据生成智能体做不出来的更难任务，加入了需要跨站汇总信息并记住用户要求的多网站工作流，还混入了教智能体拒绝有害请求的示例。监督微调按两个阶段安排，先教基础浏览技能，再消化这些更难的素材，让模型带着足够宽的技能面进入强化学习。</p>
+<p>官方博客公布了强化学习前后的直接对比。27B 模型在评测真实网站任务的 Online-Mind2Web 上，任务成功率从监督微调后的 64.8% 升到 75.3%；在流程更长更复杂的 Odysseys 上，完美完成率从 37.8% 升到 46.0%。后者已超过 Claude Opus 4.6 的报告值 44.5%，官方博客同时注明，在参评的开放训练配方网页智能体中，MolmoWeb 2 27B 的这项完美完成率最高。</p>
+<p><img alt="各尺寸模型在 Odysseys 基准上的完美任务完成率对比" src="https://www.datocms-assets.com/64837/1796199113-molmoweb2-odysseys-pareto-fixed-v2.png" /></p>
+<p>放到闭源模型旁边看，官方博客给出的对比里，27B 模型在 Online-Mind2Web 上用 GPT-6 Luna 做 judge 拿到 75.3% 的任务成功率，高于 GLM-5.3-Flash 的 70.7% 和 Claude Opus 4.6 的 65.8%，4B 模型也做到 60.3%。它没有在所有基准上领先，在测试日常任务的 WebVoyager 上，27B 得分 94.2%，官方博客公布的成绩略低于 GLM-5.3-Flash 的 95.4%。技术报告另外给出在线购物基准 DeepShop 上的结果。在已披露参数规模的系统里，三个模型构成 Pareto 前沿，即在各自参数规模档位上任务成功率最高的那些模型连成的线，图表中 GLM-5.3-Flash 按总参数 320B 绘制，尺寸未披露的 Claude Opus 4.6 单独展示。</p>
+<p><img alt="各尺寸模型在 Online-Mind2Web 基准上的任务成功率对比" src="https://www.datocms-assets.com/64837/1796199096-molmoweb2-online-mind2web-pareto-fixed-v2.png" /></p>
+<p>安全上的发现值得单看。只在监督训练里加入约 4K 条单步拒绝示例，27B 模型在 WebTailBench-Refusals 上的拒绝率就从 61.9% 升到 95.5%。这个基准考察智能体能否识别不该执行的请求，比如协助诈骗或传播不实信息。进入强化学习阶段后，奖励只看良性任务是否完成，没有任何针对安全行为的显式奖励，拒绝率仍保持在 95.5%。原文认为这些结果说明，数量很少的拒绝训练也能教会智能体应对训练示例没覆盖到的有害请求，也说明安全要和任务完成分开评测，方法得让别人能研究和复现。</p>
+<p><img alt="MolmoWeb 2 27B 各训练阶段在 WebTailBench-Refusals 上的拒绝率" src="https://www.datocms-assets.com/64837/1796195576-image5.png" /></p>
+<p>团队的期望分两层，MolmoWeb 2 既可以直接替人跑复杂的长程浏览任务，也可以当作研究者和开发者的起点，继续训出适配特定网站、领域和工作流的智能体。官方同时提醒评测的难处，真实网站会随时间变化，各家判断任务完成的方法不同也会得出不同结果，技术报告写明了评测方法，供他人解释和复现。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>MolmoWeb 2 为官方今日首发公告，历史日报与语义历史库均无匹配，其真实网站强化学习配方、MolmoWebMix 2 数据集与全部基准成绩均为首次披露。</div>
+            <div class="tags-row"><span class="tag">MolmoWeb 2</span><span class="tag">AllenAI</span><span class="tag">网页智能体</span><span class="tag">强化学习</span><span class="tag">开源模型</span><span class="tag">智能体安全</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AllenAI's open MolmoWeb 2 27B web agent beats Claude Opus 4.6 at 75.3% | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/allenais-open-molmoweb-2-27b-web-agent-beats-claude-opus-46-at-753" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MolmoWeb 2: Open Visual Web Agents Trained With RL</div>
+                        <div class="source-url"><a href="https://emergent.sh/news/molmoweb-2-open-visual-web-agents-trained-rl" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">allenai/molmoweb2_9B · Hugging Face</div>
+                        <div class="source-url"><a href="https://huggingface.co/allenai/molmoweb2_9B" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning | Ai2</div>
+                        <div class="source-url"><a href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">allenai/molmoweb2_27B · Hugging Face</div>
+                        <div class="source-url"><a href="https://huggingface.co/allenai/molmoweb2_27B" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-c48c4db53a54">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/" target="_blank" rel="noopener">阿里 Qwen 全双工语音模型 Live 版上线，边说话边把活派给后台</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>阿里 Qwen 团队 12 月 2 日发布全双工实时语音服务 Qwen-Audio-3.1-Live，上线 QwenCloud 和阿里云 Model Studio，API ID 为 qwen-audio-3.1-live。全双工指通话双方可以同时开口，用户能随时插话，模型也不必等对方说完才接话。据 X 上的发布帖，这项服务为首次上线，支持自定义后台模型和接入既有业务智能体系统，对话进行中就能把推理和工具调用交给后台执行。它是仅阿里云托管的闭源 API，不开放模型权重。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>语音助手说完必须停下等用户，一旦去调用工具，线路里就只剩静音，这是实时语音产品最难堪的体验死角，也让语音智能体长期停留在演示阶段。Live 把对话和任务执行拆成前后两层并行推进，通话不必为后台推理让路，结果办完再由语音层说回给用户，语音智能体有了更接近真人电话客服的形态。按原文口径，新加坡区约合每分钟 $0.043，比 OpenAI GPT-Live-1 的 $0.05 活跃分钟价低约 15%，正在选型的开发者多了一个压成本的去处。在 OpenAI、xAI 和同日发布 Gemini 4 Live 的 Google 都押注实时语音的当口，中文厂商也拿出了可直接商用的全双工语音 API。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>跟语音助手通话最别扭的时刻，是它说完一句就哑下来等你开口，或者你让它查个信息，线路里只剩几秒空洞的静音。阿里 Qwen 团队 12 月 2 日发布的 Qwen-Audio-3.1-Live 同时瞄准这两个体验死角。据科技媒体 MarkTechPost 报道，这是一项全双工实时语音服务，托管在 QwenCloud 和阿里云 Model Studio 上，API ID 为 qwen-audio-3.1-live。全双工指像打电话那样双方可以同时开口，你能随时插话，模型也不必等你说完才接话，这项服务还多走了一步，对话进行中就把任务交给后台模型去执行。</p>
+<p>实现上，Qwen 把它叫做交错双流架构。一条流名为 Stream A，编码用户端进来的音频；另一条流名为 Stream S，记录模型自己的状态，此刻在说、在继续还是保持安静。两条流挂在同一条时间轴上，按 A1、S1、A2、S2 的次序交替推进，每收到一段新音频，都结合之前的 A 与 S 历史一起解码，模型由此同时学会说什么和什么时候说。据原文转述，新音频到达时它能纠正插话和误停顿，能顺着用户刚提到的细节追问，口译、跟读和音色调整贴着进来的语音同步进行，推理和工具调用也不会让对话暂停。</p>
+<p>更大的变化在分工。服务拆成前台和后台两层，前台语音模型负责听懂意图、组织回复和控制轮次，后台可以配置一个推理模型，示例里用的是 qwen4-max，负责复杂推理、任务规划和工具调用。可以把它想成前台接待一直陪着客人说话，后台同事去跑腿办事，办完把结果递回前台说进对话，客人这头不会遇到突然的沉默。配套的实时任务编排把语音、后台模型或自定义智能体、工具、上下文和任务管理串在一起，任务跑到一半也能追加条件、修改请求或取消。开发文档给出两种委派方式，Responses 模式由 QwenCloud 调用你指定的后台模型，可以附带指令和工具；Client 模式由你自己的应用在自己的智能体或工作流里执行任务，结果回传给语音模型念出来。原文同时提到，文档把前台会话的 session.model 设为 qwen-audio-4.0-realtime-preview，与发布名称里的 3.1 版本号不一致。</p>
+<p>这项服务只在阿里云托管，不开放模型权重，部署区域为新加坡 ap-southeast-1 和北京 cn-beijing，接入需要 WebSocket 客户端，音频输入为 16 kHz 16-bit 单声道 PCM，输出为 24 kHz。价格按秒计，新加坡区 $0.00071 一秒，合 $2.56 一小时，约合每分钟 $0.043，北京区为 $0.000471 一秒；计费按会话时长收取，静音和空闲时间也计入，3 秒起步，后台模型消耗的 token 单独结算。按原文口径，这个分钟价约比 OpenAI GPT-Live-1 的 $0.05 活跃分钟价低 15%。容量限制需要留意，单会话最大输入 64K，限 100K TPM 与 60 RPM，最多 5 个并发 WebSocket 连接。</p>
+<p>成绩单全部由阿里自报。FDB-V3 上 pass@1 为 58.0，Tool F1 为 92.1，58.0 的直读含义是约四成任务第一次尝试就失败。其余自报成绩包括流畅轮次交接率 0.9916、用户附和后继续对话率 0.9694、10 项双工子能力平均 83.65、FDB v1.5 用户打断响应率 94.5%。所有来源都没有给出延迟数据，也没有独立第三方评测，更早的 Qwen-Audio-3.1-Realtime 论文报告的流畅轮次切换延迟为 1.921 秒，比 3.0 的 1.539 秒有所上升。</p>
+<p>和竞品对照，Live 的新意在于语音前端加后台委派的组合，并把价格压到每分钟约 $0.043。OpenAI 的 GPT-Live-1 同样是语音层加后台模型，待机分钟价 $0.02，并发按档位给到 50 至 500 个会话；Qwen 自家的 Qwen-Audio-3.1-Realtime-Plus 是单一全双工模型，256K 上下文，不支持后台委派；xAI 的 Speech-to-Speech API 则定价每分钟 $0.08，后台委派方式未公开。闭源托管加上 5 个并发连接的上限，让 Live 眼下更像写给阿里云生态内语音智能体开发者的选项。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Live 变体（API ID qwen-audio-3.1-live）据 X 发布帖为首次上线，与 9 月已报道的 Qwen-Audio-3.1 系列 Realtime 模型同属一条产品线，但 9 月那批 Realtime 模型是单一全双工模型、不支持后台委派，本次新增的交错双流架构、Responses 与 Client 两种后台委派模式、实时任务编排和按秒计费构成明确增量。</div>
+            <div class="tags-row"><span class="tag">Qwen</span><span class="tag">全双工语音</span><span class="tag">实时语音 API</span><span class="tag">语音智能体</span><span class="tag">阿里云</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a>
+<a class="ext-link" href="raw-c48c4db53a54" target="_blank" rel="noopener">Coverage</a>
+<a class="ext-link" href="raw-94abeff8b489" target="_blank" rel="noopener">Coverage</a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Alibaba Cloud launches Qwen-Audio-3.1-Live, a full-duplex voice model | Voice AI Space</div>
+                        <div class="source-url"><a href="https://www.voiceaispace.com/articles/alibaba-qwen-audio-3-1-live-full-duplex-voice-model" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What Is Qwen-Audio-3.1-Live? Alibaba’s Full-Duplex Real-Time Speech Model (2026)</div>
+                        <div class="source-url"><a href="https://www.hackaigc.com/blog/what-is-qwen-audio-3-1-live-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Alibaba Cloud Releases Qwen-Audio-3.1-Live, a Full-Duplex Voice AI With Per-Second Pricing</div>
+                        <div class="source-url"><a href="https://pro.edgex.exchange/en-US/news/article/alibaba-cloud-qwen-audio-3-1-live-voice-model" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen-Audio-3.1-Live: $0.0426 a Minute, 5-Socket Cap</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/blog/qwen-audio-3-1-live-launch" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Can qwen-audio-3.1-live replace your voice stack? A test plan</div>
+                        <div class="source-url"><a href="https://infro.io/blog/can-qwen-audio-3-1-live-replace-your-voice-stack-a-test-plan" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-363bbcbc0457">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">community</span><span class="score-tag">评分 8.7/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50733838" target="_blank" rel="noopener">Bret Taylor 开源 Truss 原型语言，让 AI 写的代码自带正确性证明</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Bret Taylor 在 GitHub 上开源了新编程语言 Truss（Apache-2.0），并在 X 上亲自公布，HN 讨论帖热度 80 points。Truss 面向由 AI agent 编写的软件，以 contract（契约）、provider（实现者）、proof（证明）三层机制提供形式化验证，编写阶段多花 token 生成数学证明，证明随包发布供下游复用。README 自述这只是一个原型，仓库目前只有 8 次提交、568 stars。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 写的代码越来越多，谁为这些代码的正确性和安全性兜底，正在变成软件工程绕不开的问题。Truss 给出的方案是倒转编程语言的优化目标，人写代码的便利让位于人验证代码的省力，编写阶段愿意多花 token 去生成数学证明，让证明随包发布、下游直接复用。作者把提供编译期内存安全的 Rust 看作这个方向的一小步，Truss 则把形式化验证推进到函数行为层面。它现在还只是原型，离生产使用很远，但提出的问题值得每个用 agent 写代码的团队认真对待，AI 时代的软件平台应该按什么假设来设计。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>HN 上出现了一个新语言的发布帖，热度 80 points。这个叫 Truss 的语言由 Bret Taylor 创作，他是 Google Maps 的共同创造者、Facebook 前 CTO，也是 AI 公司 Sierra 的联合创始人，感恩节假期刚在 X 上亲自公布了这个个人项目。Truss 以 Apache-2.0 协议在 GitHub 开源，README 开篇写明，Truss 是一门为 agent-written software 优化的编程语言，也就是假设代码由 AI 智能体编写，再围绕这个假设来设计语言的各个部分。</p>
+<p>传统编程语言围绕人类作者的体验设计，优化的是写代码的便利。Truss 换掉了这个前提，语言设计的多数考量随之改变。README 用一张对比表说明差异，传统语言把人类编辑的顺手和编写的便利放在第一位，尽量压缩人的编写时间；Truss 把人类验证和正确性放在第一位，愿意在编写阶段花掉 token，来换取持久的正确性和性能。按 README 的说法，编写一段 Truss 程序需要在写代码时就做相当多的推理，以验证程序的正确性和性能，这笔投入对 agent 不构成负担，一次性的 token 花销换来的是长期健壮的软件。</p>
+<p>支撑这套理念的是形式化验证，指用数学方法证明代码的行为符合事先写好的规格，证明通过后，正确性就有了数学层面的保证。Truss 中包的基本单元是 contract（契约），契约规定数据结构和函数的形式化行为，包括函数的返回值、允许访问的内存范围和允许改变的状态。provider（实现者）负责实现契约，比如 Map 契约可以有 InlineMap 和 SortedMap 两个实现，每个实现都必须可证明地满足契约里的全部声明，并随源码附上一份 package.proof 证明文件。下游程序绑定某个实现时，编译器只需核验这份证明，这一步可以比从头构造证明快一个数量级。发布一个包时，生成证明花掉的 token 与写代码本身相当，依赖这个包的程序不必重做这些努力，形式化验证于是能随大型代码库扩展。验证链条还延伸到代码生成，provider 证明自己实现了契约，编译器确认翻译保留了函数体的可观察行为，独立编译规则保证这些性质在链接之后依然成立。</p>
+<p>README 给了一个入门例子。ReplaceElement 契约规定，把切片中指定位置的元素替换成新值并返回被覆盖的旧值，前置条件限定索引落在范围内，效果声明只读写传入的切片，运行 truss proof update 就能生成证明文件。这样的保证在标准库里已经有一批现成例子，Sort 承诺即使键重复、排序后每个键仍保留原来的负载，SHA-256 的流式契约证明摘要恰好覆盖按序收到的字节，HTTP 响应解析、ZIP 解压、JSON 字符串转义、Socket 就绪、CRC-32 等也各带证明，其中 ZIP 解压的契约细化到中途失败时，报告的文件数和字节数恰好覆盖已确认发布的前缀。</p>
+<p>在相关语言的谱系里，Bret Taylor 点了 Rust 的名。在他看来，Rust 是这个方向的一小步，提供编译期内存安全，对人类稍难写，却是很好的 AI 目标语言；Truss 把这个想法再往前推，将形式化验证扩展到内存管理之外的行为层面。仓库里还配了一个独立的 Rust 验证器，用它对链接后的代码做独立检查。</p>
+<p>项目的野心写在 README 结尾。Bret Taylor 写道：“我认为我们很可能会重写 AI 出现之前的大多数软件，因为那些软件不完美、不安全、又慢。” 他想得到的是可证明正确、可验证安全且极快的软件，并希望用 agent 产出规模与复杂度空前的这类软件。随后他补了一句：“Truss 只是一个原型，但我希望借它开启一场讨论，聊聊要实现这个愿景，我们需要设计什么样的平台。” 项目当前的状态也对应着原型两个字，仓库只有 8 次提交、568 stars，想上手需要从源码安装。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Truss 属首次公开发布，此前历史日报与语义历史库均未匹配，仓库仅 8 次提交、README 自述原型，语言由作者本人在 X 上首次公开亮相。</div>
+            <div class="tags-row"><span class="tag">Truss</span><span class="tag">Bret Taylor</span><span class="tag">编程语言</span><span class="tag">形式化验证</span><span class="tag">AI Agent</span><span class="tag">开源</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50733838" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://github.com/finiteloop/truss" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Truss: A Programming Language Built for AI Agents · ManiG Blog</div>
+                        <div class="source-url"><a href="https://blog.manig.dev/blog/truss-programming-language-ai-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Truss: The Language That Wants AI to Prove Its Work</div>
+                        <div class="source-url"><a href="https://medevel.com/truss-the-language-that-wants-ai-to-prove-its-work" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Bret Taylor on X: "In between meals and football games, I found time for a personal project this Thanksgiving - a progr…"</div>
+                        <div class="source-url"><a href="https://x.com/btaylor/status/2127403713572806907" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Richard MacManus on X: ""Rather than optimizing for authoring convenience, Truss requires quite a bit of reasoning at author…"</div>
+                        <div class="source-url"><a href="https://x.com/ricmac/status/2127427469850353846" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - finiteloop/truss: Truss is a programming language designed for agent-written software · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/finiteloop/truss" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-5f66e69d3078">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">research</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2611.39870" target="_blank" rel="noopener">Meta 从零训出 2.5B 端侧代理模型 MobileLLM-R2 并开源，SWE-Bench 成绩较 Qwen3.5-2B 近翻倍</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Meta 的 Facebook Research 团队公开端侧代理语言模型 MobileLLM-R2 与配套论文。模型 2.5B 参数、从零训练（论文报告），预训练只用 1.2T token，约为 Qwen3-1.7B 预训练预算的 1/30，能力蒸馏自 30B 教师模型 Muse-Glimmer-30B（论文报告）。成绩方面（论文报告），SWE-Bench Verified 达 30.9%，较 Qwen3.5-2B 的 15.6% 接近翻倍，在论文评估的 7.3B 及以下模型中领先 15.3 个百分点。论文 11 月 29 日在 arXiv 上线（编号 2611.39870），12 月 2 日提交到 Hugging Face Papers，base、post-trained、量化三种检查点与训练配方同步开源。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>量化后的模型在 32K 上下文下推理内存约 3.0 GiB（论文报告），落在主流手机的内存预算之内，离线运行、本地常驻的手机智能体有了更现实的开源底座。对研究者和中小团队，训练配方的参考价值不亚于模型本身，预训练预算约为 Qwen3-1.7B 的 1/30（论文报告）且主要依赖公开数据，端到端流程被完整写成了可复现的配方。论文的核心结论对整个小模型方向都适用，智能体表现强烈取决于预训练阶段建立的能力基础，后训练磨不出底子里没有的东西，想训小代理模型的人值得把力气花在最早期的数据配比上。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>手机助手要真正替用户干活，模型得常驻本地，而本地意味着内存和算力都被卡得很紧。Meta 的 Facebook Research 团队交出的答案是 MobileLLM-R2，一个 2.5B 参数、从零训练的小模型（论文报告），预训练只消耗 1.2T token，约为 Qwen3-1.7B 预训练预算的 1/30（论文报告）。它把长链推理和多轮工具调用装进了同一个模型，既能一步步想清楚，也能连续操作应用替人办事。</p>
+<p>能力的一个重要来源是蒸馏。MobileLLM-R2 蒸馏自 Meta 的 30B 模型 Muse-Glimmer-30B（论文报告）。蒸馏是让小模型照着大模型的输出学习的训练方法，相当于把大模型的判断压缩进小体积，训练结束后学生可以脱离教师独立工作。</p>
+<p>成绩数字相当显眼。SWE-Bench Verified 上拿到 30.9%，Qwen3.5-2B 为 15.6%，接近翻倍，在论文评估的 7.3B 及以下模型中领先 15.3 个百分点（论文报告）。AIME'24 拿到 59.4%，LiveCodeBench 拿到 47.3%，以约 1/3 的参数超过 7.3B 的 OLMo-3-7B-Instruct（论文报告）。</p>
+<p><img alt="论文图1，MobileLLM-R2-2.5B 与各小模型在六项基准上的准确率对比" src="https://cdn-uploads.huggingface.co/production/uploads/620ae55fe190de4b8f27ba9d/pi6SySF4VT0AJaFhX0hhs.jpeg" /></p>
+<p>放进手机的条件也摆出来了。量化后在 32K 上下文下推理内存约 3.0 GiB（论文报告），这个量级落在主流手机的内存预算之内。量化是用更低的数值精度保存模型权重，内存占用随之被压小。</p>
+<p>方法层面的发现可能比模型本身更有长期价值。论文的核心结论是，下游智能体表现强烈取决于预训练阶段建立的能力和行为基础，后训练能把基础模型已经会表达的东西磨得更锋利，却无法可靠地补上它原本缺失的能力。团队因此在预训练和中期训练上反复打磨数据配比，按影响度结合性能反馈递归筛选，影响度选择指估计每批数据对下游能力的贡献再决定取舍，另引入合成跨域桥接数据缓解能力竞争，即多种能力挤在一个小模型里相互拖累的现象。论文还发现 sampling lift 可以作为后训练潜力的早期指标，sampling lift 指用采样生成方式评测时观察到的成绩抬升，能提前看出这块底子值不值得继续投入，团队据此开发了 readiness predictor，用来预判预训练何时进入收益递减。</p>
+<p>后训练用联合监督同时适配单轮深思推理与多轮智能体交互两种模式。论文发现 SFT 阶段要让结构和轨迹分布对齐，on-policy 蒸馏才见效，on-policy 蒸馏指教师不只从初始提示出发给示范，也会在学生自己走到的中间状态上重写答案，让师生走过的路径对得上，团队为此适配了 chat protocol，并让教师从初始提示和学生诱导的中间状态两处重写示范。开源内容也够完整，base、post-trained、量化三种检查点全部放出，端到端训练配方主要依赖公开数据，模型在 Hugging Face 的 facebook/MobileLLM-R2-2.5B，项目页在 facebookresearch.github.io/MobileLLM/R2/，论文编号 2611.39870。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>论文 11 月 29 日在 arXiv 首发、12 月 2 日提交 Hugging Face Papers，模型与端到端训练配方均为首次公开，历史日报未见同条目。</div>
+            <div class="tags-row"><span class="tag">Meta</span><span class="tag">MobileLLM-R2</span><span class="tag">端侧模型</span><span class="tag">智能体</span><span class="tag">开源模型</span><span class="tag">蒸馏</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2611.39870" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">#mobilellm #metaresearch #on #languagemodels | TheNextGenTechInsider.com</div>
+                        <div class="source-url"><a href="https://www.linkedin.com/posts/thenextgentechinsider_mobilellm-metaresearch-on-activity-7533562808408653824-fh54" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2611.39870v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</div>
+                        <div class="source-url"><a href="https://arxiv.org/pdf/2611.39870" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</div>
+                        <div class="source-url"><a href="https://facebookresearch.github.io/MobileLLM/R2" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MobileLLM-R2 | OpenTrain AI</div>
+                        <div class="source-url"><a href="https://www.opentrain.ai/papers/mobilellm-r2-advancing-on-device-language-models-from-reasoning-to-agents--arxiv-2611.39870" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-be0743279736">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster" target="_blank" rel="noopener">Databricks 把 TB 级模型上传提速约 50 倍，瓶颈在 HTTP/2 单连接流控窗口</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Databricks 工程博客复盘了一次模型分发管道的性能改造。Unity Gateway 承载的前沿模型由 Artifact Registry 统一上传和全球复制，排查发现所有传输都被 HTTP/2 多路复用到单条连接上，共享唯一的流控窗口，上传吞吐恒定在约 15 MB/s。客户端改用 HTTP/1.1 让每个传输独享连接，复制阶段改用 worker pool 并行拷贝，上传吞吐升到 600-800 MB/s（约 50 倍），复制升到 340-420 MB/s（约 20 倍），1.56 TB 的 Kimi-K3 现在上传 32 分钟、约 3 小时覆盖全球。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这条管道卡在每次模型发布的必经路径上，模型没复制到一个区域，那个区域就无法提供服务。过去验证一个新 checkpoint、发一个修复、推一个新版本，都可能变成要有人盯好几天的活，中途断了还要重来，Kimi-K3 的尺寸在旧管道下实际上已经不可用。改造后新模型可以在发布当天覆盖全球所有区域，发布节奏直接改变。排查思路也可以迁移，带宽、存储、CPU、内存、磁盘逐项排除嫌疑，最后卡住吞吐的是协议层的默认行为，这类瓶颈平时几乎不会有人回头看。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Databricks 的 Unity Gateway 在自家推理服务和 GPU 上承载 Kimi、GLM、Qwen 等前沿模型，一年要在所有模型上服务超过 125T tokens。新模型要做到发布当天全球可用，权重就得在发布后几小时内完成上传和全球复制，这两步由 Databricks Artifact Registry 的模型分发管道负责。模型先上传一次进中心 leader 区域，再由 registry 复制到各个服务区域，服务节点启动时把模型拉取下来加载，之后才开始接流量。运行时下载这一步此前已经用镜像加速技术优化过，这次工程博客复盘的是前两步。</p>
+<p><img alt="模型进入生产的三个阶段，上传、复制到各区域、服务节点运行时下载" src="https://www.databricks.com/sites/default/files/blog_images/how-we-ship-terabyte-llm-models-50x-blog-img-1.png" /></p>
+<p>模型体积突破 1 TB 之后，这条管道明显跟不上了。600 GB 的 Kimi-K2.7 上传要花 12 小时，复制到所有区域约要 3 天，长时间跨区域传输不时中断，断了就要重传。1.56 TB 的 Kimi-K3 在旧管道下的预估是上传约 30 小时、全球复制约 7 天，团队判断这个尺寸已经没法正常发布。这条管道又卡在每次发布和更新的必经路径上，验证一个新 checkpoint、发一个修复或者推一个新版本，都可能变成要有人盯好几天的活。</p>
+<p>上传吞吐恒定在约 15 MB/s，远低于网络带宽的上限。团队让 AI 编码代理来跑基准测试和插桩，逐段排查整条管道。先测跨区域网络，余量充足；再测接收端的对象存储，写入能力远超当时的发送速度；CPU、内存和本地磁盘也都没接近饱和，吞吐却纹丝不动。加并发同样无效，同时跑多少个传输，总吞吐都停在约 15 MB/s，这个反常现象成了关键线索。团队转而逐条连接测吞吐，试着把客户端切到 HTTP/1.1，吞吐一下子升到数百 MB/s。单条连接的实测上限约 17-18 MB/s，把传输摊到多条独立连接上，吞吐几乎线性增长，超过 200 MB/s。复制环节在连接限制之外另有自己的瓶颈，每个模型由单个复制作业逐个文件拷贝，Kimi-K3 有一百多个大文件要按顺序走，再叠加偶发的传输中断重置，按单连接速率算下来要花好几天。</p>
+<p>根因在 HTTP/2 的协议默认行为。HTTP/2 为网页这类场景设计，一个页面会同时发出大量小请求，协议让所有并发请求共用一条复用的连接。代价是一条连接只有一个流控窗口，也就是接收方确认之前允许在途数据量的上限，跨区域往返时延一长，给吞吐封顶的就成了这个窗口，带宽再空闲也用不上。上传端并发的多个传输和复制作业的文件拷贝全走这一条连接，全都受同一个窗口限制，加多少个传输都加不出新容量。</p>
+<p><img alt="修复前的架构示意，并发上传与文件复制共用一条连接" src="https://www.databricks.com/sites/default/files/blog_images/how-we-ship-terabyte-llm-models-50x-blog-img-2.png" /></p>
+<p>定位之后修复并不复杂。HTTP/1.1 不强制多路复用，客户端切过去以后，每个并发传输独享一条连接和自己的流控窗口。复制环节引入 worker pool，也就是一组工作进程各自用独立连接并行拷贝文件，Kimi-K3 那一百多个大文件从按顺序走变成同时走。配套改动还有加大传输块，摊薄云存储的每请求开销，并加大服务端流控窗口，让每条连接能在途更多数据。</p>
+<p><img alt="修复后的架构示意，每个传输独享连接，worker pool 并行复制文件" src="https://www.databricks.com/sites/default/files/blog_images/how-we-ship-terabyte-llm-models-50x-blog-img-3.png" /></p>
+<p>上传吞吐从约 15 MB/s 升到 600-800 MB/s，整体约快 50 倍；复制从 18 MB/s 升到 340-420 MB/s，约快 20 倍。落到具体模型上，Kimi-K3 的上传从预估约 30 小时缩到 32 分钟，覆盖全球所有区域从预估约 7 天缩到约 3 小时；Kimi-K2.7 的上传从 12 小时缩到 14 分钟，复制从约 3 天缩到 26-70 分钟，其中 26 分钟是复制到单个区域，70 分钟是覆盖全部区域。过去把任务拖成好几天的连接重置、中途失败和重试也随之消失，新模型现在可以在发布当天覆盖全球。</p>
+<p>这次排查里大量基准测试、插桩和配置扫描由 AI 编码代理驱动完成，作者认为这类测量密集型的性能调查正适合交给 agent，系统性实验加上结果汇总，代理做起来比人手动快得多。另一条经验是产品基础设施快速演进时性能容易被忽视，一条能跑通的路径很少被人回头看，瓶颈就藏在没人重新审视过的协议默认配置里，修起来往往简单，收益却很大。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>对既有模型分发管道的重大性能改造，首次公开瓶颈定位过程、修复细节与前后对比数字，历史日报与语义历史库均未匹配到同类事件。</div>
+            <div class="tags-row"><span class="tag">Databricks</span><span class="tag">Unity Gateway</span><span class="tag">模型分发</span><span class="tag">HTTP/2</span><span class="tag">性能优化</span><span class="tag">Kimi-K3</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster" target="_blank" rel="noopener">Source <span class="domain">www.databricks.com</span></a>
+<a class="ext-link" href="https://databricks.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">databricks.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How we ship terabyte LLM models 50x faster | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks adds Artifact Registry and agent skill sharing</div>
+                        <div class="source-url"><a href="https://www.nitronedge.com/insights/databricks-artifact-registry-agent-skill-sharing-ga" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI governance at Data + AI Summit 2026: What’s new with Unity Gateway | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/ai-governance-data-ai-summit-2026-whats-new-unity-ai-gateway" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Unity AI Gateway で LLM のルーティングを実装してみた（Bedrock 連携は Free Edition の壁に阻まれた話） #AWS - Qiita</div>
+                        <div class="source-url"><a href="https://qiita.com/daishi0543/items/10eecdd705d42cefb43e" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com/@chalapathi.rao.komirisetti/databricks-unity-gateway-who-called-your-ai-and-who-pays-fed5a4238291" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9fe461844220">
+            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">research</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2612.00485" target="_blank" rel="noopener">约五分之一仓库存在编码智能体指令冲突，轻量检测基本测不出</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>一篇编号 2612.00485 的论文首次系统量化了编码智能体的跨工具指令冲突问题。研究团队按概率抽样抽出 128 个仓库，两名标注者独立审查其中全部合格文件对并做证据裁定，估计约五分之一的合格仓库存在跨工具指令冲突，冲突最常出现在命令与工具链上。论文同时发布了 repository-disjoint 保留基准，并评测了三类轻量筛查器在高精度阈值下的找回能力，每种最多只找回 1 个保留集冲突。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对同时使用多个编码智能体的团队，这项研究把一个容易被忽视的现象变成了有数字的维护问题。指令文件长期约束智能体的行为，冲突又最常出现在命令与工具链上，直接关系到智能体实际执行的命令和工具链操作。约五分之一的流行率配上高于十分之一的置信下界，说明这种冲突常见到值得纳入日常维护的视野。检测端的结论同样值得知道，高精度要求下三类轻量筛查器每种最多找回 1 个保留集冲突，全自动筛查暂时指望不上，论文提议的路是用 NLI 给人工审查排优先级。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>同一个仓库里，CLAUDE.md 和 AGENTS.md 这类指令文件长期生效，相当于编码智能体在项目里的常驻配置。一篇新论文关注的现象是，项目越来越多地为不同工具维护并行文件，这些文件单独看都合理，合在一起却可能要求智能体做互不兼容的事。</p>
+<p>研究团队把这个问题直接量化了。他们按概率抽样抽出 128 个仓库，这种抽样方式让总体里每个仓库都有已知的入选机会，样本估计因而能代表更大的总体。两名标注者独立审查了样本中每一对合格文件，随后通过基于证据的裁定敲定分歧。结果是约五分之一的合格仓库存在跨工具指令冲突，即便只看任意一位标注者的独立标签，置信下界也高于十分之一。置信下界可以理解成统计上偏保守的保底估计，真实比例几乎不会低于这条线。冲突最常出现在命令与工具链上。</p>
+<p>自动检测的实测结果不乐观。团队在 repository-disjoint 的保留基准（专门留作最终评测、不参与方法开发的数据）上评测了三类轻量筛查器，也就是词法相似度、自然语言推理（NLI，一类判断两段文字是否相互矛盾的模型）和结构化原子模型。在以高精度为目标的阈值下，三类筛查器各自最多找回 1 个保留集冲突。论文没有给出修复方案。</p>
+<p>探索性事后分析给出了一条可用的路。NLI 排名最高的 37 个文件对涵盖了 23 个保留冲突中的 13 个，这提示 NLI 适合给人工审查排优先级，把有限的精力先投给最可疑的文件对。研究还发布了 repository-disjoint 保留基准，用来把真实冲突与合法的工具特定差异区分开。论文把跨工具不一致确立为一个可度量的维护问题，多工具并用的项目从此有了一组可引用的数字和一个公开基准。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首个公开的跨工具指令冲突实证研究，给出第一个带双人独立标注与证据裁定的流行率估计并发布 repository-disjoint 保留基准，历史日报未见同类事件。</div>
+            <div class="tags-row"><span class="tag">编码智能体</span><span class="tag">指令冲突</span><span class="tag">实证研究</span><span class="tag">软件工程</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.00485" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
+<a class="ext-link" href="https://huggingface.co/papers" target="_blank" rel="noopener">Coverage <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2612.00485v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Software Engineering Papers - X</div>
+                        <div class="source-url"><a href="https://x.com/ComputerPapers/status/2128223212236357836/photo/1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">John Crickett on X: "Tips for AI-Assisted software development: Avoid context clash to get cleaner code, faster iterations, and more reliable AI outputs. Context clash happens when you feed an AI coding agent conflicting context, unrelated code, mixed architectural patterns, or multiple objective… / X</div>
+                        <div class="source-url"><a href="https://x.com/johncrickett/status/2062557490282197190" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-3a585d075c6b">
+            <div class="article-meta"><span class="rank-badge ">#9</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models" target="_blank" rel="noopener">Vercel MCP 新增四个工具，编码智能体可直接调用 AI Gateway 模型</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Vercel MCP 服务器新增四个工具，编码智能体在会话内就能直接调用 AI Gateway 的模型，文本、图像、决策、抽取四类调用各有对应工具。接入命令为 npx -y add-mcp https://mcp.vercel.com -g，可跨所有项目添加到 Claude Code 等 AI 客户端。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>智能体要用上外部模型，开发者此前需要单独配置 API key 并管理认证。这次更新复用现有 Vercel MCP 登录认证，把这一步省掉了，用量计入团队 AI Gateway 额度，花费仍在原有账目体系内结算。工具还支持单会话链式调用，官方示例里先生成 4 张产品图、再用决策模型按描述匹配度打分并自动保留最高分，多步生成加筛选由一条提示词完成。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>编码智能体现在可以通过 Vercel MCP 直接运行 AI Gateway 的模型。MCP 是一个开放协议，规定了 AI 智能体怎样发现和调用外部工具；AI Gateway 是 Vercel 的统一模型入口，一个接口就能调用接入其中的各类模型。接入只要一条命令，执行 npx -y add-mcp https://mcp.vercel.com -g，就能把 Vercel MCP 跨所有项目添加到 Claude Code 等 AI 客户端。</p>
+<p>新增的四个工具各管一件事。generate_ai_gateway_text 负责文本对话，把一段对话发给任意 AI Gateway 文本模型并返回回复；generate_ai_gateway_image 单次最多生成 4 张图，尺寸、质量、输出格式都可以指定；generate_ai_gateway_decision 让决策模型针对单一输入返回选项、分数与布尔概率，分类、路由、验证、打分都用得上；generate_ai_gateway_extraction 从文本、PDF、图像抽取带类型的字段值。</p>
+<p>工具之间还能在一次会话里链式组合。Vercel 给的示例提示词让智能体先生成四张纯白背景的哑光黑陶瓷咖啡杯产品图，再用决策模型逐张按描述匹配度打分，自动保留分数最高的一张，全部步骤由智能体在单次会话内完成。</p>
+<p>四个工具复用现有 Vercel MCP 登录认证，无需单独申请 API key，用量计入团队 AI Gateway 额度。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Vercel MCP 与 AI Gateway 均为此前已发布的产品，本次是在既有 Vercel MCP 服务器上新增四个模型调用工具的功能更新，属于对现有产品的重要扩展。</div>
+            <div class="tags-row"><span class="tag">Vercel</span><span class="tag">MCP</span><span class="tag">AI Gateway</span><span class="tag">编码智能体</span><span class="tag">开发者工具</span></div>
+            <div class="links-row"><a class="ext-link" href="https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models" target="_blank" rel="noopener">Source <span class="domain">vercel.com</span></a>
+<a class="ext-link" href="https://vercel.com/blog/vercel-mcp-can-now-run-ai-gateway-models" target="_blank" rel="noopener">Coverage <span class="domain">vercel.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel AI Gateway Claude Code Skill | Routing & Failover</div>
+                        <div class="source-url"><a href="https://mcpmarket.com/tools/skills/vercel-ai-gateway-1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel AI Gateway Review: Measured Speed & Pricing (2026)</div>
+                        <div class="source-url"><a href="https://zackproser.com/blog/vercel-ai-gateway-review" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel MCP for Claude Code: connect through the MCP Gateway</div>
+                        <div class="source-url"><a href="https://www.speakeasy.com/product/mcp-gateway/catalog/vercel/claude-code" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What is an MCP gateway, and when do you need one? - Vercel</div>
+                        <div class="source-url"><a href="https://vercel.com/i/what-is-mcp-gateway" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel MCP: Deployment Management | LeadAI Review | AI Dev Setup</div>
+                        <div class="source-url"><a href="https://aidevsetup.com/mcp/vercel-mcp" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-52adf762d407">
+            <div class="article-meta"><span class="rank-badge ">#10</span><span class="category-tag">tools</span><span class="score-tag">评分 7.9/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">Google 把 Stitch 的 UI 设计能力接入主流编码智能体</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>google-labs-code 组织的 stitch-skills 仓库今天出现在 GitHub Trending 上。这个由 Google Labs 维护的技能库把 AI UI 设计工具 Stitch 封装成一组遵循 Agent Skills 开放标准的技能，配合 Stitch MCP server 使用，官方写明兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编码智能体。仓库 12 月 1 日刚有过一次推送，此次上榜属于持续维护中的曝光回升，并非今日新发布的消息。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对用编码智能体干活的开发者来说，这套技能把 UI 设计环节接进了写代码的环境。智能体可以直接调用 Stitch 出界面设计和前端代码，省掉在设计工具和开发工具之间来回切换的成本。技能遵循开放标准，同一套封装能在多款主流智能体之间复用，换工具时不需要重新适配。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>GitHub Trending 今天收录了 Google Labs 组织下的 stitch-skills 仓库。这个技能库围绕 Stitch MCP server 构建，把 Google 的 AI UI 设计工具 Stitch 封装成一组技能，每个技能都遵循 Agent Skills 开放标准，官方写明兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编码智能体。安装后，智能体在开发过程中可以直接调用 Stitch 做 UI 设计并生成前端代码，设计和编码得以在同一个环境里完成。</p>
+<p>这个仓库的来历值得交代。它创建于 2026 年 1 月 16 日，最近一次推送是 12 月 1 日，至今没有发布过正式 release，并非今天才亮相的新项目。这次登上 Trending 属于持续维护中的曝光回升，榜单之外没有新的发布动作。由于技能遵循开放标准，同一套封装可以在多款编码智能体之间复用，换工具时不需要重新适配。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库为 Google Labs 2026 年 1 月创建的既有项目，12 月 1 日最近推送且尚无正式 release，本次登上 Trending 属持续维护带来的曝光回升。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Stitch</span><span class="tag">Agent Skills</span><span class="tag">MCP</span><span class="tag">编码智能体</span><span class="tag">UI 设计</span><span class="tag">开发者工具</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - google-labs-code/stitch-skills: A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor. · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Stitch Skills: Google Stitch Agent Skills for Claude Code</div>
+                        <div class="source-url"><a href="https://hysenlabs.com/projects/google-labs-code-stitch-skills" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Stitch by Google on X: "Stitch skills (requires Stitch MCP) ⭐ http://github.com/google-labs-code/stitch-skills"</div>
+                        <div class="source-url"><a href="https://x.com/stitchbygoogle/status/2014792922974322944" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Stitch Skills: How Google's Agent Skills Standard Turns MCP Servers into Reusable Workflow Primitives - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/mech_app_ai/stitch-skills-how-googles-agent-skills-standard-turns-mcp-servers-into-reusable-workflow-2la6" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Stitch Skills: Agent Skills for Design-to-Code With the Stitch MCP Server — wpnews</div>
+                        <div class="source-url"><a href="https://wpnews.pro/news/google-stitch-skills-agent-skills-for-design-to-code-with-the-stitch-mcp-server" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50735572" target="_blank" rel="noopener">Dwarkesh 呼吁 Anthropic 与 OpenAI 公开秘密内部模型</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">Dwarkesh Patel 发文主张两大实验室都藏着能力更强的内部模型不外放，HN 353 分热议，观察是否引来实验室正面回应。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5PaFZJUW1LOGdHRDVsb3hVY2p0ZzdsSzhqVmFZUXFBRm1wcms3U0FOTFRYcFYzVWVIb254aFlLdHBqalJxTzEwNDdVa25hVUZ2WmhCM2Z1c3p3X1NYall2U2pnbVhfX3hHYzBjSlNxMGRIR0liNmc?oc=5" target="_blank" rel="noopener">Gemini 4 Live 对比 Qwen-Audio-3.1-Live 五路并发上限实测</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">第三方路由服务 OrcaRouter 实测今日同天发布的两款实时语音模型的并发上限，正好为本期头条与 Qwen 条目提供第三方参照。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">17 源<span>|</span>126 条<span>|</span>10 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-03T07:51:49.198838</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
