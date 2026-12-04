@@ -1,0 +1,1147 @@
+<!-- ai-daily-final-sha256:d91e06b2c54dc63188c80644206d97c29e68a6073dbb33e1f04c2ad02abbaf17 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-05 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-05</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-05<span>|</span>由 <strong>zcode-main-editor</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">今天的开放模型把「大」和「贵」拆开了：通用 MoE 塞进 24GB 笔记本、医疗模型装进手机、整车碰撞仿真从最长 24 小时的求解压到分钟级，实用性取代参数量成为新发布的共同卖点。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-ee5a06608d4e">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops" target="_blank" rel="noopener">Qwen4 首个开放权重模型发布，24GB 笔记本可离线跑</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，阿里巴巴在 Hugging Face 和 ModelScope 上发布 Qwen4-35B-A3B 的模型权重，这是 Qwen 第四代家族第一个开放权重模型，用 Apache 2.0 许可证，跟在 2026 年 11 月中旬的闭源旗舰 Qwen4-Max 之后。它是个稀疏 MoE 模型，磁盘总参数 56.82B，每个 token 只激活 30 亿，原生支持文本、图像和视频理解，上下文窗口 100 万 token。量化后约占 18GB 至 25GB 内存，一台 24GB 内存的 MacBook Air 就能完全离线运行，读合同、审发票这类文档处理和写代码都能在断网状态下完成。云端 API 同步开放，输入 $0.06、输出 $0.36 每百万 token，缓存命中后输入降到 $0.003。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对要私有化部署 AI 的企业，硬件账完全变了。此前拿相近成绩要用总参数三倍的 Qwen3.8-Flash-Next，它需要 4 到 5 倍的内存，企业被迫上 128GB 工作站、专业数据中心显卡或多芯片服务器机架；Qwen4-35B-A3B 把门槛拉回员工手边 24GB 的笔记本，合同、发票、代码都能在完全不联网的机器上处理，敏感数据不出公司。成本也跟着降，独立机构 Artificial Analysis 测得它每任务 $0.55，只有 Qwen3.8-27B（$3.53）的约六分之一。Apache 2.0 许可证允许企业微调、蒸馏后把模型装进商业产品，给自主部署扫清了法律障碍。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，阿里巴巴把 Qwen4-35B-A3B 的模型权重放上了 Hugging Face 和 ModelScope，这是 Qwen 第四代家族的第一个开放权重模型，许可证选了宽松的 Apache 2.0。它跟在 2026 年 11 月中旬发布的闭源旗舰 Qwen4-Max 之后推出。名字里的 35B 指主模型规模，磁盘上的总参数是 56.82B，每处理一个 token 只激活其中 30 亿，原生支持文本、图像和视频理解，上下文窗口 1,048,576 个 token。</p>
+<p>量化压缩后它只占约 18GB 至 25GB 内存，一台 24GB 的 MacBook Air 或 MacBook Pro，或者 32GB 内存的 Windows 笔记本，就能完全离线运行。VentureBeat 报道链接的演示视频显示，模型在一台 24GB 的 MacBook Air 上离线读合同、核对发票，还能写代码。LM Studio 的现成构建约 22GB，Unsloth 的 3-bit 动态量化版本在短上下文下只要 18GB，做法是把 n-gram 嵌入表挪到 SSD 上，不占显存。想跑得更顺、装下更长的文档，也只要一台配 RTX 4090 这类消费级显卡的台式机、AMD Ryzen AI 商务本或 32GB 至 36GB 的 MacBook Pro。私有化跑大模型，从机房级的投入变成了员工手边电脑上就能装的软件。</p>
+<p>它塞得进笔记本，靠的是 56.82B 参数的构成方式。35B 主模型用稀疏 MoE 结构，256 个专家里每个 token 只走 8 个路由专家加 1 个共享专家，合计 30 亿参数；20B 的 n-gram 嵌入表在第 2 层存了 1000 万条 bigram 和 trigram（两词、三词组合的查询表），帮模型补事实和结构质量，本地部署时可以留在 SSD 上；剩下 2B 是多 token 预测头（MTP），支持原生推测解码，生成时一次预测多个后续 token 来提速。撑住百万上下文的是 40 层混合注意力，10 个重复块里每块由 3 层 Gated DeltaNet 线性注意力加 1 层 Qwen 稀疏注意力组成，用四分支门控残差连接；线性注意力把长序列下 KV 缓存（暂存已读前文的内存开销）压得很小，稀疏注意力保证几百页代码、PDF 或一小时长的视频里细节不丢。开发者还能用 reasoning_effort 参数把思考深度调成 xhigh、默认的 high、low 或 off 四档。</p>
+<p>成绩单要分官方口径和独立实测两层看。官方在 X 上的发布声明说它跑分超过密集的 Qwen3.8-27B，「以约三分之一的体量打平 Qwen3.8-Flash-Next」，量化后单张 GPU 就能跑。独立评测机构 Artificial Analysis 的智能指数 v5.0.2 给它 25 分（xhigh 档），高于其他所有总参数低于 1500 亿或激活参数低于 50 亿的模型；同规模的 Inkling 2 Mini、Nanbeige4.3-33B、Qwen3.8-27B 都是 20 分，更大的 Ling-3.2-air 得 23 分，Gemma 4 26B A4B 只有 4 分，再往上找分数更高的开放权重模型，就到了 176B 的 Qwen3.8-Flash-Next（28 分）。拿发布基准套件（纳入了 Artificial Analysis 和 Mercor APEX-Agents 排行榜的独立结果）对照这个体量三倍的对手，它在 DeepSWE v1.1（61.8 对 58.7）、NL2Repo、HealthBench Professional 等六项领先，在 FrontierCode-AA 2.0（16.1 对 27.1）、Terminal-Bench 4.1、AA-Briefcase v1.1、GPQA 四项落后，编码和自动化任务互有胜负。每任务成本 $0.55，只有 Qwen3.8-27B（$3.53）的约六分之一。</p>
+<p>云端这条线同样便宜。Qwen Cloud 上输入 $0.06、输出 $0.36 每百万 token，缓存命中后输入降到 $0.003；API 兼容 OpenAI、DashScope 和 Anthropic 的 SDK，内置代码解释器、网页搜索、PDF 解析等工具，OpenRouter 和 ModelScope 的推理服务也能调到它。发布当天生态就位，vLLM、SGLang、TokenSpeed 和 Hugging Face Transformers 都能直接部署权重，GGUF 构建覆盖 llama.cpp、Ollama、LM Studio 和 Apple Silicon 的 mlx-vlm。据 VentureBeat 报道，AMD 也宣布了对 Ryzen AI Max 电脑和 Radeon 显卡的 day-zero 支持。</p>
+<p>独立评测同时把短板摆了出来。这个模型输出啰嗦，跑完整个智能指数生成了 1.75 亿输出 token，在同规模 16 个模型里排最后一位，中位数是 9590 万；原始事实回忆在 AA-Omniscience v1.1 上只有 18.93% 的准确率，医学长上下文推理在 MLCR-AA 上只有 5.6%，好在 79.56% 的不幻觉率说明它宁可拒答也不乱编。和闭源前沿比，它还有距离，Claude Fable 5.2 得 65 分，Gemini 4 Neon 62 分，自家的闭源 Qwen4-Max 也有 43 分。比每任务速度，Inkling 2 Mini 平均 9 分钟完成一个任务，它要 15.6 分钟。</p>
+<p>许可证是这次发布的另一半故事。Apache 2.0 允许企业把权重下载下来微调、蒸馏，再装进自己的商业产品，只要署名并保留专利授权。严格说它是开放权重模型，在 OSI 的完整开源定义下还差一档，阿里公开了权重、架构代码和参考分词器，训练数据没有放出，Artificial Analysis 的开放度指数给它 39 分（满分 100），追平 Mistral Large 4 和 Inkling 2 Small，低于公开了更多数据管线的 NVIDIA Nemotron 3.5 Super VL（83 分）。这一年 Qwen 的授权路线走过弯路，2026 年 3 月的 Qwen3.5-9B 和 8 月的 Qwen3.8-27B 都用 Apache 2.0，Qwen3.8-Flash-Next 却换成带商业条款、需要法务审查的 Qwen Community License 1.0，后来 Cohere 的测试还抓到一次 Flash-Next 部署尝试向中国回传数据，引发企业安全质疑。这次回到 Apache 2.0，担心数据主权的企业可以把权重下载下来，放进完全不联网的机器里跑。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史库里最接近的报道是 2026 年 8 月 17 日的 Qwen3.8-27B（Apache 2 许可、27B 密集模型、约 17GB Q4_K_M 量化本地运行、支持 MTP）。本次是另一条新闻，Qwen4 家族 12 月 4 日发布的第一个开放权重模型，架构从密集模型换成 56.82B 总参、3B 激活的稀疏 MoE，新增 1,048,576 token 原生上下文、原生视频输入、Gated DeltaNet 线性注意力与稀疏注意力混合布局、20B n-gram 嵌入表、原生推测解码，定价（$0.06/$0.36，缓存命中 $0.003）、每任务 $0.55 的成本数据和 vLLM、GGUF、AMD day-zero 生态也是当时报道没有的信息，属于新发布事件而非旧模型更新。</div>
+            <div class="tags-row"><span class="tag">阿里</span><span class="tag">Qwen</span><span class="tag">开放权重</span><span class="tag">MoE</span><span class="tag">本地部署</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Qwen4-35B-A3B stuns: a small, fast, cheap Apache 2.0 open weights model that can run locally on standard laptops</span><span class="event-domain">venturebeat.com</span></a><a class="event-source" href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Qwen/Qwen4-35B-A3B</span><span class="event-domain">huggingface.co</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen4-35B-A3B 本地部署教程：3条路线显存门槛 - ai345</div>
+                        <div class="source-url"><a href="https://www.ai345.info/ai-guide/qwen4-35b-a3b-local-deploy-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen4-35B-A3B 本地部署对比云端编程 API（2026）</div>
+                        <div class="source-url"><a href="https://qcode.cc/qwen4-35b-a3b-local-vs-cloud-coding-api-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen4-35B-A3B 本地部署：16GB 显存 + 32GB 内存到底行不行，以及这笔升级账怎么算 - fox_charon - 博客园</div>
+                        <div class="source-url"><a href="https://www.cnblogs.com/foxcharon/p/23871167" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen4-35B-A3B 发布：Apache 2.0 与 100 万 Token 窗口</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/zh-CN/blog/qwen4-35b-a3b-open-weights-release" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">阿里巴巴／官方：開源通義千問 Qwen4-35B-A3B——總參數三百五十億、每次啟動三十億參數，原生多模態並支援一百萬 token 上下文 | 新聞 | YSK Limited</div>
+                        <div class="source-url"><a href="https://ysk.hk/news/2248/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%98%E6%96%B9%E9%96%8B%E6%BA%90%E9%80%9A%E7%BE%A9%E5%8D%83%E5%95%8F-Qwen4-35B-A3B%E7%B8%BD%E5%8F%83%E6%95%B8%E4%B8%89%E7%99%BE%E4%BA%94%E5%8D%81%E5%84%84%E3%80%81%E6%AF%8F%E6%AC%A1%E5%95%9F%E5%8B%95%E4%B8%89%E5%8D%81%E5%84%84%E5%8F%83%E6%95%B8%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%85%8B%E4%B8%A6%E6%94%AF%E6%8F%B4%E4%B8%80%E7%99%BE%E8%90%AC-token-%E4%B8%8A%E4%B8%8B%E6%96%87" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-499e7c15b6e1">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener">谷歌医疗模型 MedGemma 2 发布，会查病历还能装进手机</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 发布了开放权重的医疗 AI 模型 MedGemma 2，按外部多方报道于 12 月 3 日上线，MarkTechPost 在 12 月 4 日跟进报道。它基于 Gemma 4，分成 26B 和 E4B 两个尺寸，大号给医院本地服务器和私有云用，小号压缩后能在手机、平板、笔记本上离线运行。这一代模型会调用工具干活，能直接查医院系统里的电子病历、按临床指南写评分代码，给出的答案还带着可供医生核查的文献出处。Google 称它是「面向医疗 AI 开发者的最强开放模型」。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>医疗场景对模型输出的要求更严，结果必须能被医生核验，这是它能否进入真实诊疗环节的前提。MedGemma 2 把引用和可执行代码直接做进模型能力，答案附 PubMed 或院内协议的原文出处，评分代码在开发者自己的安全环境里运行，模型本身也能私有部署，按文章的总结，这些设计对准的都是让医生来监督核验。部署门槛决定它能不能走出机房，E4B 做成 4/8-bit 构建后只要 4 到 5 GB 内存，普通手机就能离线运行，网络条件差或不便把数据传出机构的地方也能用上医疗模型。开放权重加上 MedGemma 家族超过 1000 万次下载的生态，机构可以按本地需求微调，坦桑尼亚的孕产妇健康短信服务 PROMPTS 和 AIIMS 新德里的门诊分诊适配都是现成例子。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>按外部多方报道，Google 在 12 月 3 日上线了医疗模型 MedGemma 2，MarkTechPost 于 12 月 4 日跟进报道。这是一组基于 Gemma 4 的开放权重模型，Google 称其为「面向医疗 AI 开发者的最强开放模型」。它有两个尺寸，26B 的 MoE 版本面向医院本地服务器和私有云，E4B 紧凑版本面向手机、平板和笔记本，两个尺寸都能读临床文本、医学影像和病历，也都原生支持调用外部工具。</p>
+<p>这一代的定位从医疗问答转向了代理，也就是能分步调用工具、自己执行任务的模型。它可以按 FHIR 标准查询电子病历并做推理，FHIR 是医院信息系统之间交换病历数据的通用格式；也能按临床指南写出评分计算代码，代码由开发者放在自己的安全环境里运行。检索 PubMed 文献或院内协议时，它给出的答案会附上原文出处，医生可以直接核查。MedGemma 家族从 2025 年发展到现在，先后出过 MedGemma 1 和 1.5 两代，官方口径累计下载超过 1000 万次，衍生模型超过 1000 个，基础研究发表在 Nature Medicine。</p>
+<p>26B 版直接沿用 Gemma 4 26B A4B 的 MoE 设计，总参数 25.2B，每个 token 激活 3.8B，30 层，128 个路由专家里每次激活 8 个，另有 1 个共享专家。报道里写明所有基准数字都是 Google 在模型卡上自报的，测试开启了思考模式。26B 在 MedAgentBench 上拿到 86.3% 的成功率，Gemma 4 26B 基座是 81.3；MedCalc-Bench Verified 是 72.8 对 66.2；MIMIC-CXR 胸片数据集上的 macro F1 达到 89.8。E4B 在 MedQA 四选一上得分 82.3，MedGemma 1.5 4B 只有 69.1；在基于 FHIR 的 EHRQA 上拿到 95.6，上一代 4B 是 38.0；MedAgentBench 和 MedCalc-Bench Verified 上也分别以 53.3 和 59.1 高过 Gemma 4 E4B 的 48.7 和 37.9。官方同时公布了短板，E4B 在 MedCaseReasoning 上只有 23.2，26B 在 AgentEHR 罕见病例上的 macro F1 只有 26.5，部分 4B 影像任务比上一代回退。</p>
+<p>E4B 是稠密模型，算上逐层嵌入约 8B 参数，有效参数 4.5B，它独有一个约 300M 参数的音频编码器，能接收 16 kHz、最长 30 秒的医疗听写录音。影像输入覆盖放射、组织病理、皮肤、眼科，26B 版另支持 3D 体数据和视频，两个尺寸都只输出文本，上下文验证到 128K，26B 架构最高支持 256K。内存需求直接决定能把它装在哪，26B 的 BF16 推理要约 58 GB 显存，官方推荐 80 GB 以上的 GPU；E4B 的 BF16 要约 18 GB；做成 4/8-bit 的 LiteRT-LM 构建后只要 4 到 5 GB，普通手机就能离线跑。运行生态覆盖 Transformers、vLLM、llama.cpp、Ollama、MLX 和 Unsloth，ggml-org 提供的 26B Q4_K_M 量化文件是 17.5 GB，也可以经 Google Cloud Model Garden 托管部署。权重要从 Hugging Face 的 gated 仓库下载，许可遵循 HAI-DEF 使用条款，与 Gemma 4 基座的 Apache 2.0 不同。</p>
+<p>落地已经在进行。Jacaranda Health 用 MedGemma 微调了在坦桑尼亚运营的孕产妇健康短信服务 PROMPTS，AIIMS 新德里正在把 MedGemma 适配到门诊分诊和皮肤科筛查场景。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>semantic_history 里 rerank 分数最高的一条是 2026 年 11 月 29 日的蚂蚁集团 LingSante-3.1-flash 报道，那是蚂蚁阿福团队开源的另一家厂商另一条产品线的模型（560B 总参、MIT 许可），与本次 Google 基于 Gemma 4 的 MedGemma 2 只在开源医疗大模型这个话题上重合，属于关键词层面的误匹配。另外两条匹配分别是 2026 年 6 月 11 日的 DiffusionGemma 和 10 月 7 日的 EmbeddingGemma 2，同为谷歌产品线的其他用途模型，与医疗代理无关。MedGemma 2 是接替 MedGemma 1 与 1.5 的全新一代首发，首次引入原生工具调用和 E4B 端侧尺寸，历史日报没有报道过这次发布。</div>
+            <div class="tags-row"><span class="tag">医疗AI</span><span class="tag">开放权重</span><span class="tag">端侧部署</span><span class="tag">Google</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google AI Releases MedGemma 2: Open Medical AI Model With Tool Calling</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">google/medgemma-2-26B-A4B-it</span><span class="event-domain">huggingface.co</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Releases MedGemma 2 Medical AI for Phones, Publishing No Accuracy Scores for Offline Build</div>
+                        <div class="source-url"><a href="https://www.techtimes.com/articles/332242/20261204/google-releases-medgemma-2-medical-ai-phones-publishing-no-accuracy-scores-offline-build.htm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2: Google's open medical AI models on Gemma 4 | TrustTheBench</div>
+                        <div class="source-url"><a href="https://trustthebench.com/news/medgemma-2-open-medical-models" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2: How to Run Google Health AI Locally (Dec 2026) | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/google-medgemma-2-open-health-ai-tool-calling-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2 | Health AI Developer Foundations | Google for Developers</div>
+                        <div class="source-url"><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card#ethics_and_safety_evaluation" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2 Guide (2026): Gemma 4 Medical Agent Architecture, Setup, Use Cases & Safety | CloudNavi</div>
+                        <div class="source-url"><a href="https://cldnavi.com/en/blog/medgemma-2-gemma-4-guide-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-353862f8c8bc">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">Mistral 发布首个物理基础模型 Crashtral，整车碰撞仿真进入分钟级</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>车企在把一款车推向市场前，要用软件模拟整车撞击，看车身哪里变形、变形多少，用传统求解器跑一次整车正面碰撞最长要 24 小时，每改一版设计还要再跑一轮。据外部报道，Mistral 在 12 月 3 日官宣了 Crashtral，全称 Mistral Crash Dynamics，这是它的第一个物理基础模型，也是 Forged 家族的新成员，与 Timestral、Clipstral 并列，MarkTechPost 12 月 4 日做了详细报道。这个模型最大规格 1.5B 参数，吃进整车的有限元网格、部件、连接件、碰撞速度和想查询的时刻，一次前向传播就输出每个节点的位移、每个壳单元的 von Mises 应力和塑性应变，把整车碰撞仿真从天级压到分钟级。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>CAE 团队过去想用 AI 替代求解器，通常一个车型训一个模型，换车型就从零开始。论文里的数字给出了这种做法的代价，在没见过的 Pickup 3 车型上把误差做到 4%，从头训练大约要 1,200 次整车仿真，微调 Crashtral 只要 44 次，省约 27 倍。基础模型把 8 个车型的碰撞经验存进同一套参数，新车型微调时直接继承这笔经验，训练预算省下一个数量级还多，同样的仿真预算能多验证二十几版车身设计。这也是基础模型思路进入物理仿真领域的第一份完整实验报告，「一个通用模型胜过一组专用模型」这个 LLM 式假设头一回在碰撞仿真里被跑出完整对照，条件写得清楚，反超发生在 L 档 1.5B 且与 8 个单车专家模型等算力时，位移、塑性应变、应力分别好 2.7%、4.8%、0.5%，S 档反而落后 8.0%。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>据 Unite.AI 等外部报道，Mistral 在 12 月 3 日官宣了它的第一个物理基础模型 Crashtral，全称 Mistral Crash Dynamics，MarkTechPost 在 12 月 4 日刊出详细解读。这是 Mistral Forged 家族的新成员，与 Timestral、Clipstral 并列，专职预测一辆完整的汽车在正面碰撞中如何变形。</p>
+<p>汽车上市前，工程师要在计算机里反复验证碰撞安全性，做法是把车身切成上百万个小单元，交给显式求解器逐帧算每个单元的受力和变形，跑完一次整车正面碰撞，传统求解器最长要 24 小时，CAE 团队每改一版车身设计就得重跑一轮。Crashtral 接的是同一件活。它吃进整车有限元网格、部件、连接件、碰撞速度和想查询的时刻，一次前向传播就给出每个节点的位移，以及每个可变形壳单元的 von Mises 应力（判断材料是否屈服的综合应力指标）和塑性应变（撞后回不去的永久形变），碰撞全程任意时刻都能直接查，不用自回归地一帧帧往后推。</p>
+<p>支撑这个模型的是 Armadillo 多尺度 transformer，层级顺着有限元结构走，从节点、单元、部件到整车。每个部件沿网格测地线（部件表面上的最短路径）切成至多 128 个单元的 patch，约 100 万个单元被压到约 1 万个 token，焊点、螺栓、接头、胶接这些连接件也被编码成 token 参与注意力。解码由粗到细，部件层先算刚体运动，patch 层补刚体与二次修正，节点层再加残差。训练显存随网格规模线性增长，配上上下文并行，4 张 H200 能处理 60M 节点的网格。</p>
+<p>训练语料是 55,049 次整车仿真，覆盖 CCSA 和 NHTSA 公开的 10 个车型，预训练用其中 39,824 次、8 个车型。数据全部由开源求解器 OpenRadioss 生成，花了约 1200 万 CPU 核时，工况清一色是 56.3 km/h 的正面刚性墙碰撞。</p>
+<p>成绩分两层看。单车层面，在 Pickup 1 上，S、M、L 三档的位移误差分别为 7.80、7.33、7.11 mm，最强基线 SMART 是 9.22、8.81、8.48 mm，低了 15% 到 17%，弯曲误差 0.71°，好于 CrashSolver 的 0.92° 和 SMART 的 2.83°。跨车型层面，与 8 个单车专家模型在等算力下比，通用模型在 S 档位移落后 8.0%，到 L 档才反超，位移好 2.7%，塑性应变和应力分别再好 4.8% 与 0.5%。在 128 个留出碰撞上，乘员载荷准则 OLC 的平均绝对误差 0.56 g，R²=0.96。</p>
+<p>对 CAE 团队来说，发布里最实的一组数字是数据效率。在 11.6M 节点的 Large 2 网格上，微调用 10 次仿真就把相对误差做到 3%，从头训练大约要 180 次，至少省 18 倍。换到没见过的车型，要把误差做到 4%，Pickup 3 用微调只需 44 次仿真（从头训练约 1,200 次，省约 27 倍），Small 2 只需 21 次（从头训练约 140 次，省约 6.8 倍）。预训练车型从 3 个加到 8 个，迁移效果跟着显著变好。</p>
+<p>推理开销也压下来了。单张 H200 上，20M 节点网格的一帧预测 9 秒，跑完整段 200 ms 碰撞（40 帧）约 6 分钟，对照传统求解器最长 24 小时的求解时间。短板同样写在明面上，拿一款没见过的 pickup 做零样本预测，误差 106.2 mm，用 100 次仿真微调后才降到 16.9 mm。权重眼下还拿不到，开放权重预计 2027 年 1 月才上 Hugging Face，现阶段更接近面向客户和合作方的预览。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Mistral 首个物理基础模型，全新领域首发，与历史报道无重叠</div>
+            <div class="tags-row"><span class="tag">Mistral</span><span class="tag">物理基础模型</span><span class="tag">碰撞仿真</span><span class="tag">CAE</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral AI Introduces Crashtral for Full-Vehicle Crash Simulation – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral launches Crashtral for frontal crash simulation - Latenode News</div>
+                        <div class="source-url"><a href="https://latenode.com/news/mistral-launches-crashtral-for-frontal-crash-simulation" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Crashtral: Mistral Crash Simulation in Seconds (Dec 2026) | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/mistral-crash-dynamics-crashtral-physics-foundation-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Damien Benveniste on Instagram: "Testing another hundred vehicle designs gets expensive if every change needs a full crash simulation…"</div>
+                        <div class="source-url"><a href="https://www.instagram.com/p/DgiLMbrERkx" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral AI Crashtral: Car Crash Physics Model - PromptifyLab</div>
+                        <div class="source-url"><a href="https://promptifylab.com/ai-news/mistral-crashtral-car-crash-simulation-model" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-0b1da702bef1">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Meta 首次披露长记忆检索建模，把 RAG 搬进广告排序</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，Meta 在工程博客首次公开一套叫 Long Memory Search Modeling（长记忆检索建模）的广告推荐技术。大模型领域常用的 RAG（检索增强生成）是先从外部资料检索相关内容再交给模型，Meta 把这个思路用在广告上，把每个用户更早的互动历史整理成可检索的库，每次广告请求到来时，系统临时捞出跟这次广告最相关的几段历史信号交给排序模型，这样推荐能记住几个月前的用户兴趣，又不用把整段历史塞进模型。这套系统从 2025 年起就在 Meta 主要广告排序模型的生产环境运行。Meta 公布的生产数字是，Facebook Feed 和 Reels 的广告点击率相对提升 1%，转化率相对提升 1.2%。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>推荐模型长期被历史窗口卡在两头。窗口收短，季节性购物、慢慢变化的兴趣这类长期模式被丢掉；窗口拉长，存储和实时计算的成本随长度从线性往二次增长，实时排序付不起。Meta 把检索当作替代方案，每次排序只按需取一小段相关历史，用查询、索引、检索、增强四段流水线拿到长历史的收益，同时把计算开销控制在实时系统能承受的范围内。这次披露的意义在生产验证，1% 的点击率相对提升、1.2% 的转化率相对提升，加上比线性历史扩展高 5-10 倍的计算效率，说明这套从大模型迁移过来的范式在生产环境跑得通。对做推荐系统和做 RAG 的工程师，文章从查询的编码方式、历史分块的组织，到延迟预算内的工程设计，都给了完整的生产细节，可以直接对照借鉴。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，Meta 工程博客发布文章，首次公开 Long Memory Search Modeling（长记忆检索建模）这套广告推荐技术。大模型领域的 RAG（检索增强生成）做法是先从外部资料里检索相关片段，再交给模型当上下文，Meta 把这套思路搬进广告排序，把用户长期的互动历史整理成可索引的文档库，把每次广告请求当作查询，临时检索出一小部分相关且不重复的历史信号交给排序模型，让排序模型用得上几个月前的用户兴趣，又不用吞下整段历史。这套系统从 2025 年起就部署在 Meta 主要广告排序模型的生产环境里，这次公开的是技术细节和生产效果。</p>
+<p>广告推荐模型默认用 LastN 处理用户历史，也就是每个用户只保留最近 N 个事件或最近 N 天，超出的部分直接丢弃。这个办法简单，能滤掉噪声，但季节性购物习惯、慢慢演进的兴趣这类长期模式落在窗口之外，跟着一起被扔掉，而且所有用户共用同一条截断线。直接把窗口线性拉长同样走不通。整段历史里大部分事件对当前这次排序没有帮助，硬塞进去反而稀释有效信号。存储和实时服务全量历史的成本随长度从线性往二次增长，实时排序付不起这个价。模型一直在最近一段时间的滚动数据上训练，旧模式被一点点覆盖，出现灾难性遗忘，老事件里的重要上下文就这么丢了。</p>
+<p>Meta 把历史扩展当作一个检索问题来解，把 RAG 流水线的四个部分逐一对应搬了过来。在大模型的 RAG 里，用户的问题充当查询，文本语料充当文档库，检索器挑出相关段落，段落进入模型上下文。放在广告场景，每次广告请求生成一个查询，编码近期性、用户群、广告类别和兴趣主题四类信号，查询可以偏主题相关，比如找跟这条广告类别有关的历史，也可以偏最近，只取最近的互动模式。用户的合格互动历史按时间和主题组织成可检索单元，每个单元汇总一个数据源在一段时间内的互动，对应文本 RAG 里的文档分块。检索模型对照查询给索引条目打分，把稀疏带噪的事件数据变成一组紧凑、不冗余的信号。检回的条目作为排序模型的补充上下文，形式可以是嵌入（把互动内容压缩成的一串数值表示）、训练样本，也可以是用户序列模型和 GEM 的事件输入，GEM 是 Meta 按 LLM 规模训练的广告基础模型。</p>
+<p><img alt="RAG 式检索设计示意" src="https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling-Figure-2.png" /></p>
+<p>检索这一步有个容易踩的坑。近期行为倾向于自我重复，跟当前请求最匹配的历史条目，常常是同一个近期兴趣的近似拷贝，这些条目相关性很高，带来的新信息却很少，还会挤占位置，让那些引入长历史本想保住的旧信号进不了上下文。Meta 用最大边际相关性 MMR 来平衡相关性和多样性。每个候选按两条标准打分，一看它跟当前决策合不合拍，既要对照用户当下的兴趣，也要对照正在参与排序的那条广告；二看它跟已经选进集合的条目有多雷同，跟已有内容高度重复的候选会被压分，哪怕它单独看很相关。这样上下文里装得下近期的兴趣，也装得下会循环回来的兴趣和跨度更长的考虑周期，广告主得到的是更宽的意图覆盖，系统依据的是一个人对某类广告感兴趣的多种原因，最近那条只是其中之一。</p>
+<p>实时排序卡着很紧的延迟预算，检索和摘要这些预处理都得塞进预算，还要高效到能铺开给多个排序模型共用。原文给出四项工程设计。相邻日期的历史合并成按周的粗粒度单元，要存、要搜的内容量先降一截；学习到的表示量化成紧凑的数字格式，存储和搬运所需的内存与带宽跟着变小；历史存进向量数据库（按数值相似度组织条目的存储系统），请求来了直接做近邻检索找强匹配，不用扫全量个人历史；索引等准备工作在请求到来前异步做完，从延迟关键路径上摘出去。原文说这几项各自是独立的杠杆，分别作用于索引成本、存储传输，以及延迟，合在一起把检索的额外开销压在很低的水平。</p>
+<p>同一套流水线在排序的两个环节各有用途。推理时，系统检索历史嵌入给排序模型当附加特征，一个几个月前出现的循环兴趣可以影响当下的排序决策，决策本身仍然锚定在当前请求上，广告机会能对上那些塞不进近期窗口的考虑周期。训练时，系统检索旧训练样本，在第二轮训练里回放，对付灾难性遗忘，让模型留住有用的旧模式，也学会长周期信号什么时候该起作用，全程不用重新处理整段用户历史。两个应用互相强化，训练数据教会模型长周期信号何时有用，在线检索再把这些信号送进排序请求，两边共用基础设施，一边的改进另一边直接受益。</p>
+<p>生产环境的效果，原文给了完整口径。系统自 2025 年起部署于 Meta 主要广告排序模型，选择性长周期学习带来 Facebook Feed 和 Reels 广告点击率 1% 的相对提升、转化率 1.2% 的相对提升。跟线性历史扩展相比，点击率（CTR）与转化率（CVR）模型的 NE 更优，NE 指归一化熵，是广告系统衡量模型表现的离线指标；结合系统改进，建模 ROI（投入产出比）高出 5-10 倍，文章开篇还给出另一个口径，计算效率比线性历史扩展高 5-10 倍。整套检索加进实时系统，只增加很小的端到端服务开销。</p>
+<p><img alt="长历史上下文与线性扩展的资源效率对比" src="https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling-Figure5.png" /></p>
+<p>对推荐系统社区，原文把这项工作定位成扩展推荐质量的又一条轴，除了把模型做大、把原始序列拉长，对长历史上下文做选择性使用同样能扩大数据规模。后续方向文章也交代了，把长历史在原始事件和学习到的潜在表示两个层面压缩成固定长度序列，直接喂给用户序列模型，继续改进模型与基础设施的协同设计，把历史扩得更长，捕捉逐年循环的季节性模式。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该技术体系首次公开披露（系统 2025 年起在生产环境，技术细节为本次新增量）</div>
+            <div class="tags-row"><span class="tag">RAG</span><span class="tag">推荐系统</span><span class="tag">广告排序</span><span class="tag">Meta</span></div>
+            <div class="links-row"><a class="ext-link" href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Source <span class="domain">engineering.fb.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Meta adapts RAG for ads ranking, lifting conversions 1.2% at 5-10x efficiency | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/meta-adapts-rag-for-ads-ranking-lifting-conversions-12-at-5-10x-efficiency" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling - Engineering at Meta</div>
+                        <div class="source-url"><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Memento: Personalized RAG-Style Long-Retention Data Scaling for META Ads Recommendation</div>
+                        <div class="source-url"><a href="https://arxiv.org/pdf/2605.24051" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-3def475be658">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 6.5/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">生成式UI框架OpenUI新增基准，自报比JSON省逾五成</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源生成式 UI 框架 OpenUI 于 12 月 4 日发布开发工具包 @openuidev/devtools@0.3.2，同日更新 README 并新增一组 token 效率基准，随后登上 GitHub Trending。这个由 Thesys 维护的项目让大模型在对话里直接生成图表、表单等可交互界面，仓库 2024 年 12 月创建，累计 17.1k stars，MIT 许可，本次上榜属于成熟项目的常规迭代。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>大模型生成界面通常用 JSON 描述组件，界面越长 token 越多，推理费用和用户盯着加载动画的时间都跟着涨。OpenUI 自报的基准把 7 个场景的总 token 从 Vercel json-render 的 10,180 压到 OpenUI Lang 的 4,800，省 52.8%，对比 Thesys C1 JSON 的 9,948 也省 51.7%。项目自己的对比表还标称 60 token/秒下渲染延迟 4.9 秒，Vercel json-render、Google A2UI、CopilotKit OpenGenUI 三家对手在 14.2 秒到约 20 秒之间。对做 AI 助手、聊天机器人产品的团队，界面生成环节的账单和等待时间跟着 token 数走，可以把这份方案拿回自己的场景里验证。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，开源生成式 UI 框架 OpenUI 发布开发工具包 @openuidev/devtools@0.3.2，同日更新的 README 新增一组 token 效率基准，项目随后出现在 12 月 5 日的 GitHub Trending 榜上。这个项目由 Thesys 维护，仓库 2024 年 12 月创建，累计 17.1k stars 和 1,241 次提交，MIT 许可，本次上榜属于成熟项目的常规迭代。</p>
+<p>新基准由项目自报，用 tiktoken 按 GPT-5 编码器计数，在 7 个 UI 场景里对比 OpenUI Lang 与 Vercel json-render、Thesys C1 JSON 这两种 JSON 流式格式。7 个场景合计，Vercel json-render 用 10,180 token，Thesys C1 JSON 用 9,948，OpenUI Lang 只用 4,800，项目自报分别省 52.8% 和 51.7%，最佳的联系表单场景相对 Vercel 格式省 67.1%。README 的对比表还标称 OpenUI 的 token 消耗为 Vercel json-render 和 Google A2UI 的三分之一、CopilotKit OpenGenUI 的四分之一，60 token/秒下渲染延迟 4.9 秒，三家对手为 14.2 秒、14.2 秒和约 20 秒。</p>
+<p><img alt="OpenUI 演示" src="https://github.com/thesysdev/openui/raw/main/assets/demo.gif" /></p>
+<p>OpenUI 让大模型在对话里直接生成图表、表单、表格这类可交互界面，核心语言 OpenUI Lang 为流式输出设计，模型边生成、界面边渲染，官方提供 React、Vue、Svelte、Angular 四种运行时。上手只要一行命令 <code>npx @openuidev/cli@latest create --name genui-chat-app</code> 生成示例应用，也可以先在官方 Playground 在线体验，另有面向 Claude Code、Cursor 等编程助手的 Agent Skill。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2024-12 已创建、17.1k stars 的成熟项目，本次增量是 12 月 4 日的 devtools 0.3.2 发布与 README 更新的 token 效率基准，属常规迭代上 Trending</div>
+            <div class="tags-row"><span class="tag">生成式UI</span><span class="tag">开源工具</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What Is OpenUI? The Generative UI Framework Explained</div>
+                        <div class="source-url"><a href="https://capitalandcompute.net/blog/what-is-openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OUI-1 de Thesys: qué es y cómo usarlo hoy - Cursos inteligencia artificial IA University</div>
+                        <div class="source-url"><a href="https://ia.university/ia-news/thesys-oui-1-generative-ui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenUI: Thesys Generative UI, 1.0 & Pricing | TechPilot.ai</div>
+                        <div class="source-url"><a href="https://techpilot.ai/tools/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenUI (Thesys): use cases, requirements and caveats</div>
+                        <div class="source-url"><a href="https://ionbin.com/design/resources/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenUI GitHub repo review (2026) | ReviewRamble</div>
+                        <div class="source-url"><a href="https://www.reviewramble.com/github-repos/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOaHZuQ0JEWVVYcFNaY2pSMGxoZkszNXFFUGFCNjZBSURRT05jd2sydWxneHZGVm53bzI0UVlsU0pvVThLQkdYa3BiNXA5WlhuR2lHRnJ6QmpvcS1nTEVMVmZqTFh6UUV1RFlOSlFDN3pyMTNuakVTQWdDZFBDdVFuc0I5OWF2dw?oc=5" target="_blank" rel="noopener">OpenAI 撤回停用 Grok Build 的计划，Cursor 收购后态度反转</a> <span class="radar-category">industry</span></div>
+                    <div class="radar-blurb">开发者工具的存废跟着巨头收购的股权走，OpenAI 对 Cursor 系工具的兼容承诺值得持续盯着。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50756365" target="_blank" rel="noopener">OpenAI 融资遇冷讨论登上 HN 热榜：「泡沫漏了气」</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">HN 355 分讨论 OpenAI 融资降温信号，属市场情绪类观察，等硬数据落地再下判断。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">17 源<span>|</span>125 条<span>|</span>5 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-05T07:40:02.715367</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>

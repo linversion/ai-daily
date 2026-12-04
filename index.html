@@ -1,10 +1,10 @@
-<!-- ai-daily-final-sha256:f3c2d5fa31d30992557529c60783ef7c0fd325bfd13b9a6b3b835bf218fa9111 -->
+<!-- ai-daily-final-sha256:d91e06b2c54dc63188c80644206d97c29e68a6073dbb33e1f04c2ad02abbaf17 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 | 2026-12-04 — AI 内容机会日报</title>
+<title>AI 日报 | 2026-12-05 — AI 内容机会日报</title>
 <style>
 /* ═══════════ CSS Reset & Base ═══════════ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
@@ -719,40 +719,41 @@ body {
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="header">
-    <h1>AI 日报 | 2026-12-04</h1>
+    <h1>AI 日报 | 2026-12-05</h1>
     <div class="subtitle">AI 内容机会日报</div>
     <div class="divider"></div>
-    <div class="meta-line">2026-12-04<span>|</span>由 <strong>chief-editor-zcode</strong> 生成</div>
+    <div class="meta-line">2026-12-05<span>|</span>由 <strong>zcode-main-editor</strong> 生成</div>
     <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
       <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
     </div>
-    <div class="trend-callout">Agent 从演示走向生产的工程拼图正在合拢：企业安全审查、会话级规则控制、运行时评测与本地部署同时成熟，前沿能力的单位成本被快速拉低。</div>
+    <div class="trend-callout">今天的开放模型把「大」和「贵」拆开了：通用 MoE 塞进 24GB 笔记本、医疗模型装进手机、整车碰撞仿真从最长 24 小时的求解压到分钟级，实用性取代参数量成为新发布的共同卖点。</div>
 </header>
 
 <!-- ═══════ TOP ARTICLES ═══════ -->
 <section class="articles-section">
     <div class="section-label">今日最值得关注</div>
-    <div class="article-card" data-id="raw-cf4c73d79350">
-            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.3/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener">Intuit 与 OpenAI 开源安全审查系统 NightFalcon，87% 发现获确认修复</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Intuit 和 OpenAI 把联合构建的 AI 安全审查系统 NightFalcon 公开并开源。这套系统能自动追踪横跨多个服务和代码仓库的业务流程，找出授权缺口、过度权限、缺失认证这类安全漏洞，高严重度的发现先经独立 AI 代理挑战证据，再连同报告交给工程师。Intuit 报告自用中 87% 的发现被确认为真实漏洞并已修复。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 让团队写代码和改代码更快，安全团队要盯的改动随之变多，每个改动还可能影响谁能访问数据、业务规则在哪个环节执行，而人工跨产品、跨版本去查这些关联需要投入大量工程力量。NightFalcon 把这类排查变成可重复的系统流程，报告附上受影响代码、证据、复现步骤和修复建议，工程师能从发现直接走到修复。87% 的确认修复率给这种自动化审查提供了可对照的成效数字，开源则让其他安全团队可以直接复用这套做法。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>AI 让代码产出越来越快，安全团队要盯的改动随之变多。一个功能通过了功能测试，仍可能留下安全缺口，尤其是横跨多个服务和代码仓库的业务流程，人工去查这些关联需要投入大量工程力量。财务软件公司 Intuit 和 OpenAI 合作，把这类排查交给了一套 AI 系统，系统名为 NightFalcon，如今已经开源。</p>
-<p>这类漏洞长什么样，可以看报销流程的例子。这类流程通常由三个服务接力完成，一个服务记录申请，另一个负责审批，第三个负责打款。如果系统不检查谁有权编辑申请，用户就能把别人已批准的 50 美元金额改成 500 美元；如果这种改动不触发新的审批，打款服务会把请求当成已批准，照更高的金额付钱。除了这类审批失守，NightFalcon 还寻找授权缺口、过度权限和缺失认证，并检查这些弱点如何影响完整的业务流程，比如谁能执行某个操作、每条规则该由哪个服务负责执行。</p>
-<p>NightFalcon 从 Intuit 的初步实现出发，双方又打磨了代理的指令、上下文工程和编排方式，引导模型怎样调查潜在漏洞，把 Intuit 对自家应用的了解和通过 Daybreak Red 与 Daybreak Blue 提供的 OpenAI 模型的网络安全能力结合在一起。它的审查分几步。先把一个应用里各服务、数据和业务流程的连接方式整理成代码图谱，可以理解成一张描述程序内部结构的地图，团队还能提供政策和授权规则，指定由哪个服务执行哪条权限。接下来代理沿业务流程逐段排查，寻找授权缺口、过度权限、缺失认证这类业务逻辑漏洞。高严重度的发现还要过一道对抗性审查，也就是再派一组独立的代理专门挑证据的毛病，审查后可以驳回这条发现或缩小它的影响范围，需要工程师解决的问题也会列出来。系统最后把结果汇总成报告，附上受影响代码、证据、复现步骤和修复建议。</p>
-<p><img alt="NightFalcon 从代码映射到漏洞报告的工作流" src="https://images.ctfassets.net/kftzwdyauwt9/7laookiJiaVim9kTOpvGl3/a547c477a34b582ea9182488b29a5164/intuit-workflow-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" /></p>
-<p>Intuit 公布的自用数据是，87% 的 NightFalcon 发现被确认为真实漏洞并完成修复，其余被评估为良性。最常见的发现类型是授权缺口，约占三成；过度权限接近两成；缺失认证占比低一些，约七分之一。这些判断都依赖业务上下文，比如谁有权改动一条记录、该由哪个服务负责检查。Intuit 首席信息安全官兼首席信息官 Atticus Tysen 说：“Intuit 和 OpenAI 一起构建 NightFalcon，是为了应对许多公司共同面对的挑战，也就是横跨多个服务的潜在安全缺口。我们把它开源，是希望其他安全团队能在此基础上继续建设，提高复杂工作流审查的标准。”</p>
-<p>负责网络安全的副总裁 Erick Lee 说，这种横跨服务和代码仓库的深度审查，以前很难变成安全审查里的常规动作，现在这种深度的分析更可行了。NightFalcon 也改变了安全团队时间的花法，工程师能把更多精力放在设计缺陷上，在产品最早期就和团队一起把安全做进去；翻看各类发现里的模式，能帮团队找到反复出现的薄弱环节和需要额外培训的开发者。把问题在整个应用内串起来看，还能找到共同的根因，优先去修影响面更大的问题。Intuit 杰出工程师 Mukesh Aggarwal 说，工程师要花相当多时间把安全发现对应到业务影响并核对 AI 生成的说法，NightFalcon 用应用流程和业务规则解释发现，并让代理在工程审查之前先辩论证据，减轻了这部分负担。NightFalcon 已经开源，无论发布前还是应用持续演进的阶段，其他安全团队都可以沿用这套审查复杂工作流的做法，Intuit 欢迎大家贡献工作流示例、反馈和代码改进。</p></div></details>
+    <div class="article-card" data-id="raw-ee5a06608d4e">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops" target="_blank" rel="noopener">Qwen4 首个开放权重模型发布，24GB 笔记本可离线跑</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，阿里巴巴在 Hugging Face 和 ModelScope 上发布 Qwen4-35B-A3B 的模型权重，这是 Qwen 第四代家族第一个开放权重模型，用 Apache 2.0 许可证，跟在 2026 年 11 月中旬的闭源旗舰 Qwen4-Max 之后。它是个稀疏 MoE 模型，磁盘总参数 56.82B，每个 token 只激活 30 亿，原生支持文本、图像和视频理解，上下文窗口 100 万 token。量化后约占 18GB 至 25GB 内存，一台 24GB 内存的 MacBook Air 就能完全离线运行，读合同、审发票这类文档处理和写代码都能在断网状态下完成。云端 API 同步开放，输入 $0.06、输出 $0.36 每百万 token，缓存命中后输入降到 $0.003。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对要私有化部署 AI 的企业，硬件账完全变了。此前拿相近成绩要用总参数三倍的 Qwen3.8-Flash-Next，它需要 4 到 5 倍的内存，企业被迫上 128GB 工作站、专业数据中心显卡或多芯片服务器机架；Qwen4-35B-A3B 把门槛拉回员工手边 24GB 的笔记本，合同、发票、代码都能在完全不联网的机器上处理，敏感数据不出公司。成本也跟着降，独立机构 Artificial Analysis 测得它每任务 $0.55，只有 Qwen3.8-27B（$3.53）的约六分之一。Apache 2.0 许可证允许企业微调、蒸馏后把模型装进商业产品，给自主部署扫清了法律障碍。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，阿里巴巴把 Qwen4-35B-A3B 的模型权重放上了 Hugging Face 和 ModelScope，这是 Qwen 第四代家族的第一个开放权重模型，许可证选了宽松的 Apache 2.0。它跟在 2026 年 11 月中旬发布的闭源旗舰 Qwen4-Max 之后推出。名字里的 35B 指主模型规模，磁盘上的总参数是 56.82B，每处理一个 token 只激活其中 30 亿，原生支持文本、图像和视频理解，上下文窗口 1,048,576 个 token。</p>
+<p>量化压缩后它只占约 18GB 至 25GB 内存，一台 24GB 的 MacBook Air 或 MacBook Pro，或者 32GB 内存的 Windows 笔记本，就能完全离线运行。VentureBeat 报道链接的演示视频显示，模型在一台 24GB 的 MacBook Air 上离线读合同、核对发票，还能写代码。LM Studio 的现成构建约 22GB，Unsloth 的 3-bit 动态量化版本在短上下文下只要 18GB，做法是把 n-gram 嵌入表挪到 SSD 上，不占显存。想跑得更顺、装下更长的文档，也只要一台配 RTX 4090 这类消费级显卡的台式机、AMD Ryzen AI 商务本或 32GB 至 36GB 的 MacBook Pro。私有化跑大模型，从机房级的投入变成了员工手边电脑上就能装的软件。</p>
+<p>它塞得进笔记本，靠的是 56.82B 参数的构成方式。35B 主模型用稀疏 MoE 结构，256 个专家里每个 token 只走 8 个路由专家加 1 个共享专家，合计 30 亿参数；20B 的 n-gram 嵌入表在第 2 层存了 1000 万条 bigram 和 trigram（两词、三词组合的查询表），帮模型补事实和结构质量，本地部署时可以留在 SSD 上；剩下 2B 是多 token 预测头（MTP），支持原生推测解码，生成时一次预测多个后续 token 来提速。撑住百万上下文的是 40 层混合注意力，10 个重复块里每块由 3 层 Gated DeltaNet 线性注意力加 1 层 Qwen 稀疏注意力组成，用四分支门控残差连接；线性注意力把长序列下 KV 缓存（暂存已读前文的内存开销）压得很小，稀疏注意力保证几百页代码、PDF 或一小时长的视频里细节不丢。开发者还能用 reasoning_effort 参数把思考深度调成 xhigh、默认的 high、low 或 off 四档。</p>
+<p>成绩单要分官方口径和独立实测两层看。官方在 X 上的发布声明说它跑分超过密集的 Qwen3.8-27B，「以约三分之一的体量打平 Qwen3.8-Flash-Next」，量化后单张 GPU 就能跑。独立评测机构 Artificial Analysis 的智能指数 v5.0.2 给它 25 分（xhigh 档），高于其他所有总参数低于 1500 亿或激活参数低于 50 亿的模型；同规模的 Inkling 2 Mini、Nanbeige4.3-33B、Qwen3.8-27B 都是 20 分，更大的 Ling-3.2-air 得 23 分，Gemma 4 26B A4B 只有 4 分，再往上找分数更高的开放权重模型，就到了 176B 的 Qwen3.8-Flash-Next（28 分）。拿发布基准套件（纳入了 Artificial Analysis 和 Mercor APEX-Agents 排行榜的独立结果）对照这个体量三倍的对手，它在 DeepSWE v1.1（61.8 对 58.7）、NL2Repo、HealthBench Professional 等六项领先，在 FrontierCode-AA 2.0（16.1 对 27.1）、Terminal-Bench 4.1、AA-Briefcase v1.1、GPQA 四项落后，编码和自动化任务互有胜负。每任务成本 $0.55，只有 Qwen3.8-27B（$3.53）的约六分之一。</p>
+<p>云端这条线同样便宜。Qwen Cloud 上输入 $0.06、输出 $0.36 每百万 token，缓存命中后输入降到 $0.003；API 兼容 OpenAI、DashScope 和 Anthropic 的 SDK，内置代码解释器、网页搜索、PDF 解析等工具，OpenRouter 和 ModelScope 的推理服务也能调到它。发布当天生态就位，vLLM、SGLang、TokenSpeed 和 Hugging Face Transformers 都能直接部署权重，GGUF 构建覆盖 llama.cpp、Ollama、LM Studio 和 Apple Silicon 的 mlx-vlm。据 VentureBeat 报道，AMD 也宣布了对 Ryzen AI Max 电脑和 Radeon 显卡的 day-zero 支持。</p>
+<p>独立评测同时把短板摆了出来。这个模型输出啰嗦，跑完整个智能指数生成了 1.75 亿输出 token，在同规模 16 个模型里排最后一位，中位数是 9590 万；原始事实回忆在 AA-Omniscience v1.1 上只有 18.93% 的准确率，医学长上下文推理在 MLCR-AA 上只有 5.6%，好在 79.56% 的不幻觉率说明它宁可拒答也不乱编。和闭源前沿比，它还有距离，Claude Fable 5.2 得 65 分，Gemini 4 Neon 62 分，自家的闭源 Qwen4-Max 也有 43 分。比每任务速度，Inkling 2 Mini 平均 9 分钟完成一个任务，它要 15.6 分钟。</p>
+<p>许可证是这次发布的另一半故事。Apache 2.0 允许企业把权重下载下来微调、蒸馏，再装进自己的商业产品，只要署名并保留专利授权。严格说它是开放权重模型，在 OSI 的完整开源定义下还差一档，阿里公开了权重、架构代码和参考分词器，训练数据没有放出，Artificial Analysis 的开放度指数给它 39 分（满分 100），追平 Mistral Large 4 和 Inkling 2 Small，低于公开了更多数据管线的 NVIDIA Nemotron 3.5 Super VL（83 分）。这一年 Qwen 的授权路线走过弯路，2026 年 3 月的 Qwen3.5-9B 和 8 月的 Qwen3.8-27B 都用 Apache 2.0，Qwen3.8-Flash-Next 却换成带商业条款、需要法务审查的 Qwen Community License 1.0，后来 Cohere 的测试还抓到一次 Flash-Next 部署尝试向中国回传数据，引发企业安全质疑。这次回到 Apache 2.0，担心数据主权的企业可以把权重下载下来，放进完全不联网的机器里跑。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>NightFalcon 的首次公开发布并开源，Intuit 首次披露这套系统的完整工作流（代码图谱、代理调查、对抗性审查、报告生成），并给出量化成效（87% 的发现确认为真实漏洞并修复，授权缺口约占三成、过度权限接近两成、缺失认证约七分之一），同时说明模型来自 Daybreak Red 与 Daybreak Blue。历史核查显示该事件未在此前日报中出现。</div>
-            <div class="tags-row"><span class="tag">AI安全</span><span class="tag">智能体</span><span class="tag">开源</span><span class="tag">企业实践</span></div>
-            <div class="links-row"><a class="ext-link" href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史库里最接近的报道是 2026 年 8 月 17 日的 Qwen3.8-27B（Apache 2 许可、27B 密集模型、约 17GB Q4_K_M 量化本地运行、支持 MTP）。本次是另一条新闻，Qwen4 家族 12 月 4 日发布的第一个开放权重模型，架构从密集模型换成 56.82B 总参、3B 激活的稀疏 MoE，新增 1,048,576 token 原生上下文、原生视频输入、Gated DeltaNet 线性注意力与稀疏注意力混合布局、20B n-gram 嵌入表、原生推测解码，定价（$0.06/$0.36，缓存命中 $0.003）、每任务 $0.55 的成本数据和 vLLM、GGUF、AMD day-zero 生态也是当时报道没有的信息，属于新发布事件而非旧模型更新。</div>
+            <div class="tags-row"><span class="tag">阿里</span><span class="tag">Qwen</span><span class="tag">开放权重</span><span class="tag">MoE</span><span class="tag">本地部署</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Qwen4-35B-A3B stuns: a small, fast, cheap Apache 2.0 open weights model that can run locally on standard laptops</span><span class="event-domain">venturebeat.com</span></a><a class="event-source" href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Qwen/Qwen4-35B-A3B</span><span class="event-domain">huggingface.co</span></a></div></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Intuit Open-Sources NightFalcon for Cross-Service Security Reviews – Unite.AI</div>
-                        <div class="source-url"><a href="https://www.unite.ai/intuit-open-sources-nightfalcon-for-cross-service-security-reviews" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Qwen4-35B-A3B 本地部署教程：3条路线显存门槛 - ai345</div>
+                        <div class="source-url"><a href="https://www.ai345.info/ai-guide/qwen4-35b-a3b-local-deploy-guide" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -762,8 +763,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">NightFalcon Open Source: Intuit OpenAI Workflow Security | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://explainx.ai/blog/openai-intuit-nightfalcon-workflow-security-agent-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Qwen4-35B-A3B 本地部署对比云端编程 API（2026）</div>
+                        <div class="source-url"><a href="https://qcode.cc/qwen4-35b-a3b-local-vs-cloud-coding-api-2026" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -773,8 +774,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Intuit and OpenAI open-source NightFalcon to hunt security gaps across business workflows</div>
-                        <div class="source-url"><a href="https://cryptobriefing.com/intuit-openai-nightfalcon-workflow-security" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Qwen4-35B-A3B 本地部署：16GB 显存 + 32GB 内存到底行不行，以及这笔升级账怎么算 - fox_charon - 博客园</div>
+                        <div class="source-url"><a href="https://www.cnblogs.com/foxcharon/p/23871167" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -784,8 +785,81 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Intuit and OpenAI build NightFalcon to secure complex workflows | OpenAI</div>
-                        <div class="source-url"><a href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Qwen4-35B-A3B 发布：Apache 2.0 与 100 万 Token 窗口</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/zh-CN/blog/qwen4-35b-a3b-open-weights-release" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">阿里巴巴／官方：開源通義千問 Qwen4-35B-A3B——總參數三百五十億、每次啟動三十億參數，原生多模態並支援一百萬 token 上下文 | 新聞 | YSK Limited</div>
+                        <div class="source-url"><a href="https://ysk.hk/news/2248/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%98%E6%96%B9%E9%96%8B%E6%BA%90%E9%80%9A%E7%BE%A9%E5%8D%83%E5%95%8F-Qwen4-35B-A3B%E7%B8%BD%E5%8F%83%E6%95%B8%E4%B8%89%E7%99%BE%E4%BA%94%E5%8D%81%E5%84%84%E3%80%81%E6%AF%8F%E6%AC%A1%E5%95%9F%E5%8B%95%E4%B8%89%E5%8D%81%E5%84%84%E5%8F%83%E6%95%B8%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%85%8B%E4%B8%A6%E6%94%AF%E6%8F%B4%E4%B8%80%E7%99%BE%E8%90%AC-token-%E4%B8%8A%E4%B8%8B%E6%96%87" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-499e7c15b6e1">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener">谷歌医疗模型 MedGemma 2 发布，会查病历还能装进手机</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 发布了开放权重的医疗 AI 模型 MedGemma 2，按外部多方报道于 12 月 3 日上线，MarkTechPost 在 12 月 4 日跟进报道。它基于 Gemma 4，分成 26B 和 E4B 两个尺寸，大号给医院本地服务器和私有云用，小号压缩后能在手机、平板、笔记本上离线运行。这一代模型会调用工具干活，能直接查医院系统里的电子病历、按临床指南写评分代码，给出的答案还带着可供医生核查的文献出处。Google 称它是「面向医疗 AI 开发者的最强开放模型」。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>医疗场景对模型输出的要求更严，结果必须能被医生核验，这是它能否进入真实诊疗环节的前提。MedGemma 2 把引用和可执行代码直接做进模型能力，答案附 PubMed 或院内协议的原文出处，评分代码在开发者自己的安全环境里运行，模型本身也能私有部署，按文章的总结，这些设计对准的都是让医生来监督核验。部署门槛决定它能不能走出机房，E4B 做成 4/8-bit 构建后只要 4 到 5 GB 内存，普通手机就能离线运行，网络条件差或不便把数据传出机构的地方也能用上医疗模型。开放权重加上 MedGemma 家族超过 1000 万次下载的生态，机构可以按本地需求微调，坦桑尼亚的孕产妇健康短信服务 PROMPTS 和 AIIMS 新德里的门诊分诊适配都是现成例子。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>按外部多方报道，Google 在 12 月 3 日上线了医疗模型 MedGemma 2，MarkTechPost 于 12 月 4 日跟进报道。这是一组基于 Gemma 4 的开放权重模型，Google 称其为「面向医疗 AI 开发者的最强开放模型」。它有两个尺寸，26B 的 MoE 版本面向医院本地服务器和私有云，E4B 紧凑版本面向手机、平板和笔记本，两个尺寸都能读临床文本、医学影像和病历，也都原生支持调用外部工具。</p>
+<p>这一代的定位从医疗问答转向了代理，也就是能分步调用工具、自己执行任务的模型。它可以按 FHIR 标准查询电子病历并做推理，FHIR 是医院信息系统之间交换病历数据的通用格式；也能按临床指南写出评分计算代码，代码由开发者放在自己的安全环境里运行。检索 PubMed 文献或院内协议时，它给出的答案会附上原文出处，医生可以直接核查。MedGemma 家族从 2025 年发展到现在，先后出过 MedGemma 1 和 1.5 两代，官方口径累计下载超过 1000 万次，衍生模型超过 1000 个，基础研究发表在 Nature Medicine。</p>
+<p>26B 版直接沿用 Gemma 4 26B A4B 的 MoE 设计，总参数 25.2B，每个 token 激活 3.8B，30 层，128 个路由专家里每次激活 8 个，另有 1 个共享专家。报道里写明所有基准数字都是 Google 在模型卡上自报的，测试开启了思考模式。26B 在 MedAgentBench 上拿到 86.3% 的成功率，Gemma 4 26B 基座是 81.3；MedCalc-Bench Verified 是 72.8 对 66.2；MIMIC-CXR 胸片数据集上的 macro F1 达到 89.8。E4B 在 MedQA 四选一上得分 82.3，MedGemma 1.5 4B 只有 69.1；在基于 FHIR 的 EHRQA 上拿到 95.6，上一代 4B 是 38.0；MedAgentBench 和 MedCalc-Bench Verified 上也分别以 53.3 和 59.1 高过 Gemma 4 E4B 的 48.7 和 37.9。官方同时公布了短板，E4B 在 MedCaseReasoning 上只有 23.2，26B 在 AgentEHR 罕见病例上的 macro F1 只有 26.5，部分 4B 影像任务比上一代回退。</p>
+<p>E4B 是稠密模型，算上逐层嵌入约 8B 参数，有效参数 4.5B，它独有一个约 300M 参数的音频编码器，能接收 16 kHz、最长 30 秒的医疗听写录音。影像输入覆盖放射、组织病理、皮肤、眼科，26B 版另支持 3D 体数据和视频，两个尺寸都只输出文本，上下文验证到 128K，26B 架构最高支持 256K。内存需求直接决定能把它装在哪，26B 的 BF16 推理要约 58 GB 显存，官方推荐 80 GB 以上的 GPU；E4B 的 BF16 要约 18 GB；做成 4/8-bit 的 LiteRT-LM 构建后只要 4 到 5 GB，普通手机就能离线跑。运行生态覆盖 Transformers、vLLM、llama.cpp、Ollama、MLX 和 Unsloth，ggml-org 提供的 26B Q4_K_M 量化文件是 17.5 GB，也可以经 Google Cloud Model Garden 托管部署。权重要从 Hugging Face 的 gated 仓库下载，许可遵循 HAI-DEF 使用条款，与 Gemma 4 基座的 Apache 2.0 不同。</p>
+<p>落地已经在进行。Jacaranda Health 用 MedGemma 微调了在坦桑尼亚运营的孕产妇健康短信服务 PROMPTS，AIIMS 新德里正在把 MedGemma 适配到门诊分诊和皮肤科筛查场景。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>semantic_history 里 rerank 分数最高的一条是 2026 年 11 月 29 日的蚂蚁集团 LingSante-3.1-flash 报道，那是蚂蚁阿福团队开源的另一家厂商另一条产品线的模型（560B 总参、MIT 许可），与本次 Google 基于 Gemma 4 的 MedGemma 2 只在开源医疗大模型这个话题上重合，属于关键词层面的误匹配。另外两条匹配分别是 2026 年 6 月 11 日的 DiffusionGemma 和 10 月 7 日的 EmbeddingGemma 2，同为谷歌产品线的其他用途模型，与医疗代理无关。MedGemma 2 是接替 MedGemma 1 与 1.5 的全新一代首发，首次引入原生工具调用和 E4B 端侧尺寸，历史日报没有报道过这次发布。</div>
+            <div class="tags-row"><span class="tag">医疗AI</span><span class="tag">开放权重</span><span class="tag">端侧部署</span><span class="tag">Google</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google AI Releases MedGemma 2: Open Medical AI Model With Tool Calling</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">google/medgemma-2-26B-A4B-it</span><span class="event-domain">huggingface.co</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Releases MedGemma 2 Medical AI for Phones, Publishing No Accuracy Scores for Offline Build</div>
+                        <div class="source-url"><a href="https://www.techtimes.com/articles/332242/20261204/google-releases-medgemma-2-medical-ai-phones-publishing-no-accuracy-scores-offline-build.htm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2: Google's open medical AI models on Gemma 4 | TrustTheBench</div>
+                        <div class="source-url"><a href="https://trustthebench.com/news/medgemma-2-open-medical-models" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2: How to Run Google Health AI Locally (Dec 2026) | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/google-medgemma-2-open-health-ai-tool-calling-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MedGemma 2 | Health AI Developer Foundations | Google for Developers</div>
+                        <div class="source-url"><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card#ethics_and_safety_evaluation" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -795,8 +869,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Intuit, OpenAI Roll Out NightFalcon AI Security Tool and Open-Source It — BigGo Finance</div>
-                        <div class="source-url"><a href="https://finance.biggo.com/news/93bce154-fe24-4e6e-9b83-911c128c689f" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">MedGemma 2 Guide (2026): Gemma 4 Medical Agent Architecture, Setup, Use Cases & Safety | CloudNavi</div>
+                        <div class="source-url"><a href="https://cldnavi.com/en/blog/medgemma-2-gemma-4-guide-2026" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -806,29 +880,28 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-d3cff25950b6">
-            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">tools</span><span class="score-tag">评分 9.1/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come" target="_blank" rel="noopener">MiniMax M4 发布，2.74万亿参数主打非英伟达芯片</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>12 月 3 日，上海 AI 公司 MiniMax 发布新旗舰大模型 M4。按官方 78 页技术报告，模型总参数 2.74 万亿，每个 token 激活 660 亿参数，上下文窗口 100 万 token，规模较上一代 M3 系列的 4280 亿总参、230 亿激活大幅扩容。目前只能通过付费 API、MiniMax Code 工作台和每年 220 到 2000 美元的 M Plan 订阅使用，API key 兼容 Claude Code、Codex CLI、Cursor、OpenCode。开放权重还没有发布，官方在 X 和 GitHub 上都只承诺即将放出，没有给出具体日期。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>出口管制和数据中心电力限制正在挤压算力预算，M4 用 KV 缓存架构创新给出了一条省硬件的路线。MSA2 把每 token 的 KV 缓存占用压到四分之一，MFlashKV 把冷对话历史放到 SSD 上按需流回显存，于是在峰值算力约为英伟达 GB300 13% 的华为昇腾 950DT 上，模型也能跑出用户速度 100 token/s 的可用体验。对买不到或买不起顶级 GPU 的团队，这提供了一个可验证的替代选项；配合每百万输出 3.10 美元、按 VentureBeat 对照较 Claude Opus 5.5 低 6.5 倍的定价，前沿能力的单位成本也在被拉低。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 3 日，上海的 AI 公司 MiniMax 发布了新旗舰大模型 M4，并承诺后续以开放权重许可放出。按官方 78 页技术报告的数据，M4 是一个总参数 2.74 万亿的混合专家模型，每个 token 激活 660 亿参数，上下文窗口 100 万 token，相比 M3 与 M3.1-Flash 的 4280 亿总参、230 亿激活是一次大幅扩容。目前模型只接入了付费 API、MiniMax Code 工作台和订阅制 M Plan（每年 220 美元到 2000 美元），API key 可以直接用于 Claude Code、Codex CLI、Cursor、OpenCode 这些编码工具。权重本身尚未发布，MiniMax 在 X 和 GitHub 上的公告都只写了即将放出，没有给出具体日期。</p>
-<p><img alt="MiniMax M4 发布概念图" src="https://venturebeat.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fjdtwqhzvc2n1%2F6NTUJU9ixb6QzORJREhTFn%2F2d689e103a5c35c9b5c96d9ba8fe6c06%2FM4_rising_over_Shanghai_skyline.png%3Fw%3D1000%26q%3D100&amp;w=3840&amp;q=85" /></p>
-<p>M4 这次最重的技术投入在内存架构。大模型与人对话时，需要把已读内容的中间结果存放在显存里备用，业内称之为 KV 缓存，对话越长占用越大，显存装满之后并发就会停滞。M4 的 MSA2 注意力让 128 个查询头共享同一个 256 维的 KV 头，把每 token 的 KV 缓存占用压到原来的四分之一，并把每 16 个 token 的注意力块对齐到 4KB 的 SSD 页面。配套的 MFlashKV 靠两层前瞻索引预测接下来的层会需要哪些历史块，在计算到来之前把冷对话历史从本地或网络 SSD 异步搬进高带宽显存。按 MiniMax 的对比数据，相对第一代稀疏注意力，FP8（一种 8 比特的低精度计算格式）解码内核提速 8 倍，预填充阶段提速 4.48 倍。</p>
-<p>这套设计的直接后果是模型不再绑定英伟达的高端显存。据技术报告，在华为昇腾 950DT 上，这块芯片有 144GB HBM 和 4TB/s 带宽，峰值 FP4 算力约为英伟达 GB300 的 13%，M4 跑出每芯片每秒 1,589 token 的吞吐，用户感受到的生成速度为每秒 100 token，与更小的开放模型在 GB300 上的表现相当，也超过 GB200 基线。MiniMax 同时为阿里真武 M890 超节点做了适配。在出口管制挤压算力采购、数据中心电力吃紧的当下，这份实测说明深度软硬件协同设计能把开放权重模型推到接近顶级专有系统的水平，即使跑在国产加速器上。</p>
-<p>基准方面，据 M4 技术报告，30 项评测中它在 27 项上拿下开放权重最高分，超过 DeepSeek、Moonshot AI、智谱等开放权重同侪。桌面电脑操作基准 OSWorld v2.1 全集拿到 80.0 分，超过 Kimi K3.1 Pro 的 79.6 和 DeepSeek-V4.1-Flash 的 69.3，距 Claude Opus 5.5 的 81.8 只差 1.8 分。模拟芯片设计的 Razavi-Bench 得 94.3，超过 GPT-6.2 Sol 的 92.7，仅落后 Claude Opus 5.5 的 97.7。编码是相对弱项，FrontierCode-AA 2.0 上 33.0 的得分，与 Claude Opus 5.5 的 46.9、Claude Fable 5.2 的 48.8 相比仍有明显差距。</p>
-<p>企业实测的数字更直观。技术报告描述的金融压力测试里，M4 在不到两小时内读完 116 个文件、共 7,877 页的数据室，自动写出 1,078 行、3,846 个公式的三表杠杆收购模型（投行分析收购交易用的财务模型），公式错误为零。另一项保险精算测试里，它从 621,255 行的加拿大车险账目里过滤掉 244,805 行干扰数据，约三小时建成 25 张表、557,450 行、含 20,815 个活公式的定价工作簿。安全审计测试把模型放进 Claude Code，面对 Django、Ruby on Rails、Grafana、Apache httpd、7-Zip 等 10 个生产级开源仓库里预埋的 556 个漏洞，单次无引导通过就定位修补了 48.2%，三次通过累计 70.9%。模型还提供 low、medium、high、xhigh、max 五档推理力度供企业按查询控制算力开销，从 low 拉到 max，内部编码任务通过率提高 18.3 个百分点，代价是输出 token 增加到 1.5 倍。</p>
-<p>定价上，API 每百万输入 token 收 0.80 美元、输出 3.10 美元、缓存读 0.05 美元，整个 100 万 token 上下文内保持平价。按 VentureBeat 整理的定价对照，输出价较 GPT-6.2 Sol 低 3.2 倍、较 Claude Opus 5.5 低 6.5 倍，与 12 月 1 日 AWS 刚发布的开放权重模型 Ergo 1.0 相比输入便宜 20%、输出贵 3.3%，两家的直接竞争关系就此摆上台面。</p>
-<p>许可条款是悬着的一块。若沿用 M3 在 Hugging Face 上的 MiniMax Community License，商用产品需要在界面、网站或文档里展示 “Built with MiniMax” 署名，年营收超过 2000 万美元的机构还要单独向 MiniMax 申请商业授权，军事和有害用途则被禁止；作为对照，DeepSeek 的 V4.1-Flash 用的是没有营收门槛的 MIT 许可。社区反应也是两边都有，X 上的基础设施工程师把昇腾芯片上 100 token/s 的速度当作 SSD 支撑的 KV 卸载可行的证据，编码论坛里的用户已经在问 OpenCode 和 Cursor 什么时候接入，同时不少人表示，在独立测试铺开之前，对厂商自选的基准清单和 3D 建模、视频生成这类演示保持观望。MiniMax 自己也在报告里承认，多轮视觉感知的开销会让桌面代理在常规任务上慢于人类操作员，Windows 上还有窗口焦点竞争的问题。</p></div></details>
+<div class="article-card" data-id="raw-353862f8c8bc">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">Mistral 发布首个物理基础模型 Crashtral，整车碰撞仿真进入分钟级</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>车企在把一款车推向市场前，要用软件模拟整车撞击，看车身哪里变形、变形多少，用传统求解器跑一次整车正面碰撞最长要 24 小时，每改一版设计还要再跑一轮。据外部报道，Mistral 在 12 月 3 日官宣了 Crashtral，全称 Mistral Crash Dynamics，这是它的第一个物理基础模型，也是 Forged 家族的新成员，与 Timestral、Clipstral 并列，MarkTechPost 12 月 4 日做了详细报道。这个模型最大规格 1.5B 参数，吃进整车的有限元网格、部件、连接件、碰撞速度和想查询的时刻，一次前向传播就输出每个节点的位移、每个壳单元的 von Mises 应力和塑性应变，把整车碰撞仿真从天级压到分钟级。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>CAE 团队过去想用 AI 替代求解器，通常一个车型训一个模型，换车型就从零开始。论文里的数字给出了这种做法的代价，在没见过的 Pickup 3 车型上把误差做到 4%，从头训练大约要 1,200 次整车仿真，微调 Crashtral 只要 44 次，省约 27 倍。基础模型把 8 个车型的碰撞经验存进同一套参数，新车型微调时直接继承这笔经验，训练预算省下一个数量级还多，同样的仿真预算能多验证二十几版车身设计。这也是基础模型思路进入物理仿真领域的第一份完整实验报告，「一个通用模型胜过一组专用模型」这个 LLM 式假设头一回在碰撞仿真里被跑出完整对照，条件写得清楚，反超发生在 L 档 1.5B 且与 8 个单车专家模型等算力时，位移、塑性应变、应力分别好 2.7%、4.8%、0.5%，S 档反而落后 8.0%。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>据 Unite.AI 等外部报道，Mistral 在 12 月 3 日官宣了它的第一个物理基础模型 Crashtral，全称 Mistral Crash Dynamics，MarkTechPost 在 12 月 4 日刊出详细解读。这是 Mistral Forged 家族的新成员，与 Timestral、Clipstral 并列，专职预测一辆完整的汽车在正面碰撞中如何变形。</p>
+<p>汽车上市前，工程师要在计算机里反复验证碰撞安全性，做法是把车身切成上百万个小单元，交给显式求解器逐帧算每个单元的受力和变形，跑完一次整车正面碰撞，传统求解器最长要 24 小时，CAE 团队每改一版车身设计就得重跑一轮。Crashtral 接的是同一件活。它吃进整车有限元网格、部件、连接件、碰撞速度和想查询的时刻，一次前向传播就给出每个节点的位移，以及每个可变形壳单元的 von Mises 应力（判断材料是否屈服的综合应力指标）和塑性应变（撞后回不去的永久形变），碰撞全程任意时刻都能直接查，不用自回归地一帧帧往后推。</p>
+<p>支撑这个模型的是 Armadillo 多尺度 transformer，层级顺着有限元结构走，从节点、单元、部件到整车。每个部件沿网格测地线（部件表面上的最短路径）切成至多 128 个单元的 patch，约 100 万个单元被压到约 1 万个 token，焊点、螺栓、接头、胶接这些连接件也被编码成 token 参与注意力。解码由粗到细，部件层先算刚体运动，patch 层补刚体与二次修正，节点层再加残差。训练显存随网格规模线性增长，配上上下文并行，4 张 H200 能处理 60M 节点的网格。</p>
+<p>训练语料是 55,049 次整车仿真，覆盖 CCSA 和 NHTSA 公开的 10 个车型，预训练用其中 39,824 次、8 个车型。数据全部由开源求解器 OpenRadioss 生成，花了约 1200 万 CPU 核时，工况清一色是 56.3 km/h 的正面刚性墙碰撞。</p>
+<p>成绩分两层看。单车层面，在 Pickup 1 上，S、M、L 三档的位移误差分别为 7.80、7.33、7.11 mm，最强基线 SMART 是 9.22、8.81、8.48 mm，低了 15% 到 17%，弯曲误差 0.71°，好于 CrashSolver 的 0.92° 和 SMART 的 2.83°。跨车型层面，与 8 个单车专家模型在等算力下比，通用模型在 S 档位移落后 8.0%，到 L 档才反超，位移好 2.7%，塑性应变和应力分别再好 4.8% 与 0.5%。在 128 个留出碰撞上，乘员载荷准则 OLC 的平均绝对误差 0.56 g，R²=0.96。</p>
+<p>对 CAE 团队来说，发布里最实的一组数字是数据效率。在 11.6M 节点的 Large 2 网格上，微调用 10 次仿真就把相对误差做到 3%，从头训练大约要 180 次，至少省 18 倍。换到没见过的车型，要把误差做到 4%，Pickup 3 用微调只需 44 次仿真（从头训练约 1,200 次，省约 27 倍），Small 2 只需 21 次（从头训练约 140 次，省约 6.8 倍）。预训练车型从 3 个加到 8 个，迁移效果跟着显著变好。</p>
+<p>推理开销也压下来了。单张 H200 上，20M 节点网格的一帧预测 9 秒，跑完整段 200 ms 碰撞（40 帧）约 6 分钟，对照传统求解器最长 24 小时的求解时间。短板同样写在明面上，拿一款没见过的 pickup 做零样本预测，误差 106.2 mm，用 100 次仿真微调后才降到 16.9 mm。权重眼下还拿不到，开放权重预计 2027 年 1 月才上 Hugging Face，现阶段更接近面向客户和合作方的预览。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>今年 10 月 20 日一期报道过 MiniMax M3.1 Flash，那是 4280 亿总参、230 亿激活的轻量级 agent 模型，主打线上推理速度提升近 3 倍与 agentic 任务综合成本降低 70%。本次 M4 是 MiniMax 全新一代旗舰的首次发布，规模扩至 2.74 万亿总参、每 token 660 亿激活，核心增量是 MSA2 与 MFlashKV 缓存架构、昇腾 950DT 与真武 M890 的原生适配、五档推理力度和全新定价体系，属于新产品线首发，与 10 月的 Flash 系列迭代不构成同一事件。语义匹配到的 7 月 Kimi K3 报道仅厂商与参数规模相近，事件无重叠。</div>
-            <div class="tags-row"><span class="tag">大模型发布</span><span class="tag">开放权重</span><span class="tag">KV 缓存</span><span class="tag">国产芯片</span></div>
-            <div class="links-row"><a class="ext-link" href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come" target="_blank" rel="noopener">Source <span class="domain">venturebeat.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Mistral 首个物理基础模型，全新领域首发，与历史报道无重叠</div>
+            <div class="tags-row"><span class="tag">Mistral</span><span class="tag">物理基础模型</span><span class="tag">碰撞仿真</span><span class="tag">CAE</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">刚刚，MiniMax M4上线！2.74万亿规模、首次用昇腾950DT，效率匹敌英伟达｜技术解读|上下文|新模型|minimax|昇腾950dt_网易订阅</div>
-                        <div class="source-url"><a href="https://www.163.com/dy/article/LD98EGJ10511C4AA.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Mistral AI Introduces Crashtral for Full-Vehicle Crash Simulation – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -838,8 +911,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">突发！MiniMax M4上线，首次用昇腾950DT，效率匹敌英伟达|上下文|新模型|minimax|昇腾950dt_网易订阅</div>
-                        <div class="source-url"><a href="https://www.163.com/dy/article/LD93GQ610511C4AA.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Mistral launches Crashtral for frontal crash simulation - Latenode News</div>
+                        <div class="source-url"><a href="https://latenode.com/news/mistral-launches-crashtral-for-frontal-crash-simulation" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -849,8 +922,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">思维怪怪 on X: "MiniMax 正式发布新一代原生多模态 MoE 模型 MiniMax-M4，同步公开 78 页技术报告。模型总参数达 2.74 万亿、每 token 激活 660 亿、支持 100 万 token …"</div>
-                        <div class="source-url"><a href="https://x.com/0xLogicrw/status/2128511395000152492" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Crashtral: Mistral Crash Simulation in Seconds (Dec 2026) | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/mistral-crash-dynamics-crashtral-physics-foundation-december-2026" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -860,8 +933,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">MiniMax M4 is here: a new frontier model optimized for non-Nvidia chips with open weights to come</div>
-                        <div class="source-url"><a href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Damien Benveniste on Instagram: "Testing another hundred vehicle designs gets expensive if every change needs a full crash simulation…"</div>
+                        <div class="source-url"><a href="https://www.instagram.com/p/DgiLMbrERkx" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -871,8 +944,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">MiniMax M4: China's First Trillion-Parameter AI Model Since the Latest US Chip Curbs</div>
-                        <div class="source-url"><a href="https://www.geopolitechs.org/p/minimax-m4-chinas-first-trillion" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Mistral AI Crashtral: Car Crash Physics Model - PromptifyLab</div>
+                        <div class="source-url"><a href="https://promptifylab.com/ai-news/mistral-crashtral-car-crash-simulation-model" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -882,33 +955,31 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-c794660dc50f">
-            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.9/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener">Ai2 开源 Molmo 3，3D 空间感知能力反超闭源模型</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>12 月 3 日，研究机构 Ai2 发布开源视觉语言模型 Molmo 3，提供 4B 和 8B 两个规格，权重、训练数据和代码全部公开。这个模型能看出照片里物体离镜头多远、表面朝哪个方向，能跨相机视角找到同一个点，还能按一句话用点、分割掩码或三维包围框标出物体位置，甚至给出带抓取点和移动方向的操作步骤。在深度估计、表面朝向、跨视角找点等 3D 感知评测上，它的成绩大幅超过 Gemini 4 Argon 和 GPT-6 Astra 等闭源模型。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>机器人要抓一个杯子，先得知道杯子有多远、把手朝哪边。增强现实要把虚拟信息贴到真实表面上，3D 重建要在多张照片之间找到对应点，两者都离不开深度和视角关系。此前这类 3D 能力要么分散在 Metric3D v2、SAM 3 等专用模型里，要么只能在闭源 API 里调用，研究者既看不了内部也改不了参数。Molmo 3 把这组能力集成进一个开放权重模型，机器人团队可以直接拿它当视觉语言动作模型的主干去微调，学术社区也能复现实验、检验这些成绩。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 3 日，研究机构 Ai2 发布视觉语言模型家族 Molmo 3，提供 4B 和 8B 两个规格，模型权重、训练数据和训练代码全部公开，代码里附带一份支持指认头和分割头的 vLLM 推理实现。它是 Ai2「Beyond the Model」开放研究发布周四项内容的收官之作，这一周集中开放多项研究成果，目标是提升 AI 的透明度与可问责性。</p>
-<p>视觉语言模型能把一张照片描述得头头是道，却常常不理解画面的三维几何，比如物体离镜头有多远，某个点换到另一个视角还能不能看见。机器人要抓一个杯子，先得知道杯子有多远、把手朝哪边。增强现实要把虚拟信息贴到真实表面上，3D 重建要在多张照片之间找到对应点，两者都离不开深度和视角关系。这些应用要求模型知道物体在空间中的位置，仅凭识别与描述远不够用。Molmo 3 把一组空间能力装进了同一个模型。它能估计物体距离、判断表面朝向，还能在不同相机视角之间找到同一个点，并识别出这个点在另一视角里被挡住了。用户用一句话描述物体，它可以分别用点、分割掩码或三维包围框标出位置。给它几张水壶的照片，它能一步步讲解用法，标注出该抓的点以及移动方向。</p>
-<p>架构上，Molmo 3 延续 MolmoPoint 提出的注意力式指认方法，用特殊标记直接指出图中的位置，省去了生成文字坐标这一步，团队的对比实验显示，把指认头换成文字坐标会掉分。模型在此之上扩展出原生分割能力，一个专门的掩码标记与指认头共享组件，再经轻量步骤细化掩码边界，因此不必外挂独立的分割模型。它还能把深度图当作输入，并估计查询所描述的物体存在的可能性，用户可以调节置信度阈值，决定模型返回定位结果，还是明确回答没有找到匹配。</p>
-<p><img alt="Molmo 3 的掩码解码器" src="https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png" /></p>
-<p>3D 感知成绩是这次发布最亮眼的部分。测点级深度估计的 Depth-Eval 上，Molmo 3 8B 得 83.0 分，Gemini 4 Argon 是 62.0，该基准统计深度估计落在真实值 1.25 倍误差内的比例，跨 17 个数据集取平均。测表面朝向的 Normal-Eval 上，8B 在可答点位有 74.7% 的预测落在参考朝向 11.25 度以内，超过了专门做法线估计的 Metric3D v2 的 72.4%，也高于 GPT-6 Astra 的 56.7%、Gemini 4 Argon 的 56.6% 和 Qwen3.8-27B 的 23.4%。把天空这类没有明确表面的点位也算进全量口径后，8B 的优势扩大到 75.4% 对 70.6%，因为它拒答了 88.2% 的不可答点位，只会逐点输出的稠密专业模型没法拒答。跨视角找点上，2D MVP-Eval 里 8B 得 83.0，高于 GPT-6 Astra 的 68.2 和 Gemini 4 Argon 的 63.7；3D MVP-Eval 还要求每个可见点到相机的距离也落在 1.25 倍误差内，8B 得 66.6，闭源模型里最好的 GPT-6 Astra 只有 12.3。RefDepth-Eval 同时要求模型点到描述物体的掩码内部并把深度估准，4B 拿到 79.9 F1，Gemini 4 Argon 是 64.1。</p>
-<p><img alt="Molmo 3 8B 与各模型的基准对比雷达图" src="https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png" /></p>
-<p>支撑这些能力的是一笔体量可观的数据工程。训练分两个阶段，第一阶段在图像上打基础，第二阶段加入视频和多图输入，混合了 Molmo 2 的监督微调数据、第一阶段样本和新的定位、几何、具身数据，共动用 2232 万条独立训练样本。团队新建了 11 个数据集，其中 DepthPoints、NormPoints 和 MultiViewPoints 靠一套点级验证流程产出，从 30 多个来源数据集里筛选可靠样本，来源覆盖 RGB-D、激光雷达、SLAM、双目视频、机器人和仿真数据，把关手段包括局部深度测量、标定过的多视角观测以及多个独立估计器的一致性，被接受的表面法线估计相对激光扫描的中位角误差只有 0.79 度。</p>
-<p><img alt="点级几何验证流程" src="https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png" /></p>
-<p>教模型给操作步骤配点位和移动方向的 DoPoints 数据集动用了 552 名标注者，包含 2.4 万个物体渲染和 7.5 万个标注点，另有 2.3 万个任务帧再带 6.6 万个点，例子包括该握住马桶刷的哪里、往哪个方向移动才能刷干净马桶。视觉语言模型先提出操作步骤，人工标注者再标出对应的点和动作，模型复核后由人解决疑难案例，实验显示这样标出的数据训练效果好于模型自产数据，预测移动方向时差距尤其明显。空间问答数据集 Molmo3-SR 从解析好的 3D 场景生成，答案由场景几何直接算出，语言模型只负责把事实改写成问题。团队还设计了 2D-to-3D 数据增广，给只有 2D 标注的样本填入占位 3D 值并把这些值排除在训练损失之外，让模型从 2D 数据学定位、从带真实几何标注的样本学 3D 性质。消融实验里去掉这套增广，referring-expression 3D 检测的 F1 从 67.7 掉到 48.0。</p>
-<p>机器人是最直接的受益方。把 Molmo 3 4B 当作视觉语言动作模型（VLA）的主干，这类模型把看到的画面和收到的指令直接转成机器人动作，对比实验只换主干，在标准操作基准 LIBERO 上成功率达 98.2%，LIBERO-Plus 上是 86.2%，与同规模的 Qwen 持平。任务更吃空间能力时差距拉开。RoboTwin 2.0 Hard 测的是在两台机械臂之间传递方块，光照和杂物条件还会变化，Molmo 3 4B 的成功率是 28.7%，Qwen3.5-4B 是 16.3%；RoboSPA-Spatial 上则是 62.8% 对 58.0%。七个空间推理基准的平均分上，4B 拿到 64.5，规模大得多的 Qwen3.8-27B 是 55.1。在 2D 指认和空间、具身问答的平均分上，它也领先全部参评的通用开源权重模型，包括 Qwen3.8-27B 和 Qwen3-VL。</p>
-<p>作者同样交代了边界。团队观察到长视频任务小幅下降，可能的原因是为省训练算力去掉了长上下文微调，并移除了帧间双向注意力，图像和视频问答、跟踪与指认的平均成绩则与 Molmo 2 基本持平。模型也没有通吃所有视觉定位任务，PixMoPoints-Eval2 的 2D 指认上 8B 得 86.8 F1，高于 GPT-6 Astra 的 83.4，低于 Gemini 4 Argon 的 89.0，同一基准的分割项 8B 得 68.7 mIoU，低于 Gemini 4 Argon 的 69.5，高于不支持复杂文本查询的 SAM 3 的 53.5。在 SACo/Gold 上，专业分割模型 SAM 3 以 92.2 mIoU 明显领先 8B 的 84.0，作者承认部分原因是 SAM 3 更善于判断何时不该返回掩码。微调过的 4B 则在 gRefCOCO 上以 75.2 gIoU 超过 SegCompass 的 71.9，创下该基准的最好成绩。</p>
-<p>随两个规格的权重一起，Ai2 放出了训练数据、训练代码、11 个新数据集和 11 个新评测基准，供研究者检查、改造和继续开发。团队说接下来想进一步改进指认与分割架构，并探索用后训练把 3D 和定位能力与推理结合得更好。</p></div></details>
+<div class="article-card" data-id="raw-0b1da702bef1">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Meta 首次披露长记忆检索建模，把 RAG 搬进广告排序</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，Meta 在工程博客首次公开一套叫 Long Memory Search Modeling（长记忆检索建模）的广告推荐技术。大模型领域常用的 RAG（检索增强生成）是先从外部资料检索相关内容再交给模型，Meta 把这个思路用在广告上，把每个用户更早的互动历史整理成可检索的库，每次广告请求到来时，系统临时捞出跟这次广告最相关的几段历史信号交给排序模型，这样推荐能记住几个月前的用户兴趣，又不用把整段历史塞进模型。这套系统从 2025 年起就在 Meta 主要广告排序模型的生产环境运行。Meta 公布的生产数字是，Facebook Feed 和 Reels 的广告点击率相对提升 1%，转化率相对提升 1.2%。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>推荐模型长期被历史窗口卡在两头。窗口收短，季节性购物、慢慢变化的兴趣这类长期模式被丢掉；窗口拉长，存储和实时计算的成本随长度从线性往二次增长，实时排序付不起。Meta 把检索当作替代方案，每次排序只按需取一小段相关历史，用查询、索引、检索、增强四段流水线拿到长历史的收益，同时把计算开销控制在实时系统能承受的范围内。这次披露的意义在生产验证，1% 的点击率相对提升、1.2% 的转化率相对提升，加上比线性历史扩展高 5-10 倍的计算效率，说明这套从大模型迁移过来的范式在生产环境跑得通。对做推荐系统和做 RAG 的工程师，文章从查询的编码方式、历史分块的组织，到延迟预算内的工程设计，都给了完整的生产细节，可以直接对照借鉴。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，Meta 工程博客发布文章，首次公开 Long Memory Search Modeling（长记忆检索建模）这套广告推荐技术。大模型领域的 RAG（检索增强生成）做法是先从外部资料里检索相关片段，再交给模型当上下文，Meta 把这套思路搬进广告排序，把用户长期的互动历史整理成可索引的文档库，把每次广告请求当作查询，临时检索出一小部分相关且不重复的历史信号交给排序模型，让排序模型用得上几个月前的用户兴趣，又不用吞下整段历史。这套系统从 2025 年起就部署在 Meta 主要广告排序模型的生产环境里，这次公开的是技术细节和生产效果。</p>
+<p>广告推荐模型默认用 LastN 处理用户历史，也就是每个用户只保留最近 N 个事件或最近 N 天，超出的部分直接丢弃。这个办法简单，能滤掉噪声，但季节性购物习惯、慢慢演进的兴趣这类长期模式落在窗口之外，跟着一起被扔掉，而且所有用户共用同一条截断线。直接把窗口线性拉长同样走不通。整段历史里大部分事件对当前这次排序没有帮助，硬塞进去反而稀释有效信号。存储和实时服务全量历史的成本随长度从线性往二次增长，实时排序付不起这个价。模型一直在最近一段时间的滚动数据上训练，旧模式被一点点覆盖，出现灾难性遗忘，老事件里的重要上下文就这么丢了。</p>
+<p>Meta 把历史扩展当作一个检索问题来解，把 RAG 流水线的四个部分逐一对应搬了过来。在大模型的 RAG 里，用户的问题充当查询，文本语料充当文档库，检索器挑出相关段落，段落进入模型上下文。放在广告场景，每次广告请求生成一个查询，编码近期性、用户群、广告类别和兴趣主题四类信号，查询可以偏主题相关，比如找跟这条广告类别有关的历史，也可以偏最近，只取最近的互动模式。用户的合格互动历史按时间和主题组织成可检索单元，每个单元汇总一个数据源在一段时间内的互动，对应文本 RAG 里的文档分块。检索模型对照查询给索引条目打分，把稀疏带噪的事件数据变成一组紧凑、不冗余的信号。检回的条目作为排序模型的补充上下文，形式可以是嵌入（把互动内容压缩成的一串数值表示）、训练样本，也可以是用户序列模型和 GEM 的事件输入，GEM 是 Meta 按 LLM 规模训练的广告基础模型。</p>
+<p><img alt="RAG 式检索设计示意" src="https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling-Figure-2.png" /></p>
+<p>检索这一步有个容易踩的坑。近期行为倾向于自我重复，跟当前请求最匹配的历史条目，常常是同一个近期兴趣的近似拷贝，这些条目相关性很高，带来的新信息却很少，还会挤占位置，让那些引入长历史本想保住的旧信号进不了上下文。Meta 用最大边际相关性 MMR 来平衡相关性和多样性。每个候选按两条标准打分，一看它跟当前决策合不合拍，既要对照用户当下的兴趣，也要对照正在参与排序的那条广告；二看它跟已经选进集合的条目有多雷同，跟已有内容高度重复的候选会被压分，哪怕它单独看很相关。这样上下文里装得下近期的兴趣，也装得下会循环回来的兴趣和跨度更长的考虑周期，广告主得到的是更宽的意图覆盖，系统依据的是一个人对某类广告感兴趣的多种原因，最近那条只是其中之一。</p>
+<p>实时排序卡着很紧的延迟预算，检索和摘要这些预处理都得塞进预算，还要高效到能铺开给多个排序模型共用。原文给出四项工程设计。相邻日期的历史合并成按周的粗粒度单元，要存、要搜的内容量先降一截；学习到的表示量化成紧凑的数字格式，存储和搬运所需的内存与带宽跟着变小；历史存进向量数据库（按数值相似度组织条目的存储系统），请求来了直接做近邻检索找强匹配，不用扫全量个人历史；索引等准备工作在请求到来前异步做完，从延迟关键路径上摘出去。原文说这几项各自是独立的杠杆，分别作用于索引成本、存储传输，以及延迟，合在一起把检索的额外开销压在很低的水平。</p>
+<p>同一套流水线在排序的两个环节各有用途。推理时，系统检索历史嵌入给排序模型当附加特征，一个几个月前出现的循环兴趣可以影响当下的排序决策，决策本身仍然锚定在当前请求上，广告机会能对上那些塞不进近期窗口的考虑周期。训练时，系统检索旧训练样本，在第二轮训练里回放，对付灾难性遗忘，让模型留住有用的旧模式，也学会长周期信号什么时候该起作用，全程不用重新处理整段用户历史。两个应用互相强化，训练数据教会模型长周期信号何时有用，在线检索再把这些信号送进排序请求，两边共用基础设施，一边的改进另一边直接受益。</p>
+<p>生产环境的效果，原文给了完整口径。系统自 2025 年起部署于 Meta 主要广告排序模型，选择性长周期学习带来 Facebook Feed 和 Reels 广告点击率 1% 的相对提升、转化率 1.2% 的相对提升。跟线性历史扩展相比，点击率（CTR）与转化率（CVR）模型的 NE 更优，NE 指归一化熵，是广告系统衡量模型表现的离线指标；结合系统改进，建模 ROI（投入产出比）高出 5-10 倍，文章开篇还给出另一个口径，计算效率比线性历史扩展高 5-10 倍。整套检索加进实时系统，只增加很小的端到端服务开销。</p>
+<p><img alt="长历史上下文与线性扩展的资源效率对比" src="https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling-Figure5.png" /></p>
+<p>对推荐系统社区，原文把这项工作定位成扩展推荐质量的又一条轴，除了把模型做大、把原始序列拉长，对长历史上下文做选择性使用同样能扩大数据规模。后续方向文章也交代了，把长历史在原始事件和学习到的潜在表示两个层面压缩成固定长度序列，直接喂给用户序列模型，继续改进模型与基础设施的协同设计，把历史扩得更长，捕捉逐年循环的季节性模式。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>Molmo 3 是 Ai2 于 2026 年 12 月 3 日首次公开的全新模型家族，为 Beyond the Model 开放研究周的收官发布。本次新增量包括 4B 与 8B 全新权重、22.32M 条独立训练样本、11 个新数据集（DepthPoints、NormPoints、MultiViewPoints、DoPoints、Molmo3-SR 等）、11 个新评测基准、2D-to-3D 数据增广方法，以及支持指认头和分割头的 vLLM 实现。开源权重模型此前未见同时集成深度估计、表面朝向、跨视角点匹配、3D 定位与具身推理这组能力，本次随权重、数据、代码一起开放，并可直接用作机器人 VLA 主干。</div>
-            <div class="tags-row"><span class="tag">开源模型</span><span class="tag">视觉语言模型</span><span class="tag">3D理解</span><span class="tag">具身智能</span><span class="tag">机器人</span></div>
-            <div class="links-row"><a class="ext-link" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该技术体系首次公开披露（系统 2025 年起在生产环境，技术细节为本次新增量）</div>
+            <div class="tags-row"><span class="tag">RAG</span><span class="tag">推荐系统</span><span class="tag">广告排序</span><span class="tag">Meta</span></div>
+            <div class="links-row"><a class="ext-link" href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Source <span class="domain">engineering.fb.com</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Molmo 3: Bringing 3D understanding and grounding to an open vision-language model | Ai2</div>
-                        <div class="source-url"><a href="https://allenai.org/blog/molmo3" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Meta adapts RAG for ads ranking, lifting conversions 1.2% at 5-10x efficiency | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/meta-adapts-rag-for-ads-ranking-lifting-conversions-12-at-5-10x-efficiency" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -918,8 +989,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Ai2 releases Molmo 3 with training data and code for understanding 3D scenes | Superpower Daily</div>
-                        <div class="source-url"><a href="https://superpowerdaily.com/posts/ai2-releases-molmo-3-with-training-data-and-code-for-understanding-3d-scenes" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling - Engineering at Meta</div>
+                        <div class="source-url"><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -929,429 +1000,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Molmo 3 | AI Model | There's An AI For That</div>
-                        <div class="source-url"><a href="https://theresanaiforthat.com/model/molmo-3" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Molmo3-8B: Ai2's Open 3D Vision Model and Its Gaps</div>
-                        <div class="source-url"><a href="https://www.orcarouter.ai/blog/molmo3-8b-3d-grounding-release" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-cc1f9018dde7">
-            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">Gemini API 会话中途可改指令和工具，缓存不失效</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Google 于 12 月 3 日宣布，Gemini API 的 Interactions API 新增会话中途指令功能，进入公开预览。开发者可以在多轮对话进行到任意一轮时插入一个 system_input 步骤，下达新的系统指令或增删模型可调用的工具，早前的对话轮次继续留在缓存里，整段历史不必重算，费用与延迟不随之上涨。功能覆盖全部 Gemini 4 模型，目前通过 v1beta 端点提供。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>长会话 agent 常要连跑几十轮甚至上百轮，规则、权限和可用工具都会在中途变化。此前想中途换规则只有两种替代做法，各有硬伤。把新指令塞进用户消息能保住缓存，但没有顶层系统指令的权威性，用户也能尝试模仿。改写顶层系统指令或工具列表会作废 prompt cache，模型重新计算整个对话历史，会话越长，成本和延迟越高。system_input 让新指令获得与顶层系统指令同等的权威并优先于用户消息，早前轮次照常留在缓存里，长时间运行的 agent 中途热更新规则从此有了官方支持的通道，目前仍在预览阶段。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 3 日，Google 在 Gemini API 的 Interactions API 里推出会话中途指令功能，目前处于公开预览阶段，覆盖全部 Gemini 4 模型，通过 v1beta 端点提供。开发者可以在多轮对话进行到任意一轮时插入一个 system_input 步骤，向模型下达新的系统指令，或者增删它能调用的工具，此前的对话轮次继续留在缓存里。两位产品经理 Trey Nguyen 与 Daniel Kyme 在发布文章中写道，这一能力让 agent 在会话中途适应新规则和新工具，不必重读整段对话，也不推高成本。</p>
-<p><img alt="会话中途指令与工具变更预览" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.width-2200.format-webp.webp" /></p>
-<p>长时间运行的 agent 往往要连跑几十轮甚至上百轮，一路下来，规则、权限和可用工具都会发生变化。过去想中途换规则，开发者普遍依赖两种替代做法，各有硬伤。把新指令塞进用户消息，缓存保住了，但这些指令没有顶层系统指令的权威性，用户也能尝试模仿同样的方式下达指令。直接改写顶层系统指令或工具列表，prompt cache 立即失效，模型要重新计算整个对话历史，会话越长，成本和延迟涨得越多。</p>
-<p>新功能把中途更新做成对话链上的一个独立步骤。新的一轮通过 previous_interaction_id 接在上一轮后面，system_input 直接放在 user_input 之前，顶层 system_instruction 保持不变，提示词前缀就能继续命中缓存。system_input 与顶层系统指令同等权威，优先级高于用户消息。它追加在当前轮的边界上，前面所有 token 在轮与轮之间保持一致，缓存照常复用。不同主题的规则并存生效，新指令与旧指令冲突时，模型偏向最新的一条。用 interactions.get 回看会话，每个 system_input 都按顺序与 user_input、model_output 排在一起，多轮 agent 的轨迹可以逐步审计和调试。</p>
-<p><img alt="中途添加指令与工具而不重置缓存的示意" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/inline_option_2_infra_2352x1458.width-2000.format-webp.webp" /></p>
-<p>工具的更新走同一条通道。工具声明位于提示词的开头，直接改顶层 tools 列表同样会打断缓存，官方建议每一轮都保持顶层列表一致，改用 added_tools 和 removed_tools 增删函数。一个步骤里两个字段同时出现时，API 先处理 removed_tools 再处理 added_tools，因此可以原地替换一个工具的定义。删除工具时附带一句文字说明，模型就有依据向用户解释这个操作为什么暂不可用。目前只支持函数工具的增删，MCP server tools 不在其中。工具更新的效力持续到下一个 system_input 把它改变为止。</p>
-<p>官方列举的用法里，会话中途才发现的约束可以直接生效，比如工作区设置、账户权限或消费上限；生产部署冻结这类运营变化也能即时下发，示例代码里模型随即只给只读诊断建议并拒绝继续发布。工具目录庞大时，先声明一小部分，任务推进到需要时再逐步补齐，缓存全程不受影响。认证或方案审批通过后，写入类工具随之开放，回到只读状态时再收回。多轮对话越拖越长，关键的格式、语气或政策规则也可以在中途重新强调一遍。</p>
-<p>计费上没有单独费用，system_input 里的 token 按所调模型的标准输入价格计算，规则或工具变化后，早前各轮继续按缓存 token 价格计费。官方同时划出边界，system_input、added_tools 和 removed_tools 只是引导模型行为的编排控制，每次函数调用仍应由应用的后端逐一授权后再执行，不可信的外部内容或用户内容也不得进入 system_input。Gemini Enterprise Agent Platform 的支持将随后跟进。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>此前 Gemini API 无法在不作废 prompt cache 的前提下中途改系统指令或工具。本次新增量为 Interactions API 的 system_input 步骤、同层的 added_tools 与 removed_tools 函数工具热更新、按 step 顺序审计回放，以及无单独费用、早前轮次享缓存价的计费规则，公开预览覆盖全部 Gemini 4 模型的 v1beta 端点。</div>
-            <div class="tags-row"><span class="tag">Gemini API</span><span class="tag">Agent 基础设施</span><span class="tag">prompt cache</span></div>
-            <div class="links-row"><a class="ext-link" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">Source <span class="domain">blog.google</span></a>
-<a class="ext-link" href="https://blog.google/technology/google-ai/" target="_blank" rel="noopener">Coverage <span class="domain">blog.google</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Introducing mid-conversation instructions in the Gemini API</div>
-                        <div class="source-url"><a href="https://www.machinebrief.com/news/introducing-mid-conversation-instructions-in-the-gemini-api-walg" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Gemini API Tool Retrieval: When It Saves Tokens (2026)</div>
-                        <div class="source-url"><a href="https://aireiter.com/blog/gemini-api-tool-retrieval-guide" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Gemini API Python Tutorial: Step-by-Step 2026</div>
-                        <div class="source-url"><a href="https://tinkerllm.com/blog/how-to-use-gemini-api-python" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Google Adds Mid-Conversation Instructions to Gemini API, Preserving Cache – Unite.AI</div>
-                        <div class="source-url"><a href="https://www.unite.ai/google-adds-mid-conversation-instructions-to-gemini-api-preserving-cache" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Mid-conversation system instructions in the Gemini API</div>
-                        <div class="source-url"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-a2d17da735cb">
-            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.7/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noopener">让编码代理再试一次，Databricks 模型榜单翻盘</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Databricks 公布了一套叫「Try Again」的编码代理评测方法。代理的代码方案没通过测试时，系统只告诉它通过了几个检查项，不透露哪个失败、为什么失败，让它在同一个工作区里接着改，最多 5 次。就这点提示，把被测模型的任务通过率抬升 50% 以上，SWE-bench-Live 基准上的第一名也从 Sonnet 5 换成了 GPT-6 Sol。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>挑编码模型的公司大多按单轮基准成绩做决定，可单轮榜首只证明一次做对的本事。SWE-bench-Live 上 Sonnet 5 首试领先 GPT-6 Sol 将近 10 个百分点，允许 5 次尝试后，GPT-6 Sol 反超 5 个百分点。真实使用中开发者本来就会反复让代理修改，照单轮榜单选模型，很可能挑中一个不擅长利用反馈改错的模型，把多轮场景里更强的对手漏掉。对 Genie Code 和 Unity AI Gateway Smart Routing 这类要替编码任务自动选模型的产品，这种偏差会直接写进产品决策，Databricks 也因此把该方法并入自家评测工具箱。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Databricks 的内部数字是起点。过去两年，公司每位工程师合并进代码库的改动数量涨了约 5.3 倍，同期编码代理这类自动接下编程任务的 AI 工具在公司里广泛铺开。代理越用越多，怎么量它的水平就成了新问题。业界通行的做法是给它一个代码仓库和一组测试，第一次交卷就直接打分。真实开发里几乎没人这样用代理，开发者会反复说这里不对再改一版。单轮成绩只回答一次能不能做对，失败之后能不能顺着反馈把方案改好，这一项它量不出来。</p>
-<p><img alt="每位工程师的合并 PR 两年增长约 5.3 倍" src="https://www.databricks.com/sites/default/files/inline-images/2026-11-Blog-Try-Again-Beyond-One-Shot-Coding-Benchmarks-Inline-1200x537-1-2x_0.png" /></p>
-<p>要在评测里模拟人类的反馈回路，常见方案是再派一个 AI 扮演评审，逐轮生成点评。Databricks 团队没有走这条路，理由是它复杂，还会带来新的失败模式，比如必须小心别把标准答案漏给被评的代理，也要避免把额外的偏差和噪声带进实验。他们的替代办法极简，起名「Try Again」。方案没通过测试时，系统只告诉代理通过了几个检查项，不透露哪个失败、为什么失败，提示语类似一句「Not quite right, try again…」。代理在同一工作区里接着上一版方案继续改，最多 5 次尝试，一旦成功或用完次数即结束。成绩按累计解决率统计，即前 N 次尝试内完成任务的比例。就这点信息量，足以把通过率抬升 50% 以上。</p>
-<p>实验跑在两个基准上。SWE-bench-Live 从真实 GitHub issue 取题，用官方修复 PR 附带的测试判分，团队从中筛出 97 个真值补丁在三次独立运行中都通过的任务，剔掉时好时坏或无法判分的题。上场的是 Codex 和 Claude Code 两类代理，分别搭载 OpenAI 与 Anthropic 的前沿模型，推理强度统一开到高档。SWE-bench-Live 上，被测的 GPT-6 系配置到第五次尝试时比第一次多解决约 55% 到 67% 的任务。</p>
-<p><img alt="SWE-bench-Live 上各模型成绩随尝试次数的变化" src="https://www.databricks.com/sites/default/files/inline-images/2026-11-Blog-Try-Again-Beyond-One-Shot-Coding-Benchmarks-Inline-1200x721-3-2x_1.png" /></p>
-<p>排名随之翻盘。Sonnet 5 首试领先 GPT-6 Sol 将近 10 个百分点，多次尝试之后，GPT-6 Sol 反超 5 个百分点。单轮榜首和多轮榜首可能落在两个模型身上，照单轮榜单采购编码模型，选中的未必是日常迭代场景里最强的那个。</p>
-<p>内部基准 Databricks Bench V2 画出了另一种图景。这套题共 100 道，全部来自 Databricks 内部真实的代理使用场景，按每题的评分细则给分。GPT-6 Astra 首试领先 Sonnet 5.5 和 GPT-6 Sol 9 到 11 个百分点，到第五次尝试，三个模型全部收敛在 95% 到 97% 之间。这套题的起点成绩本来就高，六个参评代理到第五次仍比第一次多解决 8% 到 23% 的任务，首试的领先差距被尝试次数抹平。</p>
-<p><img alt="Databricks Bench V2 上五次尝试的成绩对比" src="https://www.databricks.com/sites/default/files/inline-images/2026-11-Blog-Try-Again-Beyond-One-Shot-Coding-Benchmarks-Inline-1200x721-4-2x-1_0.png" /></p>
-<p>多次尝试也把代理救不回来的场景暴露了出来。SWE-bench-Live 的一个格式检测任务里，代理把全部 5 次尝试都花在完善 CSV 文件识别上，而挂掉的检查项测的是无效输入的处理，5 次都困在同一个错误假设里，每次照旧失败。作者 Krista Opsahl-Ong、Ivan Zhou、Erich Elsen 同样标出方法的边界，在额外复杂度值得付出时，模拟用户评审的完整反馈方案仍有价值。这套评测已经进入 Databricks 为 Genie Code 和 Unity AI Gateway Smart Routing 迭代选模型策略的工具箱，他们也号召同行把「Try Again」当作把现有编码基准扩展到多轮场景的轻量做法。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>「Try Again」评测协议、两组基准上的对照实验、榜单反转结论与格式检测失败案例均为 Databricks 本次首次公开，历史核查与语义核查均未匹配往期日报，全部内容属于本篇新增量。</div>
-            <div class="tags-row"><span class="tag">评测方法</span><span class="tag">编码代理</span><span class="tag">Databricks</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noopener">Source <span class="domain">www.databricks.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">The Best AI Coding Agents in 2026, Ranked by Actual Benchmark Data | octomind</div>
-                        <div class="source-url"><a href="https://octomind.run/blog/best-ai-coding-agents-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Why Coding Agents Break in 2026: Context Rot & Loops</div>
-                        <div class="source-url"><a href="https://www.bestaiweb.ai/context-window-collapse-tool-call-loops-and-the-hard-technical-limits-of-coding-agents-in-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">One Attempt Isn’t Enough: Letting Coding Agents Try...</div>
-                        <div class="source-url"><a href="https://daily.dev/posts/one-attempt-isn-t-enough-letting-coding-agents-try-again-changes-the-leaderboard-pepuupepx" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Coding-agent benchmark methodology checklist | ToolHalla</div>
-                        <div class="source-url"><a href="https://toolhalla.ai/blog/coding-agent-benchmark-methodology-deepswe-checklist" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Databricks finds coding-agent rankings shift when failed attempts get another try | Superpower Daily</div>
-                        <div class="source-url"><a href="https://superpowerdaily.com/posts/databricks-finds-coding-agent-rankings-shift-when-failed-attempts-get-another-try" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-c9fb46d3a128">
-            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">community</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50740535" target="_blank" rel="noopener">ext 让 AI 代理自己写执行策略，每条先过形式化验证</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>一个研究团队 12 月 1 日在博客上公开名为 ext 的编码代理运行框架。现在 Claude Code、Codex 这类代理何时压缩上下文、花多少钱，都由框架写死的通用规则决定，ext 把这部分决策交给代理自己，让它用受限语言通过类型化钩子编写执行策略。任何策略在加载前，都要先由形式化验证器 Z3 证明不违反框架内置规则和操作者定下的规则。ext 可直接搭配 Claude Code 等现有框架，无需改源码。团队报告了 550 多次运行零规则违规等一批评测数字，代码尚未发布，目前只开放 waitlist。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>让代理修改自己运行框架的代码，正在成为一条被认真探索的技术路线，风险却非常具体。代理写出的坏策略烧的是操作者的预算，项目约束和任务也跟着受损。先前的 Exo 系统沿袭外核思路，把策略对错的责任交给代理自己，结果在明确告知预算的情况下六次运行超支两次，实现的 7 个花费守卫全部未通过正确性测试。ext 把解法落在接口宽度上，钩子语言收得足够窄，Z3 才能对每条策略在所有合法输入下的行为给出穷尽证明，越界路径在加载阶段就被堵死。在 120 万 token 的事件日志问答任务上，0.30 美元预算六次运行全部守住，给出了这套约束机制的第一批公开证据。当代理开始接手科研发现这类长周期任务，执行自主与操作者约束怎么共存，ext 给出了一个可检验的答案。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>团队博客放出的演示里，Opus 5.5 在 10 万 token 预算下构建一个 Mastodon 式服务器，原生 Claude Code 与 ext 各跑一遍，压缩时机决定构建能否完成。压缩指代理的上下文窗口装满时，框架把旧对话压成摘要腾出空间，时机选错，代理刚压缩完就又把窗口填满，原生 Claude Code 在这种循环连续出现三次时会直接结束会话。ext 是这套演示的主角，一个 12 月 1 日在团队博客上公开的 agent harness，harness 指编码代理背后的运行框架，管着沙箱、权限、工具接入和执行循环。</p>
-<p>主流编码代理何时压缩、花多少钱，由框架开发者预先写死的通用启发式决定，代理自己掌握任务的实际情况，本可以在运行时做出更好的执行决策。让代理修改自己框架的代码，正在受到越来越多的关注，风险也随之而来，坏策略烧掉操作者的预算，操作者关心的任务跟着失败。</p>
-<p>先前的 Exo 系统借鉴操作系统外核的思路，内核只隔离底层资源，资源管理策略交给应用程序自己写，坏实现只伤到写它的应用。ext 团队判断这个前提在 agent harness 上不成立，代理写出的坏策略烧的是操作者的预算，项目约束和任务也会跟着受损。对照数据支持这个判断，Exo 在明确告知预算的情况下六次运行超支了两次，Exo 团队自己实现的 7 个花费守卫全部未通过正确性测试。</p>
-<p>ext 采用 eBPF 的保护模型。eBPF 是 Linux 内核里的一项技术，开发者可以把小程序安全地挂进内核运行，前提是内核只开放一组足够窄的接口，每个程序加载前都要通过验证器对所有可能输入的检查。ext 把这套思路搬到 agent harness 上，框架掌握机制并强制不变量，代理通过类型化钩子在一种受限语言里编写执行策略，比如压缩时机，每条策略或修订在加载前，都由 SMT 验证器 Z3 证明其对所有合法钩子输入满足内置规则和操作者自定义的规则。接口收得足够窄，逐条验证才可行。ext 与 Claude Code 这类现有框架兼容，无需改动源码。</p>
-<p>安全审计中，ext 在 550 多次运行里零规则违规。在 120 万 token 的事件日志问答任务上，ext 六次运行全部守住 0.30 美元预算，其中五次答完全部问题，靠的是两条项目规则帮代理留在预算内。压缩抖动的对照更直观，一个 20 万 token 窗口的事件审计任务上，原生 Sonnet 4.6 两次运行全部中止，得分 0/204，ext 两次得分 199/204 和 204/204。</p>
-<p>10 万 token 预算下的 SWE-Marathon 长构建中，ext 把通过测试的份额提高了 12 个百分点，运行成本为 0.85 倍。同样预算下，多跳研究问答的完全成功率从 33% 升到 53%，端到端成本持平，不计策略编写环节为 0.92 倍。</p>
-<p>代理还能分析之前的执行过程，沉淀出可复用的策略。在 DeepSWE、SWE-bench Pro 和 Terminal-Bench 2.1 的 9 个编码任务上（Claude Code 默认 100 万 token 窗口），一条可复用策略把 Opus 从 14/27 提到 22/27，成本持平，把 Sonnet 从 15/27 提到 18/27，成本 1.19 倍，还在成本只有 0.40 倍的情况下追平了 Haiku 的解题数。团队以验证器是否接受作为 RL 奖励，训练 Qwen3.5-9B 编写策略，有效策略生成率从 12.5% 提升到 97.8%，基于执行结果继续训练后，留出集研究问答准确率从 80.9% 升到 86.4%，成本相当。</p>
-<p>ext 仍在活跃开发中，代码尚未发布，官方表示很快会放出，感兴趣的读者目前只能先加入 waitlist。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>ext 系统首次公开发布，历史日报与语义检索均未匹配到同类报道。本次增量包括一套完整的外核与 eBPF 保护模型对比论证、经 Z3 验证的类型化钩子接口设计，以及 550 多次运行零违规、预算守卫、压缩抖动缓解、编码与研究问答提效、Qwen3.5-9B RL 训练等此前不存在的一批量化结果。</div>
-            <div class="tags-row"><span class="tag">agent harness</span><span class="tag">eBPF</span><span class="tag">形式化验证</span><span class="tag">agent 安全</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50740535" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" target="_blank" rel="noopener">Original article <span class="domain">ut-infraai.github.io</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Agent Harnesses Need Their eBPF | AI;DR</div>
-                        <div class="source-url"><a href="https://aidr.today/bc499e21?lang=en" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">https://www.yunwei37.com/presentation/ipads-harness-2026/slides.pdf</div>
-                        <div class="source-url"><a href="https://www.yunwei37.com/presentation/ipads-harness-2026/slides.pdf" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Agent Harnesses Need Their eBPF - DigiNews</div>
-                        <div class="source-url"><a href="https://diginews.johandenoyer.fr/article.php?id=53436" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">eBPF for AI Agent Enforcement: What Kernel-Level Security Catches (and What It Misses) - ARMO</div>
-                        <div class="source-url"><a href="https://www.armosec.io/blog/ebpf-based-ai-agent-enforcement" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-dd86a6a5b898">
-            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">community</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50751970" target="_blank" rel="noopener">RTX 4090 单卡跑通未量化 748B DeepSeek</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>工程团队 Axel Labs 公开了一场实测，参数量 748B 的开源模型 DeepSeek-V4.1-Flash 在一张玩家级显卡 RTX 4090 上完成了交互式对话推理。他们加载的是官方 FP8+MXFP4 原版权重，未经任何再量化，510.3 GB 的检查点原样运行，并把提示词、逐字节输出、校验和与运行数据打包成 5 KB 的收据供任何人下载核对。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这次实测给大模型本地部署标出了一条有数字的边界。748B 级开源模型以往基本绑定数据中心的多卡集群，Axel Labs 用一张 24 GB 显存的消费级显卡配大内存主机，把未经再量化的官方检查点交互式跑通，硬件门槛从专业集群降到了一台高内存工作站，代价是权重与缓存要在内存和显存之间来回搬运。速度边界同样具体，单次长生成解码 78.76 tok/s，一批短请求聚合 42.81 tok/s，128K 检索等第一个 token 要 196.90 秒。想在自己控制的硬件上私密运行前沿开源模型的人，可以据此判断哪些场景现在可用，哪些场景还得等更快的硬件或更好的引擎。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Axel Labs 公开了一场带完整收据的本地推理实测，把参数量 748B 的 DeepSeek-V4.1-Flash-1017 放上单张 RTX 4090 做交互式运行。团队加载的是官方发布的 FP8+MXFP4 权重，没有做任何再量化，510.3 GB 的检查点原样读入，52 个文件全部通过 SHA-256 校验。全程有按原始速度录制的视频，模型回复按字节保存，收据打包供人下载核对。</p>
-<p>主测试的题目选得花哨，让模型画一只背着 RTX 4090 骑自行车的鹈鹕，输出一段可播放的 SVG 动画。这一次请求关闭了思考模式，模型在 91.61 秒里交付 6,862 个 token，解码阶段平均每秒 78.76 个，端到端每秒 74.91 个，等第一个 token 用了 4.50 秒，生成完 </svg> 闭合标签后自然停止。</p>
-<p>作者紧接着主动公布了一组对照数字，防止长生成的速度被误读。同一台机器上，18 个输出上限 256 token 的短请求（散文与编程混合）聚合解码吞吐只有每秒 42.81 个 token。78.76 这个数字只描述那一次 SVG 长输出，换成交互中常见的小问题时，聚合吞吐明显更低，两份结果都写进了收据。</p>
-<p>硬件配置的重头在主机侧。活跃的显卡只有一张 RTX 4090，监控画面显示 22.7/24.0 GiB 显存在用，机内另外三张显卡各占 1 MiB，利用率为零；主机是单路 AMD EPYC 9534，引擎进程常驻 468.1 GiB 内存，swap 为 0 B。510.3 GB 的权重远超显存，通行做法是把权重常驻主机内存，用到哪部分就搬哪部分进显存，算完即走，显存留给正在计算的部分和 KV 缓存，后者是模型读上下文时留下的中间记录，对话越长占得越大。用搬运时间换显存空间，是这类方案绕不开的代价，大内存主机也因此成了单卡跑大模型的前提。</p>
-<p>第二项测试考长上下文的精确检索。团队合成了一份 127,993 token 的工程日志，把三个目标值分别埋在开头、中段和结尾，开启思考模式，要求模型用 JSON 返回。三个值全部精确取回，各自的 JSON 键也正确。代价同样具体，第一个 token 等了 196.90 秒，全程 199.95 秒，推理加最终 JSON 共输出 183 个 token，剩下的解码段在 3.05 秒内平均每秒 59.69 个。</p>
-<p>想复现的人可以下载一份 5 KB 的 ZIP 收据包，里面有四个文件。prompt.txt 是发给模型的原始提示词，pelican.svg 按字节保存了完整回复，receipt.json 存着运行的元数据，检查点版本、校验结果、硬件、token 计数与各项耗时都在其中，还附上那份单独的短请求基准，SHA256SUMS.txt 提供前三个文件的校验和。官网另有三段录像，检索测试那段连等待首 token 的时间都按原速呈现。</p>
-<p>动机写在文末。Axel Labs 正在做个人世界模型 Mynd 和自研的 Axel Engine，还在为代理系统开发新的稀疏注意力并设计自己的计算架构。代理的工作方式对推理层有特殊要求，既要在前一项任务未完成时回应新问题，也要能从很长的历史里取出一条关键细节。团队为此固定模型本身，先在市面上买得到的硬件上测推理层的上限，官方 510.3 GB 检查点的交互式运行给后续设计留下了一个实测基准，整套系统的目标是跑在个人或组织自己控制的私有硬件上。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>语义历史匹配命中的是 9 月 DeepSeek-V4.1-Flash 模型本体的两条报道，一条关于权重在 HuggingFace 上架与 KV 缓存压缩架构，一条是技术博主对该模型技术报告的拆解与高速解码实测。本次事件的主角换成 Axel Labs，内容是用单张 RTX 4090 运行未经再量化的 748B 官方检查点这一全新工程实测，连同可复现收据一起公布，事件主体、事实与增量均与模型发布报道不重叠。</div>
-            <div class="tags-row"><span class="tag">本地推理</span><span class="tag">DeepSeek</span><span class="tag">开源模型</span><span class="tag">消费级硬件</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50751970" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank" rel="noopener">Original article <span class="domain">axel-labs.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">DeepSeek V4.1 Flash Requirements: VRAM, GPU & Mac (1017)</div>
-                        <div class="source-url"><a href="https://www.oflight.co.jp/en/columns/deepseek-v41-flash-requirements-vram-local-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">DeepSeek V4.1 Flash 路由访问：价格、限制与权衡</div>
-                        <div class="source-url"><a href="https://www.orcarouter.ai/zh-CN/blog/deepseek-v4-1-flash-openrouter" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">DeepSeek V4.1 Flash：MoE架构驱动的推理效率革命 - CSDN</div>
-                        <div class="source-url"><a href="https://www.csdn.net/detail/weixin_30952479/165903" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">How to Run DeepSeek V4.1 Flash Uncensored: Local Setup Guide 2026</div>
-                        <div class="source-url"><a href="https://www.hackaigc.com/blog/how-to-run-deepseek-v4-1-flash-uncensored-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">DeepSeek V4 Flash (UD-Q3_K_M) on a single RTX 4090 at 64k context — config and measured numbers : r/LocalLLM</div>
-                        <div class="source-url"><a href="https://www.reddit.com/r/LocalLLM/comments/1vfmrw3/deepseek_v4_flash_udq3_k_m_on_a_single_rtx_4090" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge community">社区讨论</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-110ba88bbeb5">
-            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.3/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://engineering.salesforce.com/embracing-ai-how-writing-less-code-accelerated-engineering-by-10x/" target="_blank" rel="noopener">Salesforce 让 AI 开发 AI，代理部署从五六个月到数周</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Salesforce 工程团队 12 月 3 日在官方博客复盘语音代理平台 Agentforce Voice 的转折。语音代理越做越复杂，靠人排查部署跟不上，团队改让 AI 生成配置、拨打模拟电话做测试、翻日志找故障根因。部署周期从 5 到 6 个月压到数周，上线客户从 2026 年 6 月的不足 10 家涨到 130 多家。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这篇复盘回答了一个所有要上 AI 系统的公司迟早会撞上的问题。AI 系统的复杂度涨到人工工程能力跟不上的那一刻，加人、加班、飞到客户现场都只是缓兵之计。Salesforce 把配置生成、对话验证、故障调查这三类最耗人的活交给 AI，人退到架构决策、结果解读和上线把关的位置，瓶颈从人力换成了协调成本，产能才重新打开。这份可分工、可对照的路径，是它对同路团队最大的价值。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Salesforce 工程博客 12 月 3 日刊出一篇生产复盘，署名 Joe Chrzanowski，讲的是团队开发语音代理平台 Agentforce Voice 时撞上的怪事。语音代理本身越来越能干，把代理稳妥送上线却成了一场工程消耗战。代理通过了自动化测试，真实对话里照样出问题，修好一处可能带出另一处，工程师花在排查部署上的时间渐渐超过改进平台的时间。到 2026 年 6 月，真正上线的客户不足 10 家。</p>
-<p>瓶颈出在人的处理能力上。有客户把约 3,000 行服务条款整个粘进代理，指望它直接能跑；还有客户拼出 2 万到 3 万行的脚本，不同贡献者写的指令互相矛盾；五六个人同时维护一个代理，没人察觉彼此的指令早已打架。语音场景又叠加了打断、延迟、发音这些新麻烦，一份配置在这个场景正常，换个场景就可能翻车。一次用户验收测试里 200 通电话有 15 通跑偏，工程师多次飞到客户现场，连开数天的 bug bash 集中修问题。加人只能救急，人力本身成了规模化语音代理的极限因素，团队于是改让 AI 介入写代码、测对话、查故障这些环节。</p>
-<p><img alt="Salesforce 工程博客配图" src="https://engineering.salesforce.com/wp-content/uploads/2026/12/Embracing-AI-How-Writing-Less-Code-Accelerated-Engineering-by-10x.png?w=890&amp;h=512&amp;crop=1" /></p>
-<p>测试是第一块被重构的环节。文字记录逐字完美的通话，听起来可能仍然别扭，对话节奏、语音质量、打断处理这三样都发生在声音层面，基于文字的测试够不着。Salesforce 现有的 Agentforce Testing Center 擅长验证场景与动作，这三样声音质量它测不到。团队引入了一个用 AI 代理拨打模拟电话的平台，测试代理真的呼叫 Agentforce Voice，生成接近真实的对话，主动制造打断，还评估回复之间的静音时长。产品团队用 AI 代理生成 300 到 400 个覆盖不同对话情境的测试场景，跑完后由人复核结果、挑出需要修的问题，前置部署工程师再把发现沉淀进可复用的 AI 技能，调整配置后继续测。反复测试还暴露出一个规律，测试成功率落在 80% 到 85% 时客户普遍犹豫，逼近 95% 才开始放心签字上线。原文特意说明，这个 95% 是反复测试和客户签收中形成的经验值，代表客户开始信任代理的表现水平，没有预设的工程质量门禁含义，也不构成统计上的保证。</p>
-<p>实现端的钥匙握在前置部署工程师手里。这个岗位的本职是帮客户配置 Salesforce，这回他们把 Claude 接到 Salesforce 的 headless API 上，这是一种不带界面、供程序直接调用的接口，然后讲清 Agent Script（描述代理行为的配置脚本）的结构、喂进客户需求，由 Claude 生成实现，免掉手写数千行配置的工作。平台工程师审查产出的代理，围绕指令、配置选择和模型参数给出改进建议，这些经验回流进可复用技能，技能后来强到能跨团队共享，客户无需平台工程师到场也能完成部署，团队现在正把这些能力并入代理构建工具。客户反馈的节奏随之改变，以前一个行为问题要走 bug 报告、进排期，几周后才回到客户手里，现在前置部署工程师常常当场改技能、重新生成代理、当场验证。人仍然发起测试、解读结果、批准部署，只是不再亲手做完每一步。</p>
-<p>同一套方法也搬进了内部研发。以前查一个疑难问题，工程师要花几个小时翻 Splunk 日志和仪表盘，现在调查技能让 AI 代理承担大部分分析，某些问题调查的速度提升约 10 倍。团队里大部分代码已经不经人手写，架构、服务边界和平台设计仍由工程师拍板。流程遵循测试优先的思路，AI 代理先分析日志、找出可能的根因，接着写出能复现问题的失败测试。修复由代理生成并迭代到测试通过，代码质量与安全的初审也交给 AI，批准权留在人手里。两个费时的场景同样受益，法语的文本规范化规则以前靠工程师配合母语者手工打磨数周，现在把英文版喂给 AI 代理，几分钟就能生成对应规则，母语者仍负责校验行为；接入一个新 AI 模型以前编码要约 1 个月，现在把模型规格交给 AI 代理，编码部分约 2 天完成。</p>
-<p>到发文时，部署周期从 5 到 6 个月压到数周，上线客户从不足 10 家涨到 130 多家，客户开会的重心变了，从一起排查故障转向探索电话之外的新用例。团队对边界同样坦率，调查、复现、实现、审查这四步里，许多单项能力已经就位，把它们串成一条少靠人工协调的完整流程仍是下一步的目标，今天的协调仍以人为主，变更由工程师或前置部署工程师发起，测试、反馈复核与部署批准都经过人手。他们描绘的未来是这样一幅画面，客户报一句代理说话口吃，AI 代理查清原因、写回归测试、修好并提交拉取请求，其他代理复核对话，最后由人批准收尾。少写代码之后，工程时间转向了更依赖判断力的部分，Joe Chrzanowski 把落点放在结果上，即多快能把一个问题变成可信可用的方案。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>语义匹配到的历史条目是 2026 年 8 月 28 日报过的 exe.dev 个人工程师六个月不手写代码的复盘，两者同属 AI 时代工程实践主题。但主体与场景完全不同，历史条目讲单人开发者的个人实验，本文讲 Salesforce 企业平台团队的生产复盘，围绕语音代理的规模化部署、模拟电话测试与客户验收阈值展开，并首次披露 Agentforce Voice 的量化结果（部署周期、客户数、95% 阈值），属全新内容。</div>
-            <div class="tags-row"><span class="tag">AI 辅助开发</span><span class="tag">Agent</span><span class="tag">工程实践</span><span class="tag">Salesforce</span></div>
-            <div class="links-row"><a class="ext-link" href="https://engineering.salesforce.com/embracing-ai-how-writing-less-code-accelerated-engineering-by-10x/" target="_blank" rel="noopener">Source <span class="domain">engineering.salesforce.com</span></a>
-<a class="ext-link" href="https://engineering.salesforce.com/raw-110ba88bbeb5" target="_blank" rel="noopener">Coverage <span class="domain">engineering.salesforce.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Embracing AI: How Writing Less Code Accelerated Engineering by 10x</div>
-                        <div class="source-url"><a href="https://engineering.salesforce.com/embracing-ai-how-writing-less-code-accelerated-engineering-by-10x" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Agentforce Voice (2026)</div>
-                        <div class="source-url"><a href="https://grantedai.com/grants/agentforce-voice-salesforce-org-9ea952b0" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Agentforce Voice Explained: How Salesforce AI Voice Agent Works (2026)</div>
-                        <div class="source-url"><a href="https://www.codleo.com/blog/agentforce-voice-ai-voice-agent-guide" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">What is Agentforce for Developers | Bluprintx</div>
-                        <div class="source-url"><a href="https://bluprintx.com/insights/what-is-agentforce-for-developers" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-caf03b4d3748">
-            <div class="article-meta"><span class="rank-badge ">#9</span><span class="category-tag">research</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://huggingface.co/papers/2611.41874" target="_blank" rel="noopener">1770 亿参数大模型塞进手机，百万 token 长文问答每秒仍能出 10 token</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>新论文 Millie 2 在 iPhone 18 Pro 上直接运行 1770 亿参数的大语言模型，短提示下每秒生成 14 个 token，对百万 token 长文档提问、复用已保存的 KV 缓存时仍有每秒 10 个 token。两个版本的模型权重与推理代码一并公开。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>手机内存装不下这种规模的模型，专家流式让权重按需从存储读进内存，驻留偏置注意力再把存储读取压低，1770 亿参数加百万 token 上下文因此能在消费级手机上实际运行。长文档的计算发生在本机，内容不必发给云端服务。恢复训练后的成绩接近母模型 Qwen 3.8 Flash Next，说明为塞进手机所做的改造没有明显牺牲推理、编程和智能体能力。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>新论文 Millie 2 把一个 1770 亿参数的大语言模型直接搬到了 iPhone 18 Pro 上运行。短提示下模型每秒生成 14 个 token，token 是模型处理文字的最小单位，大致对应一个词或词的一部分。对一份百万 token 的长文档提问时，只要模型此前读这份文档产生的 KV 缓存已经保存在手机上，作答速度仍有每秒 10 个 token。</p>
-<p>这么大的模型装不进手机内存，团队用两条设计绕开了限制。Millie 2 采用 MoE 架构，内部由大量专家模块组成，每次作答只调用其中一小部分，于是系统提前预测每一层会用哪些专家，只把这些专家的权重从存储读进内存，其余暂不加载，这就是专家流式。另一条叫驻留偏置注意力，让计算优先落在已经待在内存里的专家上，进一步减少存储读取。团队还做了恢复训练，让 Millie 2 在推理、编程、智能体（能自主使用工具干活的 AI）三类基准上保持接近母模型 Qwen 3.8 Flash Next 的成绩。</p>
-<p>论文里的基准测试直接在手机上运行得出，摘要页还附有一段演示视频。两个版本的模型权重和推理代码也都已经发布。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>这是首次公开发布的新论文，历史日报未出现匹配内容。核心新增量包括专家流式加载与驻留偏置注意力（RBA）两项新机制、让模型保持母模型水平的恢复训练方案、在 iPhone 18 Pro 上直接实测得出的基准数字，以及两个版本权重与推理代码的开源。</div>
-            <div class="tags-row"><span class="tag">端侧推理</span><span class="tag">MoE</span><span class="tag">长上下文</span><span class="tag">开源模型</span></div>
-            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2611.41874" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Millie 2: Stream 177B LLM on Phone (Dec 2026) | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://explainx.ai/blog/millie-2-177-billion-phone-million-token-context-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Conte… #…</div>
-                        <div class="source-url"><a href="https://www.youtube.com/shorts/DPa9BXLvSfs" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context - Paper Detail</div>
-                        <div class="source-url"><a href="https://deeplearn.org/arxiv/883602/millie-2:-streaming-a-177-billion-parameter-language-model-on-phones-at-million-token-context" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Memento: Personalized RAG-Style Long-Retention Data Scaling for META Ads Recommendation</div>
+                        <div class="source-url"><a href="https://arxiv.org/pdf/2605.24051" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1361,24 +1011,25 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-7c596171fce1">
-            <div class="article-meta"><span class="rank-badge ">#10</span><span class="category-tag">research</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://huggingface.co/papers/2611.39516" target="_blank" rel="noopener">GameSWE 把编码代理放进真实游戏运行时，三成自检通过的提交当场失败</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>11 月 29 日提交到 arXiv 的论文提出新基准 GameSWE（编号 2611.39516），把 AI 编码代理的考试搬进真实游戏运行时。基准含 150 个修复与构建任务，横跨 12 款开源游戏、5 种编程语言。代理交的代码先编译，再加载进真实运行的游戏或专用服务器，测试直接在真实运行时里执行，全程没有 mock，也不让另一个大模型当裁判。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>一段代码能不能正常工作，很大程度上取决于它跑在什么环境里。很多代码并不独立运行，要嵌进更大的宿主程序才能生效，游戏正是典型环境，代码得接上宿主的生态接口、约定和生命周期才算数。GameSWE 把考试搬到真实运行时之后，7 个前沿与开放权重模型里最好的也只解决 69.0% 的任务，有三个模型不超过 25.0%，最佳代理逐款游戏的通过率在 40.0% 到 93.3% 之间大幅波动。更实际的警示是，未解决的尝试里 70.0% 以「完成」自居提交，其中至少 31.0% 自报检查通过、提交却在运行时失败，团队若只看代理自报的结果，交付统计会失真。这篇与本期另一篇评测反思报道互补，那篇谈尝试次数，这篇谈运行环境。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>编码代理是一类能自己动手修代码、搭功能的 AI 程序，新基准 GameSWE 给这类程序换了个考场。论文 11 月 29 日提交到 arXiv（编号 2611.39516），基准含 150 个修复与构建任务，横跨 12 款开源游戏、5 种编程语言。代理交卷后，代码先编译，再加载进真实运行的游戏或专用服务器，第三方依赖固定。两组测试在真实运行时里执行，fail-to-pass 测试要求代理把先前失败的项修到通过，pass-to-pass 测试确认原本正常的部分没有被改坏。全程没有 mock，也不让另一个大模型当裁判。</p>
-<p>7 个前沿与开放权重模型同场应考，最好的一个解决 69.0% 的任务，有三个模型的成绩不超过 25.0%。把成绩最好的代理逐款游戏单独算分，通过率落在 40.0% 到 93.3% 之间，游戏一换，波动相当大。</p>
-<p>未解决的尝试中有 70.0% 被代理当作「完成」提交了上来，其中至少 31.0% 代理自报检查已通过，代码放进真实运行时却失败。论文发现，失败集中在代码与宿主程序的交界处，涉及缺失生态接口、宿主约定、未接入游戏生命周期。宿主程序指承载并运行这段代码的更大程序，游戏是典型代表。代码写出来只是入场，能不能在宿主里正常工作另算一笔账。论文给基准的定位，是为「代码必须在运行处工作」的代理提供可复现的试验场。</p></div></details>
+<div class="article-card" data-id="raw-3def475be658">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 6.5/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">生成式UI框架OpenUI新增基准，自报比JSON省逾五成</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源生成式 UI 框架 OpenUI 于 12 月 4 日发布开发工具包 @openuidev/devtools@0.3.2，同日更新 README 并新增一组 token 效率基准，随后登上 GitHub Trending。这个由 Thesys 维护的项目让大模型在对话里直接生成图表、表单等可交互界面，仓库 2024 年 12 月创建，累计 17.1k stars，MIT 许可，本次上榜属于成熟项目的常规迭代。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>大模型生成界面通常用 JSON 描述组件，界面越长 token 越多，推理费用和用户盯着加载动画的时间都跟着涨。OpenUI 自报的基准把 7 个场景的总 token 从 Vercel json-render 的 10,180 压到 OpenUI Lang 的 4,800，省 52.8%，对比 Thesys C1 JSON 的 9,948 也省 51.7%。项目自己的对比表还标称 60 token/秒下渲染延迟 4.9 秒，Vercel json-render、Google A2UI、CopilotKit OpenGenUI 三家对手在 14.2 秒到约 20 秒之间。对做 AI 助手、聊天机器人产品的团队，界面生成环节的账单和等待时间跟着 token 数走，可以把这份方案拿回自己的场景里验证。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，开源生成式 UI 框架 OpenUI 发布开发工具包 @openuidev/devtools@0.3.2，同日更新的 README 新增一组 token 效率基准，项目随后出现在 12 月 5 日的 GitHub Trending 榜上。这个项目由 Thesys 维护，仓库 2024 年 12 月创建，累计 17.1k stars 和 1,241 次提交，MIT 许可，本次上榜属于成熟项目的常规迭代。</p>
+<p>新基准由项目自报，用 tiktoken 按 GPT-5 编码器计数，在 7 个 UI 场景里对比 OpenUI Lang 与 Vercel json-render、Thesys C1 JSON 这两种 JSON 流式格式。7 个场景合计，Vercel json-render 用 10,180 token，Thesys C1 JSON 用 9,948，OpenUI Lang 只用 4,800，项目自报分别省 52.8% 和 51.7%，最佳的联系表单场景相对 Vercel 格式省 67.1%。README 的对比表还标称 OpenUI 的 token 消耗为 Vercel json-render 和 Google A2UI 的三分之一、CopilotKit OpenGenUI 的四分之一，60 token/秒下渲染延迟 4.9 秒，三家对手为 14.2 秒、14.2 秒和约 20 秒。</p>
+<p><img alt="OpenUI 演示" src="https://github.com/thesysdev/openui/raw/main/assets/demo.gif" /></p>
+<p>OpenUI 让大模型在对话里直接生成图表、表单、表格这类可交互界面，核心语言 OpenUI Lang 为流式输出设计，模型边生成、界面边渲染，官方提供 React、Vue、Svelte、Angular 四种运行时。上手只要一行命令 <code>npx @openuidev/cli@latest create --name genui-chat-app</code> 生成示例应用，也可以先在官方 Playground 在线体验，另有面向 Claude Code、Cursor 等编程助手的 Agent Skill。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>语义历史匹配到 10 月 13 日报道的编码代理评测任务流论文（arXiv 2610.09633），两者同属评测反思研究线。那篇用 4,782 个 JetBrains IDE 真实会话论证主流 issue 基准只考一次性修好单个 issue，与用户真实任务流脱节。GameSWE 首次把评测放进真实游戏运行时，专考代码与宿主程序边界的接入能力，运行时维度在此前报道中从未出现，故判定 genuinely_new。</div>
-            <div class="tags-row"><span class="tag">编码代理</span><span class="tag">评测基准</span><span class="tag">游戏运行时</span></div>
-            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2611.39516" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2024-12 已创建、17.1k stars 的成熟项目，本次增量是 12 月 4 日的 devtools 0.3.2 发布与 README 更新的 token 效率基准，属常规迭代上 Trending</div>
+            <div class="tags-row"><span class="tag">生成式UI</span><span class="tag">开源工具</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">GameSWE: Evaluating Coding Agents in Live Game Runtimes</div>
-                        <div class="source-url"><a href="https://arxiv.org/html/2611.39516" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">What Is OpenUI? The Generative UI Framework Explained</div>
+                        <div class="source-url"><a href="https://capitalandcompute.net/blog/what-is-openui" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1388,8 +1039,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">GameSWE: Evaluating Coding Agents in Live Game Runtimes</div>
-                        <div class="source-url"><a href="https://www.opentrain.ai/papers/gameswe-evaluating-coding-agents-in-live-game-runtimes--arxiv-2611.39516" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">OUI-1 de Thesys: qué es y cómo usarlo hoy - Cursos inteligencia artificial IA University</div>
+                        <div class="source-url"><a href="https://ia.university/ia-news/thesys-oui-1-generative-ui" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1399,12 +1050,34 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">SWE-Game Benchmark: Best Coding Agent Scores Under 60/100 Building Godot Games | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://explainx.ai/blog/swe-game-benchmark-coding-agents-godot-games-opus5-below-60-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">OpenUI: Thesys Generative UI, 1.0 & Pricing | TechPilot.ai</div>
+                        <div class="source-url"><a href="https://techpilot.ai/tools/openui" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
                         <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenUI (Thesys): use cases, requirements and caveats</div>
+                        <div class="source-url"><a href="https://ionbin.com/design/resources/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenUI GitHub repo review (2026) | ReviewRamble</div>
+                        <div class="source-url"><a href="https://www.reviewramble.com/github-repos/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
                         <span class="badge secondary">二手转载</span>
                     </div>
                 </div>
@@ -1418,15 +1091,15 @@ body {
             <div class="radar-card">
                 <div class="radar-rank">#1</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://vercel.com/changelog/vercel-cdn-adds-cache-bypass-rules-for-frameworks" target="_blank" rel="noopener">Vercel CDN 新增框架级缓存绕过规则</a> <span class="radar-category">announcements</span></div>
-                    <div class="radar-blurb">框架现在能按请求头或缓存响应动态决定绕过缓存直接调函数（x-vercel-cache: BYPASS），部署基础设施向可编程方向小步演进，观察主流框架跟进速度。</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOaHZuQ0JEWVVYcFNaY2pSMGxoZkszNXFFUGFCNjZBSURRT05jd2sydWxneHZGVm53bzI0UVlsU0pvVThLQkdYa3BiNXA5WlhuR2lHRnJ6QmpvcS1nTEVMVmZqTFh6UUV1RFlOSlFDN3pyMTNuakVTQWdDZFBDdVFuc0I5OWF2dw?oc=5" target="_blank" rel="noopener">OpenAI 撤回停用 Grok Build 的计划，Cursor 收购后态度反转</a> <span class="radar-category">industry</span></div>
+                    <div class="radar-blurb">开发者工具的存废跟着巨头收购的股权走，OpenAI 对 Cursor 系工具的兼容承诺值得持续盯着。</div>
                 </div>
             </div>
             <div class="radar-card">
                 <div class="radar-rank">#2</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50751895" target="_blank" rel="noopener">2006 年的 PS3 裸机跑 LLM：150.7 tok/s</a> <span class="radar-category">community</span></div>
-                    <div class="radar-blurb">极客用 C 语言在 20 年前的游戏主机上实现裸机 LLM 引擎，号称比 llama.cpp 快 137 倍，刷新老硬件推理上限的想象，纯工程趣味暂无生产参考。</div>
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50756365" target="_blank" rel="noopener">OpenAI 融资遇冷讨论登上 HN 热榜：「泡沫漏了气」</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">HN 355 分讨论 OpenAI 融资降温信号，属市场情绪类观察，等硬数据落地再下判断。</div>
                 </div>
             </div>
         </section>
@@ -1436,8 +1109,8 @@ body {
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="footer">
-    <div class="stats">20 源<span>|</span>148 条<span>|</span>10 条精选<span>|</span>17 条候选</div>
-    <div class="generated">生成于 2026-12-04T07:53:23.477321</div>
+    <div class="stats">17 源<span>|</span>125 条<span>|</span>5 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-05T07:40:02.715367</div>
 </footer>
 
 </div>
