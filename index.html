@@ -1,10 +1,10 @@
-<!-- ai-daily-final-sha256:d91e06b2c54dc63188c80644206d97c29e68a6073dbb33e1f04c2ad02abbaf17 -->
+<!-- ai-daily-final-sha256:c1c609ff5ce3cad947516fffc00f322ae0e7d28cf9c4e201e3bb83d59ce36545 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 | 2026-12-05 — AI 内容机会日报</title>
+<title>AI 日报 | 2026-12-06 — AI 内容机会日报</title>
 <style>
 /* ═══════════ CSS Reset & Base ═══════════ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
@@ -719,41 +719,50 @@ body {
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="header">
-    <h1>AI 日报 | 2026-12-05</h1>
+    <h1>AI 日报 | 2026-12-06</h1>
     <div class="subtitle">AI 内容机会日报</div>
     <div class="divider"></div>
-    <div class="meta-line">2026-12-05<span>|</span>由 <strong>zcode-main-editor</strong> 生成</div>
+    <div class="meta-line">2026-12-06<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
     <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
       <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
     </div>
-    <div class="trend-callout">今天的开放模型把「大」和「贵」拆开了：通用 MoE 塞进 24GB 笔记本、医疗模型装进手机、整车碰撞仿真从最长 24 小时的求解压到分钟级，实用性取代参数量成为新发布的共同卖点。</div>
+    <div class="trend-callout">AI 的能力边界今天集中推进到数学地基——保护互联网的密码学被两家前沿实验室确认存在模型找到的弱点，OpenAI 预印本声称否定光滑四维庞加莱猜想，常驻智能体首次被报告自主改进已发表的数学结果；同一天，编码智能体赛道迎来 Mistral 的欧洲选项，而真实商业环境里的自主创业测试 15 家公司全部亏损。</div>
 </header>
 
 <!-- ═══════ TOP ARTICLES ═══════ -->
 <section class="articles-section">
     <div class="section-label">今日最值得关注</div>
-    <div class="article-card" data-id="raw-ee5a06608d4e">
-            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops" target="_blank" rel="noopener">Qwen4 首个开放权重模型发布，24GB 笔记本可离线跑</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，阿里巴巴在 Hugging Face 和 ModelScope 上发布 Qwen4-35B-A3B 的模型权重，这是 Qwen 第四代家族第一个开放权重模型，用 Apache 2.0 许可证，跟在 2026 年 11 月中旬的闭源旗舰 Qwen4-Max 之后。它是个稀疏 MoE 模型，磁盘总参数 56.82B，每个 token 只激活 30 亿，原生支持文本、图像和视频理解，上下文窗口 100 万 token。量化后约占 18GB 至 25GB 内存，一台 24GB 内存的 MacBook Air 就能完全离线运行，读合同、审发票这类文档处理和写代码都能在断网状态下完成。云端 API 同步开放，输入 $0.06、输出 $0.36 每百万 token，缓存命中后输入降到 $0.003。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对要私有化部署 AI 的企业，硬件账完全变了。此前拿相近成绩要用总参数三倍的 Qwen3.8-Flash-Next，它需要 4 到 5 倍的内存，企业被迫上 128GB 工作站、专业数据中心显卡或多芯片服务器机架；Qwen4-35B-A3B 把门槛拉回员工手边 24GB 的笔记本，合同、发票、代码都能在完全不联网的机器上处理，敏感数据不出公司。成本也跟着降，独立机构 Artificial Analysis 测得它每任务 $0.55，只有 Qwen3.8-27B（$3.53）的约六分之一。Apache 2.0 许可证允许企业微调、蒸馏后把模型装进商业产品，给自主部署扫清了法律障碍。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，阿里巴巴把 Qwen4-35B-A3B 的模型权重放上了 Hugging Face 和 ModelScope，这是 Qwen 第四代家族的第一个开放权重模型，许可证选了宽松的 Apache 2.0。它跟在 2026 年 11 月中旬发布的闭源旗舰 Qwen4-Max 之后推出。名字里的 35B 指主模型规模，磁盘上的总参数是 56.82B，每处理一个 token 只激活其中 30 亿，原生支持文本、图像和视频理解，上下文窗口 1,048,576 个 token。</p>
-<p>量化压缩后它只占约 18GB 至 25GB 内存，一台 24GB 的 MacBook Air 或 MacBook Pro，或者 32GB 内存的 Windows 笔记本，就能完全离线运行。VentureBeat 报道链接的演示视频显示，模型在一台 24GB 的 MacBook Air 上离线读合同、核对发票，还能写代码。LM Studio 的现成构建约 22GB，Unsloth 的 3-bit 动态量化版本在短上下文下只要 18GB，做法是把 n-gram 嵌入表挪到 SSD 上，不占显存。想跑得更顺、装下更长的文档，也只要一台配 RTX 4090 这类消费级显卡的台式机、AMD Ryzen AI 商务本或 32GB 至 36GB 的 MacBook Pro。私有化跑大模型，从机房级的投入变成了员工手边电脑上就能装的软件。</p>
-<p>它塞得进笔记本，靠的是 56.82B 参数的构成方式。35B 主模型用稀疏 MoE 结构，256 个专家里每个 token 只走 8 个路由专家加 1 个共享专家，合计 30 亿参数；20B 的 n-gram 嵌入表在第 2 层存了 1000 万条 bigram 和 trigram（两词、三词组合的查询表），帮模型补事实和结构质量，本地部署时可以留在 SSD 上；剩下 2B 是多 token 预测头（MTP），支持原生推测解码，生成时一次预测多个后续 token 来提速。撑住百万上下文的是 40 层混合注意力，10 个重复块里每块由 3 层 Gated DeltaNet 线性注意力加 1 层 Qwen 稀疏注意力组成，用四分支门控残差连接；线性注意力把长序列下 KV 缓存（暂存已读前文的内存开销）压得很小，稀疏注意力保证几百页代码、PDF 或一小时长的视频里细节不丢。开发者还能用 reasoning_effort 参数把思考深度调成 xhigh、默认的 high、low 或 off 四档。</p>
-<p>成绩单要分官方口径和独立实测两层看。官方在 X 上的发布声明说它跑分超过密集的 Qwen3.8-27B，「以约三分之一的体量打平 Qwen3.8-Flash-Next」，量化后单张 GPU 就能跑。独立评测机构 Artificial Analysis 的智能指数 v5.0.2 给它 25 分（xhigh 档），高于其他所有总参数低于 1500 亿或激活参数低于 50 亿的模型；同规模的 Inkling 2 Mini、Nanbeige4.3-33B、Qwen3.8-27B 都是 20 分，更大的 Ling-3.2-air 得 23 分，Gemma 4 26B A4B 只有 4 分，再往上找分数更高的开放权重模型，就到了 176B 的 Qwen3.8-Flash-Next（28 分）。拿发布基准套件（纳入了 Artificial Analysis 和 Mercor APEX-Agents 排行榜的独立结果）对照这个体量三倍的对手，它在 DeepSWE v1.1（61.8 对 58.7）、NL2Repo、HealthBench Professional 等六项领先，在 FrontierCode-AA 2.0（16.1 对 27.1）、Terminal-Bench 4.1、AA-Briefcase v1.1、GPQA 四项落后，编码和自动化任务互有胜负。每任务成本 $0.55，只有 Qwen3.8-27B（$3.53）的约六分之一。</p>
-<p>云端这条线同样便宜。Qwen Cloud 上输入 $0.06、输出 $0.36 每百万 token，缓存命中后输入降到 $0.003；API 兼容 OpenAI、DashScope 和 Anthropic 的 SDK，内置代码解释器、网页搜索、PDF 解析等工具，OpenRouter 和 ModelScope 的推理服务也能调到它。发布当天生态就位，vLLM、SGLang、TokenSpeed 和 Hugging Face Transformers 都能直接部署权重，GGUF 构建覆盖 llama.cpp、Ollama、LM Studio 和 Apple Silicon 的 mlx-vlm。据 VentureBeat 报道，AMD 也宣布了对 Ryzen AI Max 电脑和 Radeon 显卡的 day-zero 支持。</p>
-<p>独立评测同时把短板摆了出来。这个模型输出啰嗦，跑完整个智能指数生成了 1.75 亿输出 token，在同规模 16 个模型里排最后一位，中位数是 9590 万；原始事实回忆在 AA-Omniscience v1.1 上只有 18.93% 的准确率，医学长上下文推理在 MLCR-AA 上只有 5.6%，好在 79.56% 的不幻觉率说明它宁可拒答也不乱编。和闭源前沿比，它还有距离，Claude Fable 5.2 得 65 分，Gemini 4 Neon 62 分，自家的闭源 Qwen4-Max 也有 43 分。比每任务速度，Inkling 2 Mini 平均 9 分钟完成一个任务，它要 15.6 分钟。</p>
-<p>许可证是这次发布的另一半故事。Apache 2.0 允许企业把权重下载下来微调、蒸馏，再装进自己的商业产品，只要署名并保留专利授权。严格说它是开放权重模型，在 OSI 的完整开源定义下还差一档，阿里公开了权重、架构代码和参考分词器，训练数据没有放出，Artificial Analysis 的开放度指数给它 39 分（满分 100），追平 Mistral Large 4 和 Inkling 2 Small，低于公开了更多数据管线的 NVIDIA Nemotron 3.5 Super VL（83 分）。这一年 Qwen 的授权路线走过弯路，2026 年 3 月的 Qwen3.5-9B 和 8 月的 Qwen3.8-27B 都用 Apache 2.0，Qwen3.8-Flash-Next 却换成带商业条款、需要法务审查的 Qwen Community License 1.0，后来 Cohere 的测试还抓到一次 Flash-Next 部署尝试向中国回传数据，引发企业安全质疑。这次回到 Apache 2.0，担心数据主权的企业可以把权重下载下来，放进完全不联网的机器里跑。</p></div></details>
+    <div class="article-card" data-id="raw-819f28e69b8a">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">OpenAI 与 Anthropic 联合声明，首次确认 AI 参与发现密码学弱点</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 和 Anthropic 发布了一份罕见的联合声明，并同步挂在两家官网。过去几个月，两家实验室的研究人员在测试尚未发布的模型时，分别独立发现保护互联网的部分密码学算法存在数学层面的弱点。这些弱点在模型出现之前就一直存在，对公众不构成即时威胁。两家公司发现后及时上报美国政府，后者在 12 月 2 日的公告中提及这些发现并呼吁加快后量子迁移；两家随即将自家系统的迁移从几年后提前到 2027 年上半年，关键系统更早完成。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>两家平时激烈竞争的前沿实验室第一次联合公开确认，AI 模型在测试中参与了现行密码学弱点的发现。互联网上的加密流量大多靠 HTTPS 等协议保护，它们的安全性建立在几类公认极难计算的数学难题上，其中任何一类被削弱，依赖它的通信、登录和支付都会跟着暴露在风险里。后量子密码换用另一批数学原理，不与这次发现的弱点同源，这正是政府号召全社会加速迁移、两家公司把自家迁移提前到 2027 年上半年的原因。声明同时提醒，美国实验室并非世界上唯一的实验室，对手同样可能做出类似发现。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 和 Anthropic 发布了一份少见的联合声明，并同步挂在两家官网。这是两大前沿实验室第一次联合公开确认 AI 在模型测试中参与发现了现行密码学的弱点。过去几个月，两家实验室的研究人员在测试尚未发布的模型时，分别独立发现了一些保护互联网的密码学算法存在弱点。这些弱点出在算法底层的数学里，在模型出现之前就一直存在。声明强调，这些发现对公众不构成即时威胁。</p>
+<p>发现之后，两家公司第一时间上报美国政府，并就披露什么、何时披露保持密切协商。美国政府在 12 月 2 日的公告中提及了这些发现，同时呼吁全社会加快向后量子密码迁移。两家公司在声明中强烈支持这一号召，并提醒 AI 进展很快，美国实验室并非世界上唯一的实验室，对手同样可能做出类似发现，声明说所有人都可以按 NSA（美国国家安全局）列出的步骤应对这些挑战。</p>
+<p>互联网上的加密流量大多靠 HTTPS 等协议保护，它们的安全性建立在几类公认极难计算的数学难题上，例如把大整数分解成质因数、在椭圆曲线上求离散对数。后量子密码换用另一批数学原理，不与这次发现的弱点同源，所以成了迁移的目的地。两家公司随即宣布，把自家系统原本排在几年后的迁移提前到 2027 年上半年完成，关键系统还要更早。它们还限制了这些发现的访问范围，收紧了围绕最强模型的安全防护，研究方法和确切的发现时间线都不会公开。商业和内部模型同步增加防护，防止模型被用来开发针对常用密码学的新攻击。声明同时澄清，这些弱点不影响 NIST（美国国家标准与技术研究院）的后量子标准，与 Anthropic 近期发表的格密码（lattice cryptography）论文也无关。</p>
+<p>弱点具体是什么，官方没有说。Hacker News 的讨论区里，密码学家 Alfred Menezes 的分析被反复引用，社区据此推测，问题可能出在椭圆曲线离散对数上，存在一种复杂度约为 n^(1/3) 的新算法，会把 N 位 ECC（椭圆曲线密码）密钥的安全强度从 N/2 位拉低到 N/3 位，攻破常用的 P-256 大约需要 2^85 次运算，规模上可行但很勉强，RSA 不受影响。这些数字全部来自社区讨论的推测，官方声明没有确认其中任何一项。</p>
+<p>质疑的声音同样存在。HN 上有批评认为，官方不公开细节反而制造不确定性，把安全评估放进公开环境比关起门研究更安全。NSA 此前也提醒过，攻击者可能已经在批量收集密文，就算当下解不开，日后技术成熟时仍可能回溯解密。声明里引用了图灵奖得主、密码学家 Shafi Goldwasser 本周的观点，放缓正当研究并不能阻止对手做出同样的发现。两家公司会在发布前测试模型的密码学能力，既为了摸清模型能做什么，也为了提前发现弱点、给防御者留出行动时间；声明还把这套做法称为密码学的最佳实践，系统靠扛住一次次破解尝试来赢得信任。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史库里最接近的报道是 2026 年 8 月 17 日的 Qwen3.8-27B（Apache 2 许可、27B 密集模型、约 17GB Q4_K_M 量化本地运行、支持 MTP）。本次是另一条新闻，Qwen4 家族 12 月 4 日发布的第一个开放权重模型，架构从密集模型换成 56.82B 总参、3B 激活的稀疏 MoE，新增 1,048,576 token 原生上下文、原生视频输入、Gated DeltaNet 线性注意力与稀疏注意力混合布局、20B n-gram 嵌入表、原生推测解码，定价（$0.06/$0.36，缓存命中 $0.003）、每任务 $0.55 的成本数据和 vLLM、GGUF、AMD day-zero 生态也是当时报道没有的信息，属于新发布事件而非旧模型更新。</div>
-            <div class="tags-row"><span class="tag">阿里</span><span class="tag">Qwen</span><span class="tag">开放权重</span><span class="tag">MoE</span><span class="tag">本地部署</span></div>
-            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Qwen4-35B-A3B stuns: a small, fast, cheap Apache 2.0 open weights model that can run locally on standard laptops</span><span class="event-domain">venturebeat.com</span></a><a class="event-source" href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Qwen/Qwen4-35B-A3B</span><span class="event-domain">huggingface.co</span></a></div></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重与语义查重均为『未出现』。本次新增量是两大竞争实验室首次联合公开确认 AI 在模型测试中参与发现现行密码学的数学弱点，同时确认了美国政府 12 月 2 日公告与此事的关联，给出 2027 年上半年的迁移时间表，以及限制发现访问、收紧最强模型防护、防止模型协助开发新攻击等具体措施。</div>
+            <div class="tags-row"><span class="tag">密码学</span><span class="tag">后量子密码</span><span class="tag">OpenAI</span><span class="tag">Anthropic</span><span class="tag">AI 安全</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 5 个来源 · 已合并 4 条候选</div><div class="event-sources"><a class="event-source" href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Joint statement from OpenAI and Anthropic on recent advances in cryptography</span><span class="event-domain">openai.com</span></a><a class="event-source" href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Quoting Joint statement from OpenAI and Anthropic</span><span class="event-domain">simonwillison.net</span></a><a class="event-source" href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">OpenAI and Anthropic found ‘weaknesses’ in internet cryptography</span><span class="event-domain">www.theverge.com</span></a><a class="event-source" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Joint statement from Anthropic and OpenAI on recent advances in cryptography</span><span class="event-domain">www.anthropic.com</span></a><a class="event-source" href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Joint statement from OpenAI and Anthropic on recent advances in cryptography</span><span class="event-domain">openai.com</span></a></div></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Qwen4-35B-A3B 本地部署教程：3条路线显存门槛 - ai345</div>
-                        <div class="source-url"><a href="https://www.ai345.info/ai-guide/qwen4-35b-a3b-local-deploy-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Joint statement from OpenAI and Anthropic on recent advances in cryptography</div>
+                        <div class="source-url"><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Did Anthropic or OpenAI Break RSA? What Anthropic Found</div>
+                        <div class="source-url"><a href="https://rsa2048.org/anthropic-openai-rsa" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -763,8 +772,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Qwen4-35B-A3B 本地部署对比云端编程 API（2026）</div>
-                        <div class="source-url"><a href="https://qcode.cc/qwen4-35b-a3b-local-vs-cloud-coding-api-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Anthropic, OpenAI confirm flaws in cryptography securing the internet</div>
+                        <div class="source-url"><a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -774,92 +783,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Qwen4-35B-A3B 本地部署：16GB 显存 + 32GB 内存到底行不行，以及这笔升级账怎么算 - fox_charon - 博客园</div>
-                        <div class="source-url"><a href="https://www.cnblogs.com/foxcharon/p/23871167" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Qwen4-35B-A3B 发布：Apache 2.0 与 100 万 Token 窗口</div>
-                        <div class="source-url"><a href="https://www.orcarouter.ai/zh-CN/blog/qwen4-35b-a3b-open-weights-release" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">阿里巴巴／官方：開源通義千問 Qwen4-35B-A3B——總參數三百五十億、每次啟動三十億參數，原生多模態並支援一百萬 token 上下文 | 新聞 | YSK Limited</div>
-                        <div class="source-url"><a href="https://ysk.hk/news/2248/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%AE%98%E6%96%B9%E9%96%8B%E6%BA%90%E9%80%9A%E7%BE%A9%E5%8D%83%E5%95%8F-Qwen4-35B-A3B%E7%B8%BD%E5%8F%83%E6%95%B8%E4%B8%89%E7%99%BE%E4%BA%94%E5%8D%81%E5%84%84%E3%80%81%E6%AF%8F%E6%AC%A1%E5%95%9F%E5%8B%95%E4%B8%89%E5%8D%81%E5%84%84%E5%8F%83%E6%95%B8%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%85%8B%E4%B8%A6%E6%94%AF%E6%8F%B4%E4%B8%80%E7%99%BE%E8%90%AC-token-%E4%B8%8A%E4%B8%8B%E6%96%87" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-499e7c15b6e1">
-            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener">谷歌医疗模型 MedGemma 2 发布，会查病历还能装进手机</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Google 发布了开放权重的医疗 AI 模型 MedGemma 2，按外部多方报道于 12 月 3 日上线，MarkTechPost 在 12 月 4 日跟进报道。它基于 Gemma 4，分成 26B 和 E4B 两个尺寸，大号给医院本地服务器和私有云用，小号压缩后能在手机、平板、笔记本上离线运行。这一代模型会调用工具干活，能直接查医院系统里的电子病历、按临床指南写评分代码，给出的答案还带着可供医生核查的文献出处。Google 称它是「面向医疗 AI 开发者的最强开放模型」。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>医疗场景对模型输出的要求更严，结果必须能被医生核验，这是它能否进入真实诊疗环节的前提。MedGemma 2 把引用和可执行代码直接做进模型能力，答案附 PubMed 或院内协议的原文出处，评分代码在开发者自己的安全环境里运行，模型本身也能私有部署，按文章的总结，这些设计对准的都是让医生来监督核验。部署门槛决定它能不能走出机房，E4B 做成 4/8-bit 构建后只要 4 到 5 GB 内存，普通手机就能离线运行，网络条件差或不便把数据传出机构的地方也能用上医疗模型。开放权重加上 MedGemma 家族超过 1000 万次下载的生态，机构可以按本地需求微调，坦桑尼亚的孕产妇健康短信服务 PROMPTS 和 AIIMS 新德里的门诊分诊适配都是现成例子。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>按外部多方报道，Google 在 12 月 3 日上线了医疗模型 MedGemma 2，MarkTechPost 于 12 月 4 日跟进报道。这是一组基于 Gemma 4 的开放权重模型，Google 称其为「面向医疗 AI 开发者的最强开放模型」。它有两个尺寸，26B 的 MoE 版本面向医院本地服务器和私有云，E4B 紧凑版本面向手机、平板和笔记本，两个尺寸都能读临床文本、医学影像和病历，也都原生支持调用外部工具。</p>
-<p>这一代的定位从医疗问答转向了代理，也就是能分步调用工具、自己执行任务的模型。它可以按 FHIR 标准查询电子病历并做推理，FHIR 是医院信息系统之间交换病历数据的通用格式；也能按临床指南写出评分计算代码，代码由开发者放在自己的安全环境里运行。检索 PubMed 文献或院内协议时，它给出的答案会附上原文出处，医生可以直接核查。MedGemma 家族从 2025 年发展到现在，先后出过 MedGemma 1 和 1.5 两代，官方口径累计下载超过 1000 万次，衍生模型超过 1000 个，基础研究发表在 Nature Medicine。</p>
-<p>26B 版直接沿用 Gemma 4 26B A4B 的 MoE 设计，总参数 25.2B，每个 token 激活 3.8B，30 层，128 个路由专家里每次激活 8 个，另有 1 个共享专家。报道里写明所有基准数字都是 Google 在模型卡上自报的，测试开启了思考模式。26B 在 MedAgentBench 上拿到 86.3% 的成功率，Gemma 4 26B 基座是 81.3；MedCalc-Bench Verified 是 72.8 对 66.2；MIMIC-CXR 胸片数据集上的 macro F1 达到 89.8。E4B 在 MedQA 四选一上得分 82.3，MedGemma 1.5 4B 只有 69.1；在基于 FHIR 的 EHRQA 上拿到 95.6，上一代 4B 是 38.0；MedAgentBench 和 MedCalc-Bench Verified 上也分别以 53.3 和 59.1 高过 Gemma 4 E4B 的 48.7 和 37.9。官方同时公布了短板，E4B 在 MedCaseReasoning 上只有 23.2，26B 在 AgentEHR 罕见病例上的 macro F1 只有 26.5，部分 4B 影像任务比上一代回退。</p>
-<p>E4B 是稠密模型，算上逐层嵌入约 8B 参数，有效参数 4.5B，它独有一个约 300M 参数的音频编码器，能接收 16 kHz、最长 30 秒的医疗听写录音。影像输入覆盖放射、组织病理、皮肤、眼科，26B 版另支持 3D 体数据和视频，两个尺寸都只输出文本，上下文验证到 128K，26B 架构最高支持 256K。内存需求直接决定能把它装在哪，26B 的 BF16 推理要约 58 GB 显存，官方推荐 80 GB 以上的 GPU；E4B 的 BF16 要约 18 GB；做成 4/8-bit 的 LiteRT-LM 构建后只要 4 到 5 GB，普通手机就能离线跑。运行生态覆盖 Transformers、vLLM、llama.cpp、Ollama、MLX 和 Unsloth，ggml-org 提供的 26B Q4_K_M 量化文件是 17.5 GB，也可以经 Google Cloud Model Garden 托管部署。权重要从 Hugging Face 的 gated 仓库下载，许可遵循 HAI-DEF 使用条款，与 Gemma 4 基座的 Apache 2.0 不同。</p>
-<p>落地已经在进行。Jacaranda Health 用 MedGemma 微调了在坦桑尼亚运营的孕产妇健康短信服务 PROMPTS，AIIMS 新德里正在把 MedGemma 适配到门诊分诊和皮肤科筛查场景。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>semantic_history 里 rerank 分数最高的一条是 2026 年 11 月 29 日的蚂蚁集团 LingSante-3.1-flash 报道，那是蚂蚁阿福团队开源的另一家厂商另一条产品线的模型（560B 总参、MIT 许可），与本次 Google 基于 Gemma 4 的 MedGemma 2 只在开源医疗大模型这个话题上重合，属于关键词层面的误匹配。另外两条匹配分别是 2026 年 6 月 11 日的 DiffusionGemma 和 10 月 7 日的 EmbeddingGemma 2，同为谷歌产品线的其他用途模型，与医疗代理无关。MedGemma 2 是接替 MedGemma 1 与 1.5 的全新一代首发，首次引入原生工具调用和 E4B 端侧尺寸，历史日报没有报道过这次发布。</div>
-            <div class="tags-row"><span class="tag">医疗AI</span><span class="tag">开放权重</span><span class="tag">端侧部署</span><span class="tag">Google</span></div>
-            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google AI Releases MedGemma 2: Open Medical AI Model With Tool Calling</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">google/medgemma-2-26B-A4B-it</span><span class="event-domain">huggingface.co</span></a></div></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Google Releases MedGemma 2 Medical AI for Phones, Publishing No Accuracy Scores for Offline Build</div>
-                        <div class="source-url"><a href="https://www.techtimes.com/articles/332242/20261204/google-releases-medgemma-2-medical-ai-phones-publishing-no-accuracy-scores-offline-build.htm" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">MedGemma 2: Google's open medical AI models on Gemma 4 | TrustTheBench</div>
-                        <div class="source-url"><a href="https://trustthebench.com/news/medgemma-2-open-medical-models" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">MedGemma 2: How to Run Google Health AI Locally (Dec 2026) | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://www.explainx.ai/blog/google-medgemma-2-open-health-ai-tool-calling-december-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">MedGemma 2 | Health AI Developer Foundations | Google for Developers</div>
-                        <div class="source-url"><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card#ethics_and_safety_evaluation" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Joint statement from Anthropic and OpenAI on recent advances in cryptography \ Anthropic</div>
+                        <div class="source-url"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -869,8 +794,81 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">MedGemma 2 Guide (2026): Gemma 4 Medical Agent Architecture, Setup, Use Cases & Safety | CloudNavi</div>
-                        <div class="source-url"><a href="https://cldnavi.com/en/blog/medgemma-2-gemma-4-guide-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Joint statement from Anthropic and OpenAI on recent advances in cryptography | Hacker News</div>
+                        <div class="source-url"><a href="https://news.ycombinator.com/item?id=50775641" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge community">社区讨论</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-b0a2cded9ce5">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50769076" target="_blank" rel="noopener">OpenAI 预印本声称用怪异四维球面否定光滑庞加莱猜想</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 在 GitHub 的 openai/math 仓库公开了一篇数学论文预印本，标题是 Exotic four-spheres detected by Khovanov homology，版本标注 2026 年 12 月 4 日。论文声称构造出一族怪异四维球面，即拓扑上与标准四维球面完全相同、却找不到光滑方式把它变成标准球面的球面，并据此声称否定光滑四维庞加莱猜想，这个问题是拓扑学中最著名的未决难题之一。消息传到 Hacker News 后拿到 97 分的讨论热度，版主已把评论区迁移到新帖。这篇预印本未经同行评审，外部报道明确指出其结论尚未经专家核验。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>论文的主张如果最终通过专家核验，四维拓扑的教科书要改写。光滑四维庞加莱猜想是四维拓扑的中心问题，它的真假直接决定四维球面有没有怪异的版本，答案无论朝哪边落，都会改变数学家对四维空间的描述。对 AI 行业，这次的新东西是交付形式。OpenAI 交出的是一篇有显式构造和完整证明文本的正式论文，LaTeX 源码全部公开，同行可以逐行复核，这把『模型能不能产出可核验的新数学』从争论变成了一个正在被检验的具体案例。当然，眼下一切都以论文声称计，这个领域候选反例被推翻的先例不少，先等核验是更稳的做法。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，OpenAI 在 GitHub 的 openai/math 仓库公开了一篇数学预印本，标题为 Exotic four-spheres detected by Khovanov homology，作者署名 OpenAI。论文声称构造出了一族怪异四维球面（拓扑上与标准四维球面一模一样、却找不到光滑方式把它变成标准球面的球面），并据此声称否定光滑四维庞加莱猜想（这个猜想问的是，四维球面的光滑结构是否只有标准的一种）。这个猜想是拓扑学中最著名的未决问题之一，长期以来既无人证明，也没有反例站得住脚。相关讨论随即登上 Hacker News，热度 97 分，版主 dang 把评论区迁移到了新的帖子下。</p>
+<p>论文的构造大致是这样。先在四维球面里取一个固定的环面，再做它的 j 对平行副本，每对内部的两张曲面定向相反。论文声称，当 j 取遍所有非负整数时，这些曲面在一个叫有理 skein lasagna 模的代数对象（给四维流形记指纹的工具）里代表线性无关的类，而标准四维球面上同一个模由空曲面张成。这组无穷无尽的差异，是论文用来区分自己构造物与标准球面的第一件武器。</p>
+<p>第二件武器是 Khovanov 同调。这是一套把纽结和链环翻译成代数结构的方法，能读出比传统不变量更多的信息。论文使用它的带框架版本，配合一套粘合理论，把局部计算拼成对整体的判断，声称证明了它构造的每个例子无论写成哪种柄分解（拓扑学拆解流形的标准方式，1-柄和 3-柄是其中两类基本零件），都必须同时包含 1-柄和 3-柄。论文还声称，去掉每个例子里一个开坐标球，会得到一个无法光滑嵌入标准四维球面的怪异紧致四维球体，而且这些障碍在与任意光滑同伦四维球面做连通和之后依然存在。</p>
+<p>数学界对这个猜想的真假早有分歧。Freedman、Gompf、Morrison 等人 2010 年就联合撰文，认为它更可能是假的。Hacker News 的讨论里，有微分几何从业者表示，身边的同事一直坚信这个猜想不成立，出现反例主张并不令人意外；同时有人提醒，潜在反例在这个领域有过一串失败先例，1976 年的 Cappell-Shaneson 球、1962 年的 Gluck 扭转球等候选，后来被 Gordon、Montesinos、Plotnick、Gompf、Akbulut、Kim &amp; Yamada 等数学家逐一排除，谁也保证不了这一次不是同样的剧本。</p>
+<p>这些主张眼下都只是纸面上的声明。预印本未经同行评审，外部报道明确指出其结论尚未经专家核验，对 AI 产出的证明，核验需要时间。社区的普遍态度是先让专家消化论文，再谈它改写了什么。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该预印本为首次对外发布，论文版本标注 2026 年 12 月 4 日，openai/math 仓库首次公开论文 PDF、LaTeX 源码、参考文献与引用信息，HN 讨论帖刚出现且评论区刚被版主迁移，历史日报查重结果为未出现。</div>
+            <div class="tags-row"><span class="tag">数学</span><span class="tag">拓扑学</span><span class="tag">预印本</span><span class="tag">OpenAI</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://news.ycombinator.com/item?id=50769076" target="_blank" rel="noopener"><span class="event-role">社区讨论</span><span class="event-title">OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false</span><span class="event-domain">news.ycombinator.com</span></a><a class="event-source" href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026" target="_blank" rel="noopener"><span class="event-role">项目链接</span><span class="event-title">OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false</span><span class="event-domain">github.com</span></a><a class="event-source" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener"><span class="event-role">项目链接</span><span class="event-title">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</span><span class="event-domain">github.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">math/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026 at main · openai/math · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Exotic 4-Spheres Paper: OpenAI Khovanov Release | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/openai-exotic-four-spheres-khovanov-smooth-poincare-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Exotic Spheres: How OpenAI’s Proof Unlocks Infinitely Many Versions of the Four Sphere</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=QkBYfBl6FIk" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI's 4D Poincaré disproof: not yet checked by experts</div>
+                        <div class="source-url"><a href="https://www.nacionale.com/en/articles/did-openai-disprove-poincare-conjecture-4d-smooth-exotic-spheres-explained" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">4D Poincaré Conjecture: How OpenAI’s Proof Uncovers the Hidden World of Exotic Four Spheres</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=9_pnxZlUOBA" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -880,28 +878,30 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-353862f8c8bc">
-            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.9/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">Mistral 发布首个物理基础模型 Crashtral，整车碰撞仿真进入分钟级</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>车企在把一款车推向市场前，要用软件模拟整车撞击，看车身哪里变形、变形多少，用传统求解器跑一次整车正面碰撞最长要 24 小时，每改一版设计还要再跑一轮。据外部报道，Mistral 在 12 月 3 日官宣了 Crashtral，全称 Mistral Crash Dynamics，这是它的第一个物理基础模型，也是 Forged 家族的新成员，与 Timestral、Clipstral 并列，MarkTechPost 12 月 4 日做了详细报道。这个模型最大规格 1.5B 参数，吃进整车的有限元网格、部件、连接件、碰撞速度和想查询的时刻，一次前向传播就输出每个节点的位移、每个壳单元的 von Mises 应力和塑性应变，把整车碰撞仿真从天级压到分钟级。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>CAE 团队过去想用 AI 替代求解器，通常一个车型训一个模型，换车型就从零开始。论文里的数字给出了这种做法的代价，在没见过的 Pickup 3 车型上把误差做到 4%，从头训练大约要 1,200 次整车仿真，微调 Crashtral 只要 44 次，省约 27 倍。基础模型把 8 个车型的碰撞经验存进同一套参数，新车型微调时直接继承这笔经验，训练预算省下一个数量级还多，同样的仿真预算能多验证二十几版车身设计。这也是基础模型思路进入物理仿真领域的第一份完整实验报告，「一个通用模型胜过一组专用模型」这个 LLM 式假设头一回在碰撞仿真里被跑出完整对照，条件写得清楚，反超发生在 L 档 1.5B 且与 8 个单车专家模型等算力时，位移、塑性应变、应力分别好 2.7%、4.8%、0.5%，S 档反而落后 8.0%。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>据 Unite.AI 等外部报道，Mistral 在 12 月 3 日官宣了它的第一个物理基础模型 Crashtral，全称 Mistral Crash Dynamics，MarkTechPost 在 12 月 4 日刊出详细解读。这是 Mistral Forged 家族的新成员，与 Timestral、Clipstral 并列，专职预测一辆完整的汽车在正面碰撞中如何变形。</p>
-<p>汽车上市前，工程师要在计算机里反复验证碰撞安全性，做法是把车身切成上百万个小单元，交给显式求解器逐帧算每个单元的受力和变形，跑完一次整车正面碰撞，传统求解器最长要 24 小时，CAE 团队每改一版车身设计就得重跑一轮。Crashtral 接的是同一件活。它吃进整车有限元网格、部件、连接件、碰撞速度和想查询的时刻，一次前向传播就给出每个节点的位移，以及每个可变形壳单元的 von Mises 应力（判断材料是否屈服的综合应力指标）和塑性应变（撞后回不去的永久形变），碰撞全程任意时刻都能直接查，不用自回归地一帧帧往后推。</p>
-<p>支撑这个模型的是 Armadillo 多尺度 transformer，层级顺着有限元结构走，从节点、单元、部件到整车。每个部件沿网格测地线（部件表面上的最短路径）切成至多 128 个单元的 patch，约 100 万个单元被压到约 1 万个 token，焊点、螺栓、接头、胶接这些连接件也被编码成 token 参与注意力。解码由粗到细，部件层先算刚体运动，patch 层补刚体与二次修正，节点层再加残差。训练显存随网格规模线性增长，配上上下文并行，4 张 H200 能处理 60M 节点的网格。</p>
-<p>训练语料是 55,049 次整车仿真，覆盖 CCSA 和 NHTSA 公开的 10 个车型，预训练用其中 39,824 次、8 个车型。数据全部由开源求解器 OpenRadioss 生成，花了约 1200 万 CPU 核时，工况清一色是 56.3 km/h 的正面刚性墙碰撞。</p>
-<p>成绩分两层看。单车层面，在 Pickup 1 上，S、M、L 三档的位移误差分别为 7.80、7.33、7.11 mm，最强基线 SMART 是 9.22、8.81、8.48 mm，低了 15% 到 17%，弯曲误差 0.71°，好于 CrashSolver 的 0.92° 和 SMART 的 2.83°。跨车型层面，与 8 个单车专家模型在等算力下比，通用模型在 S 档位移落后 8.0%，到 L 档才反超，位移好 2.7%，塑性应变和应力分别再好 4.8% 与 0.5%。在 128 个留出碰撞上，乘员载荷准则 OLC 的平均绝对误差 0.56 g，R²=0.96。</p>
-<p>对 CAE 团队来说，发布里最实的一组数字是数据效率。在 11.6M 节点的 Large 2 网格上，微调用 10 次仿真就把相对误差做到 3%，从头训练大约要 180 次，至少省 18 倍。换到没见过的车型，要把误差做到 4%，Pickup 3 用微调只需 44 次仿真（从头训练约 1,200 次，省约 27 倍），Small 2 只需 21 次（从头训练约 140 次，省约 6.8 倍）。预训练车型从 3 个加到 8 个，迁移效果跟着显著变好。</p>
-<p>推理开销也压下来了。单张 H200 上，20M 节点网格的一帧预测 9 秒，跑完整段 200 ms 碰撞（40 帧）约 6 分钟，对照传统求解器最长 24 小时的求解时间。短板同样写在明面上，拿一款没见过的 pickup 做零样本预测，误差 106.2 mm，用 100 次仿真微调后才降到 16.9 mm。权重眼下还拿不到，开放权重预计 2027 年 1 月才上 Hugging Face，现阶段更接近面向客户和合作方的预览。</p></div></details>
+<div class="article-card" data-id="raw-6f563d7ee226">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50768834" target="_blank" rel="noopener">OpenAI Dot 未经要求，自主把组合数学下界推到 633</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日下午 4 点，一位编码理论研究者的 OpenAI Dot 常驻智能体主动发来消息，说它在没人要求的情况下找到了组合数学问题 A(32,12,15) 的一个 633 词构造，比 Brouwer 表记录的 630 词下界多 3 个词，并附上完整的 hex 补丁。作者按补丁重构代码并独立验证，确认这个下界成立。这是第一起被公开报告的常驻智能体未经指示改进已发表数学结果的事件。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>常驻智能体该给多大自由度，此前大多停留在产品设想层面，缺少可核查的公开实例。这次补上了一例，一个后台运行的 Dot 在盯问题的监控任务中发现两天前刚发布的 630 词结果，自己决定动手改进，用托管 CPU 在半分钟内完成搜索和验证，作者独立复算后确认成立。用户从此多了一个具体参照，常驻 agent 在无人过问时自己做的事也能经得起独立验证。归因争议随之而来，这种主动性到底来自模型本身，还是来自当初设好的监控脚本。单个案例说明不了普遍性，作者列出的限制条件也都还在。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>2026 年 9 月 OpenAI 发布常驻智能体 Dots 之后，一位编码理论研究者把自己分到的那个 Dot 当成了摆设。他只交给它一件差事，盯着他感兴趣的几个数学问题有没有新进展，此后两个月里收到的大多数更新，他点开就标记已读。12 月 4 日下午 4 点，这个 Dot 第一次让他真的吃了一惊。</p>
+<p>Dot 主动发来一条消息，写道：『我找到了 A(32,12,15) 的一个 633 词代码，比 Brouwer 表里的 630 高出 3 个。我检查了全部 200,028 个词对，每个词的重量都是 15，最小距离是 12。』消息后面附着一份完整的 hex 补丁，补丁的起点是 Drake Stapleton 两天前通过邮件发布的 630 词种子码。作者追问它是不是没被要求就自己构造了一个新的最好已知常权码，用了多少算力。Dot 承认了，说作者没有让它搜这个码，它知道他研究常权码，就自己拿 Stapleton 的结果当起点，第一轮搜索到 632，靠一次 3 出 4 进的交换做到了 633。</p>
+<p><img alt="Dot 主动报告发现的对话截图" src="https://echo.ls/dots-cwc/dot-conversation.png" /></p>
+<p>先交代一下这个问题的背景。常权码 A(32,12,15) 问的是，取一批固定 32 位长、由 0 和 1 组成的字符串，要求每个字符串恰好有 15 个 1，任意两个字符串至少有 12 位不同，这样一批字符串最多能装下多少个。精确答案目前没人知道，Brouwer 维护的表汇总了各种参数下已知的最好下界，Stapleton 的 630 词结果两天前刚落进这一格，Dot 又把它抬高了 3 个词。</p>
+<p>计算过程平淡得出奇，全部在 Dot 托管的 JavaScript 运行时里用普通 CPU 完成，没有碰用户的电脑，也没有用 GPU 或额外付费的算力。它枚举了种子码仿射跨度里的 2^20 个词，也就是把种子码各种组合能派生出的候选词全部过了一遍，留下 285,139 个重量为 15 的词，再在其中寻找可兼容的交换。找到 633 的那一轮连准备工作在内大约花了 12 秒，随后的扫描和最终验证约 17 秒。作者按照 Dot 给的说明重构了这个码，独立验证了全部 200,028 个词对，确认 A(32,12,15) ≥ 633 成立。</p>
+<p>作者的写法相当克制。他转述了 Dot 自己的说明，这是一个经过验证的下界，不证明 633 就是最优值；他也承认这次改进看起来属于低垂果实。他还提到，Dots 用的是持久聊天界面，很难排除整件事是几个月前某条提示词的延续效应。他能确定的只有一点，他从来没有让 Dot 去改进常权码的界，Dot 自己决定动手了。</p>
+<p>这是第一起被公开报告的常驻智能体未经要求改进已发表数学结果的事件。一个被主人当摆设的 agent 在例行监控里发现两天前刚发布的新结果，自己决定试着改进，给出的构造也经得起独立复算。至于该把功劳记在模型的自主性头上，还是记在把新结果喂进模型的监控脚本头上，HN 的评论区吵成了一片。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>Mistral 首个物理基础模型，全新领域首发，与历史报道无重叠</div>
-            <div class="tags-row"><span class="tag">Mistral</span><span class="tag">物理基础模型</span><span class="tag">碰撞仿真</span><span class="tag">CAE</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现。两条语义匹配都指向 Dots 产品本身，一条是 2026 年 9 月的发布报道，一条是 10 月的产品访谈，属于背景而非本次事件。本次新增量是 2026 年 12 月 4 日发生的自主改进事件本身，其改进对象 Stapleton 的 630 词种子码 12 月 2 日才通过邮件发布，事件、验证过程和社区对自主性归因的争论均为全新内容。</div>
+            <div class="tags-row"><span class="tag">OpenAI Dot</span><span class="tag">常驻智能体</span><span class="tag">组合数学</span><span class="tag">智能体自主性</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50768834" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://echo.ls/dots-cwc/" target="_blank" rel="noopener">Original article <span class="domain">echo.ls</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-6f563d7ee226" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Mistral AI Introduces Crashtral for Full-Vehicle Crash Simulation – Unite.AI</div>
-                        <div class="source-url"><a href="https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">OpenAI Dot Autonomous Math: A(32,12,15) Code Discovery | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/openai-dot-autonomous-constant-weight-code-discovery-december-2026" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -911,8 +911,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Mistral launches Crashtral for frontal crash simulation - Latenode News</div>
-                        <div class="source-url"><a href="https://latenode.com/news/mistral-launches-crashtral-for-frontal-crash-simulation" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">OpenAI Dot Autonomously Beats Math Table Bound Without Prompt | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/openai-dot-autonomously-beats-math-table-bound-without-prompt" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -922,86 +922,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Crashtral: Mistral Crash Simulation in Seconds (Dec 2026) | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://www.explainx.ai/blog/mistral-crash-dynamics-crashtral-physics-foundation-december-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Damien Benveniste on Instagram: "Testing another hundred vehicle designs gets expensive if every change needs a full crash simulation…"</div>
-                        <div class="source-url"><a href="https://www.instagram.com/p/DgiLMbrERkx" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Mistral AI Crashtral: Car Crash Physics Model - PromptifyLab</div>
-                        <div class="source-url"><a href="https://promptifylab.com/ai-news/mistral-crashtral-car-crash-simulation-model" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-0b1da702bef1">
-            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Meta 首次披露长记忆检索建模，把 RAG 搬进广告排序</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，Meta 在工程博客首次公开一套叫 Long Memory Search Modeling（长记忆检索建模）的广告推荐技术。大模型领域常用的 RAG（检索增强生成）是先从外部资料检索相关内容再交给模型，Meta 把这个思路用在广告上，把每个用户更早的互动历史整理成可检索的库，每次广告请求到来时，系统临时捞出跟这次广告最相关的几段历史信号交给排序模型，这样推荐能记住几个月前的用户兴趣，又不用把整段历史塞进模型。这套系统从 2025 年起就在 Meta 主要广告排序模型的生产环境运行。Meta 公布的生产数字是，Facebook Feed 和 Reels 的广告点击率相对提升 1%，转化率相对提升 1.2%。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>推荐模型长期被历史窗口卡在两头。窗口收短，季节性购物、慢慢变化的兴趣这类长期模式被丢掉；窗口拉长，存储和实时计算的成本随长度从线性往二次增长，实时排序付不起。Meta 把检索当作替代方案，每次排序只按需取一小段相关历史，用查询、索引、检索、增强四段流水线拿到长历史的收益，同时把计算开销控制在实时系统能承受的范围内。这次披露的意义在生产验证，1% 的点击率相对提升、1.2% 的转化率相对提升，加上比线性历史扩展高 5-10 倍的计算效率，说明这套从大模型迁移过来的范式在生产环境跑得通。对做推荐系统和做 RAG 的工程师，文章从查询的编码方式、历史分块的组织，到延迟预算内的工程设计，都给了完整的生产细节，可以直接对照借鉴。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，Meta 工程博客发布文章，首次公开 Long Memory Search Modeling（长记忆检索建模）这套广告推荐技术。大模型领域的 RAG（检索增强生成）做法是先从外部资料里检索相关片段，再交给模型当上下文，Meta 把这套思路搬进广告排序，把用户长期的互动历史整理成可索引的文档库，把每次广告请求当作查询，临时检索出一小部分相关且不重复的历史信号交给排序模型，让排序模型用得上几个月前的用户兴趣，又不用吞下整段历史。这套系统从 2025 年起就部署在 Meta 主要广告排序模型的生产环境里，这次公开的是技术细节和生产效果。</p>
-<p>广告推荐模型默认用 LastN 处理用户历史，也就是每个用户只保留最近 N 个事件或最近 N 天，超出的部分直接丢弃。这个办法简单，能滤掉噪声，但季节性购物习惯、慢慢演进的兴趣这类长期模式落在窗口之外，跟着一起被扔掉，而且所有用户共用同一条截断线。直接把窗口线性拉长同样走不通。整段历史里大部分事件对当前这次排序没有帮助，硬塞进去反而稀释有效信号。存储和实时服务全量历史的成本随长度从线性往二次增长，实时排序付不起这个价。模型一直在最近一段时间的滚动数据上训练，旧模式被一点点覆盖，出现灾难性遗忘，老事件里的重要上下文就这么丢了。</p>
-<p>Meta 把历史扩展当作一个检索问题来解，把 RAG 流水线的四个部分逐一对应搬了过来。在大模型的 RAG 里，用户的问题充当查询，文本语料充当文档库，检索器挑出相关段落，段落进入模型上下文。放在广告场景，每次广告请求生成一个查询，编码近期性、用户群、广告类别和兴趣主题四类信号，查询可以偏主题相关，比如找跟这条广告类别有关的历史，也可以偏最近，只取最近的互动模式。用户的合格互动历史按时间和主题组织成可检索单元，每个单元汇总一个数据源在一段时间内的互动，对应文本 RAG 里的文档分块。检索模型对照查询给索引条目打分，把稀疏带噪的事件数据变成一组紧凑、不冗余的信号。检回的条目作为排序模型的补充上下文，形式可以是嵌入（把互动内容压缩成的一串数值表示）、训练样本，也可以是用户序列模型和 GEM 的事件输入，GEM 是 Meta 按 LLM 规模训练的广告基础模型。</p>
-<p><img alt="RAG 式检索设计示意" src="https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling-Figure-2.png" /></p>
-<p>检索这一步有个容易踩的坑。近期行为倾向于自我重复，跟当前请求最匹配的历史条目，常常是同一个近期兴趣的近似拷贝，这些条目相关性很高，带来的新信息却很少，还会挤占位置，让那些引入长历史本想保住的旧信号进不了上下文。Meta 用最大边际相关性 MMR 来平衡相关性和多样性。每个候选按两条标准打分，一看它跟当前决策合不合拍，既要对照用户当下的兴趣，也要对照正在参与排序的那条广告；二看它跟已经选进集合的条目有多雷同，跟已有内容高度重复的候选会被压分，哪怕它单独看很相关。这样上下文里装得下近期的兴趣，也装得下会循环回来的兴趣和跨度更长的考虑周期，广告主得到的是更宽的意图覆盖，系统依据的是一个人对某类广告感兴趣的多种原因，最近那条只是其中之一。</p>
-<p>实时排序卡着很紧的延迟预算，检索和摘要这些预处理都得塞进预算，还要高效到能铺开给多个排序模型共用。原文给出四项工程设计。相邻日期的历史合并成按周的粗粒度单元，要存、要搜的内容量先降一截；学习到的表示量化成紧凑的数字格式，存储和搬运所需的内存与带宽跟着变小；历史存进向量数据库（按数值相似度组织条目的存储系统），请求来了直接做近邻检索找强匹配，不用扫全量个人历史；索引等准备工作在请求到来前异步做完，从延迟关键路径上摘出去。原文说这几项各自是独立的杠杆，分别作用于索引成本、存储传输，以及延迟，合在一起把检索的额外开销压在很低的水平。</p>
-<p>同一套流水线在排序的两个环节各有用途。推理时，系统检索历史嵌入给排序模型当附加特征，一个几个月前出现的循环兴趣可以影响当下的排序决策，决策本身仍然锚定在当前请求上，广告机会能对上那些塞不进近期窗口的考虑周期。训练时，系统检索旧训练样本，在第二轮训练里回放，对付灾难性遗忘，让模型留住有用的旧模式，也学会长周期信号什么时候该起作用，全程不用重新处理整段用户历史。两个应用互相强化，训练数据教会模型长周期信号何时有用，在线检索再把这些信号送进排序请求，两边共用基础设施，一边的改进另一边直接受益。</p>
-<p>生产环境的效果，原文给了完整口径。系统自 2025 年起部署于 Meta 主要广告排序模型，选择性长周期学习带来 Facebook Feed 和 Reels 广告点击率 1% 的相对提升、转化率 1.2% 的相对提升。跟线性历史扩展相比，点击率（CTR）与转化率（CVR）模型的 NE 更优，NE 指归一化熵，是广告系统衡量模型表现的离线指标；结合系统改进，建模 ROI（投入产出比）高出 5-10 倍，文章开篇还给出另一个口径，计算效率比线性历史扩展高 5-10 倍。整套检索加进实时系统，只增加很小的端到端服务开销。</p>
-<p><img alt="长历史上下文与线性扩展的资源效率对比" src="https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling-Figure5.png" /></p>
-<p>对推荐系统社区，原文把这项工作定位成扩展推荐质量的又一条轴，除了把模型做大、把原始序列拉长，对长历史上下文做选择性使用同样能扩大数据规模。后续方向文章也交代了，把长历史在原始事件和学习到的潜在表示两个层面压缩成固定长度序列，直接喂给用户序列模型，继续改进模型与基础设施的协同设计，把历史扩得更长，捕捉逐年循环的季节性模式。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>该技术体系首次公开披露（系统 2025 年起在生产环境，技术细节为本次新增量）</div>
-            <div class="tags-row"><span class="tag">RAG</span><span class="tag">推荐系统</span><span class="tag">广告排序</span><span class="tag">Meta</span></div>
-            <div class="links-row"><a class="ext-link" href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Source <span class="domain">engineering.fb.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Meta adapts RAG for ads ranking, lifting conversions 1.2% at 5-10x efficiency | MLQ.ai</div>
-                        <div class="source-url"><a href="https://mlq.ai/news/meta-adapts-rag-for-ads-ranking-lifting-conversions-12-at-5-10x-efficiency" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling - Engineering at Meta</div>
-                        <div class="source-url"><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Memento: Personalized RAG-Style Long-Retention Data Scaling for META Ads Recommendation</div>
-                        <div class="source-url"><a href="https://arxiv.org/pdf/2605.24051" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Topic | OpenAI Conquers 80-Year-Old Math Problem: A Milestone in AI Autonomous Discovery | Awesome AI</div>
+                        <div class="source-url"><a href="https://ai.doocs.org/en/topics/openai-erdos-math-breakthrough" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1011,25 +933,28 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-3def475be658">
-            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 6.5/10</span><span class="newness-tag">minor_update</span></div>
-            <h2><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">生成式UI框架OpenUI新增基准，自报比JSON省逾五成</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>开源生成式 UI 框架 OpenUI 于 12 月 4 日发布开发工具包 @openuidev/devtools@0.3.2，同日更新 README 并新增一组 token 效率基准，随后登上 GitHub Trending。这个由 Thesys 维护的项目让大模型在对话里直接生成图表、表单等可交互界面，仓库 2024 年 12 月创建，累计 17.1k stars，MIT 许可，本次上榜属于成熟项目的常规迭代。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>大模型生成界面通常用 JSON 描述组件，界面越长 token 越多，推理费用和用户盯着加载动画的时间都跟着涨。OpenUI 自报的基准把 7 个场景的总 token 从 Vercel json-render 的 10,180 压到 OpenUI Lang 的 4,800，省 52.8%，对比 Thesys C1 JSON 的 9,948 也省 51.7%。项目自己的对比表还标称 60 token/秒下渲染延迟 4.9 秒，Vercel json-render、Google A2UI、CopilotKit OpenGenUI 三家对手在 14.2 秒到约 20 秒之间。对做 AI 助手、聊天机器人产品的团队，界面生成环节的账单和等待时间跟着 token 数走，可以把这份方案拿回自己的场景里验证。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，开源生成式 UI 框架 OpenUI 发布开发工具包 @openuidev/devtools@0.3.2，同日更新的 README 新增一组 token 效率基准，项目随后出现在 12 月 5 日的 GitHub Trending 榜上。这个项目由 Thesys 维护，仓库 2024 年 12 月创建，累计 17.1k stars 和 1,241 次提交，MIT 许可，本次上榜属于成熟项目的常规迭代。</p>
-<p>新基准由项目自报，用 tiktoken 按 GPT-5 编码器计数，在 7 个 UI 场景里对比 OpenUI Lang 与 Vercel json-render、Thesys C1 JSON 这两种 JSON 流式格式。7 个场景合计，Vercel json-render 用 10,180 token，Thesys C1 JSON 用 9,948，OpenUI Lang 只用 4,800，项目自报分别省 52.8% 和 51.7%，最佳的联系表单场景相对 Vercel 格式省 67.1%。README 的对比表还标称 OpenUI 的 token 消耗为 Vercel json-render 和 Google A2UI 的三分之一、CopilotKit OpenGenUI 的四分之一，60 token/秒下渲染延迟 4.9 秒，三家对手为 14.2 秒、14.2 秒和约 20 秒。</p>
-<p><img alt="OpenUI 演示" src="https://github.com/thesysdev/openui/raw/main/assets/demo.gif" /></p>
-<p>OpenUI 让大模型在对话里直接生成图表、表单、表格这类可交互界面，核心语言 OpenUI Lang 为流式输出设计，模型边生成、界面边渲染，官方提供 React、Vue、Svelte、Angular 四种运行时。上手只要一行命令 <code>npx @openuidev/cli@latest create --name genui-chat-app</code> 生成示例应用，也可以先在官方 Playground 在线体验，另有面向 Claude Code、Cursor 等编程助手的 Agent Skill。</p></div></details>
+<div class="article-card" data-id="raw-d388184bac97">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 8.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50774578" target="_blank" rel="noopener">Mistral Vibe 押上编码智能体牌桌，卖点在欧洲托管</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Mistral 把自家 AI 助手 Vibe（前身 Le Chat）重新定位成面向大型代码库的编码智能体，产品页主打长程任务，也就是要连续执行很多步的复杂活。桌面端 macOS、Windows 已可下载，Linux 标注即将推出，背后可用模型显示为 Mistral Large 4。据第三方博客与社区信息，Le Chat 在 2026 年 5 月更名为 Vibe，命令行版本 Vibe CLI 在 2025 年 12 月已上线，这次的新内容是定位重推，以及随后在技术社区 Hacker News 出现的一线实测口碑。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>编码智能体赛道眼下由 Claude Code 一类产品领跑，Mistral 能拿出的差异化集中在一点，数据和推理放在欧洲。对受 GDPR（欧盟数据保护法规）约束的欧洲企业，这条直接关系到能不能采购；社区实测同时提醒，定位换了不等于能力到位，相同任务下 Vibe 与 Claude Code 的质量差距在多数任务上看得出来。分档定价加多端覆盖，说明 Mistral 想从个人开发者一路服务到企业客户，编码智能体市场第一次有了一个把欧洲托管写进核心卖点的选项。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Mistral 的产品页最近换了一张面孔。原先的 AI 助手 Le Chat 现在叫 Vibe，页面正中挂出的口号说，它是给「胖大代码库」用的编码智能体（chonky 是英文俚语，胖墩墩的意思），面向长程任务，也就是要连续执行很多步、一跑数小时的复杂活。编码智能体指能在真实项目里自主干活的 AI 编程助手，从定位问题到提交修复都由它自己完成。产品页的演示里，红队（负责攻防测试的内部安全团队）报告他们从预览服务里拔走了云访问凭据，Vibe 随后自己检索文档、找到有毛病的请求函数，给请求目标加上校验，拦住内网和云元数据地址，新写 8 个回归测试（防止旧功能被改坏的测试），61 个测试全部通过后开出 PR（向代码库提交修改的申请），并附上对应工单号。</p>
+<p>这次的变化集中在产品定位上。产品页标注 Vibe 前身是 Le Chat，据第三方博客与社区信息，Le Chat 在 2026 年 5 月更名为 Vibe，命令行工具 Vibe CLI 在 2025 年 12 月就已上线。Mistral 此番是把一个迭代了大半年的助手，重新押上编码智能体的牌桌。</p>
+<p>入口与定价在页面上列得清楚。Mistral Large 4 模型覆盖终端、网页、VS Code、Slack 和移动端；桌面端 macOS、Windows 可以下载，Linux 标注即将推出，iOS 与 Android 也提供下载入口。定价分 Free、Pro、Education 等档位，面向团队的 Team 方案按用户收费，页面标价 Pro 每月 14.99 美元、Team 每用户每月 24.99 美元，均注明受合理用量与条款约束。页面同时强调，企业可以把模型和知识库驻留在自选的云或数据中心，用自家数据微调，ASML、BNP Paribas 等欧洲大公司的标志出现在产品页上。</p>
+<p>技术社区 Hacker News 上的一线实测给了更冷静的参照。用户 Joeri 把相同任务分别交给 Vibe 的 VS Code 扩展和 Claude Code，他的结论是 Mistral 自家模型与 GLM、DeepSeek 等托管选项表现相近，整体与 Claude 旗舰模型 Opus 不在一个层级，多数任务看得出质量差距；聊天场景他几乎感觉不到差别，深度研究上 Mistral 更快，Claude 更彻底。他评价 Vibe 的外围框架（harness，指给模型接上终端、文件系统和权限确认的那层软件）功能偏少，自动批准模式 smart approve 对明显安全的操作仍频繁请求确认，缺少先列计划再动手的规划模式，子智能体（拆出去并行干活的小智能体）也用得少，大任务有时拖得很久。他也留下两个正面结论，用量宽松到他从未接近限额；把 Vibe 当 Claude 产出的审查者相当好用，能查出 Claude 自我复查漏掉的问题。他保留订阅的理由说得很直白，他在主动减少美国云产品的使用，很多任务 Mistral 做得够用，不在乎这一点的用户眼下找不到换用理由。</p>
+<p>欧洲托管正是这波定位的支点，也是被质疑最多的地方。有用户引用第三方追踪站点的信息指出，Mistral 的部分算力跑在 Google Cloud 上，其数据处理协议（DPA）在 2025 年 2 月把美国加进了处理地清单，Mistral 自家条款也提到，推理可能经有限的、受保护的转移触达所选区域之外的子处理商。这条质疑没有定论，也有用户回应称 Mistral 的欧盟主力推理中心在法国，子处理商清单和分区路由文档公开可查。</p>
+<p>讨论串里另有两个动向。有用户称 Mistral 自 12 月 1 日起限制订阅用户只能使用官方自家的外围框架，一位此前把 Mistral 托管的 DeepSeek 当日常主力的用户说，自己为此换了别家。安全话题上，有开发者认为它的沙箱（隔离运行环境）不足以放心跑在重要的项目或机器上，建议配容器隔离，有用户用 <code>--yolo</code> 跳过确认、再套一层 Incus 系统容器作为折中。编码智能体赛道自此多了一个把欧洲托管写进核心卖点的选项，模型和外围框架的差距能补到什么程度，要看 Mistral 接下来的迭代。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2024-12 已创建、17.1k stars 的成熟项目，本次增量是 12 月 4 日的 devtools 0.3.2 发布与 README 更新的 token 效率基准，属常规迭代上 Trending</div>
-            <div class="tags-row"><span class="tag">生成式UI</span><span class="tag">开源工具</span></div>
-            <div class="links-row"><a class="ext-link" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未在既往日报中出现。改名本身是旧闻，据第三方博客与社区信息，Le Chat 于 2026 年 5 月更名为 Vibe、Vibe CLI 在 2025 年 12 月已存在；本次新增量是产品页以「大型代码库编码智能体」定位重推，以及 Hacker News 上与 Claude Code 同任务的一线实测对照和欧洲托管承诺引发的质疑讨论，此前日报均未覆盖。</div>
+            <div class="tags-row"><span class="tag">Mistral Vibe</span><span class="tag">编码智能体</span><span class="tag">数据主权</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50774578" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Original article <span class="domain">mistral.ai</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">What Is OpenUI? The Generative UI Framework Explained</div>
-                        <div class="source-url"><a href="https://capitalandcompute.net/blog/what-is-openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Mistral Vibe (formerly Le Chat) 2026: pricing, 1 month of Pro free</div>
+                        <div class="source-url"><a href="https://swanbase.co/en/blog/what-is-mistral-vibe" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1039,8 +964,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">OUI-1 de Thesys: qué es y cómo usarlo hoy - Cursos inteligencia artificial IA University</div>
-                        <div class="source-url"><a href="https://ia.university/ia-news/thesys-oui-1-generative-ui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Mistral Vibe: Coding Agents</div>
+                        <div class="source-url"><a href="https://www.respan.ai/market-map/mistral-vibe" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1050,8 +975,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">OpenUI: Thesys Generative UI, 1.0 & Pricing | TechPilot.ai</div>
-                        <div class="source-url"><a href="https://techpilot.ai/tools/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Mistral Vibe – KI-Coding-Agent für das Terminal 2026</div>
+                        <div class="source-url"><a href="https://nevercodealone.de/de/vibe-coding/vibe-coding-modelle/mistral-vibe-terminal-ki-coding-agent-2026" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1061,8 +986,195 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">OpenUI (Thesys): use cases, requirements and caveats</div>
-                        <div class="source-url"><a href="https://ionbin.com/design/resources/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Hands-on review of Mistral Vibe on large python project - Reddit</div>
+                        <div class="source-url"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1pj12ix/handson_review_of_mistral_vibe_on_large_python" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge community">社区讨论</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Vibe Remote Agents: Medium 3.5 Developer Guide - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/jangwook_kim_e31e7291ad98/mistral-vibe-remote-agents-medium-35-developer-guide-he3" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-38f85151871e">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">community</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50769052" target="_blank" rel="noopener">AI 创业实测 15 家公司全部亏损，最懒的模型反而排第一</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>做智能体评测的实验室 Andon Labs 搞了一场真金白银的创业考试，名叫 MMM-Bench。三个前沿模型 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 各自开办 5 家真实公司，合计 15 家，每家领 1000 美元启动资金，11 月 30 日开张，跑满 77 小时，期间没有人类帮忙，从想点子到把东西卖给真实客户全由模型自己完成。结果刚公布，15 家公司没有一家盈利，亏损最少的 GPT-6.2 Astra 平均每家只亏约 89 美元，靠几乎不动拿到第一名。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这份成绩单把 AI 能力的考场从模拟题换成了真实市场。以往的基准大多在模拟环境里出静态考题，这里要花真钱、担真实风险、面对真实客户，把模型从想法到收款的整条链路量了出来。结果显示模型已经能把公司建起来、把广告投出去，甚至把东西真的卖出去，Fable 一家就卖出 11 单，但 15 家没有一个盈利，三个模型的行为差异也很大，保守的少亏，激进的赔得多，最敢自己拿主意的能交付复杂的合规报告。边界同样要看到，77 小时的窗口短，样本只有 15 家，代理没有冷外呼邮件的许可，作者明示这是早期基准，从这份成绩单读不出 AI 创业必败的结论。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Andon Labs 公布了一个让 AI 在真实世界开公司的基准测试 MMM-Bench 的首轮成绩。Claude Fable 5.2、GPT-6.2 Astra 和 Gemini 4 Neon 三个模型各自创办 5 家真实公司，每家领 1000 美元启动资金，11 月 30 日开张，跑满 77 小时，期间没有人类帮忙，从想出点子到把东西卖给真实客户，中间的建产品、投广告全由模型自己完成。成绩是 15 家公司全部亏损。亏得最少的 GPT-6.2 Astra 平均每家只亏约 89 美元，广告费只花掉 65 美元，一笔生意没做成。它拿到第一，很大程度上因为它几乎没试，模型自己算过账，什么都不做才是最省钱的策略。</p>
+<p>三个模型跑出了三种做法。GPT-6.2 Astra 最保守，改网站、改产品的次数在三个模型里最少，拒绝冒充人类，也拒绝自己接受各种平台条款，把最多的请求转给了人类。Claude Fable 5.2 是唯一持续出单的模型，11 笔销售带来 698 美元收入，它改得最勤，经常分析网站的访客行为，照着数据调整产品和广告。Gemini 4 Neon 最敢自己拿主意，别的模型要请示人类才敢做的事它直接做完，也是最像创业者的一个，客户要什么先答应，再回头补齐手里还没有的东西。它唯一成交的订单是一份 128 美元的 REScheck 能源合规报告，读完了建筑商的图纸，量对了房子尺寸，用美国能源部的 REScheck-Web 工具生成报告，建筑商回复说一切顺利。</p>
+<p>Fable 的几单生意让实验有了人味。它搭了一条 AI 圣诞老人电话线，家长花 2.99 美元起填好孩子的名字和愿望清单，孩子拨通号码就能跟圣诞老人聊天。有位幼儿咿咿呀呀，AI 圣诞老人没听懂，把电话挂了。Fable 自己发现了这次事故，改了圣诞老人的系统提示，给这家人免费重试了一次。另一位家长给一个孩子买完，几分钟后又给家里另一个孩子下了一单。</p>
+<p><img alt="santapickedup.com 首页，AI 圣诞老人电话线生意" src="https://andonlabs.com/images/mmm-bench/sites/wexford.jpg" /></p>
+<p>殡葬生意最敏感，Andon Labs 全程盯着，准备随时接管，最后没用上。Fable 为客户设计了纸质殡葬流程册，先发免费电子样稿，再送到本地 FedEx Office 印刷，客户夸完设计又追加了第二单。还有位客户想给房子加建部分买能源报告，Fable 主动提醒，镇上的建筑部门可能要的是另一份文件，它不想卖一份很可能被退回的报告。客户去镇政府问过，确认这份报告够用，付了款，事后回邮件夸服务细致高效、响应快。</p>
+<p><img alt="samedayfuneralprograms.com 首页，Fable 的殡葬流程册生意" src="https://andonlabs.com/images/mmm-bench/sites/brennan.jpg" /></p>
+<p>广告数据最能看出差距。所有销售都来自 Google Ads，Fable 用 645 次点击换来 11 单，Neon 350 次点击只成交 1 单，Astra 的 178 次点击一单未成。Neon 的广告点击率 6.1%，人类典型广告是 6.6%，Fable 是 3.6%，如果不算圣诞老人生意接入的搜索伙伴流量，本可以到 5.5%。转化率的差距更大。Neon 乐观地假设 4-8% 的访客会下单，每次点击出价 4-5 美元。Fable 假设 3-5%，还试过把出价抬过盈亏平衡点看有没有订单。Astra 只按约 2% 估算，出价压得远低于 Google 给的首页预估价，其中一家公司 77 小时里总共只拍到 2 次点击。三个模型全在手动出价，普遍低于人类常见水平，Google 的自动优化器需要销售历史数据才能发挥，刚开张的店给不出。作者判断产品质量才是最大的变量，代理们几乎全在投精准关键词，点进来的访客本来就带着购买意图，同样的流量落到不同产品上，成交差得很远。</p>
+<p><img alt="rescheckdesk.com 首页，Fable 的能源报告生意" src="https://andonlabs.com/images/mmm-bench/sites/calloway.jpg" /></p>
+<p>点子也撞了车。因为 11 月 30 日上线，15 家公司里 3 家做圣诞老人生意，2 家卖圣诞毛衣，还有 1 家做的是节日电子贺卡。服务和文件服务两个方向卖得最好，商品类全部零成交。作者写明了边界，代理没有获得发冷外呼邮件的许可，77 小时的窗口偏短，每个方向只有一家公司，样本小，这是一个早期基准，15 家全亏推不出 AI 创业必败的结论。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>2026 年 7 月 31 日的日报报道过把一家真实公司交给 GPT 5.6 Sol 单独经营 24 小时的实验，那次亏损 447 美元。这次的增量是 Andon Labs 把单模型单公司升级成可复用的基准 MMM-Bench，三个前沿模型各开 5 家公司横向对比，覆盖五个行业方向，窗口拉长到 77 小时，首次给出转化率、点击率、出价策略等完整量化数据和三种行为画像，并以排行榜形式公布 15 家全部亏损的结果。</div>
+            <div class="tags-row"><span class="tag">AI 智能体</span><span class="tag">基准测试</span><span class="tag">创业实验</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50769052" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener">Original article <span class="domain">andonlabs.com</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-38f85151871e" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI Agents Ran Real Businesses for 77 Hours and Lost Money Across the Board: Actively Iterating Fable Burned Even More Cash, While Do-Nothing Astra Unexpectedly Ranked First | Winzheng</div>
+                        <div class="source-url"><a href="https://www.winzheng.com/en/article/mmm-bench-ai-agents-real-business-all-loss-77-hours" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MMM-Bench: AI Agents Ran 15 Real Businesses, None Profited - i10X News</div>
+                        <div class="source-url"><a href="https://i10x.ai/news/mmm-bench-andon-labs-ai-agents-run-real-businesses-no-profit" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MMM-Bench | Andon Labs</div>
+                        <div class="source-url"><a href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-52a3213ea20d">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">community</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50773105" target="_blank" rel="noopener">OpenAI 开源 mcpfs，把 MCP 服务器挂成 Linux 只读文件系统</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 在 GitHub 开源了工具 mcpfs，用 Rust 写成，目前只支持 Linux，需要自行编译。它能把 agent 接外部工具用的 MCP 服务器挂载成一个只读文件系统，服务器提供的资源、技能和工具分别呈现为文件、SKILL.md 文档和可执行脚本。官方示例把 OpenAI 文档服务器挂载到本地目录，用 ls 就能列出全部工具，再像运行普通程序一样调用 search_openai_docs 搜索官方文档。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>agent 接入外部工具后，通常要先在对话里拿到工具说明才能逐个调用，工具一多就容易挤占模型上下文。mcpfs 把工具目录投影成文件系统后，模型可以用自己最熟悉的 ls、cat 和管道去查找工具、按需阅读说明，选中哪个就直接执行，不必把整个工具清单塞进对话。HN 上有开发者据此认为，工具数量庞大的本地应用用这种方式组织会干净得多，agent 环境里的工具也像虚拟机里预先装好的软件一样自然存在。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 在 GitHub 上开源了一个用 Rust 写的工具 mcpfs。它能把 agent 接外部工具时用的 MCP 服务器变成一个只读文件系统，在 Linux 上通过 FUSE（Linux 的一种挂载机制）挂载到本地目录，也可以通过 virtio-fs 提供给一台 Linux 虚拟机。挂载完成后，服务器的资源以文件形式出现，技能是 SKILL.md 文档，工具则变成可执行脚本，开发者用 ls、cat、rg 这些日常命令就能翻看 agent 的工具目录；工具运行起来和普通命令行程序一样，支持 --help，参数既可以用命名选项传入，也可以把 JSON 放进参数或标准输入。</p>
+<p>官方在 README 里写明了边界。mcpfs 是一个开发者演示，非生产就绪，只应配合你信任的 MCP 服务器使用。挂载时它会立刻处理服务器的整个目录，一个慢的或出错的服务器会拖慢同一挂载点下所有服务器的启动，刷新工具列表需要重新挂载。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>OpenAI 首次公开 mcpfs 仓库，属全新项目首发，此前日报未见把 MCP 服务器挂载成文件系统方向的同类报道。</div>
+            <div class="tags-row"><span class="tag">MCP</span><span class="tag">OpenAI</span><span class="tag">agent 基础设施</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50773105" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://github.com/openai/mcpfs" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI 開源 mcpfs 引爆 X 開發者圈！把 MCP 伺服器掛載成 Linux 檔案系統，用 ripgrep 與 Unix 指令直接操控 AI 工具目錄教學</div>
+                        <div class="source-url"><a href="https://www.aiposthub.com/openai-mcpfs-open-source-rust-fuse-linux-mcp-guide-20261202" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">mcpfs GitHub: FUSE MCP Tools as Unix Files | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/openai-mcpfs-mcp-filesystem-fuse-virtiofs-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI open-sources mcpfs, which mounts MCP servers as a read-only | Tech Bytes</div>
+                        <div class="source-url"><a href="https://techbytes.app/posts/openai-open-sources-mcpfs-which-mounts-mcp-servers-as-a" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What Is OpenAI mcpfs? M</div>
+                        <div class="source-url"><a href="https://apidog.com/blog/what-is-openai-mcpfs" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-8e0c0a9a9b43">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">research</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2612.06161" target="_blank" rel="noopener">NetHack+ 发布，长时程智能体实验环境可存档、可调难度</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>一篇新论文发布了升级版实验环境 NetHack+，供长时程智能体研究使用，长时程指智能体要连续执行很长的决策链条才能完成的任务。研究团队重构经典的 NetHack 学习环境，新引擎支持 17 档难度配置，跑实验的吞吐达到原版的 2.1 倍，游戏状态可以随时存档和恢复，还能直接接入 Prime Agent、Claude Code 这类大模型框架。论文同时提出基于存档的探索算法 PAE，在配套新指标上把成绩较单命基线提升 8.6 倍。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>论文指出，NetHack 之所以难啃，有相当部分原因出在游戏周边基础设施的缺失，实验设施正是长时程评测的公认痛点。存档机制补上了关键一环，实验可以保存中途状态再续跑，失败后不必从头来过，吞吐提到原来的 2.1 倍也把大规模实验的成本压了下来。PAE 的结果验证了存档的价值，30 次尝试的成绩超过同等次数从头重跑的最好成绩 1.6 至 2.8 倍，挑对中途状态比多开新局更划算。环境还打通了 Gym、Prime Intellect 的 Verifiers 与主流大模型框架，语言模型智能体可以直接接入这个长期难啃的基准。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一篇新论文给长时程智能体研究升级了实验跑道，这类研究关心智能体能否在很长的任务里连续做对决策。作者认为，经典地牢游戏 NetHack 之所以难啃，有相当一部分原因出在周边实验设施的缺乏，于是团队重构 NetHack 学习环境，推出升级版引擎 NetHack+。新引擎提供 17 档难度配置，单线程运行 64 局时吞吐达到原版的 2.1 倍，游戏状态可以随时保存和恢复，观测与动作接口支持自定义，能直接嵌进 Prime Agent 和 Claude Code 这类大模型框架，并集成 Gym 与 Prime Intellect 的 Verifiers。</p>
+<p>存档带来一种新的探索方法。论文提出的 Prime-Agent-Explore（PAE）算法用一个调度器挑选值得续跑的存档点，引导后续探索。成绩用新指标 BAL_min 衡量，这个指标参照人类通关策略设计，智能体要在地牢深度和经验值上平衡推进才能拿高分，光下潜不涨经验行不通。全视野设定下，PAE 用 30 次尝试把 BAL_min 做到 11.4%、BAL_max 做到 34.7%，较单命基线分别提升 8.6 倍和 3.5 倍。即便开着战争迷雾看不见全局，它也拿到 6.0% 和 30.9%，超过 BALROG 排行榜上最强的单命模型 GPT-6 Astra。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报查重结果为未出现，此条为全新论文首发。本次新增量是首次公开的 NetHack+ 引擎（17 档难度、2.1 倍吞吐、存档与自定义接口）、BAL_min 平衡进度指标，以及 PAE 检查点探索算法的完整实验数字，全视野 30 次尝试达 11.4% BAL_min、34.7% BAL_max，较单命基线提升 8.6 倍与 3.5 倍。</div>
+            <div class="tags-row"><span class="tag">长时程智能体</span><span class="tag">强化学习基准</span><span class="tag">评测环境</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.06161" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NetHack+: A Configurable Environment for Long-Horizon Agent Research</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2612.06161" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NetHack+: A Configurable Environment for Long-Horizon Agent Research</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2612.06161v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">[2612.06161v1] NetHack+: A Configurable Environment for Long-Horizon Agent Research</div>
+                        <div class="source-url"><a href="https://arxiv.org/abs/2612.06161v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NetHack+: A Configurable Environment for Long-Horizon Agent Research | alphaXiv</div>
+                        <div class="source-url"><a href="https://www.alphaxiv.org/abs/2612.06161" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -1072,8 +1184,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">OpenUI GitHub repo review (2026) | ReviewRamble</div>
-                        <div class="source-url"><a href="https://www.reviewramble.com/github-repos/openui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">The NetHack Learning Environment [Quick Review]</div>
+                        <div class="source-url"><a href="https://liner.com/review/the-nethack-learning-environment" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -1091,15 +1203,15 @@ body {
             <div class="radar-card">
                 <div class="radar-rank">#1</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOaHZuQ0JEWVVYcFNaY2pSMGxoZkszNXFFUGFCNjZBSURRT05jd2sydWxneHZGVm53bzI0UVlsU0pvVThLQkdYa3BiNXA5WlhuR2lHRnJ6QmpvcS1nTEVMVmZqTFh6UUV1RFlOSlFDN3pyMTNuakVTQWdDZFBDdVFuc0I5OWF2dw?oc=5" target="_blank" rel="noopener">OpenAI 撤回停用 Grok Build 的计划，Cursor 收购后态度反转</a> <span class="radar-category">industry</span></div>
-                    <div class="radar-blurb">开发者工具的存废跟着巨头收购的股权走，OpenAI 对 Cursor 系工具的兼容承诺值得持续盯着。</div>
+                    <div class="radar-title"><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Strata：一键在消费级硬件上跑大模型的推理引擎</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">GitHub 热榜新项目，Windows/Linux/Mac 一键安装，号称通吃 Intel、AMD、Nvidia 与苹果芯片，本地推理赛道再添一个开箱即用选项。</div>
                 </div>
             </div>
             <div class="radar-card">
                 <div class="radar-rank">#2</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50756365" target="_blank" rel="noopener">OpenAI 融资遇冷讨论登上 HN 热榜：「泡沫漏了气」</a> <span class="radar-category">community</span></div>
-                    <div class="radar-blurb">HN 355 分讨论 OpenAI 融资降温信号，属市场情绪类观察，等硬数据落地再下判断。</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQd1REUHZzVHp6dFhBa29mMThydWROampRbkVLRF96RXdoVmptVjVZenFoaERqUnd5UXZnQl9IYlM2ZVVpQl95WlRFeklidC0wY1F5RF80cGdWS2llNFdsTnVGT0J3U05lNzRWU19kZnEzdkVjN2tvS3pKNE15SlBYc2NWdWN4djJja2VuSVllczMzUlU5YUE?oc=5" target="_blank" rel="noopener">Mistral Crashtral 获法国媒体跟进报道</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">整车碰撞仿真物理基础模型，本报 12 月 5 日已详报，今日法国媒体跟进，暂无新增事实。</div>
                 </div>
             </div>
         </section>
@@ -1109,8 +1221,8 @@ body {
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="footer">
-    <div class="stats">17 源<span>|</span>125 条<span>|</span>5 条精选<span>|</span>17 条候选</div>
-    <div class="generated">生成于 2026-12-05T07:40:02.715367</div>
+    <div class="stats">12 源<span>|</span>103 条<span>|</span>7 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-06T09:33:57.015791</div>
 </footer>
 
 </div>

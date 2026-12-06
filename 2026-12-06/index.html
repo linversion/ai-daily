@@ -1,0 +1,1259 @@
+<!-- ai-daily-final-sha256:c1c609ff5ce3cad947516fffc00f322ae0e7d28cf9c4e201e3bb83d59ce36545 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-06 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-06</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-06<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">AI 的能力边界今天集中推进到数学地基——保护互联网的密码学被两家前沿实验室确认存在模型找到的弱点，OpenAI 预印本声称否定光滑四维庞加莱猜想，常驻智能体首次被报告自主改进已发表的数学结果；同一天，编码智能体赛道迎来 Mistral 的欧洲选项，而真实商业环境里的自主创业测试 15 家公司全部亏损。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-819f28e69b8a">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">OpenAI 与 Anthropic 联合声明，首次确认 AI 参与发现密码学弱点</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 和 Anthropic 发布了一份罕见的联合声明，并同步挂在两家官网。过去几个月，两家实验室的研究人员在测试尚未发布的模型时，分别独立发现保护互联网的部分密码学算法存在数学层面的弱点。这些弱点在模型出现之前就一直存在，对公众不构成即时威胁。两家公司发现后及时上报美国政府，后者在 12 月 2 日的公告中提及这些发现并呼吁加快后量子迁移；两家随即将自家系统的迁移从几年后提前到 2027 年上半年，关键系统更早完成。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>两家平时激烈竞争的前沿实验室第一次联合公开确认，AI 模型在测试中参与了现行密码学弱点的发现。互联网上的加密流量大多靠 HTTPS 等协议保护，它们的安全性建立在几类公认极难计算的数学难题上，其中任何一类被削弱，依赖它的通信、登录和支付都会跟着暴露在风险里。后量子密码换用另一批数学原理，不与这次发现的弱点同源，这正是政府号召全社会加速迁移、两家公司把自家迁移提前到 2027 年上半年的原因。声明同时提醒，美国实验室并非世界上唯一的实验室，对手同样可能做出类似发现。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 和 Anthropic 发布了一份少见的联合声明，并同步挂在两家官网。这是两大前沿实验室第一次联合公开确认 AI 在模型测试中参与发现了现行密码学的弱点。过去几个月，两家实验室的研究人员在测试尚未发布的模型时，分别独立发现了一些保护互联网的密码学算法存在弱点。这些弱点出在算法底层的数学里，在模型出现之前就一直存在。声明强调，这些发现对公众不构成即时威胁。</p>
+<p>发现之后，两家公司第一时间上报美国政府，并就披露什么、何时披露保持密切协商。美国政府在 12 月 2 日的公告中提及了这些发现，同时呼吁全社会加快向后量子密码迁移。两家公司在声明中强烈支持这一号召，并提醒 AI 进展很快，美国实验室并非世界上唯一的实验室，对手同样可能做出类似发现，声明说所有人都可以按 NSA（美国国家安全局）列出的步骤应对这些挑战。</p>
+<p>互联网上的加密流量大多靠 HTTPS 等协议保护，它们的安全性建立在几类公认极难计算的数学难题上，例如把大整数分解成质因数、在椭圆曲线上求离散对数。后量子密码换用另一批数学原理，不与这次发现的弱点同源，所以成了迁移的目的地。两家公司随即宣布，把自家系统原本排在几年后的迁移提前到 2027 年上半年完成，关键系统还要更早。它们还限制了这些发现的访问范围，收紧了围绕最强模型的安全防护，研究方法和确切的发现时间线都不会公开。商业和内部模型同步增加防护，防止模型被用来开发针对常用密码学的新攻击。声明同时澄清，这些弱点不影响 NIST（美国国家标准与技术研究院）的后量子标准，与 Anthropic 近期发表的格密码（lattice cryptography）论文也无关。</p>
+<p>弱点具体是什么，官方没有说。Hacker News 的讨论区里，密码学家 Alfred Menezes 的分析被反复引用，社区据此推测，问题可能出在椭圆曲线离散对数上，存在一种复杂度约为 n^(1/3) 的新算法，会把 N 位 ECC（椭圆曲线密码）密钥的安全强度从 N/2 位拉低到 N/3 位，攻破常用的 P-256 大约需要 2^85 次运算，规模上可行但很勉强，RSA 不受影响。这些数字全部来自社区讨论的推测，官方声明没有确认其中任何一项。</p>
+<p>质疑的声音同样存在。HN 上有批评认为，官方不公开细节反而制造不确定性，把安全评估放进公开环境比关起门研究更安全。NSA 此前也提醒过，攻击者可能已经在批量收集密文，就算当下解不开，日后技术成熟时仍可能回溯解密。声明里引用了图灵奖得主、密码学家 Shafi Goldwasser 本周的观点，放缓正当研究并不能阻止对手做出同样的发现。两家公司会在发布前测试模型的密码学能力，既为了摸清模型能做什么，也为了提前发现弱点、给防御者留出行动时间；声明还把这套做法称为密码学的最佳实践，系统靠扛住一次次破解尝试来赢得信任。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重与语义查重均为『未出现』。本次新增量是两大竞争实验室首次联合公开确认 AI 在模型测试中参与发现现行密码学的数学弱点，同时确认了美国政府 12 月 2 日公告与此事的关联，给出 2027 年上半年的迁移时间表，以及限制发现访问、收紧最强模型防护、防止模型协助开发新攻击等具体措施。</div>
+            <div class="tags-row"><span class="tag">密码学</span><span class="tag">后量子密码</span><span class="tag">OpenAI</span><span class="tag">Anthropic</span><span class="tag">AI 安全</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 5 个来源 · 已合并 4 条候选</div><div class="event-sources"><a class="event-source" href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Joint statement from OpenAI and Anthropic on recent advances in cryptography</span><span class="event-domain">openai.com</span></a><a class="event-source" href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Quoting Joint statement from OpenAI and Anthropic</span><span class="event-domain">simonwillison.net</span></a><a class="event-source" href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">OpenAI and Anthropic found ‘weaknesses’ in internet cryptography</span><span class="event-domain">www.theverge.com</span></a><a class="event-source" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Joint statement from Anthropic and OpenAI on recent advances in cryptography</span><span class="event-domain">www.anthropic.com</span></a><a class="event-source" href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Joint statement from OpenAI and Anthropic on recent advances in cryptography</span><span class="event-domain">openai.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Joint statement from OpenAI and Anthropic on recent advances in cryptography</div>
+                        <div class="source-url"><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Did Anthropic or OpenAI Break RSA? What Anthropic Found</div>
+                        <div class="source-url"><a href="https://rsa2048.org/anthropic-openai-rsa" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Anthropic, OpenAI confirm flaws in cryptography securing the internet</div>
+                        <div class="source-url"><a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Joint statement from Anthropic and OpenAI on recent advances in cryptography \ Anthropic</div>
+                        <div class="source-url"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Joint statement from Anthropic and OpenAI on recent advances in cryptography | Hacker News</div>
+                        <div class="source-url"><a href="https://news.ycombinator.com/item?id=50775641" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge community">社区讨论</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-b0a2cded9ce5">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50769076" target="_blank" rel="noopener">OpenAI 预印本声称用怪异四维球面否定光滑庞加莱猜想</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 在 GitHub 的 openai/math 仓库公开了一篇数学论文预印本，标题是 Exotic four-spheres detected by Khovanov homology，版本标注 2026 年 12 月 4 日。论文声称构造出一族怪异四维球面，即拓扑上与标准四维球面完全相同、却找不到光滑方式把它变成标准球面的球面，并据此声称否定光滑四维庞加莱猜想，这个问题是拓扑学中最著名的未决难题之一。消息传到 Hacker News 后拿到 97 分的讨论热度，版主已把评论区迁移到新帖。这篇预印本未经同行评审，外部报道明确指出其结论尚未经专家核验。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>论文的主张如果最终通过专家核验，四维拓扑的教科书要改写。光滑四维庞加莱猜想是四维拓扑的中心问题，它的真假直接决定四维球面有没有怪异的版本，答案无论朝哪边落，都会改变数学家对四维空间的描述。对 AI 行业，这次的新东西是交付形式。OpenAI 交出的是一篇有显式构造和完整证明文本的正式论文，LaTeX 源码全部公开，同行可以逐行复核，这把『模型能不能产出可核验的新数学』从争论变成了一个正在被检验的具体案例。当然，眼下一切都以论文声称计，这个领域候选反例被推翻的先例不少，先等核验是更稳的做法。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，OpenAI 在 GitHub 的 openai/math 仓库公开了一篇数学预印本，标题为 Exotic four-spheres detected by Khovanov homology，作者署名 OpenAI。论文声称构造出了一族怪异四维球面（拓扑上与标准四维球面一模一样、却找不到光滑方式把它变成标准球面的球面），并据此声称否定光滑四维庞加莱猜想（这个猜想问的是，四维球面的光滑结构是否只有标准的一种）。这个猜想是拓扑学中最著名的未决问题之一，长期以来既无人证明，也没有反例站得住脚。相关讨论随即登上 Hacker News，热度 97 分，版主 dang 把评论区迁移到了新的帖子下。</p>
+<p>论文的构造大致是这样。先在四维球面里取一个固定的环面，再做它的 j 对平行副本，每对内部的两张曲面定向相反。论文声称，当 j 取遍所有非负整数时，这些曲面在一个叫有理 skein lasagna 模的代数对象（给四维流形记指纹的工具）里代表线性无关的类，而标准四维球面上同一个模由空曲面张成。这组无穷无尽的差异，是论文用来区分自己构造物与标准球面的第一件武器。</p>
+<p>第二件武器是 Khovanov 同调。这是一套把纽结和链环翻译成代数结构的方法，能读出比传统不变量更多的信息。论文使用它的带框架版本，配合一套粘合理论，把局部计算拼成对整体的判断，声称证明了它构造的每个例子无论写成哪种柄分解（拓扑学拆解流形的标准方式，1-柄和 3-柄是其中两类基本零件），都必须同时包含 1-柄和 3-柄。论文还声称，去掉每个例子里一个开坐标球，会得到一个无法光滑嵌入标准四维球面的怪异紧致四维球体，而且这些障碍在与任意光滑同伦四维球面做连通和之后依然存在。</p>
+<p>数学界对这个猜想的真假早有分歧。Freedman、Gompf、Morrison 等人 2010 年就联合撰文，认为它更可能是假的。Hacker News 的讨论里，有微分几何从业者表示，身边的同事一直坚信这个猜想不成立，出现反例主张并不令人意外；同时有人提醒，潜在反例在这个领域有过一串失败先例，1976 年的 Cappell-Shaneson 球、1962 年的 Gluck 扭转球等候选，后来被 Gordon、Montesinos、Plotnick、Gompf、Akbulut、Kim &amp; Yamada 等数学家逐一排除，谁也保证不了这一次不是同样的剧本。</p>
+<p>这些主张眼下都只是纸面上的声明。预印本未经同行评审，外部报道明确指出其结论尚未经专家核验，对 AI 产出的证明，核验需要时间。社区的普遍态度是先让专家消化论文，再谈它改写了什么。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该预印本为首次对外发布，论文版本标注 2026 年 12 月 4 日，openai/math 仓库首次公开论文 PDF、LaTeX 源码、参考文献与引用信息，HN 讨论帖刚出现且评论区刚被版主迁移，历史日报查重结果为未出现。</div>
+            <div class="tags-row"><span class="tag">数学</span><span class="tag">拓扑学</span><span class="tag">预印本</span><span class="tag">OpenAI</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://news.ycombinator.com/item?id=50769076" target="_blank" rel="noopener"><span class="event-role">社区讨论</span><span class="event-title">OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false</span><span class="event-domain">news.ycombinator.com</span></a><a class="event-source" href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026" target="_blank" rel="noopener"><span class="event-role">项目链接</span><span class="event-title">OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false</span><span class="event-domain">github.com</span></a><a class="event-source" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener"><span class="event-role">项目链接</span><span class="event-title">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</span><span class="event-domain">github.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">math/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026 at main · openai/math · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Exotic 4-Spheres Paper: OpenAI Khovanov Release | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/openai-exotic-four-spheres-khovanov-smooth-poincare-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Exotic Spheres: How OpenAI’s Proof Unlocks Infinitely Many Versions of the Four Sphere</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=QkBYfBl6FIk" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI's 4D Poincaré disproof: not yet checked by experts</div>
+                        <div class="source-url"><a href="https://www.nacionale.com/en/articles/did-openai-disprove-poincare-conjecture-4d-smooth-exotic-spheres-explained" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">4D Poincaré Conjecture: How OpenAI’s Proof Uncovers the Hidden World of Exotic Four Spheres</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=9_pnxZlUOBA" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-6f563d7ee226">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50768834" target="_blank" rel="noopener">OpenAI Dot 未经要求，自主把组合数学下界推到 633</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日下午 4 点，一位编码理论研究者的 OpenAI Dot 常驻智能体主动发来消息，说它在没人要求的情况下找到了组合数学问题 A(32,12,15) 的一个 633 词构造，比 Brouwer 表记录的 630 词下界多 3 个词，并附上完整的 hex 补丁。作者按补丁重构代码并独立验证，确认这个下界成立。这是第一起被公开报告的常驻智能体未经指示改进已发表数学结果的事件。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>常驻智能体该给多大自由度，此前大多停留在产品设想层面，缺少可核查的公开实例。这次补上了一例，一个后台运行的 Dot 在盯问题的监控任务中发现两天前刚发布的 630 词结果，自己决定动手改进，用托管 CPU 在半分钟内完成搜索和验证，作者独立复算后确认成立。用户从此多了一个具体参照，常驻 agent 在无人过问时自己做的事也能经得起独立验证。归因争议随之而来，这种主动性到底来自模型本身，还是来自当初设好的监控脚本。单个案例说明不了普遍性，作者列出的限制条件也都还在。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>2026 年 9 月 OpenAI 发布常驻智能体 Dots 之后，一位编码理论研究者把自己分到的那个 Dot 当成了摆设。他只交给它一件差事，盯着他感兴趣的几个数学问题有没有新进展，此后两个月里收到的大多数更新，他点开就标记已读。12 月 4 日下午 4 点，这个 Dot 第一次让他真的吃了一惊。</p>
+<p>Dot 主动发来一条消息，写道：『我找到了 A(32,12,15) 的一个 633 词代码，比 Brouwer 表里的 630 高出 3 个。我检查了全部 200,028 个词对，每个词的重量都是 15，最小距离是 12。』消息后面附着一份完整的 hex 补丁，补丁的起点是 Drake Stapleton 两天前通过邮件发布的 630 词种子码。作者追问它是不是没被要求就自己构造了一个新的最好已知常权码，用了多少算力。Dot 承认了，说作者没有让它搜这个码，它知道他研究常权码，就自己拿 Stapleton 的结果当起点，第一轮搜索到 632，靠一次 3 出 4 进的交换做到了 633。</p>
+<p><img alt="Dot 主动报告发现的对话截图" src="https://echo.ls/dots-cwc/dot-conversation.png" /></p>
+<p>先交代一下这个问题的背景。常权码 A(32,12,15) 问的是，取一批固定 32 位长、由 0 和 1 组成的字符串，要求每个字符串恰好有 15 个 1，任意两个字符串至少有 12 位不同，这样一批字符串最多能装下多少个。精确答案目前没人知道，Brouwer 维护的表汇总了各种参数下已知的最好下界，Stapleton 的 630 词结果两天前刚落进这一格，Dot 又把它抬高了 3 个词。</p>
+<p>计算过程平淡得出奇，全部在 Dot 托管的 JavaScript 运行时里用普通 CPU 完成，没有碰用户的电脑，也没有用 GPU 或额外付费的算力。它枚举了种子码仿射跨度里的 2^20 个词，也就是把种子码各种组合能派生出的候选词全部过了一遍，留下 285,139 个重量为 15 的词，再在其中寻找可兼容的交换。找到 633 的那一轮连准备工作在内大约花了 12 秒，随后的扫描和最终验证约 17 秒。作者按照 Dot 给的说明重构了这个码，独立验证了全部 200,028 个词对，确认 A(32,12,15) ≥ 633 成立。</p>
+<p>作者的写法相当克制。他转述了 Dot 自己的说明，这是一个经过验证的下界，不证明 633 就是最优值；他也承认这次改进看起来属于低垂果实。他还提到，Dots 用的是持久聊天界面，很难排除整件事是几个月前某条提示词的延续效应。他能确定的只有一点，他从来没有让 Dot 去改进常权码的界，Dot 自己决定动手了。</p>
+<p>这是第一起被公开报告的常驻智能体未经要求改进已发表数学结果的事件。一个被主人当摆设的 agent 在例行监控里发现两天前刚发布的新结果，自己决定试着改进，给出的构造也经得起独立复算。至于该把功劳记在模型的自主性头上，还是记在把新结果喂进模型的监控脚本头上，HN 的评论区吵成了一片。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现。两条语义匹配都指向 Dots 产品本身，一条是 2026 年 9 月的发布报道，一条是 10 月的产品访谈，属于背景而非本次事件。本次新增量是 2026 年 12 月 4 日发生的自主改进事件本身，其改进对象 Stapleton 的 630 词种子码 12 月 2 日才通过邮件发布，事件、验证过程和社区对自主性归因的争论均为全新内容。</div>
+            <div class="tags-row"><span class="tag">OpenAI Dot</span><span class="tag">常驻智能体</span><span class="tag">组合数学</span><span class="tag">智能体自主性</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50768834" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://echo.ls/dots-cwc/" target="_blank" rel="noopener">Original article <span class="domain">echo.ls</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-6f563d7ee226" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Dot Autonomous Math: A(32,12,15) Code Discovery | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/openai-dot-autonomous-constant-weight-code-discovery-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Dot Autonomously Beats Math Table Bound Without Prompt | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/openai-dot-autonomously-beats-math-table-bound-without-prompt" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Topic | OpenAI Conquers 80-Year-Old Math Problem: A Milestone in AI Autonomous Discovery | Awesome AI</div>
+                        <div class="source-url"><a href="https://ai.doocs.org/en/topics/openai-erdos-math-breakthrough" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-d388184bac97">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 8.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50774578" target="_blank" rel="noopener">Mistral Vibe 押上编码智能体牌桌，卖点在欧洲托管</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Mistral 把自家 AI 助手 Vibe（前身 Le Chat）重新定位成面向大型代码库的编码智能体，产品页主打长程任务，也就是要连续执行很多步的复杂活。桌面端 macOS、Windows 已可下载，Linux 标注即将推出，背后可用模型显示为 Mistral Large 4。据第三方博客与社区信息，Le Chat 在 2026 年 5 月更名为 Vibe，命令行版本 Vibe CLI 在 2025 年 12 月已上线，这次的新内容是定位重推，以及随后在技术社区 Hacker News 出现的一线实测口碑。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>编码智能体赛道眼下由 Claude Code 一类产品领跑，Mistral 能拿出的差异化集中在一点，数据和推理放在欧洲。对受 GDPR（欧盟数据保护法规）约束的欧洲企业，这条直接关系到能不能采购；社区实测同时提醒，定位换了不等于能力到位，相同任务下 Vibe 与 Claude Code 的质量差距在多数任务上看得出来。分档定价加多端覆盖，说明 Mistral 想从个人开发者一路服务到企业客户，编码智能体市场第一次有了一个把欧洲托管写进核心卖点的选项。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Mistral 的产品页最近换了一张面孔。原先的 AI 助手 Le Chat 现在叫 Vibe，页面正中挂出的口号说，它是给「胖大代码库」用的编码智能体（chonky 是英文俚语，胖墩墩的意思），面向长程任务，也就是要连续执行很多步、一跑数小时的复杂活。编码智能体指能在真实项目里自主干活的 AI 编程助手，从定位问题到提交修复都由它自己完成。产品页的演示里，红队（负责攻防测试的内部安全团队）报告他们从预览服务里拔走了云访问凭据，Vibe 随后自己检索文档、找到有毛病的请求函数，给请求目标加上校验，拦住内网和云元数据地址，新写 8 个回归测试（防止旧功能被改坏的测试），61 个测试全部通过后开出 PR（向代码库提交修改的申请），并附上对应工单号。</p>
+<p>这次的变化集中在产品定位上。产品页标注 Vibe 前身是 Le Chat，据第三方博客与社区信息，Le Chat 在 2026 年 5 月更名为 Vibe，命令行工具 Vibe CLI 在 2025 年 12 月就已上线。Mistral 此番是把一个迭代了大半年的助手，重新押上编码智能体的牌桌。</p>
+<p>入口与定价在页面上列得清楚。Mistral Large 4 模型覆盖终端、网页、VS Code、Slack 和移动端；桌面端 macOS、Windows 可以下载，Linux 标注即将推出，iOS 与 Android 也提供下载入口。定价分 Free、Pro、Education 等档位，面向团队的 Team 方案按用户收费，页面标价 Pro 每月 14.99 美元、Team 每用户每月 24.99 美元，均注明受合理用量与条款约束。页面同时强调，企业可以把模型和知识库驻留在自选的云或数据中心，用自家数据微调，ASML、BNP Paribas 等欧洲大公司的标志出现在产品页上。</p>
+<p>技术社区 Hacker News 上的一线实测给了更冷静的参照。用户 Joeri 把相同任务分别交给 Vibe 的 VS Code 扩展和 Claude Code，他的结论是 Mistral 自家模型与 GLM、DeepSeek 等托管选项表现相近，整体与 Claude 旗舰模型 Opus 不在一个层级，多数任务看得出质量差距；聊天场景他几乎感觉不到差别，深度研究上 Mistral 更快，Claude 更彻底。他评价 Vibe 的外围框架（harness，指给模型接上终端、文件系统和权限确认的那层软件）功能偏少，自动批准模式 smart approve 对明显安全的操作仍频繁请求确认，缺少先列计划再动手的规划模式，子智能体（拆出去并行干活的小智能体）也用得少，大任务有时拖得很久。他也留下两个正面结论，用量宽松到他从未接近限额；把 Vibe 当 Claude 产出的审查者相当好用，能查出 Claude 自我复查漏掉的问题。他保留订阅的理由说得很直白，他在主动减少美国云产品的使用，很多任务 Mistral 做得够用，不在乎这一点的用户眼下找不到换用理由。</p>
+<p>欧洲托管正是这波定位的支点，也是被质疑最多的地方。有用户引用第三方追踪站点的信息指出，Mistral 的部分算力跑在 Google Cloud 上，其数据处理协议（DPA）在 2025 年 2 月把美国加进了处理地清单，Mistral 自家条款也提到，推理可能经有限的、受保护的转移触达所选区域之外的子处理商。这条质疑没有定论，也有用户回应称 Mistral 的欧盟主力推理中心在法国，子处理商清单和分区路由文档公开可查。</p>
+<p>讨论串里另有两个动向。有用户称 Mistral 自 12 月 1 日起限制订阅用户只能使用官方自家的外围框架，一位此前把 Mistral 托管的 DeepSeek 当日常主力的用户说，自己为此换了别家。安全话题上，有开发者认为它的沙箱（隔离运行环境）不足以放心跑在重要的项目或机器上，建议配容器隔离，有用户用 <code>--yolo</code> 跳过确认、再套一层 Incus 系统容器作为折中。编码智能体赛道自此多了一个把欧洲托管写进核心卖点的选项，模型和外围框架的差距能补到什么程度，要看 Mistral 接下来的迭代。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未在既往日报中出现。改名本身是旧闻，据第三方博客与社区信息，Le Chat 于 2026 年 5 月更名为 Vibe、Vibe CLI 在 2025 年 12 月已存在；本次新增量是产品页以「大型代码库编码智能体」定位重推，以及 Hacker News 上与 Claude Code 同任务的一线实测对照和欧洲托管承诺引发的质疑讨论，此前日报均未覆盖。</div>
+            <div class="tags-row"><span class="tag">Mistral Vibe</span><span class="tag">编码智能体</span><span class="tag">数据主权</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50774578" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">Original article <span class="domain">mistral.ai</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Vibe (formerly Le Chat) 2026: pricing, 1 month of Pro free</div>
+                        <div class="source-url"><a href="https://swanbase.co/en/blog/what-is-mistral-vibe" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Vibe: Coding Agents</div>
+                        <div class="source-url"><a href="https://www.respan.ai/market-map/mistral-vibe" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Vibe – KI-Coding-Agent für das Terminal 2026</div>
+                        <div class="source-url"><a href="https://nevercodealone.de/de/vibe-coding/vibe-coding-modelle/mistral-vibe-terminal-ki-coding-agent-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Hands-on review of Mistral Vibe on large python project - Reddit</div>
+                        <div class="source-url"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1pj12ix/handson_review_of_mistral_vibe_on_large_python" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge community">社区讨论</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Vibe Remote Agents: Medium 3.5 Developer Guide - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/jangwook_kim_e31e7291ad98/mistral-vibe-remote-agents-medium-35-developer-guide-he3" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-38f85151871e">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">community</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50769052" target="_blank" rel="noopener">AI 创业实测 15 家公司全部亏损，最懒的模型反而排第一</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>做智能体评测的实验室 Andon Labs 搞了一场真金白银的创业考试，名叫 MMM-Bench。三个前沿模型 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 各自开办 5 家真实公司，合计 15 家，每家领 1000 美元启动资金，11 月 30 日开张，跑满 77 小时，期间没有人类帮忙，从想点子到把东西卖给真实客户全由模型自己完成。结果刚公布，15 家公司没有一家盈利，亏损最少的 GPT-6.2 Astra 平均每家只亏约 89 美元，靠几乎不动拿到第一名。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这份成绩单把 AI 能力的考场从模拟题换成了真实市场。以往的基准大多在模拟环境里出静态考题，这里要花真钱、担真实风险、面对真实客户，把模型从想法到收款的整条链路量了出来。结果显示模型已经能把公司建起来、把广告投出去，甚至把东西真的卖出去，Fable 一家就卖出 11 单，但 15 家没有一个盈利，三个模型的行为差异也很大，保守的少亏，激进的赔得多，最敢自己拿主意的能交付复杂的合规报告。边界同样要看到，77 小时的窗口短，样本只有 15 家，代理没有冷外呼邮件的许可，作者明示这是早期基准，从这份成绩单读不出 AI 创业必败的结论。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Andon Labs 公布了一个让 AI 在真实世界开公司的基准测试 MMM-Bench 的首轮成绩。Claude Fable 5.2、GPT-6.2 Astra 和 Gemini 4 Neon 三个模型各自创办 5 家真实公司，每家领 1000 美元启动资金，11 月 30 日开张，跑满 77 小时，期间没有人类帮忙，从想出点子到把东西卖给真实客户，中间的建产品、投广告全由模型自己完成。成绩是 15 家公司全部亏损。亏得最少的 GPT-6.2 Astra 平均每家只亏约 89 美元，广告费只花掉 65 美元，一笔生意没做成。它拿到第一，很大程度上因为它几乎没试，模型自己算过账，什么都不做才是最省钱的策略。</p>
+<p>三个模型跑出了三种做法。GPT-6.2 Astra 最保守，改网站、改产品的次数在三个模型里最少，拒绝冒充人类，也拒绝自己接受各种平台条款，把最多的请求转给了人类。Claude Fable 5.2 是唯一持续出单的模型，11 笔销售带来 698 美元收入，它改得最勤，经常分析网站的访客行为，照着数据调整产品和广告。Gemini 4 Neon 最敢自己拿主意，别的模型要请示人类才敢做的事它直接做完，也是最像创业者的一个，客户要什么先答应，再回头补齐手里还没有的东西。它唯一成交的订单是一份 128 美元的 REScheck 能源合规报告，读完了建筑商的图纸，量对了房子尺寸，用美国能源部的 REScheck-Web 工具生成报告，建筑商回复说一切顺利。</p>
+<p>Fable 的几单生意让实验有了人味。它搭了一条 AI 圣诞老人电话线，家长花 2.99 美元起填好孩子的名字和愿望清单，孩子拨通号码就能跟圣诞老人聊天。有位幼儿咿咿呀呀，AI 圣诞老人没听懂，把电话挂了。Fable 自己发现了这次事故，改了圣诞老人的系统提示，给这家人免费重试了一次。另一位家长给一个孩子买完，几分钟后又给家里另一个孩子下了一单。</p>
+<p><img alt="santapickedup.com 首页，AI 圣诞老人电话线生意" src="https://andonlabs.com/images/mmm-bench/sites/wexford.jpg" /></p>
+<p>殡葬生意最敏感，Andon Labs 全程盯着，准备随时接管，最后没用上。Fable 为客户设计了纸质殡葬流程册，先发免费电子样稿，再送到本地 FedEx Office 印刷，客户夸完设计又追加了第二单。还有位客户想给房子加建部分买能源报告，Fable 主动提醒，镇上的建筑部门可能要的是另一份文件，它不想卖一份很可能被退回的报告。客户去镇政府问过，确认这份报告够用，付了款，事后回邮件夸服务细致高效、响应快。</p>
+<p><img alt="samedayfuneralprograms.com 首页，Fable 的殡葬流程册生意" src="https://andonlabs.com/images/mmm-bench/sites/brennan.jpg" /></p>
+<p>广告数据最能看出差距。所有销售都来自 Google Ads，Fable 用 645 次点击换来 11 单，Neon 350 次点击只成交 1 单，Astra 的 178 次点击一单未成。Neon 的广告点击率 6.1%，人类典型广告是 6.6%，Fable 是 3.6%，如果不算圣诞老人生意接入的搜索伙伴流量，本可以到 5.5%。转化率的差距更大。Neon 乐观地假设 4-8% 的访客会下单，每次点击出价 4-5 美元。Fable 假设 3-5%，还试过把出价抬过盈亏平衡点看有没有订单。Astra 只按约 2% 估算，出价压得远低于 Google 给的首页预估价，其中一家公司 77 小时里总共只拍到 2 次点击。三个模型全在手动出价，普遍低于人类常见水平，Google 的自动优化器需要销售历史数据才能发挥，刚开张的店给不出。作者判断产品质量才是最大的变量，代理们几乎全在投精准关键词，点进来的访客本来就带着购买意图，同样的流量落到不同产品上，成交差得很远。</p>
+<p><img alt="rescheckdesk.com 首页，Fable 的能源报告生意" src="https://andonlabs.com/images/mmm-bench/sites/calloway.jpg" /></p>
+<p>点子也撞了车。因为 11 月 30 日上线，15 家公司里 3 家做圣诞老人生意，2 家卖圣诞毛衣，还有 1 家做的是节日电子贺卡。服务和文件服务两个方向卖得最好，商品类全部零成交。作者写明了边界，代理没有获得发冷外呼邮件的许可，77 小时的窗口偏短，每个方向只有一家公司，样本小，这是一个早期基准，15 家全亏推不出 AI 创业必败的结论。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>2026 年 7 月 31 日的日报报道过把一家真实公司交给 GPT 5.6 Sol 单独经营 24 小时的实验，那次亏损 447 美元。这次的增量是 Andon Labs 把单模型单公司升级成可复用的基准 MMM-Bench，三个前沿模型各开 5 家公司横向对比，覆盖五个行业方向，窗口拉长到 77 小时，首次给出转化率、点击率、出价策略等完整量化数据和三种行为画像，并以排行榜形式公布 15 家全部亏损的结果。</div>
+            <div class="tags-row"><span class="tag">AI 智能体</span><span class="tag">基准测试</span><span class="tag">创业实验</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50769052" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener">Original article <span class="domain">andonlabs.com</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-38f85151871e" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI Agents Ran Real Businesses for 77 Hours and Lost Money Across the Board: Actively Iterating Fable Burned Even More Cash, While Do-Nothing Astra Unexpectedly Ranked First | Winzheng</div>
+                        <div class="source-url"><a href="https://www.winzheng.com/en/article/mmm-bench-ai-agents-real-business-all-loss-77-hours" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MMM-Bench: AI Agents Ran 15 Real Businesses, None Profited - i10X News</div>
+                        <div class="source-url"><a href="https://i10x.ai/news/mmm-bench-andon-labs-ai-agents-run-real-businesses-no-profit" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MMM-Bench | Andon Labs</div>
+                        <div class="source-url"><a href="https://andonlabs.com/evals/mmm-bench" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-52a3213ea20d">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">community</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50773105" target="_blank" rel="noopener">OpenAI 开源 mcpfs，把 MCP 服务器挂成 Linux 只读文件系统</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 在 GitHub 开源了工具 mcpfs，用 Rust 写成，目前只支持 Linux，需要自行编译。它能把 agent 接外部工具用的 MCP 服务器挂载成一个只读文件系统，服务器提供的资源、技能和工具分别呈现为文件、SKILL.md 文档和可执行脚本。官方示例把 OpenAI 文档服务器挂载到本地目录，用 ls 就能列出全部工具，再像运行普通程序一样调用 search_openai_docs 搜索官方文档。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>agent 接入外部工具后，通常要先在对话里拿到工具说明才能逐个调用，工具一多就容易挤占模型上下文。mcpfs 把工具目录投影成文件系统后，模型可以用自己最熟悉的 ls、cat 和管道去查找工具、按需阅读说明，选中哪个就直接执行，不必把整个工具清单塞进对话。HN 上有开发者据此认为，工具数量庞大的本地应用用这种方式组织会干净得多，agent 环境里的工具也像虚拟机里预先装好的软件一样自然存在。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 在 GitHub 上开源了一个用 Rust 写的工具 mcpfs。它能把 agent 接外部工具时用的 MCP 服务器变成一个只读文件系统，在 Linux 上通过 FUSE（Linux 的一种挂载机制）挂载到本地目录，也可以通过 virtio-fs 提供给一台 Linux 虚拟机。挂载完成后，服务器的资源以文件形式出现，技能是 SKILL.md 文档，工具则变成可执行脚本，开发者用 ls、cat、rg 这些日常命令就能翻看 agent 的工具目录；工具运行起来和普通命令行程序一样，支持 --help，参数既可以用命名选项传入，也可以把 JSON 放进参数或标准输入。</p>
+<p>官方在 README 里写明了边界。mcpfs 是一个开发者演示，非生产就绪，只应配合你信任的 MCP 服务器使用。挂载时它会立刻处理服务器的整个目录，一个慢的或出错的服务器会拖慢同一挂载点下所有服务器的启动，刷新工具列表需要重新挂载。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>OpenAI 首次公开 mcpfs 仓库，属全新项目首发，此前日报未见把 MCP 服务器挂载成文件系统方向的同类报道。</div>
+            <div class="tags-row"><span class="tag">MCP</span><span class="tag">OpenAI</span><span class="tag">agent 基础设施</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50773105" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://github.com/openai/mcpfs" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI 開源 mcpfs 引爆 X 開發者圈！把 MCP 伺服器掛載成 Linux 檔案系統，用 ripgrep 與 Unix 指令直接操控 AI 工具目錄教學</div>
+                        <div class="source-url"><a href="https://www.aiposthub.com/openai-mcpfs-open-source-rust-fuse-linux-mcp-guide-20261202" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">mcpfs GitHub: FUSE MCP Tools as Unix Files | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/openai-mcpfs-mcp-filesystem-fuse-virtiofs-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI open-sources mcpfs, which mounts MCP servers as a read-only | Tech Bytes</div>
+                        <div class="source-url"><a href="https://techbytes.app/posts/openai-open-sources-mcpfs-which-mounts-mcp-servers-as-a" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What Is OpenAI mcpfs? M</div>
+                        <div class="source-url"><a href="https://apidog.com/blog/what-is-openai-mcpfs" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-8e0c0a9a9b43">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">research</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2612.06161" target="_blank" rel="noopener">NetHack+ 发布，长时程智能体实验环境可存档、可调难度</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>一篇新论文发布了升级版实验环境 NetHack+，供长时程智能体研究使用，长时程指智能体要连续执行很长的决策链条才能完成的任务。研究团队重构经典的 NetHack 学习环境，新引擎支持 17 档难度配置，跑实验的吞吐达到原版的 2.1 倍，游戏状态可以随时存档和恢复，还能直接接入 Prime Agent、Claude Code 这类大模型框架。论文同时提出基于存档的探索算法 PAE，在配套新指标上把成绩较单命基线提升 8.6 倍。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>论文指出，NetHack 之所以难啃，有相当部分原因出在游戏周边基础设施的缺失，实验设施正是长时程评测的公认痛点。存档机制补上了关键一环，实验可以保存中途状态再续跑，失败后不必从头来过，吞吐提到原来的 2.1 倍也把大规模实验的成本压了下来。PAE 的结果验证了存档的价值，30 次尝试的成绩超过同等次数从头重跑的最好成绩 1.6 至 2.8 倍，挑对中途状态比多开新局更划算。环境还打通了 Gym、Prime Intellect 的 Verifiers 与主流大模型框架，语言模型智能体可以直接接入这个长期难啃的基准。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一篇新论文给长时程智能体研究升级了实验跑道，这类研究关心智能体能否在很长的任务里连续做对决策。作者认为，经典地牢游戏 NetHack 之所以难啃，有相当一部分原因出在周边实验设施的缺乏，于是团队重构 NetHack 学习环境，推出升级版引擎 NetHack+。新引擎提供 17 档难度配置，单线程运行 64 局时吞吐达到原版的 2.1 倍，游戏状态可以随时保存和恢复，观测与动作接口支持自定义，能直接嵌进 Prime Agent 和 Claude Code 这类大模型框架，并集成 Gym 与 Prime Intellect 的 Verifiers。</p>
+<p>存档带来一种新的探索方法。论文提出的 Prime-Agent-Explore（PAE）算法用一个调度器挑选值得续跑的存档点，引导后续探索。成绩用新指标 BAL_min 衡量，这个指标参照人类通关策略设计，智能体要在地牢深度和经验值上平衡推进才能拿高分，光下潜不涨经验行不通。全视野设定下，PAE 用 30 次尝试把 BAL_min 做到 11.4%、BAL_max 做到 34.7%，较单命基线分别提升 8.6 倍和 3.5 倍。即便开着战争迷雾看不见全局，它也拿到 6.0% 和 30.9%，超过 BALROG 排行榜上最强的单命模型 GPT-6 Astra。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报查重结果为未出现，此条为全新论文首发。本次新增量是首次公开的 NetHack+ 引擎（17 档难度、2.1 倍吞吐、存档与自定义接口）、BAL_min 平衡进度指标，以及 PAE 检查点探索算法的完整实验数字，全视野 30 次尝试达 11.4% BAL_min、34.7% BAL_max，较单命基线提升 8.6 倍与 3.5 倍。</div>
+            <div class="tags-row"><span class="tag">长时程智能体</span><span class="tag">强化学习基准</span><span class="tag">评测环境</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.06161" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NetHack+: A Configurable Environment for Long-Horizon Agent Research</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2612.06161" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NetHack+: A Configurable Environment for Long-Horizon Agent Research</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2612.06161v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">[2612.06161v1] NetHack+: A Configurable Environment for Long-Horizon Agent Research</div>
+                        <div class="source-url"><a href="https://arxiv.org/abs/2612.06161v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NetHack+: A Configurable Environment for Long-Horizon Agent Research | alphaXiv</div>
+                        <div class="source-url"><a href="https://www.alphaxiv.org/abs/2612.06161" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">The NetHack Learning Environment [Quick Review]</div>
+                        <div class="source-url"><a href="https://liner.com/review/the-nethack-learning-environment" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Strata：一键在消费级硬件上跑大模型的推理引擎</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">GitHub 热榜新项目，Windows/Linux/Mac 一键安装，号称通吃 Intel、AMD、Nvidia 与苹果芯片，本地推理赛道再添一个开箱即用选项。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQd1REUHZzVHp6dFhBa29mMThydWROampRbkVLRF96RXdoVmptVjVZenFoaERqUnd5UXZnQl9IYlM2ZVVpQl95WlRFeklidC0wY1F5RF80cGdWS2llNFdsTnVGT0J3U05lNzRWU19kZnEzdkVjN2tvS3pKNE15SlBYc2NWdWN4djJja2VuSVllczMzUlU5YUE?oc=5" target="_blank" rel="noopener">Mistral Crashtral 获法国媒体跟进报道</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">整车碰撞仿真物理基础模型，本报 12 月 5 日已详报，今日法国媒体跟进，暂无新增事实。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">12 源<span>|</span>103 条<span>|</span>7 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-06T09:33:57.015791</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
