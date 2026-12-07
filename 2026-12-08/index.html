@@ -1,0 +1,1236 @@
+<!-- ai-daily-final-sha256:6abcf172ddc82b0bd5d46af19faf875af74b42da7ebc4643181022de2c2c01fe -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-08 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-08</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-08<span>|</span>由 <strong>main-editor</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">Agent 基础设施从标准倡议、生产编排到成本核算同步落地，开源语音识别新权重向闭源榜首发起挑战</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-dc64d957d6e4">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.3/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">Cohere 开源 Transcribe 2，当天跑通实时转写</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Cohere 在 12 月 7 日上午发布 Transcribe 2 语音转文本模型家族，含完整版与 Nano 版两个模型，权重分别 4.32GB 和 933MB，均按 Apache 2.0 许可开源，谁都可以下载、修改、商用。模型负责把语音变成文字，在 Hugging Face OpenASR 排行榜上得分优异，官方提供在线 demo。发布当天，Simon Willison 借助 Claude Opus 5.5 搭出一个 web 应用并开源于 simonw/cohere-transcribe-ui，给模型补上了边说话边出字的实时转写能力。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>完整版 4.32GB、Nano 版 933MB，普通电脑装得下，Apache 2.0 又允许商用和二次分发，开发者可以把它装进自己的机器里自建转写服务，不必把音频交给某家云 API。开发方式这条线同样有看头，Willison 从手机上读到消息到跑通实时转写应用只花了几小时，他用手机上的远程会话工具指挥电脑装模型写界面，经组网工具 Tailscale 预览，全程没坐到电脑前，这套路径别人也能照着走。模型不支持流式转写也没拦住他，停顿检测加持续重处理的方案已经连同代码一起公开。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Cohere 在 12 月 7 日上午发布了 Transcribe 2 语音转文本模型家族，一次给出两个规格，完整版 4.32GB，Nano 版 933MB，全部按 Apache 2.0 许可开源。新模型在 Hugging Face 的 OpenASR 排行榜上得分优异，官方还配了一个在线 demo。Simon Willison 当天就记录了这次发布，而他的动作比一条发布记录更进了一步。</p>
+<p>他在手机上刷到消息，随即用 Claude Code Remote Control 远程指挥自己的 MacBook Pro，让 Claude 装好模型、摸索运行方式，预览应用靠的是组网工具 Tailscale，整个过程几乎没离开手机。帮他写代码的是 Claude Opus 5.5。几轮迭代之后，一个能跑通的 web 应用出现在 simonw/cohere-transcribe-ui 仓库里。</p>
+<p><img alt="Cohere Transcribe 2 网页应用界面" src="https://static.simonwillison.net/static/2026/cohere-transcribe-basic.webp" /></p>
+<p>应用支持上传音频，也支持对着麦克风录音，可以选完整版或 Nano 版单独转写，也能让两个模型同时处理同一份音频做对比。真正的亮点是实时转写模式，对着麦克风说话，结果边说边显示出来。模型本身并不支持流式转写，Claude Opus 5.5 想出的办法是检测语音里的短促停顿，把从开头到停顿处的一段音频送进模型，随着录音变长反复重处理，上限 20 秒。</p>
+<p>这套方案有个代价。当更长的音频揭示最初判断有误时，UI 偶尔要替换掉先前的词，演示视频里的例子是 ocean 被改成了 oceonography。识别结果会随上下文变长不断修正，用的人得接受这种边听边改的体验。</p>
+<p>从模型发布到能用的工具，中间只隔了几个小时。权重开源让任何人都能把模型拉回自己电脑，agent 辅助编程又把装环境、写界面这些步骤压进一场手机上的远程会话，发布当天就能上手，或许正是这条新闻对普通开发者最大的参考价值。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>全新发布：Cohere Transcribe 2 模型家族于文章当天（2026 年 12 月 7 日）上午首次发布，完整版 4.32GB、Nano 版仅 933MB，在 Hugging Face OpenASR 排行榜上表现优异；同日首次公开配套的实时转写 Web 应用及其停顿检测式实时转写实现方案，并有视频演示（展示 UI 随上下文扩展修正误识别词，如 ocean 修正为 oceonography）。</div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">A web app for running live transcription through Cohere Transcribe 2</span><span class="event-domain">simonwillison.net</span></a><a class="event-source" href="https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Cohere updates its open source transcription model, launches a nano version</span><span class="event-domain">techcrunch.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cohere Transcribe 2 is now available in Superwhisper</div>
+                        <div class="source-url"><a href="https://superwhisper.com/blog/transcribe2" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cohere Transcribe: Open-Source Speech Recognition | Cohere</div>
+                        <div class="source-url"><a href="https://cohere.com/blog/transcribe" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cohere Transcribe: Open-Source Speech Recognition | Cohere</div>
+                        <div class="source-url"><a href="https://cohere.com/blog/blog/transcribe" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cohere Transcribe Is Strong, but the Limits Matter</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=ixPd4tgruso" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Whisper Just Lost #1 — Meet Its Free Replacement | ThePlanetTools.ai</div>
+                        <div class="source-url"><a href="https://theplanettools.ai/blog/cohere-transcribe-open-source-asr-beats-whisper" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-3f1b15fb070a">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">tools</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank" rel="noopener">OpenAI、英伟达、微软、Notion 联合承诺 AI Agent 上下文互操作标准</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI、Nvidia、Microsoft 和 Notion 四家公司在 12 月 7 日（周一）联合宣布，承诺采纳并扩展一套名为 Interoperable Context（可互操作上下文）的标准，让 AI agent 之间能共享技能、插件和指令。AI agent 指能替人执行任务的 AI 程序，眼下各家的技能和指令普遍不通用，换一个就要重新教一遍。Bloomberg 此前已先行报道，周一的声明是四家的正式官宣。这份声明目前只是意向，没有附技术规范、组织形式或时间表。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>换一个 AI agent，真正花掉的是时间。教过的规矩、装好的插件、攒下的技能大多留在原来那家体系里，换到别家基本要重来，个人和企业都躲不开，企业在 agent 上沉淀的积累通常更多，重来一遍代价也更大。四家公司这次承诺的方向，就是让这些东西可以跟着人走。标准落地之后，个人和企业试用新 agent 时不必重新教，用户的选择也会更自由。参与方里有 OpenAI、Microsoft、Nvidia 这样的头部厂商，它们共同表态，或许会带动更多 agent 产品跟进同一套标准。眼下一切停在承诺阶段，没有规范和时间表，这些好处能不能兑现，要等后续动作。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>给 AI agent 调教一次并不便宜。教它团队的工作规矩，装好插件，攒下一批顺手的技能，等到想换一个新 agent，这些功夫往往得从头再来。12 月 7 日（周一），OpenAI、Nvidia、Microsoft 和 Notion 四家公司联合宣布，承诺采纳并扩展一套名为 Interoperable Context（可互操作上下文）的标准。所谓互操作上下文，指 agent 干活要用的一整套材料，包括技能、插件和使用指令，这次承诺想让它们能在不同平台的 agent 之间搬动。Bloomberg 在此之前已经报道过此事，周一的声明是四家的正式官宣。</p>
+<p>四家公司在联合声明里写道：“标准已经存在的地方，我们会采纳并扩展；标准缺失的地方，随着 AI 演进，我们将共同开发。”声明同时点名了 Model Context Protocol、AGENTS.md、Agent Skills 和 Agent Plugins 四个现有方案，称它们只是开始。四家给出的理由是，让 agent 的技能和知识可以互操作，用户手里的选择会更多，个人和企业采用新 agent 时不必重新教。</p>
+<p>这份声明目前只到意向为止。The Verge 的报道没有附上技术规范细节，标准将以什么组织形式推进、什么时候能落地，声明里都没有给出。如果承诺兑现，换 agent 就省去了重新调教的功夫，个人和企业试用新 agent 的门槛会低很多，四家之外的小产品或许也更容易被用户试到。这些好处眼下都还挂在承诺上，后续有没有规范文本、由谁主持推进，要等四家的下一步动作。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是全新发布的行业倡议：Bloomberg 早前独家报道后，四家公司于本周一（2026 年 12 月 7 日）正式官宣，首次以联盟形式承诺互操作上下文标准；增量在于'四大厂商+Notion 联合承诺'这一事实本身，而非任何单一技术突破，且文中尚无具体标准规范或时间表细节。</div>
+            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Interoperable Context: OpenAI, Nvidia, Microsoft, Notion | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/interoperable-context-openai-nvidia-microsoft-notion-portable-agent-skills-memory-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Commits to Interoperable Context Standards for AI Agents – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Interoperable Context: Notion, OpenAI, Microsoft, Nvidia | CellCog</div>
+                        <div class="source-url"><a href="https://cellcog.ai/blog/interoperable-context-working-group" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Interoperable Context: Why Portability Wins | DataHub</div>
+                        <div class="source-url"><a href="https://datahub.com/blog/interoperable-context" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-3df183f8fdce">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">Meta 首次公开编排 agent ASEA，四个月贡献广告推理约三分之二容量效率目标</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Meta 于 2026 年 12 月 7 日首次公开 Ads Serving Efficiency Agent（ASEA），一个管理广告推理集群容量优化的编排 agent，此前已在内部运行四个月。它协调一批专用子 agent 寻找优化机会，包括校准自动扩缩容策略、均衡副本负载、回收闲置部署、检测效率回退，然后起草配置提案。子 agent 无权直接改动生产，所有提案要工程师审批，再经生产金丝雀灰度上线。上线头四个月，ASEA 贡献了广告推理服务约三分之二的容量效率目标。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>广告推荐是 Meta 规模最大的推理负载之一，容量稍微多配一点，资源和电力消耗就会按集群规模放大。过去这类优化要基础设施专家逐个部署做压测和分析，人工速度追不上模型、硬件和流量的变化。ASEA 把这套调查流程编码成领域技能后，建模工程师自己就能完成原本要专家才能做的服务优化，案例里那个计算量翻倍的排序模型没有额外占用推理容量就上了线。对想把 agent 放进生产基础设施的其他团队，Meta 的一手教训同样有参考价值，agent 找机会快、证明安全慢，验证成了新瓶颈，Meta 把下一步押在独立于提案方的自动化验证系统上。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Meta 在 12 月 7 日的工程博客首次公开了 Ads Serving Efficiency Agent（ASEA），一个协调广告推理集群容量优化的顶层编排 agent，博客由 Bikash Sharma、Jinfu Leng 等 10 位工程师署名。系统此前已在 Meta 内部运行了四个月，这四个月里它贡献了广告推理服务约三分之二的容量效率目标。</p>
+<p>这件事的背景是 Meta 广告推荐系统的体量，每个部署只要多分配一点容量，资源占用和电力消耗就会明显上涨。推理集群需要留出余量吸收流量峰值，而模型迭代、硬件更换和流量变化会让剩余容量的边界持续移动，比如模型架构改动可能把一个受加速器限制的部署变成受 CPU 限制，旧扩缩容策略还在盯着加速器利用率，就测不到真正的瓶颈。保守的默认配置保住了可靠性，代价是容量悄悄闲置在集群各处，人工调优追不上这种漂移。Meta 认为这类调查读取数据密集、模式重复、可以并行展开，每项结果又能对照部署规模、系统健康和回收容量做客观验证，适合交给 agent。</p>
+<p>ASEA 分三层。底层的统一数据底座把容量分配、延迟、路由、压测结果、扩缩容行为等原本散在多套监控系统里的数据聚成一份一致视图。中间的领域技能层把工程师的决策规则、排除条件和安全护栏写成代码，比如计算利用率低但内存带宽才是吞吐瓶颈时就不该减容，这类不该行动的情形也被记录下来，防止 agent 反复追逐无效的优化尝试。顶层的编排层权限有界，ASEA 按潜在收益给部署排优先级，调用负责自动扩缩容、负载均衡、闲置部署回收和效率回退检测的专用子 agent。子 agent 只能收集证据、起草配置提案，无权改动生产，每份提案都要工程师审批，批准后经生产金丝雀灰度上线，工程师全程监控并可随时回滚。</p>
+<p><img alt="ASEA 三层架构，提案经人工评审与生产金丝雀" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents-figure-2b.png" /></p>
+<p>四类自动化优化中，闲置部署回收的标准最严。一个部署要同时满足三个条件才能进入回收流程，数周观察窗内几乎所有指标样本的利用率都接近零，两条独立遥测流都显示零流量，并且它仍占用着已分配的副本。新建部署被排除在外，因为没流量可能只是流量还没路由过来，流量日志又可能被采样，缺流量这一条信号不足以定论，回收最终还要部署所有者审批。</p>
+<p>案例最能体现价值。一个建模团队开发了每请求计算量约翻倍的高质量排序模型，按朴素方式部署需要约两倍副本，超出容量预算。ASEA 分析发现推理只用了不到 25% 的延迟预算，团队于是做了两项配合的优化。一是把并发请求的特征合并成更大批次，改善向量化和缓存效率，延迟小幅上升但远在预算之内。二是应用模型专属的扩缩容策略，压测找出了限制吞吐的资源，历史流量数据显示原有的 6 小时缩容窗口让容量在每日峰值后一直居高不下，缩短到 1 小时后容量能跟着需求回落。两项优化合计把新模型所需服务容量比未优化的朴素部署降低约 50%，这个计算量翻倍的模型最终以与前任大致相同的占用上线，没有额外申请推理容量。</p>
+<p><img alt="两项优化让计算量翻倍的新模型跑在前任占用上，约为朴素部署一半容量" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents-figure-5.png" /></p>
+<p>Meta 在文中给出的最大教训是，agent 找出优化机会的速度已经快于证明这些机会安全的速度，验证成了新的瓶颈。今天大量测试仍靠工程师手动完成，要自己挑部署、触发金丝雀、监控进展，必要时回滚，多个工程师还可能在不知情中对同一部署跑互相冲突的测试。下一步 Meta 要构建一套独立于提案 agent 的确定性分阶段生产验证系统，验证系统作为独立哨兵掌握曝光上限、调度、健康检查和回滚，任何一阶段失败就停止扩大并回滚，agent 无权定义自己的安全护栏或判定自己的建议是否成功，工程师保留最终审批权。</p>
+<p><img alt="规划的验证系统，各阶段通过预定义健康与性能检查后才扩大生产曝光" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents-figure-6.png" /></p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是 ASEA 的首次公开披露（系统已在 Meta 内部运行四个月）。新增内容包括：三层 agentic harness 架构（统一数据底座、编码工程师决策规则与安全护栏的领域技能、有界权限的智能体编排）；四类优化工作流（扩缩容策略校准、副本负载均衡、多周观察窗加双遥测流验证的闲置部署回收、效率回退检测）；'双倍计算量模型在同部署占用上上线'的案例研究；以及'验证而非发现已成为瓶颈'的实践经验与下一代独立分阶段生产验证系统的规划。</div>
+            <div class="links-row"><a class="ext-link" href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">Source <span class="domain">engineering.fb.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Meta's ASEA AI agents drove two-thirds of its ads inference efficiency gains | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/metas-asea-ai-agents-deliver-two-thirds-of-ads-inference-efficiency-gains-in-four-months" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta - Engineering at Meta</div>
+                        <div class="source-url"><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-d99740aafa93">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50795511" target="_blank" rel="noopener">Ergo 实测 token 便宜 75%，单次审查贵近三倍</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Kodus 团队在其开源代码审查基准 Code Review Bench（methodology v3）中首次加入 Amazon Ergo 1.0，这是亚马逊面向软件工程和 agent 任务的开源权重模型，对比对象为 Claude Opus 5.5 与 Claude Sonnet 5.5。基准用 30 个来自 Cal.com、Discourse、Grafana、Keycloak、Sentry 的真实已合并 PR，标准答案为 236 个已验证 bug。Balanced 单 agent 模式下，Ergo 发现 75 个 bug（召回 31.8%、精确率 82.4%），Opus 5.5 为 73 个（30.9%、75.3%），原文强调两者差距在 95% 置信区间内；Sonnet 5.5 精确率最高（83.5%）且单次成本最低（$0.542）。加 9 个专家 agent 的 Heavy 模式把 Ergo 的发现量推到 111 个（较 Balanced 增 48%），代价是精确率跌到 65.3%。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这份基准给模型选型提供了一个少见的量化对照，每百万 token 的报价和实际审查账单可能是两回事。Ergo 输入单价比 Opus 便宜 75%，单次审查 $2.116 却是 14 个受测模型中最贵，一个可能的原因是它始终深度推理、不可调低，token 消耗达到 Opus 的 7 到 9 倍。对打算用 AI 审查代码的团队，单 PR 成本加审查质量比 token 报价更能决定真实开支。Heavy 模式的数据还显示，同一模型的性价比会随审查架构大幅变化，Ergo 召回增益 15.2 个百分点为全体最大，成本增幅 77.8% 远低于 Opus 的 333.6%，但精确率明显下降，适合留给高风险变更而非每个 PR 都开。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Kodus 团队维护的开源代码审查基准 Code Review Bench 近日加入 Amazon Ergo 1.0（亚马逊面向软件工程与 agent 任务的开源权重模型），与 Claude Opus 5.5、Claude Sonnet 5.5 同场对比，讨论帖同步出现在 Hacker News。基准沿用 30 个来自 Cal.com、Discourse、Grafana、Keycloak 和 Sentry 的真实已合并 PR，标准答案是其中 236 个先前已验证的 bug，看各模型能抓到多少、要为每次审查付多少钱。</p>
+<p>Balanced 模式由单个通用 agent 审查整个 PR。这一档 Ergo 找到 75 个 bug，召回 31.8%，精确率 82.4%；Opus 5.5 找到 73 个，召回 30.9%，精确率 75.3%。原文专门列了两者的 95% 置信区间，几乎完全重叠，2 个 bug 的差距不足以下结论说谁更强。Sonnet 5.5 召回最低（28.0%），精确率 83.5% 为三者最高，单次审查 $0.542 也最便宜。</p>
+<p><img alt="Balanced 模式召回与精确率对比" src="https://kodus.io/wp-content/uploads/2026/12/amazon-ergo-claude-01-recall-vs-precision-balanced.png" /></p>
+<p>高严重度 bug 上 Ergo 优势明显，84 个 high 级问题抓到 40 个，Opus 和 Sonnet 各 34 个。成本数据是这次评测最有意思的部分。Ergo 在 Amazon Bedrock 上输入 token 定价 $1/百万，只有 Opus（$4）的 25%，输出 $3/百万比 Opus 的 $20 低 85%。实际跑下来，30 个 PR 消耗 6410 万输入 token 和 288 万输出 token，约为 Opus 的 7 倍和 9 倍，模型调用次数却相差不大（355 对 334）。一个可能的原因是 Ergo 始终深度推理，没有为简单任务调低推理力度的选项。结果单次审查平均 $2.116，接近 Opus（$0.715）的 3 倍，在 Balanced 和 Heavy 两种模式下都是基准迄今 14 个受测模型里最贵的。</p>
+<p><img alt="30 个 PR 的输入 token 消耗" src="https://kodus.io/wp-content/uploads/2026/12/amazon-ergo-claude-03-tokens-per-model-balanced.png" /></p>
+<p>Heavy 模式改变了 Ergo 的处境。这个模式在通用 agent 之外加 9 个专家 agent 并行分析代码的不同侧面，发现结果再经验证与去重。Ergo 的 bug 发现量从 75 涨到 111，增幅 48%，召回提升 15.2 个百分点，是 14 个模型里最大的增益（全体平均 8.6 个百分点），对 Opus 的领先从 2 个 bug 扩大到 22 个。成本增幅只有 77.8%，远低于 Opus 的 333.6%，单 bug 成本 $1.017 与 Opus 的 $1.045 基本持平。高严重度 bug 的优势也扩大，Ergo 抓到 52/84，Opus 40、Sonnet 36。代价同样明确，精确率从 82.4% 跌到 65.3%，170 条评论里 59 条没有命中标准答案，而 Sonnet 同模式下精确率仍有 80%。</p>
+<p><img alt="Balanced 与 Heavy 模式的单 PR 成本" src="https://kodus.io/wp-content/uploads/2026/12/amazon-ergo-claude-04-cost-per-pr-balanced-vs-heavy.png" /></p>
+<p>换算成团队规模，每月审查 1000 个 PR，Sonnet Balanced 约 $542 最便宜，Ergo Heavy 约 $3763 最贵。作者建议日常 PR 交给便宜模型，鉴权、支付、数据类高风险变更才上 Heavy，其模拟器按 20% PR 走 Heavy 计算，Sonnet Balanced 加 Ergo Heavy 的混搭为 $1186.20。这些估算只含基准中观察到的 API 成本，不含基础设施、工具授权和开发者读评论的时间。评测口径也要交代一句，基准用 Opus 5.5 当裁判核对评论是否命中标准答案，凡未命中已验证 bug 的评论一律计为假阳性，哪怕它指出了别的真实问题。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本次新增的是 Amazon Ergo 1.0 在 Code Review Bench 上的首份完整评测数据：单 agent 模式下发现 75 个 bug（精确率 82.4%）略胜 Opus 5.5 的 73 个；但 30 个 PR 消耗 6410 万输入 token 和 288 万输出 token（约为 Opus 的 7 倍和 9 倍），单次审查成本 $2.116 为全部 14 个受测模型中最高；Heavy 模式下召回跃升至 47.0%、单 bug 成本 $1.017 与 Opus 持平，代价是精确率跌至 65.3%。HN 讨论还补充了跨模型独占 bug 分析（43/236 约 18% 的 bug 仅被单一模型发现，建议异构模型委员会方案）及独立复现者对 Ergo 高 token 消耗低产出的负面报告。</div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50795511" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://kodus.io/en/amazon-ergo-vs-claude/" target="_blank" rel="noopener">Original article <span class="domain">kodus.io</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Amazon Ergo 1.0 Review: Benchmarks, Pricing and Our Tests vs Claude Opus 5.5</div>
+                        <div class="source-url"><a href="https://aimlapi.com/blog/amazon-ergo-review" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Amazon Ergo 1.0: 1,1T Open Coder zu 1 $/3 $ pro Million</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/de/blog/amazon-ergo-1-0-launch" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Amazon Ergo vs Claude: A Code Review Benchmark</div>
+                        <div class="source-url"><a href="https://kodus.io/en/amazon-ergo-vs-claude" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Amazon Ergo Model: What It Is, How It Works, and How It Benchmarks Against Other Models | Width.ai</div>
+                        <div class="source-url"><a href="https://www.width.ai/post/amazon-ergo-model" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Amazon Ergo Review: Speed, Cost, and Coding Reality | Elma</div>
+                        <div class="source-url"><a href="https://elma.sh/blog/amazon-ergo-review-coding-agent" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-7069f19c3769">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">research</span><span class="score-tag">评分 6.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2612.04855" target="_blank" rel="noopener">BLIP-3D 开源发布，一个模型统一三种 3D 生成</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>论文 BLIP-3D（arXiv 2612.04855）把文本生成 3D、单图生成 3D、多视图生成 3D 三种任务统一到同一个 3D 生成器里，论文与模型页面现已挂在 Hugging Face 论文区。模型用约 113 万条 3D 资产训练，权重、数据集、基准和训练代码全部公开。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>过去的 3D 生成模型大多只认一种输入，换个用法就得换模型。BLIP-3D 在统一三种输入的同时，对比成绩仍领先开源基线，说明统一和质量可以兼得。数据集、基准和代码一起放出，之后的研究者不必从零攒数据，可以直接在它上面改进。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>做出一个 3D 资产，可以给模型一句话、一张图，或者几张不同角度的图，过去多数 3D 生成模型只专精其中一种输入。论文 BLIP-3D（arXiv 2612.04855）把这三种任务交给同一个共享的 3D 生成器，模型权重、数据集、基准和训练代码全部公开。</p>
+<p>训练数据约 113 万条 3D 资产，分两部分。BLIP3D-Real 收录 64.6 万条真实资产，取自 Sketchfab 和 Software Heritage，经过滤清洗，带多粒度描述和逐部件材质标注；BLIP3D-Synthetic 补充 48.2 万条合成资产，填上真实采集里缺失的概念。</p>
+<p>对比开源基线，image-to-3D 的人类偏好里它拿到 60%，次优模型只有 22%，几何和七项材质指标全面提升；text-to-3D 偏好率 67%，组合提示词的属性绑定正确率 90%，TRELLIS-text 只有 58%；输入四个未知位姿的视图时，背面相似度从 .804 提到 .858。</p>
+<p>这仍是一次论文级发布，谈不上拿来即用的工具，但想做 3D 生成的研究者，从数据到训练代码的参照已经齐了。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次公开发布 BLIP-3D 模型本身，属于全新论文与开源发布：包括统一三种输入模态的 3D 生成架构、两个新数据集（BLIP3D-Real 646K 真实资产来自 Sketchfab 和 Software Heritage、BLIP3D-Synthetic 482K 合成资产）、配套基准测试与全部训练代码。</div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.04855" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
+<a class="ext-link" href="https://huggingface.co/papers" target="_blank" rel="noopener">Coverage <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Paper page - BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</div>
+                        <div class="source-url"><a href="https://huggingface.co/papers/2612.04855" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation | Cool Papers - Immersive Paper Discovery</div>
+                        <div class="source-url"><a href="https://papers.cool/arxiv/2612.04855" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2612.04855" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-12432017eafa">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">tools</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">OpenCLI 迭代再登 Trending，CLI 语法破坏性变更，多标签会话管理已登录浏览器</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenCLI 是一个开源浏览器自动化命令行工具，让 AI agent 通过 Chrome 扩展复用用户已登录的浏览器会话去操作网站，内置 100 多个站点适配器，覆盖小红书、Bilibili、知乎、Reddit、Twitter/X 等，命令默认输出 JSON 供脚本和模型消费。项目 2026 年 3 月创建，现有约 32.2k star，最新版本 v2.0.3 于 2026 年 11 月 7 日发布，最近一次代码推送在 12 月 7 日。本次再登 GitHub Trending 带来一轮活跃迭代，包含 CLI 语法破坏性变更（state --diagnostics 与 network --static 取代 analyze 与 discover）、显式多标签会话管理、Chrome profile 别名、一次性临时站点会话与 tab 池限流。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI agent 要操作必须登录的网站时，OpenCLI 提供了一个确定性入口。页面内容以结构化 DOM 快照传递，README 特意注明不是截图；命令输出固定 JSON 并遵循 Unix 退出码规范（66 为空结果、69 为桥接断开、77 为需要登录），脚本和模型能按错误码分支处理，省去为每个站点单独写自动化代码的功夫。这次的多标签会话、profile 别名和 tab 池限流把浏览器资源分配做成了显式配置，多任务并行更可控。代价同样明确，agent 拿到真实账号权限，误操作的后果也是真实的。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenCLI 又一次登上 GitHub Trending。这个 2026 年 3 月创建的项目目前约 32.2k star，最新版本 v2.0.3 已于 11 月 7 日发布，代码推送持续到 12 月 7 日。它通过 Browser Bridge 扩展把已登录 Chrome 会话开放给 AI agent，内置小红书、Bilibili、知乎、Reddit、Twitter/X 等 100 多个站点适配器，命令默认输出 JSON。</p>
+<p>本次核心增量是 CLI 语法破坏性变更，state --diagnostics 与 network --static 取代 analyze 与 discover；页面操作必须显式带 --session，多标签页用 tab 子命令调度，Chrome profile 支持起别名，另有一次性的临时站点会话与按站点限流的 tab 池。上手有两条路，桌面用户装官网的 OpenCLIApp 应用，服务器和 CI 走 npm 全局安装（Node.js 20.18.1 以上），另需 Chrome 商店里的扩展。风险要说在前面，复用登录态等于把真实账号权限交给 agent，适配器里还有发帖、点赞这类写操作，误操作有真实后果。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该项目创建于 2026-03-14，已存在约 9 个月并积累 32.2k stars，并非新项目；但近期仍在活跃迭代（最近推送 2026-12-07，最新 release v2.0.3 于 2026-11-07 发布）。本次新增量包括：CLI 语法与 JSON 输出的破坏性变更（state --diagnostics 和 network --static 取代 analyze/discover）、显式 --session/--tab 的多标签页会话管理、多 Chrome profile 别名（opencli profile rename/use）、站点 tab 池限流（OPENCLI_SITE_SLOTS）、一次性临时会话（--site-session ephemeral）与 OPENCLI_CLOSE_OWNED_TAB 标签清理机制，以及技能体系调整（移除 sitemap 相关技能）</div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenCLI Browser Automation CLI — FollowAgents</div>
+                        <div class="source-url"><a href="https://followagents.com/en/agents/opencli" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">jackwener/OpenCLI: Browser automation CLI for AI agents | HotRepo</div>
+                        <div class="source-url"><a href="https://hotrepo.ai/jackwener/OpenCLI" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenCLI Guide: AI Agents in Your Logged-In Chrome | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/opencli-jackwener-turn-websites-into-cli-agent-logged-in-chrome-github-trending-risks-guide-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenCLI for AI Agents: Browser Automation with Logged-In Chrome | fomoxx</div>
+                        <div class="source-url"><a href="https://fomoxx.com/en/posts/opencli-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenCLI Review, Pricing & Guide | UgliAI Hub</div>
+                        <div class="source-url"><a href="https://ugliai.com/en/ai-tools/opencli" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-c9baa337d843">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 7.4/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">20万安装 archify 更新：架构诊断与 PR 图解</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>archify 是一个开源的 Agent Skill，可以理解为给 AI 编码代理装的画图技能包。装进 Claude Code、Codex CLI、Cursor 等工具后，一句指令就能把想法、计划或整个代码库变成 10 类可交互图表，成品是无需安装任何东西的自包含单文件 HTML。当前稳定版 v3.3.5，Apache-2.0 协议，README 徽章显示 skills.sh 安装量超 20 万，仓库累计 3337 次提交，本次再登 GitHub Trending。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>读懂一个陌生仓库、向同事讲清一次改动，画图和改图最耗时间。archify 把这一步交给编码代理，图从描述或代码直接生成，依赖循环、模块耦合这类结构问题还能标回架构图并附上可执行的修复任务，PR 变更也能图解后直接贴进 GitHub 或 GitLab。对天天和代理结对写代码的人，省下的是反复对齐理解的时间。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>archify 让 AI 编码代理代劳画图。装进 Claude Code、Codex、Cursor 等代理后，一句指令就能把想法、计划或代码库变成 10 类可交互图表，输出自包含单文件 HTML，skills.sh 安装量超 20 万（README 徽章口径）。</p>
+<p><img alt="Archify 交互式图表" src="https://github.com/tt-a1i/archify/raw/main/docs/assets/archify-readme-hero.png" /></p>
+<p>项目已积累 3337 次提交，今年 9 月登顶过 GitHub Trending 周榜全语言第一，本次以稳定版 v3.3.5 再进 Trending。近期增量集中在四处，Architecture Diagnosis 读仓库找依赖循环、模块耦合和复杂度热点，可渲染成可旋转 3D 依赖星图；Story 模式可导出 1080p、60 帧讲解视频；archify-pr 在准备 PR 时只对实质改动生成变更图解；Explainer 把复杂问题答成结论先行的一页。边界也清晰，Mermaid 自动解析、托管分享、所见即所得编辑都不做，自动布局仅架构图可选开启。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该项目并非新发布：仓库已有 3,337 次提交、skills.sh 安装量超 20 万，并曾于 2026 年 9 月 1 日登顶 GitHub Trending 周榜全语言第一，还获得 QbitAI 报道及 Devin、OpenLux、PackyCode 等赞助。本次为成熟项目的持续迭代版本 v3.3.5 再次进入 Trending，近期增量主要体现在 Architecture Diagnosis、Story 视频导出、archify-pr PR 走查、Explainer 单页解答等功能从 3.1 以来逐步成熟，以及 DeepSeek Harness（@tt-a1i/archify-dsh@1.2.0，捆绑 3.3.0 Skill）、Hermes Agent 等社区集成的扩展。</div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Archify Guide 2026: The AI Agent Skill That Draws Verified Architecture Diagrams (Mermaid Alternative) | CloudNavi</div>
+                        <div class="source-url"><a href="https://cldnavi.com/en/blog/archify-diagram-skill-guide-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Code Architecture Diagram Skills (2026)</div>
+                        <div class="source-url"><a href="https://vibecoding.app/blog/claude-code-skills-for-architecture-and-design-docs" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Archify Skill: Interactive Architecture Diagrams</div>
+                        <div class="source-url"><a href="https://freetoolsforweb.com/ai-skills/archify" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Archify — FollowAgents</div>
+                        <div class="source-url"><a href="https://followagents.com/en/agents/archify" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Ilia Bukin</div>
+                        <div class="source-url"><a href="https://www.bukin.io/blog/archify-the-trending-agent-skill-that-makes-coding-agents-draw-diagrams-that-che" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50798372" target="_blank" rel="noopener">四巨头 Interoperable Context 公开信登 HN，热度尚低</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">与本报第 2 篇同一事件，公开信原文可读但社区讨论尚未升温，暂无新增事实</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/" target="_blank" rel="noopener">Meta 将数据执行引擎 Velox 捐给 Linux Foundation</a> <span class="radar-category">announcements</span></div>
+                    <div class="radar-blurb">一手官宣的开源治理信号，属数据基础设施而非 AI 模型生态，值得观察基金会治理安排</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">20 源<span>|</span>132 条<span>|</span>7 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-08T07:43:02.668520</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
