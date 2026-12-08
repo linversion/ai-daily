@@ -1,0 +1,899 @@
+<!-- ai-daily-final-sha256:a0aed50dfd902f6e4c90647f8ed69ddb37e7ea9a7a3e56196fe937c3e69d72ad -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-09 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-09</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-09<span>|</span>由 <strong>main-editor-zcode</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">AI 的应用正从演示能力进入具体工作与制度：图像编辑进入逐层可控的工作流，漏洞响应有了 AI 协调的闭环，长上下文成本被工程手段压平，而 Knuth 的勘误账本说明这些能力已经在改写最严谨的人类工作。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-00e8920eed20">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener">Nano Banana 3 发布，AI 改图可以只动一层了</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，官方称其为迄今最强、最精确的图像模型。它认识画面里的单个物体，点选、涂鸦或提示词描述都能圈出目标，只改这一处，其余画面不动；一张平面图还能拆成背景、物体、文字等可编辑图层，被挡住的部分由模型补全。改色精确到 hex 色号，文字按字体名字重排，透明背景一键导出，输出最高放大到 8K。当天起在 Gemini 应用、Google Search、Google AI Studio、Google Flow 以及 Adobe、Figma Weave、Comfy、Unreal Engine 等处推送，官方说明各产品功能有差异，部分产品限 18 岁以上。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>生成模型的产物此前停在一张成品图上，设计工作却发生在图层里，改标题、换颜色这类高频小改动往往要回 Photoshop 之类的工具重做，AI 生成和设计流程之间隔着一段手工活。Nano Banana 3 把图层、色号、字体、透明通道这些设计软件的基本操作搬进了生成模型本身，生成的产物可以直接在工作流里继续改。VentureBeat 的判断是，原本要在多个工具之间来回切换的多媒体生产管线，有机会被压进一次对话或一个 API 调用。全量附带的水印和内容凭证，也让用图的一方多了核对来源的依据。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google DeepMind 在 12 月 8 日发布新一代图像模型 Nano Banana 3，官方称其为迄今最强、也最精确的图像模型。官方博客把过去一年用户反馈最集中的需求直接列进了新版本，包括更细颗粒度的编辑、透明背景、可靠的角色一致性，以及高质量的多轮编辑。</p>
+<p>生成式图像编辑一直有个老大难问题，想改画面里的一个物体，模型往往把整张图重新生成，别处跟着走样。Nano Banana 3 用空间理解来处理这件事，它认识画面里的单个物体，点选、涂鸦或提示词描述三种方式都能圈出目标物体的像素边界，之后只编辑这一处，画面其余部分保持原样。它还能把一张平面图按提示拆成背景、物体、文字等可编辑图层，被各层挡住的像素由模型自动补全，改哪一层都不会碰到其他层。</p>
+<p>在 API 和 Google Flow 里请求 SVG 矢量输出的话，文件里的文字仍是可编辑状态，重写、重排都在文件内完成；阴影和标签会随场景自适应，贴上曲面不变形，倒影也会响应水面这类背景元素。改色可以精确到 hex 色号，文字能按字体名字重排样式，透明背景一键生成，贴纸、图标这类素材可以直接导出。</p>
+<p><img alt="透明背景的贴纸素材演示" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/04_-_Transparent_stickers.width-2000.format-webp.webp" /></p>
+<p>上一版被用户反复要求的能力也集中更新。多轮编辑时模型跟得住逐步变化的要求，构图其余部分保持不动，角色和产品换个场景也认得出来。图内文字渲染更清晰，翻译已有图片里的文字也能在原图内完成。分辨率方面原生输出 1K 和 2K，需要更大尺寸可以放大到 4K 和 8K。</p>
+<p><img alt="一副眼镜在多张生成图中保持外观一致" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Consistency.height-1210.format-webp.webp" /></p>
+<p>模型还接入了 Gemini 的真实世界知识和网络搜索，渲染特定真实事物时更准，多张参考图可以锁定一组图的品牌与风格。</p>
+<p><img alt="磁铁吸引金属颗粒的示意图" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana-world-knowledge-02-.height-1210.format-webp.webp" /></p>
+<p>渠道铺得很开。Gemini 应用、Google Search 和 Gemini Notebook 当天起全球推送，AI Pro、Ultra 等订阅用户还能在 Google Pics 和 Docs、Slides、Drive 里使用。创意工具一侧，Adobe、Figma Weave、Comfy、Unreal Engine 都在首批集成名单里，开发者可以走 Gemini API 付费层、Google AI Studio 或 Google Antigravity。Google 另一篇官方博客补充，Search 内的生成与编辑面向 18 岁以上登录用户开放，可以在搜索框上传图片编辑，也能从 Google Lens 的 Create 入口进入。官方同时说明，各产品上线的具体功能存在差异，部分产品限制 18 岁以上。</p>
+<p>据 VentureBeat 报道，官方模型卡显示这一代由 Gemini 3.6 Flash 适配而来，部分新能力由其他 Gemini 模型（据引述包括 Gemini 4 Hydrogen）提供。Gemini 应用里的图像编辑界面由前 Apple iPhone 相机设计负责人 Johnnie Manzari 主导重构，据 VentureBeat 转述的 WIRED 采访，他把早期生成式工具比作初代手机相机，认为便利不该成为画质差的借口。VentureBeat 引述的评估数字显示，Nano Banana 3 的 Agentic Thinking 评分为 0.601，上一代 2.1 只有 0.201，Layered SVG 一项领先 OpenAI 的 GPT-Image-2.5 Sunburst 99 Elo。</p>
+<p>所有经它生成或编辑的图片都带不可感知的 SynthID 水印和 C2PA 内容凭证，在 Gemini 应用、Google Search 或 SynthID Detector 里能查图片来源和编辑记录。Google 还在同 Zaha Hadid Architects 和创作者 Temi Coker 合作，把模型放进真实的设计工作流里打磨。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>2026 年 12 月 8 日当天全球首发。空间理解驱动的单物体隔离编辑、原生图层拆分与遮挡补全、SVG 可编辑矢量输出、透明背景、hex 级改色与 8K 放大均为本代新增能力，并首次进入 Adobe、Figma Weave、Comfy、Unreal Engine 等第三方创意工具。</div>
+            <div class="tags-row"><span class="tag">图像生成</span><span class="tag">Google DeepMind</span><span class="tag">创意工具</span><span class="tag">模型发布</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Nano Banana 3 brings precise creative control to your images</span><span class="event-domain">deepmind.google</span></a><a class="event-source" href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Create and edit images in Search with Nano Banana 3, our best image model yet.</span><span class="event-domain">blog.google</span></a><a class="event-source" href="https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google&#x27;s Nano Banana 3 is here and now lets you spot-edit AI images, upscale to 8K, and export SVGs via API</span><span class="event-domain">venturebeat.com</span></a></div></div>
+        </div>
+<div class="article-card" data-id="raw-32a73805d662">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.2/10</span><span class="newness-tag">重要进展更新</span></div>
+            <h2><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">AI加速挖漏洞，OpenAI用Codex跑通防御侧响应闭环</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 于 12 月 8 日发布官方博客，介绍其协调重大漏洞响应的流程，并给出新案例 NemesIIS。漏洞由 Searchlight Cyber 研究员 Adam Kues 使用 Codex 与 Daybreak 模型在 Windows .NET 中发现，OpenAI 用 Codex 分析 Exchange Server 与 SharePoint Server 的二进制并独立验证各自风险，随后联合报告微软并通知 CISA。OpenAI 同时宣布扩大 Daybreak 对安全研究员、安全公司、开源维护者与关键服务保护组织的访问。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 正在加快漏洞发现的速度，补丁的开发与部署却需要时间，防御方的压力集中在响应环节。按 OpenAI 的预期，攻击者也会获得这些能力，防御窗口在收窄，文中未举已发生的攻击案例。同一缺陷在不同产品里的风险不同，Exchange 测试服务器可未认证 RCE，SharePoint 测试服务器需要拥有站点内容添加或编辑权限的账户，这种区分直接决定安全团队优先修哪台。微软安全更新显示影响延伸到 .NET Framework，排查范围比 Exchange 与 SharePoint 两个产品更广。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 8 日，OpenAI 在官方博客公开了它协调重大软件漏洞响应的流程，主线案例是一个名为 NemesIIS 的漏洞。发现者是 Searchlight Cyber 的研究员 Adam Kues，他用 Codex 和 OpenAI 的 Daybreak 模型在 Windows 的 .NET 里挖出了一串逻辑缺陷。这些缺陷藏在 Microsoft Exchange Server 和 SharePoint Server 共享的软件里，两个产品对同一份软件的用法不同，确认一个产品中招并不能直接推断另一个的风险，得逐个版本、逐种配置去验证。</p>
+<p>OpenAI 在这个案例里承担的是协同验证和响应。团队用 Codex 分析两个产品的二进制文件，再在自己拥有的系统上的受控研究环境里独立复核。结果差别有实际意义，在他们测试的 Exchange 服务器上，攻击者无需登录就能执行代码，属于未认证远程代码执行（RCE）；在他们测试的 SharePoint 服务器上，做同样的事需要一个拥有站点内容添加或编辑权限的账户。同时看管这两套系统的安全团队，可以据此排定修复优先级。</p>
+<p>确认影响面之后，OpenAI 和 Searchlight Cyber 联合把发现报告给微软，并通知了美国网络安全与基础设施安全局（CISA）。微软开发补丁期间，OpenAI 用 Codex 在实验室里设计并测试了临时防护，给需要时间部署安全更新的组织留出缓冲。微软后续的安全更新还带出一个更大的事实，漏洞影响超出 Exchange 和 SharePoint，延伸到 .NET Framework，组织需要排查自己 Windows 环境里装了哪些受影响版本，并尽快应用更新。</p>
+<p>博客还给出了 OpenAI 对趋势的判断。AI 让研究者能重新翻检几十年的老软件，这类发现会越来越常见；攻击者也会拿到同样的能力，防御者的时间窗口在收窄。这条判断目前只停留在预期层面，文中没有给出攻击者已经利用此类能力的案例。</p>
+<p>为了让防御方手里的工具跟上发现侧，OpenAI 近期扩大了 Daybreak 模型的访问范围，对象包括可信安全研究员、安全公司、开源维护者和保护关键服务的组织。Patch the Planet 计划在帮开源维护者调查漏洞、开发并测试补丁；对商业软件厂商和安全厂商，OpenAI 在做的是评估漏洞跨产品的影响，协调披露，让修复更快交到客户手里。10 月已有先例，Calif 的研究员用 OpenAI 模型发现了 PHP 的一个关键漏洞，PHP 维护者主导修复，OpenAI 协调 Wiz、Cloudflare 等参与响应、测试修复，还发布了帮组织排查受影响 PHP 版本的工具。</p>
+<p>对运行自己邮件服务器的小企业来说，几个研究团队的这轮工作最终会压缩成一条安全更新。OpenAI 把缩短从发现漏洞到修复装上系统的时间列为衡量模型进步的重要指标，互联网跑在共享软件上，一个发现能保护的使用者远多于发现它的团队。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是对 OpenAI 既有协同漏洞响应工作与 Patch the Planet 计划的进展更新，新增了 NemesIIS 案例的完整细节、微软安全更新对 .NET Framework 影响面的确认，以及 Daybreak 访问范围扩大的消息，属于既有安全业务线的阶段性进展。</div>
+            <div class="tags-row"><span class="tag">AI安全</span><span class="tag">漏洞响应</span><span class="tag">OpenAI</span><span class="tag">Codex</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-3e15a11ee04d">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">高德纳圣诞讲座谈 Claude，2.56 美元勘误赏金暂停</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，89 岁的高德纳开讲年度圣诞讲座《Claude and The Art of Computer Programming》。据 LessWrong 作者 hiblick 当天发布的现场纪事，讲座叙述了 LLM 对其毕生巨著的具体冲击，自 2026 年 5 月起勘误邮件暴增，单封 17、91 乃至 200+ 处错误，每处 2.56 美元的赏金被迫暂停，LLM 报告还未经请求地附上章末『未来研究』问题的答案，并有一个 agent 在其证明中发现更根本性的新错误。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>2.56 美元支票曾是计算机系学生之间的荣誉勋章，勘误账本代表高德纳逐条校验智力成果的极限标准。如今报告大多来自 LLM，连章末留给读者的开放问题都被自动解答，找错的主体换了人。这是 AI 冲击最具体的一种形态，它以一封封邮件落在这位 89 岁作者的书桌上，逼停了他坚持几十年的赏金惯例。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，89 岁的高德纳开讲年度圣诞讲座，题目定为《Claude and The Art of Computer Programming》。开场是熟悉的套路，他吊着观众猜这个 Claude 到底是谁，是信息论的香农，还是画家莫奈，最后揭晓，是如今人人都在用的那个 Claude。这是他讲座里的经典开场桥段。</p>
+<p><img alt="高德纳微笑的铜版画像，深色外套带红绿绣带，内穿红色高领衫" src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/g4fRpj6S9joAhSkWk/oy2bhryjokrjxp6bx7xq" /></p>
+<p>开场之后进入正题。高德纳从 1962 年动笔写《计算机程序设计艺术》，写到今天，第五、六、七卷仍未动笔。讲座主体是他与语言模型打交道的时间线。2022 年，Stephen Wolfram 送来一段 GPT 生成的 MMIX 程序请他调试，他私下回信表达失望，劝对方回去修二项式系数，别在这种明显的伪造上耗时间，讲座上展示了这封回信的打印件。后来他自己也被模型吸引，在台上兴致勃勃地展示聊天机器人幻觉集锦，Gemini 坚称找到了一本他明知从未完成的书的西班牙语版本。</p>
+<p>转折落在勘误账本上。高德纳几十年来的惯例，是给每位报告书中错误的读者寄一张 2.56 美元的支票，对一代计算机系学生来说，收到这张支票是件值得炫耀的事。据他在讲座上展示的手写账目，大约从今年 5 月起，勘误邮件从零星几封变成整批涌入，一封列出 17 处错误，另一封 91 处，后来单封超过 200 处。作者 hiblick 形容，11 月高德纳整月都在追赶这些报告。赏金已经暂停，他要腾出时间处理积压。</p>
+<p>事情没有停在找错。LLM 的报告开始附带章末『未来研究』问题的答案，这些问题高德纳并没有请求解答。他在网站的勘误文件旁边新增了 BREAKING NEWS 栏目，收录这些自动答案。讲座里还有一个更进一步的细节，一个 agent 在他某个证明里发现了一处更根本性的新错误，他写信给少数几位可能看懂其中含义的学者，其中一位回信给出修复方案，并说明方案是自己的 agent 建议的。</p>
+<p>hiblick 当天在 LessWrong 发布了这篇纪事。他写道，隔着高德纳那些教授式的小动作，他觉得自己看出了几分懊恼，这位以清除书中错误为傲的老人，在 89 岁这年收到成堆记录，每一封都在提醒他也会出错。据作者记录，高德纳说他乐意改正这些错误，只希望人类早一点发现它们。懊恼与否属于现场观感，讲座视频目前已转为私密，斯坦福会在年底前放出公开版，届时可以自行核对。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>全新事件，讲座于 12 月 4 日举行，作者当天发布一手现场纪事；勘误赏金暂停、LLM 未请求解答章末问题、agent 发现证明中的根本性错误，均为首次披露的具体事实链，无同源旧闻。</div>
+            <div class="tags-row"><span class="tag">高德纳</span><span class="tag">圣诞讲座</span><span class="tag">TAOCP 勘误</span><span class="tag">AI Agent</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener">Original article <span class="domain">www.lesswrong.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-db547382a5a6">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener">Meta 更新 Muse Ember 1.1，单任务成本接近减半</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Meta 于 12 月 8 日发布 Muse Ember 1.1，更新约一个月前（11 月 9 日）发布的 Muse Ember 1.0。定价从每百万 token $0.10/$0.50 降到 $0.07/$0.35（降 30%），缓存输入降 50% 至 $0.002，取消超过 200K token 提示的 3 倍附加费，12 月 8 至 15 日 API 免费开放。按 Meta 自报的数据，1M token 的 prefill 相对成本从 11.9× 降到 1.9×，decode 从 13.1× 降到 3.5×。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多智能体栈的真正开销藏在几百次重复调用里，长上下文的成本曲线决定了这类用法能不能放量。按 Alexandr Wang 给出的对比，256K token 提示的单 token 成本已回到 1.0 时代 48K 的水平，长文档和大代码库的处理费用大幅下降。这些数字都还是 Meta 自报口径，独立验证未完成，上手前值得用自己的任务做一轮 A/B 测试。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>跑过 AI 智能体流水线的人都见过这种账单，单个提示不贵，可一个任务背后有几百次工具调用和文件检索，每一次都要把越来越长的上下文重新喂给模型，费用悄悄滚大。12 月 8 日，Meta 发布轻量多模态模型 Muse Ember 1.1，冲着这笔隐性成本账来的。它是 11 月 9 日发布的 Muse Ember 1.0 的更新版，模型规格一点没动，仍然原生接受文本、图像、音频、视频和 PDF 输入，Meta 把力气花在了服务架构上。</p>
+<p>价格先降。从 12 月 8 日到 12 月 15 日，模型在 Meta Model API 上免费开放，之后转入新价目，每百万 token 的输入、输出定价从 1.0 的 $0.10/$0.50 降到 $0.07/$0.35，降幅 30%，缓存输入降到 $0.002，只有原来的一半。此前提示一旦超过 200K token 就要收 3 倍附加费，现在整个 1M 上下文窗口统一费率，这道收费悬崖被移走了。竞品那边仍有类似的坎，VentureBeat 引述 OrcaRouter 的定价分析指出，Claude Haiku 5.5 的提示超过 100K token 后费率跳 5 倍，OpenAI 的 GPT-6 Luna 在 272K 以上也要加价，Ember 1.1 没有这类门槛。Meta 首席 AI 官 Alexandr Wang 在 X 的发布串里写道：“架构更高效，长上下文的扩展性好得多，256K token 上下文现在每生成 token 的成本，大约相当于 1.0 时代的 48K。”CEO Mark Zuckerberg 也在 X 上称 1.1 正在推动 Pareto 前沿，并宣布本周免费。</p>
+<p><img alt="Meta Muse Ember 1.1 与竞品的成本能力 Pareto 对比图" src="https://venturebeat.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fjdtwqhzvc2n1%2F2Y3meZavIik6p59r0QfTUO%2Fd42ba283bcf09a82f2da356cc9d01c3a%2FHZBza3_X0AAQCM9.jpg%3Fw%3D1000%26q%3D100&amp;w=3840&amp;q=75" /></p>
+<p>这一版动的是模型处理长文本的两个阶段。prefill 指模型读入整段上下文的阶段，decode 指它逐字往外写的阶段。按 Meta 自报的 GPU 吞吐数据，上下文拉到 1M token 时，1.0 的 prefill 相对成本达到 11.9 倍、decode 达到 13.1 倍，1.1 分别降到 1.9 倍和 3.5 倍，decode 延迟保持在每 token 至多 15 毫秒。打个比方，桌上参考手册越堆越多，过去每加一本，动笔前翻完全部手册的开销就陡涨一截，现在这条曲线被压平了。</p>
+<p>基准成绩同样出自 Meta 自己的材料。在 Artificial Analysis 智能指数上，1.1 拿到 40.8 分，1.0 是 36.1 分，每任务估算成本从 $0.136 降到 $0.077，接近减半（约降 43%），VentureBeat 标题里的「成本减半」就是这个口径。编码基准 Terminal-Bench 4.1-AA 从 41.9 跳到 54.0，AutomationBench-AA 从 37.8 升到 42.2，长文档理解 GDP.pdf-AA 从 22.8 升到 27.4。例外也要摆出来，FrontierCode 2.0.1-AA 上 Anthropic 的 Claude Haiku 5.5 仍以 34.9 领先 1.1 的 29.7。独立验证还没跟上，OrcaRouter 在发布当天指出，Artificial Analysis 的公开卡片尚未刷新，仍显示 1.0 的 324 tok/s 与每任务 $0.14。</p>
+<p>Meta 给它的角色定位很明确，规划交给 Muse Wonder 这样的大模型，Ember 在多智能体栈里承担重复任务，扮演 subagent。参数量和权重保密，只能通过 API 调用，渠道包括 Meta Model API、终端编码环境 Muse Code，以及 Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Box 这些合作平台。安全方面，按 Meta 的说法，模型经过 Meta Superintelligence Scaling Framework 评估，化学与生物、网络安全、失控三类风险在缓解后都低于高风险阈值。从今年 4 月的 Muse Spark 到 10 月的 Muse Wonder，再到 11 月 9 日的 Ember 1.0 和这次不到一个月就跟进的 1.1，Meta 转向专有 Muse 系列的节奏越走越密，Wang 把 1.1 叫作「一份小小的节日礼物」。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Muse Ember 系列已有 1.0（11 月 9 日发布），本次 1.1 属于版本更新而非全新模型；增量集中在定价下调 30%、缓存输入减半、取消 200K 附加费、服务架构重建把长上下文成本曲线压平，以及 Meta 自报的基准分数全面上升，另有免费 API 窗口与多平台分发扩展。</div>
+            <div class="tags-row"><span class="tag">Meta</span><span class="tag">Muse Ember</span><span class="tag">推理成本</span><span class="tag">多智能体</span></div>
+            <div class="links-row"><a class="ext-link" href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener">Source <span class="domain">venturebeat.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-cc87b25e8611">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">OpenAI 案例披露 Perplexity 内部工程栈</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 官方博客发布 Perplexity 客户案例，属于一方口径，首次披露其内部工程栈。知识工作智能体平台 Computer 协调 GPT-6 Astra 与 GPT-6 Sol 等模型，可由系统按任务难度自动选型；工程团队用 Codex 承载端到端软件生命周期；安全团队测试 Cyber 模型与 Daybreak 平台做跨系统关联分析。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这是少见的头部 AI 公司公开自家 agent 工作方式的样本。对普通读者来说，它的价值在于把「AI 协调模型干活」落到具体细节，编码任务能从手机或 Slack 触发，远程实例跑完自动出 PR。同时这是一方口径的案例稿，引语没有量化数字，不宜直接当成效果评测来读。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Perplexity 内部怎么用 OpenAI 的模型，外界此前只能靠猜。这次的答案来自 OpenAI 官方博客的客户案例栏目，属于厂商一方口径，受访者是 Perplexity 工程副总裁 Nate Kupp，他负责 Enterprise and Infrastructure 事务。</p>
+<p>信息量最大的部分是平台架构。Perplexity 面向知识工作的智能体平台名为 Computer，用来协调 GPT-6 Astra、GPT-6 Sol 等模型，帮用户完成从写软件到做文档的长时程任务，有的活要跑上几小时甚至几天。用户可以自己挑模型，也可以让系统按任务难度自动匹配智能水平。</p>
+<p>工程侧的用法走得更远。团队把写代码、写测试、代码评审直到 pull request（代码合并请求）安全审查的整条软件生命周期交给 Codex 承载，Codex 主要跑在一批远程开发实例上。Nate Kupp 描述的场景是工程师在手机上、甚至直接在 Slack 里触发任务，随后由 Codex 产出 PR。</p>
+<p>安全侧则在产品与基础设施的大规模安全审查中测试 Cyber 模型与 Daybreak 平台。Daybreak 擅长跨系统关联分析，单个系统看起来没有问题，几个系统的线索拼在一起才暴露隐患。Nate Kupp 说这两个工具对安全团队是「huge value」，原文没有给出量化数字，实际效果先不下结论。</p>
+<p>案例还顺带印证了 GPT-6.1 Sol 与 Ultrafast 模式是近期新能力，后者面向金融、法律这类对响应速度敏感的工作流。整篇读下来更像一份内部工作流的快照，产品发布成分很淡。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本次增量是信息面而非产品发布。案例首次官方披露 Perplexity 内部 Computer 平台的多模型架构、基于远程开发实例的 Codex 工作流，以及 Cyber 与 Daybreak 的安全测试进展；Codex 与 Daybreak 并非首次亮相，也无新项目元数据，不判 genuinely_new。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">Perplexity</span><span class="tag">Codex</span><span class="tag">客户案例</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a>
+<a class="ext-link" href="OpenAI Blog 原文" target="_blank" rel="noopener">Coverage</a></div>
+        </div>
+<div class="article-card" data-id="raw-ceef0914ebd8">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://tomtunguz.com/the-three-models-every-ai-harness-needs/" target="_blank" rel="noopener">那不勒斯三色模型栈，把大半智能体负载搬回一台笔记本</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Tomasz Tunguz 发表《The Neapolitan AI Harness》，把智能体的模型栈分成旗舰架构师、中档工人、小型决策模型三层，并附上一组本地实测数字。128GB 内存的苹果 M5 Max 上，Ollama 跑 Qwen4-35B-A3B 撑起 8 路并发工人线程，把 70-80% 的智能体负载留在本地。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对每天烧 token 的智能体应用来说，这是一份可照抄的成本方案。昂贵的前沿模型只碰 20-30% 需要判断的部分，执行和路由交给便宜一档甚至免费的本地模型，token 账单的结构随之改变。数字都可复现，硬件是消费级笔记本，模型是开源权重。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Tomasz Tunguz 给一套智能体模型栈起了个甜品名字，那不勒斯三色。按他的说法，每个 harness 都需要三种模型。旗舰级的当架构师，负责规划策略和处理疑难问题；剩下两档里，中档模型当工人，承接七到八成的执行步骤，小模型则做分类路由，毫秒级给出答案。</p>
+<p>这个分层思路本身已有出处。Tunguz 在文中提到，Satya Nadella 已在 11 月 17 日的 Microsoft Ignite 圆桌上描述过同一种架构，由决策引擎、自研模型加上对前沿模型的调度映射组成。SemIf 也有来历，那是 Tunguz 自家的决策模型，今年 9 月 21 日他在《AI Comes for the If Statement》里已经提出。这篇新文的增量在于数字。</p>
+<p>他那台 128GB 内存的 M5 Max 是主要证据。Ollama 在本地跑 Qwen4-35B-A3B，固定 8 路并发工人线程，速度接近网页端模型。这个模型在 Artificial Analysis Intelligence Index v5.0.2 上拿到 24.7 分，Tunguz 说水平与免费版 ChatGPT 相当。harness 逐项验证工人的产出，只有失败才升级给旗舰，七到八成的智能体负载就这样留在了笔记本上。路由由 SemIf 负责，本地运行，没有 API 账单，26 次生产路由决策平均耗时 142.1 毫秒，最快 106 毫秒，最慢 312 毫秒。</p>
+<p><img alt="三色模型栈示意图，旗舰在云端规划，工人线程与决策模型在本地执行" src="https://res.cloudinary.com/dzawgnnlr/image/upload/w_1512,h_850,c_limit,q_auto,f_auto/analysis/three-models-harness-diagrams/diagram-cloud-vs-device-9cb46bb2d2bf" /></p>
+<p>账单同样分层。按 200 比 1 的输入输出混合价计算，旗舰每百万 token 要 8.16 美元；Sonnet 级的干活主力是 2.04 美元；到了 GLM 5.3 Flash 和 Luna 级这一档，价格已经掉到 0.15 和 0.10 美元；本地加载的工人模型则一分钱不用再花。贵的判断只发生在少数环节，便宜的执行撑起大多数调用。</p>
+<p>读的时候要留个心眼。那 26 次路由数据来自 Tunguz 自己的生产遥测，样本小，只能当作一个人的实测记录，读成行业基准就过头了。整套东西的价值在于可复现，硬件是现成的笔记本，模型是开源权重，感兴趣的人可以照着搭一套自己的三色栈。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>三层架构与 Satya Nadella 11 月 17 日 Microsoft Ignite 的表述同构，SemIf 也是作者 9 月已提出的自有模型，本文增量在可复现的本地数据，包括 8 路并发的 Qwen4-35B-A3B、142.1 毫秒均值路由延迟和完整价格梯度，属重要更新，算不上一套新范式。</div>
+            <div class="tags-row"><span class="tag">AI Agent</span><span class="tag">成本工程</span><span class="tag">本地推理</span><span class="tag">模型路由</span></div>
+            <div class="links-row"><a class="ext-link" href="https://tomtunguz.com/the-three-models-every-ai-harness-needs/" target="_blank" rel="noopener">Source <span class="domain">tomtunguz.com</span></a>
+<a class="ext-link" href="Tomasz Tunguz Blog 原文" target="_blank" rel="noopener">Coverage</a></div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Simon Willison 转录 Anthropic 政策：限制用 Claude 研究软件漏洞</a> <span class="radar-category">policy</span></div>
+                    <div class="radar-blurb">Anthropic 收紧 Claude 用于漏洞研究的政策边界（Willison 转录官方声明）；本报 12 月 6 日曾报两家密码学联合声明，此为政策面后续动向，待一手全文核证后详报。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMU5pcU9DR0RHN3JtdWRRREktdG1SMjMtaDVrbVpLcWc4ZjctSjFnZW5lX1hreXJoMm9iNVd0bllQLWdzbGhYeU9YMTJOaURzNF8yNVFXTjEwc3RFeFhGR3dwQ0hPMkFDeWdRM2lrMk9VZE0tS25qbnhQUG15SFpyWENCa2NOWDdwRElYQmhTRld5bmdwTGVYVkZvRWh0TW1FMlpnUUp4MzF1eDlKeWxRMjJCSlBsaDVEejVn?oc=5" target="_blank" rel="noopener">纽约时报起诉马斯克旗下 xAI：指控用自家报道训练 Grok</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">NYT 把版权战线从 OpenAI 扩展到 Grok（聚合源标题主体写法不一，以法院文书为准）；若成案将直接影响训练数据与生成式回答的边界，持续观察。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">19 源<span>|</span>150 条<span>|</span>6 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-09T07:48:59.254830</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>

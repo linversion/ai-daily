@@ -1,10 +1,10 @@
-<!-- ai-daily-final-sha256:6abcf172ddc82b0bd5d46af19faf875af74b42da7ebc4643181022de2c2c01fe -->
+<!-- ai-daily-final-sha256:a0aed50dfd902f6e4c90647f8ed69ddb37e7ea9a7a3e56196fe937c3e69d72ad -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 | 2026-12-08 — AI 内容机会日报</title>
+<title>AI 日报 | 2026-12-09 — AI 内容机会日报</title>
 <style>
 /* ═══════════ CSS Reset & Base ═══════════ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
@@ -719,458 +719,121 @@ body {
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="header">
-    <h1>AI 日报 | 2026-12-08</h1>
+    <h1>AI 日报 | 2026-12-09</h1>
     <div class="subtitle">AI 内容机会日报</div>
     <div class="divider"></div>
-    <div class="meta-line">2026-12-08<span>|</span>由 <strong>main-editor</strong> 生成</div>
+    <div class="meta-line">2026-12-09<span>|</span>由 <strong>main-editor-zcode</strong> 生成</div>
     <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
       <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
     </div>
-    <div class="trend-callout">Agent 基础设施从标准倡议、生产编排到成本核算同步落地，开源语音识别新权重向闭源榜首发起挑战</div>
+    <div class="trend-callout">AI 的应用正从演示能力进入具体工作与制度：图像编辑进入逐层可控的工作流，漏洞响应有了 AI 协调的闭环，长上下文成本被工程手段压平，而 Knuth 的勘误账本说明这些能力已经在改写最严谨的人类工作。</div>
 </header>
 
 <!-- ═══════ TOP ARTICLES ═══════ -->
 <section class="articles-section">
     <div class="section-label">今日最值得关注</div>
-    <div class="article-card" data-id="raw-dc64d957d6e4">
-            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.3/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">Cohere 开源 Transcribe 2，当天跑通实时转写</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Cohere 在 12 月 7 日上午发布 Transcribe 2 语音转文本模型家族，含完整版与 Nano 版两个模型，权重分别 4.32GB 和 933MB，均按 Apache 2.0 许可开源，谁都可以下载、修改、商用。模型负责把语音变成文字，在 Hugging Face OpenASR 排行榜上得分优异，官方提供在线 demo。发布当天，Simon Willison 借助 Claude Opus 5.5 搭出一个 web 应用并开源于 simonw/cohere-transcribe-ui，给模型补上了边说话边出字的实时转写能力。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>完整版 4.32GB、Nano 版 933MB，普通电脑装得下，Apache 2.0 又允许商用和二次分发，开发者可以把它装进自己的机器里自建转写服务，不必把音频交给某家云 API。开发方式这条线同样有看头，Willison 从手机上读到消息到跑通实时转写应用只花了几小时，他用手机上的远程会话工具指挥电脑装模型写界面，经组网工具 Tailscale 预览，全程没坐到电脑前，这套路径别人也能照着走。模型不支持流式转写也没拦住他，停顿检测加持续重处理的方案已经连同代码一起公开。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Cohere 在 12 月 7 日上午发布了 Transcribe 2 语音转文本模型家族，一次给出两个规格，完整版 4.32GB，Nano 版 933MB，全部按 Apache 2.0 许可开源。新模型在 Hugging Face 的 OpenASR 排行榜上得分优异，官方还配了一个在线 demo。Simon Willison 当天就记录了这次发布，而他的动作比一条发布记录更进了一步。</p>
-<p>他在手机上刷到消息，随即用 Claude Code Remote Control 远程指挥自己的 MacBook Pro，让 Claude 装好模型、摸索运行方式，预览应用靠的是组网工具 Tailscale，整个过程几乎没离开手机。帮他写代码的是 Claude Opus 5.5。几轮迭代之后，一个能跑通的 web 应用出现在 simonw/cohere-transcribe-ui 仓库里。</p>
-<p><img alt="Cohere Transcribe 2 网页应用界面" src="https://static.simonwillison.net/static/2026/cohere-transcribe-basic.webp" /></p>
-<p>应用支持上传音频，也支持对着麦克风录音，可以选完整版或 Nano 版单独转写，也能让两个模型同时处理同一份音频做对比。真正的亮点是实时转写模式，对着麦克风说话，结果边说边显示出来。模型本身并不支持流式转写，Claude Opus 5.5 想出的办法是检测语音里的短促停顿，把从开头到停顿处的一段音频送进模型，随着录音变长反复重处理，上限 20 秒。</p>
-<p>这套方案有个代价。当更长的音频揭示最初判断有误时，UI 偶尔要替换掉先前的词，演示视频里的例子是 ocean 被改成了 oceonography。识别结果会随上下文变长不断修正，用的人得接受这种边听边改的体验。</p>
-<p>从模型发布到能用的工具，中间只隔了几个小时。权重开源让任何人都能把模型拉回自己电脑，agent 辅助编程又把装环境、写界面这些步骤压进一场手机上的远程会话，发布当天就能上手，或许正是这条新闻对普通开发者最大的参考价值。</p></div></details>
+    <div class="article-card" data-id="raw-00e8920eed20">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener">Nano Banana 3 发布，AI 改图可以只动一层了</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，官方称其为迄今最强、最精确的图像模型。它认识画面里的单个物体，点选、涂鸦或提示词描述都能圈出目标，只改这一处，其余画面不动；一张平面图还能拆成背景、物体、文字等可编辑图层，被挡住的部分由模型补全。改色精确到 hex 色号，文字按字体名字重排，透明背景一键导出，输出最高放大到 8K。当天起在 Gemini 应用、Google Search、Google AI Studio、Google Flow 以及 Adobe、Figma Weave、Comfy、Unreal Engine 等处推送，官方说明各产品功能有差异，部分产品限 18 岁以上。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>生成模型的产物此前停在一张成品图上，设计工作却发生在图层里，改标题、换颜色这类高频小改动往往要回 Photoshop 之类的工具重做，AI 生成和设计流程之间隔着一段手工活。Nano Banana 3 把图层、色号、字体、透明通道这些设计软件的基本操作搬进了生成模型本身，生成的产物可以直接在工作流里继续改。VentureBeat 的判断是，原本要在多个工具之间来回切换的多媒体生产管线，有机会被压进一次对话或一个 API 调用。全量附带的水印和内容凭证，也让用图的一方多了核对来源的依据。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google DeepMind 在 12 月 8 日发布新一代图像模型 Nano Banana 3，官方称其为迄今最强、也最精确的图像模型。官方博客把过去一年用户反馈最集中的需求直接列进了新版本，包括更细颗粒度的编辑、透明背景、可靠的角色一致性，以及高质量的多轮编辑。</p>
+<p>生成式图像编辑一直有个老大难问题，想改画面里的一个物体，模型往往把整张图重新生成，别处跟着走样。Nano Banana 3 用空间理解来处理这件事，它认识画面里的单个物体，点选、涂鸦或提示词描述三种方式都能圈出目标物体的像素边界，之后只编辑这一处，画面其余部分保持原样。它还能把一张平面图按提示拆成背景、物体、文字等可编辑图层，被各层挡住的像素由模型自动补全，改哪一层都不会碰到其他层。</p>
+<p>在 API 和 Google Flow 里请求 SVG 矢量输出的话，文件里的文字仍是可编辑状态，重写、重排都在文件内完成；阴影和标签会随场景自适应，贴上曲面不变形，倒影也会响应水面这类背景元素。改色可以精确到 hex 色号，文字能按字体名字重排样式，透明背景一键生成，贴纸、图标这类素材可以直接导出。</p>
+<p><img alt="透明背景的贴纸素材演示" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/04_-_Transparent_stickers.width-2000.format-webp.webp" /></p>
+<p>上一版被用户反复要求的能力也集中更新。多轮编辑时模型跟得住逐步变化的要求，构图其余部分保持不动，角色和产品换个场景也认得出来。图内文字渲染更清晰，翻译已有图片里的文字也能在原图内完成。分辨率方面原生输出 1K 和 2K，需要更大尺寸可以放大到 4K 和 8K。</p>
+<p><img alt="一副眼镜在多张生成图中保持外观一致" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Consistency.height-1210.format-webp.webp" /></p>
+<p>模型还接入了 Gemini 的真实世界知识和网络搜索，渲染特定真实事物时更准，多张参考图可以锁定一组图的品牌与风格。</p>
+<p><img alt="磁铁吸引金属颗粒的示意图" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana-world-knowledge-02-.height-1210.format-webp.webp" /></p>
+<p>渠道铺得很开。Gemini 应用、Google Search 和 Gemini Notebook 当天起全球推送，AI Pro、Ultra 等订阅用户还能在 Google Pics 和 Docs、Slides、Drive 里使用。创意工具一侧，Adobe、Figma Weave、Comfy、Unreal Engine 都在首批集成名单里，开发者可以走 Gemini API 付费层、Google AI Studio 或 Google Antigravity。Google 另一篇官方博客补充，Search 内的生成与编辑面向 18 岁以上登录用户开放，可以在搜索框上传图片编辑，也能从 Google Lens 的 Create 入口进入。官方同时说明，各产品上线的具体功能存在差异，部分产品限制 18 岁以上。</p>
+<p>据 VentureBeat 报道，官方模型卡显示这一代由 Gemini 3.6 Flash 适配而来，部分新能力由其他 Gemini 模型（据引述包括 Gemini 4 Hydrogen）提供。Gemini 应用里的图像编辑界面由前 Apple iPhone 相机设计负责人 Johnnie Manzari 主导重构，据 VentureBeat 转述的 WIRED 采访，他把早期生成式工具比作初代手机相机，认为便利不该成为画质差的借口。VentureBeat 引述的评估数字显示，Nano Banana 3 的 Agentic Thinking 评分为 0.601，上一代 2.1 只有 0.201，Layered SVG 一项领先 OpenAI 的 GPT-Image-2.5 Sunburst 99 Elo。</p>
+<p>所有经它生成或编辑的图片都带不可感知的 SynthID 水印和 C2PA 内容凭证，在 Gemini 应用、Google Search 或 SynthID Detector 里能查图片来源和编辑记录。Google 还在同 Zaha Hadid Architects 和创作者 Temi Coker 合作，把模型放进真实的设计工作流里打磨。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>全新发布：Cohere Transcribe 2 模型家族于文章当天（2026 年 12 月 7 日）上午首次发布，完整版 4.32GB、Nano 版仅 933MB，在 Hugging Face OpenASR 排行榜上表现优异；同日首次公开配套的实时转写 Web 应用及其停顿检测式实时转写实现方案，并有视频演示（展示 UI 随上下文扩展修正误识别词，如 ocean 修正为 oceonography）。</div>
-            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">A web app for running live transcription through Cohere Transcribe 2</span><span class="event-domain">simonwillison.net</span></a><a class="event-source" href="https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Cohere updates its open source transcription model, launches a nano version</span><span class="event-domain">techcrunch.com</span></a></div></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Cohere Transcribe 2 is now available in Superwhisper</div>
-                        <div class="source-url"><a href="https://superwhisper.com/blog/transcribe2" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Cohere Transcribe: Open-Source Speech Recognition | Cohere</div>
-                        <div class="source-url"><a href="https://cohere.com/blog/transcribe" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Cohere Transcribe: Open-Source Speech Recognition | Cohere</div>
-                        <div class="source-url"><a href="https://cohere.com/blog/blog/transcribe" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Cohere Transcribe Is Strong, but the Limits Matter</div>
-                        <div class="source-url"><a href="https://www.youtube.com/watch?v=ixPd4tgruso" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Whisper Just Lost #1 — Meet Its Free Replacement | ThePlanetTools.ai</div>
-                        <div class="source-url"><a href="https://theplanettools.ai/blog/cohere-transcribe-open-source-asr-beats-whisper" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
+            <div class="history-note"><span class="label">📌 新增量：</span>2026 年 12 月 8 日当天全球首发。空间理解驱动的单物体隔离编辑、原生图层拆分与遮挡补全、SVG 可编辑矢量输出、透明背景、hex 级改色与 8K 放大均为本代新增能力，并首次进入 Adobe、Figma Weave、Comfy、Unreal Engine 等第三方创意工具。</div>
+            <div class="tags-row"><span class="tag">图像生成</span><span class="tag">Google DeepMind</span><span class="tag">创意工具</span><span class="tag">模型发布</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Nano Banana 3 brings precise creative control to your images</span><span class="event-domain">deepmind.google</span></a><a class="event-source" href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Create and edit images in Search with Nano Banana 3, our best image model yet.</span><span class="event-domain">blog.google</span></a><a class="event-source" href="https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google&#x27;s Nano Banana 3 is here and now lets you spot-edit AI images, upscale to 8K, and export SVGs via API</span><span class="event-domain">venturebeat.com</span></a></div></div>
         </div>
-<div class="article-card" data-id="raw-3f1b15fb070a">
-            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">tools</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank" rel="noopener">OpenAI、英伟达、微软、Notion 联合承诺 AI Agent 上下文互操作标准</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>OpenAI、Nvidia、Microsoft 和 Notion 四家公司在 12 月 7 日（周一）联合宣布，承诺采纳并扩展一套名为 Interoperable Context（可互操作上下文）的标准，让 AI agent 之间能共享技能、插件和指令。AI agent 指能替人执行任务的 AI 程序，眼下各家的技能和指令普遍不通用，换一个就要重新教一遍。Bloomberg 此前已先行报道，周一的声明是四家的正式官宣。这份声明目前只是意向，没有附技术规范、组织形式或时间表。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>换一个 AI agent，真正花掉的是时间。教过的规矩、装好的插件、攒下的技能大多留在原来那家体系里，换到别家基本要重来，个人和企业都躲不开，企业在 agent 上沉淀的积累通常更多，重来一遍代价也更大。四家公司这次承诺的方向，就是让这些东西可以跟着人走。标准落地之后，个人和企业试用新 agent 时不必重新教，用户的选择也会更自由。参与方里有 OpenAI、Microsoft、Nvidia 这样的头部厂商，它们共同表态，或许会带动更多 agent 产品跟进同一套标准。眼下一切停在承诺阶段，没有规范和时间表，这些好处能不能兑现，要等后续动作。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>给 AI agent 调教一次并不便宜。教它团队的工作规矩，装好插件，攒下一批顺手的技能，等到想换一个新 agent，这些功夫往往得从头再来。12 月 7 日（周一），OpenAI、Nvidia、Microsoft 和 Notion 四家公司联合宣布，承诺采纳并扩展一套名为 Interoperable Context（可互操作上下文）的标准。所谓互操作上下文，指 agent 干活要用的一整套材料，包括技能、插件和使用指令，这次承诺想让它们能在不同平台的 agent 之间搬动。Bloomberg 在此之前已经报道过此事，周一的声明是四家的正式官宣。</p>
-<p>四家公司在联合声明里写道：“标准已经存在的地方，我们会采纳并扩展；标准缺失的地方，随着 AI 演进，我们将共同开发。”声明同时点名了 Model Context Protocol、AGENTS.md、Agent Skills 和 Agent Plugins 四个现有方案，称它们只是开始。四家给出的理由是，让 agent 的技能和知识可以互操作，用户手里的选择会更多，个人和企业采用新 agent 时不必重新教。</p>
-<p>这份声明目前只到意向为止。The Verge 的报道没有附上技术规范细节，标准将以什么组织形式推进、什么时候能落地，声明里都没有给出。如果承诺兑现，换 agent 就省去了重新调教的功夫，个人和企业试用新 agent 的门槛会低很多，四家之外的小产品或许也更容易被用户试到。这些好处眼下都还挂在承诺上，后续有没有规范文本、由谁主持推进，要等四家的下一步动作。</p></div></details>
+<div class="article-card" data-id="raw-32a73805d662">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.2/10</span><span class="newness-tag">重要进展更新</span></div>
+            <h2><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">AI加速挖漏洞，OpenAI用Codex跑通防御侧响应闭环</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 于 12 月 8 日发布官方博客，介绍其协调重大漏洞响应的流程，并给出新案例 NemesIIS。漏洞由 Searchlight Cyber 研究员 Adam Kues 使用 Codex 与 Daybreak 模型在 Windows .NET 中发现，OpenAI 用 Codex 分析 Exchange Server 与 SharePoint Server 的二进制并独立验证各自风险，随后联合报告微软并通知 CISA。OpenAI 同时宣布扩大 Daybreak 对安全研究员、安全公司、开源维护者与关键服务保护组织的访问。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 正在加快漏洞发现的速度，补丁的开发与部署却需要时间，防御方的压力集中在响应环节。按 OpenAI 的预期，攻击者也会获得这些能力，防御窗口在收窄，文中未举已发生的攻击案例。同一缺陷在不同产品里的风险不同，Exchange 测试服务器可未认证 RCE，SharePoint 测试服务器需要拥有站点内容添加或编辑权限的账户，这种区分直接决定安全团队优先修哪台。微软安全更新显示影响延伸到 .NET Framework，排查范围比 Exchange 与 SharePoint 两个产品更广。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 8 日，OpenAI 在官方博客公开了它协调重大软件漏洞响应的流程，主线案例是一个名为 NemesIIS 的漏洞。发现者是 Searchlight Cyber 的研究员 Adam Kues，他用 Codex 和 OpenAI 的 Daybreak 模型在 Windows 的 .NET 里挖出了一串逻辑缺陷。这些缺陷藏在 Microsoft Exchange Server 和 SharePoint Server 共享的软件里，两个产品对同一份软件的用法不同，确认一个产品中招并不能直接推断另一个的风险，得逐个版本、逐种配置去验证。</p>
+<p>OpenAI 在这个案例里承担的是协同验证和响应。团队用 Codex 分析两个产品的二进制文件，再在自己拥有的系统上的受控研究环境里独立复核。结果差别有实际意义，在他们测试的 Exchange 服务器上，攻击者无需登录就能执行代码，属于未认证远程代码执行（RCE）；在他们测试的 SharePoint 服务器上，做同样的事需要一个拥有站点内容添加或编辑权限的账户。同时看管这两套系统的安全团队，可以据此排定修复优先级。</p>
+<p>确认影响面之后，OpenAI 和 Searchlight Cyber 联合把发现报告给微软，并通知了美国网络安全与基础设施安全局（CISA）。微软开发补丁期间，OpenAI 用 Codex 在实验室里设计并测试了临时防护，给需要时间部署安全更新的组织留出缓冲。微软后续的安全更新还带出一个更大的事实，漏洞影响超出 Exchange 和 SharePoint，延伸到 .NET Framework，组织需要排查自己 Windows 环境里装了哪些受影响版本，并尽快应用更新。</p>
+<p>博客还给出了 OpenAI 对趋势的判断。AI 让研究者能重新翻检几十年的老软件，这类发现会越来越常见；攻击者也会拿到同样的能力，防御者的时间窗口在收窄。这条判断目前只停留在预期层面，文中没有给出攻击者已经利用此类能力的案例。</p>
+<p>为了让防御方手里的工具跟上发现侧，OpenAI 近期扩大了 Daybreak 模型的访问范围，对象包括可信安全研究员、安全公司、开源维护者和保护关键服务的组织。Patch the Planet 计划在帮开源维护者调查漏洞、开发并测试补丁；对商业软件厂商和安全厂商，OpenAI 在做的是评估漏洞跨产品的影响，协调披露，让修复更快交到客户手里。10 月已有先例，Calif 的研究员用 OpenAI 模型发现了 PHP 的一个关键漏洞，PHP 维护者主导修复，OpenAI 协调 Wiz、Cloudflare 等参与响应、测试修复，还发布了帮组织排查受影响 PHP 版本的工具。</p>
+<p>对运行自己邮件服务器的小企业来说，几个研究团队的这轮工作最终会压缩成一条安全更新。OpenAI 把缩短从发现漏洞到修复装上系统的时间列为衡量模型进步的重要指标，互联网跑在共享软件上，一个发现能保护的使用者远多于发现它的团队。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>这是全新发布的行业倡议：Bloomberg 早前独家报道后，四家公司于本周一（2026 年 12 月 7 日）正式官宣，首次以联盟形式承诺互操作上下文标准；增量在于'四大厂商+Notion 联合承诺'这一事实本身，而非任何单一技术突破，且文中尚无具体标准规范或时间表细节。</div>
-            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Interoperable Context: OpenAI, Nvidia, Microsoft, Notion | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://explainx.ai/blog/interoperable-context-openai-nvidia-microsoft-notion-portable-agent-skills-memory-december-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">OpenAI Commits to Interoperable Context Standards for AI Agents – Unite.AI</div>
-                        <div class="source-url"><a href="https://www.unite.ai/openai-commits-to-interoperable-context-standards-for-ai-agents" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Interoperable Context: Notion, OpenAI, Microsoft, Nvidia | CellCog</div>
-                        <div class="source-url"><a href="https://cellcog.ai/blog/interoperable-context-working-group" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Interoperable Context: Why Portability Wins | DataHub</div>
-                        <div class="source-url"><a href="https://datahub.com/blog/interoperable-context" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是对 OpenAI 既有协同漏洞响应工作与 Patch the Planet 计划的进展更新，新增了 NemesIIS 案例的完整细节、微软安全更新对 .NET Framework 影响面的确认，以及 Daybreak 访问范围扩大的消息，属于既有安全业务线的阶段性进展。</div>
+            <div class="tags-row"><span class="tag">AI安全</span><span class="tag">漏洞响应</span><span class="tag">OpenAI</span><span class="tag">Codex</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a></div>
         </div>
-<div class="article-card" data-id="raw-3df183f8fdce">
-            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">Meta 首次公开编排 agent ASEA，四个月贡献广告推理约三分之二容量效率目标</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Meta 于 2026 年 12 月 7 日首次公开 Ads Serving Efficiency Agent（ASEA），一个管理广告推理集群容量优化的编排 agent，此前已在内部运行四个月。它协调一批专用子 agent 寻找优化机会，包括校准自动扩缩容策略、均衡副本负载、回收闲置部署、检测效率回退，然后起草配置提案。子 agent 无权直接改动生产，所有提案要工程师审批，再经生产金丝雀灰度上线。上线头四个月，ASEA 贡献了广告推理服务约三分之二的容量效率目标。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>广告推荐是 Meta 规模最大的推理负载之一，容量稍微多配一点，资源和电力消耗就会按集群规模放大。过去这类优化要基础设施专家逐个部署做压测和分析，人工速度追不上模型、硬件和流量的变化。ASEA 把这套调查流程编码成领域技能后，建模工程师自己就能完成原本要专家才能做的服务优化，案例里那个计算量翻倍的排序模型没有额外占用推理容量就上了线。对想把 agent 放进生产基础设施的其他团队，Meta 的一手教训同样有参考价值，agent 找机会快、证明安全慢，验证成了新瓶颈，Meta 把下一步押在独立于提案方的自动化验证系统上。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Meta 在 12 月 7 日的工程博客首次公开了 Ads Serving Efficiency Agent（ASEA），一个协调广告推理集群容量优化的顶层编排 agent，博客由 Bikash Sharma、Jinfu Leng 等 10 位工程师署名。系统此前已在 Meta 内部运行了四个月，这四个月里它贡献了广告推理服务约三分之二的容量效率目标。</p>
-<p>这件事的背景是 Meta 广告推荐系统的体量，每个部署只要多分配一点容量，资源占用和电力消耗就会明显上涨。推理集群需要留出余量吸收流量峰值，而模型迭代、硬件更换和流量变化会让剩余容量的边界持续移动，比如模型架构改动可能把一个受加速器限制的部署变成受 CPU 限制，旧扩缩容策略还在盯着加速器利用率，就测不到真正的瓶颈。保守的默认配置保住了可靠性，代价是容量悄悄闲置在集群各处，人工调优追不上这种漂移。Meta 认为这类调查读取数据密集、模式重复、可以并行展开，每项结果又能对照部署规模、系统健康和回收容量做客观验证，适合交给 agent。</p>
-<p>ASEA 分三层。底层的统一数据底座把容量分配、延迟、路由、压测结果、扩缩容行为等原本散在多套监控系统里的数据聚成一份一致视图。中间的领域技能层把工程师的决策规则、排除条件和安全护栏写成代码，比如计算利用率低但内存带宽才是吞吐瓶颈时就不该减容，这类不该行动的情形也被记录下来，防止 agent 反复追逐无效的优化尝试。顶层的编排层权限有界，ASEA 按潜在收益给部署排优先级，调用负责自动扩缩容、负载均衡、闲置部署回收和效率回退检测的专用子 agent。子 agent 只能收集证据、起草配置提案，无权改动生产，每份提案都要工程师审批，批准后经生产金丝雀灰度上线，工程师全程监控并可随时回滚。</p>
-<p><img alt="ASEA 三层架构，提案经人工评审与生产金丝雀" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents-figure-2b.png" /></p>
-<p>四类自动化优化中，闲置部署回收的标准最严。一个部署要同时满足三个条件才能进入回收流程，数周观察窗内几乎所有指标样本的利用率都接近零，两条独立遥测流都显示零流量，并且它仍占用着已分配的副本。新建部署被排除在外，因为没流量可能只是流量还没路由过来，流量日志又可能被采样，缺流量这一条信号不足以定论，回收最终还要部署所有者审批。</p>
-<p>案例最能体现价值。一个建模团队开发了每请求计算量约翻倍的高质量排序模型，按朴素方式部署需要约两倍副本，超出容量预算。ASEA 分析发现推理只用了不到 25% 的延迟预算，团队于是做了两项配合的优化。一是把并发请求的特征合并成更大批次，改善向量化和缓存效率，延迟小幅上升但远在预算之内。二是应用模型专属的扩缩容策略，压测找出了限制吞吐的资源，历史流量数据显示原有的 6 小时缩容窗口让容量在每日峰值后一直居高不下，缩短到 1 小时后容量能跟着需求回落。两项优化合计把新模型所需服务容量比未优化的朴素部署降低约 50%，这个计算量翻倍的模型最终以与前任大致相同的占用上线，没有额外申请推理容量。</p>
-<p><img alt="两项优化让计算量翻倍的新模型跑在前任占用上，约为朴素部署一半容量" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents-figure-5.png" /></p>
-<p>Meta 在文中给出的最大教训是，agent 找出优化机会的速度已经快于证明这些机会安全的速度，验证成了新的瓶颈。今天大量测试仍靠工程师手动完成，要自己挑部署、触发金丝雀、监控进展，必要时回滚，多个工程师还可能在不知情中对同一部署跑互相冲突的测试。下一步 Meta 要构建一套独立于提案 agent 的确定性分阶段生产验证系统，验证系统作为独立哨兵掌握曝光上限、调度、健康检查和回滚，任何一阶段失败就停止扩大并回滚，agent 无权定义自己的安全护栏或判定自己的建议是否成功，工程师保留最终审批权。</p>
-<p><img alt="规划的验证系统，各阶段通过预定义健康与性能检查后才扩大生产曝光" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents-figure-6.png" /></p></div></details>
+<div class="article-card" data-id="raw-3e15a11ee04d">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">高德纳圣诞讲座谈 Claude，2.56 美元勘误赏金暂停</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，89 岁的高德纳开讲年度圣诞讲座《Claude and The Art of Computer Programming》。据 LessWrong 作者 hiblick 当天发布的现场纪事，讲座叙述了 LLM 对其毕生巨著的具体冲击，自 2026 年 5 月起勘误邮件暴增，单封 17、91 乃至 200+ 处错误，每处 2.56 美元的赏金被迫暂停，LLM 报告还未经请求地附上章末『未来研究』问题的答案，并有一个 agent 在其证明中发现更根本性的新错误。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>2.56 美元支票曾是计算机系学生之间的荣誉勋章，勘误账本代表高德纳逐条校验智力成果的极限标准。如今报告大多来自 LLM，连章末留给读者的开放问题都被自动解答，找错的主体换了人。这是 AI 冲击最具体的一种形态，它以一封封邮件落在这位 89 岁作者的书桌上，逼停了他坚持几十年的赏金惯例。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，89 岁的高德纳开讲年度圣诞讲座，题目定为《Claude and The Art of Computer Programming》。开场是熟悉的套路，他吊着观众猜这个 Claude 到底是谁，是信息论的香农，还是画家莫奈，最后揭晓，是如今人人都在用的那个 Claude。这是他讲座里的经典开场桥段。</p>
+<p><img alt="高德纳微笑的铜版画像，深色外套带红绿绣带，内穿红色高领衫" src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/g4fRpj6S9joAhSkWk/oy2bhryjokrjxp6bx7xq" /></p>
+<p>开场之后进入正题。高德纳从 1962 年动笔写《计算机程序设计艺术》，写到今天，第五、六、七卷仍未动笔。讲座主体是他与语言模型打交道的时间线。2022 年，Stephen Wolfram 送来一段 GPT 生成的 MMIX 程序请他调试，他私下回信表达失望，劝对方回去修二项式系数，别在这种明显的伪造上耗时间，讲座上展示了这封回信的打印件。后来他自己也被模型吸引，在台上兴致勃勃地展示聊天机器人幻觉集锦，Gemini 坚称找到了一本他明知从未完成的书的西班牙语版本。</p>
+<p>转折落在勘误账本上。高德纳几十年来的惯例，是给每位报告书中错误的读者寄一张 2.56 美元的支票，对一代计算机系学生来说，收到这张支票是件值得炫耀的事。据他在讲座上展示的手写账目，大约从今年 5 月起，勘误邮件从零星几封变成整批涌入，一封列出 17 处错误，另一封 91 处，后来单封超过 200 处。作者 hiblick 形容，11 月高德纳整月都在追赶这些报告。赏金已经暂停，他要腾出时间处理积压。</p>
+<p>事情没有停在找错。LLM 的报告开始附带章末『未来研究』问题的答案，这些问题高德纳并没有请求解答。他在网站的勘误文件旁边新增了 BREAKING NEWS 栏目，收录这些自动答案。讲座里还有一个更进一步的细节，一个 agent 在他某个证明里发现了一处更根本性的新错误，他写信给少数几位可能看懂其中含义的学者，其中一位回信给出修复方案，并说明方案是自己的 agent 建议的。</p>
+<p>hiblick 当天在 LessWrong 发布了这篇纪事。他写道，隔着高德纳那些教授式的小动作，他觉得自己看出了几分懊恼，这位以清除书中错误为傲的老人，在 89 岁这年收到成堆记录，每一封都在提醒他也会出错。据作者记录，高德纳说他乐意改正这些错误，只希望人类早一点发现它们。懊恼与否属于现场观感，讲座视频目前已转为私密，斯坦福会在年底前放出公开版，届时可以自行核对。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>这是 ASEA 的首次公开披露（系统已在 Meta 内部运行四个月）。新增内容包括：三层 agentic harness 架构（统一数据底座、编码工程师决策规则与安全护栏的领域技能、有界权限的智能体编排）；四类优化工作流（扩缩容策略校准、副本负载均衡、多周观察窗加双遥测流验证的闲置部署回收、效率回退检测）；'双倍计算量模型在同部署占用上上线'的案例研究；以及'验证而非发现已成为瓶颈'的实践经验与下一代独立分阶段生产验证系统的规划。</div>
-            <div class="links-row"><a class="ext-link" href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" target="_blank" rel="noopener">Source <span class="domain">engineering.fb.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Meta's ASEA AI agents drove two-thirds of its ads inference efficiency gains | MLQ.ai</div>
-                        <div class="source-url"><a href="https://mlq.ai/news/metas-asea-ai-agents-deliver-two-thirds-of-ads-inference-efficiency-gains-in-four-months" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta - Engineering at Meta</div>
-                        <div class="source-url"><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
+            <div class="history-note"><span class="label">📌 新增量：</span>全新事件，讲座于 12 月 4 日举行，作者当天发布一手现场纪事；勘误赏金暂停、LLM 未请求解答章末问题、agent 发现证明中的根本性错误，均为首次披露的具体事实链，无同源旧闻。</div>
+            <div class="tags-row"><span class="tag">高德纳</span><span class="tag">圣诞讲座</span><span class="tag">TAOCP 勘误</span><span class="tag">AI Agent</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener">Original article <span class="domain">www.lesswrong.com</span></a></div>
         </div>
-<div class="article-card" data-id="raw-d99740aafa93">
-            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50795511" target="_blank" rel="noopener">Ergo 实测 token 便宜 75%，单次审查贵近三倍</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Kodus 团队在其开源代码审查基准 Code Review Bench（methodology v3）中首次加入 Amazon Ergo 1.0，这是亚马逊面向软件工程和 agent 任务的开源权重模型，对比对象为 Claude Opus 5.5 与 Claude Sonnet 5.5。基准用 30 个来自 Cal.com、Discourse、Grafana、Keycloak、Sentry 的真实已合并 PR，标准答案为 236 个已验证 bug。Balanced 单 agent 模式下，Ergo 发现 75 个 bug（召回 31.8%、精确率 82.4%），Opus 5.5 为 73 个（30.9%、75.3%），原文强调两者差距在 95% 置信区间内；Sonnet 5.5 精确率最高（83.5%）且单次成本最低（$0.542）。加 9 个专家 agent 的 Heavy 模式把 Ergo 的发现量推到 111 个（较 Balanced 增 48%），代价是精确率跌到 65.3%。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这份基准给模型选型提供了一个少见的量化对照，每百万 token 的报价和实际审查账单可能是两回事。Ergo 输入单价比 Opus 便宜 75%，单次审查 $2.116 却是 14 个受测模型中最贵，一个可能的原因是它始终深度推理、不可调低，token 消耗达到 Opus 的 7 到 9 倍。对打算用 AI 审查代码的团队，单 PR 成本加审查质量比 token 报价更能决定真实开支。Heavy 模式的数据还显示，同一模型的性价比会随审查架构大幅变化，Ergo 召回增益 15.2 个百分点为全体最大，成本增幅 77.8% 远低于 Opus 的 333.6%，但精确率明显下降，适合留给高风险变更而非每个 PR 都开。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Kodus 团队维护的开源代码审查基准 Code Review Bench 近日加入 Amazon Ergo 1.0（亚马逊面向软件工程与 agent 任务的开源权重模型），与 Claude Opus 5.5、Claude Sonnet 5.5 同场对比，讨论帖同步出现在 Hacker News。基准沿用 30 个来自 Cal.com、Discourse、Grafana、Keycloak 和 Sentry 的真实已合并 PR，标准答案是其中 236 个先前已验证的 bug，看各模型能抓到多少、要为每次审查付多少钱。</p>
-<p>Balanced 模式由单个通用 agent 审查整个 PR。这一档 Ergo 找到 75 个 bug，召回 31.8%，精确率 82.4%；Opus 5.5 找到 73 个，召回 30.9%，精确率 75.3%。原文专门列了两者的 95% 置信区间，几乎完全重叠，2 个 bug 的差距不足以下结论说谁更强。Sonnet 5.5 召回最低（28.0%），精确率 83.5% 为三者最高，单次审查 $0.542 也最便宜。</p>
-<p><img alt="Balanced 模式召回与精确率对比" src="https://kodus.io/wp-content/uploads/2026/12/amazon-ergo-claude-01-recall-vs-precision-balanced.png" /></p>
-<p>高严重度 bug 上 Ergo 优势明显，84 个 high 级问题抓到 40 个，Opus 和 Sonnet 各 34 个。成本数据是这次评测最有意思的部分。Ergo 在 Amazon Bedrock 上输入 token 定价 $1/百万，只有 Opus（$4）的 25%，输出 $3/百万比 Opus 的 $20 低 85%。实际跑下来，30 个 PR 消耗 6410 万输入 token 和 288 万输出 token，约为 Opus 的 7 倍和 9 倍，模型调用次数却相差不大（355 对 334）。一个可能的原因是 Ergo 始终深度推理，没有为简单任务调低推理力度的选项。结果单次审查平均 $2.116，接近 Opus（$0.715）的 3 倍，在 Balanced 和 Heavy 两种模式下都是基准迄今 14 个受测模型里最贵的。</p>
-<p><img alt="30 个 PR 的输入 token 消耗" src="https://kodus.io/wp-content/uploads/2026/12/amazon-ergo-claude-03-tokens-per-model-balanced.png" /></p>
-<p>Heavy 模式改变了 Ergo 的处境。这个模式在通用 agent 之外加 9 个专家 agent 并行分析代码的不同侧面，发现结果再经验证与去重。Ergo 的 bug 发现量从 75 涨到 111，增幅 48%，召回提升 15.2 个百分点，是 14 个模型里最大的增益（全体平均 8.6 个百分点），对 Opus 的领先从 2 个 bug 扩大到 22 个。成本增幅只有 77.8%，远低于 Opus 的 333.6%，单 bug 成本 $1.017 与 Opus 的 $1.045 基本持平。高严重度 bug 的优势也扩大，Ergo 抓到 52/84，Opus 40、Sonnet 36。代价同样明确，精确率从 82.4% 跌到 65.3%，170 条评论里 59 条没有命中标准答案，而 Sonnet 同模式下精确率仍有 80%。</p>
-<p><img alt="Balanced 与 Heavy 模式的单 PR 成本" src="https://kodus.io/wp-content/uploads/2026/12/amazon-ergo-claude-04-cost-per-pr-balanced-vs-heavy.png" /></p>
-<p>换算成团队规模，每月审查 1000 个 PR，Sonnet Balanced 约 $542 最便宜，Ergo Heavy 约 $3763 最贵。作者建议日常 PR 交给便宜模型，鉴权、支付、数据类高风险变更才上 Heavy，其模拟器按 20% PR 走 Heavy 计算，Sonnet Balanced 加 Ergo Heavy 的混搭为 $1186.20。这些估算只含基准中观察到的 API 成本，不含基础设施、工具授权和开发者读评论的时间。评测口径也要交代一句，基准用 Opus 5.5 当裁判核对评论是否命中标准答案，凡未命中已验证 bug 的评论一律计为假阳性，哪怕它指出了别的真实问题。</p></div></details>
+<div class="article-card" data-id="raw-db547382a5a6">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener">Meta 更新 Muse Ember 1.1，单任务成本接近减半</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Meta 于 12 月 8 日发布 Muse Ember 1.1，更新约一个月前（11 月 9 日）发布的 Muse Ember 1.0。定价从每百万 token $0.10/$0.50 降到 $0.07/$0.35（降 30%），缓存输入降 50% 至 $0.002，取消超过 200K token 提示的 3 倍附加费，12 月 8 至 15 日 API 免费开放。按 Meta 自报的数据，1M token 的 prefill 相对成本从 11.9× 降到 1.9×，decode 从 13.1× 降到 3.5×。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多智能体栈的真正开销藏在几百次重复调用里，长上下文的成本曲线决定了这类用法能不能放量。按 Alexandr Wang 给出的对比，256K token 提示的单 token 成本已回到 1.0 时代 48K 的水平，长文档和大代码库的处理费用大幅下降。这些数字都还是 Meta 自报口径，独立验证未完成，上手前值得用自己的任务做一轮 A/B 测试。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>跑过 AI 智能体流水线的人都见过这种账单，单个提示不贵，可一个任务背后有几百次工具调用和文件检索，每一次都要把越来越长的上下文重新喂给模型，费用悄悄滚大。12 月 8 日，Meta 发布轻量多模态模型 Muse Ember 1.1，冲着这笔隐性成本账来的。它是 11 月 9 日发布的 Muse Ember 1.0 的更新版，模型规格一点没动，仍然原生接受文本、图像、音频、视频和 PDF 输入，Meta 把力气花在了服务架构上。</p>
+<p>价格先降。从 12 月 8 日到 12 月 15 日，模型在 Meta Model API 上免费开放，之后转入新价目，每百万 token 的输入、输出定价从 1.0 的 $0.10/$0.50 降到 $0.07/$0.35，降幅 30%，缓存输入降到 $0.002，只有原来的一半。此前提示一旦超过 200K token 就要收 3 倍附加费，现在整个 1M 上下文窗口统一费率，这道收费悬崖被移走了。竞品那边仍有类似的坎，VentureBeat 引述 OrcaRouter 的定价分析指出，Claude Haiku 5.5 的提示超过 100K token 后费率跳 5 倍，OpenAI 的 GPT-6 Luna 在 272K 以上也要加价，Ember 1.1 没有这类门槛。Meta 首席 AI 官 Alexandr Wang 在 X 的发布串里写道：“架构更高效，长上下文的扩展性好得多，256K token 上下文现在每生成 token 的成本，大约相当于 1.0 时代的 48K。”CEO Mark Zuckerberg 也在 X 上称 1.1 正在推动 Pareto 前沿，并宣布本周免费。</p>
+<p><img alt="Meta Muse Ember 1.1 与竞品的成本能力 Pareto 对比图" src="https://venturebeat.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fjdtwqhzvc2n1%2F2Y3meZavIik6p59r0QfTUO%2Fd42ba283bcf09a82f2da356cc9d01c3a%2FHZBza3_X0AAQCM9.jpg%3Fw%3D1000%26q%3D100&amp;w=3840&amp;q=75" /></p>
+<p>这一版动的是模型处理长文本的两个阶段。prefill 指模型读入整段上下文的阶段，decode 指它逐字往外写的阶段。按 Meta 自报的 GPU 吞吐数据，上下文拉到 1M token 时，1.0 的 prefill 相对成本达到 11.9 倍、decode 达到 13.1 倍，1.1 分别降到 1.9 倍和 3.5 倍，decode 延迟保持在每 token 至多 15 毫秒。打个比方，桌上参考手册越堆越多，过去每加一本，动笔前翻完全部手册的开销就陡涨一截，现在这条曲线被压平了。</p>
+<p>基准成绩同样出自 Meta 自己的材料。在 Artificial Analysis 智能指数上，1.1 拿到 40.8 分，1.0 是 36.1 分，每任务估算成本从 $0.136 降到 $0.077，接近减半（约降 43%），VentureBeat 标题里的「成本减半」就是这个口径。编码基准 Terminal-Bench 4.1-AA 从 41.9 跳到 54.0，AutomationBench-AA 从 37.8 升到 42.2，长文档理解 GDP.pdf-AA 从 22.8 升到 27.4。例外也要摆出来，FrontierCode 2.0.1-AA 上 Anthropic 的 Claude Haiku 5.5 仍以 34.9 领先 1.1 的 29.7。独立验证还没跟上，OrcaRouter 在发布当天指出，Artificial Analysis 的公开卡片尚未刷新，仍显示 1.0 的 324 tok/s 与每任务 $0.14。</p>
+<p>Meta 给它的角色定位很明确，规划交给 Muse Wonder 这样的大模型，Ember 在多智能体栈里承担重复任务，扮演 subagent。参数量和权重保密，只能通过 API 调用，渠道包括 Meta Model API、终端编码环境 Muse Code，以及 Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Box 这些合作平台。安全方面，按 Meta 的说法，模型经过 Meta Superintelligence Scaling Framework 评估，化学与生物、网络安全、失控三类风险在缓解后都低于高风险阈值。从今年 4 月的 Muse Spark 到 10 月的 Muse Wonder，再到 11 月 9 日的 Ember 1.0 和这次不到一个月就跟进的 1.1，Meta 转向专有 Muse 系列的节奏越走越密，Wang 把 1.1 叫作「一份小小的节日礼物」。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>本次新增的是 Amazon Ergo 1.0 在 Code Review Bench 上的首份完整评测数据：单 agent 模式下发现 75 个 bug（精确率 82.4%）略胜 Opus 5.5 的 73 个；但 30 个 PR 消耗 6410 万输入 token 和 288 万输出 token（约为 Opus 的 7 倍和 9 倍），单次审查成本 $2.116 为全部 14 个受测模型中最高；Heavy 模式下召回跃升至 47.0%、单 bug 成本 $1.017 与 Opus 持平，代价是精确率跌至 65.3%。HN 讨论还补充了跨模型独占 bug 分析（43/236 约 18% 的 bug 仅被单一模型发现，建议异构模型委员会方案）及独立复现者对 Ergo 高 token 消耗低产出的负面报告。</div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50795511" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://kodus.io/en/amazon-ergo-vs-claude/" target="_blank" rel="noopener">Original article <span class="domain">kodus.io</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Amazon Ergo 1.0 Review: Benchmarks, Pricing and Our Tests vs Claude Opus 5.5</div>
-                        <div class="source-url"><a href="https://aimlapi.com/blog/amazon-ergo-review" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Amazon Ergo 1.0: 1,1T Open Coder zu 1 $/3 $ pro Million</div>
-                        <div class="source-url"><a href="https://www.orcarouter.ai/de/blog/amazon-ergo-1-0-launch" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Amazon Ergo vs Claude: A Code Review Benchmark</div>
-                        <div class="source-url"><a href="https://kodus.io/en/amazon-ergo-vs-claude" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Amazon Ergo Model: What It Is, How It Works, and How It Benchmarks Against Other Models | Width.ai</div>
-                        <div class="source-url"><a href="https://www.width.ai/post/amazon-ergo-model" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Amazon Ergo Review: Speed, Cost, and Coding Reality | Elma</div>
-                        <div class="source-url"><a href="https://elma.sh/blog/amazon-ergo-review-coding-agent" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Muse Ember 系列已有 1.0（11 月 9 日发布），本次 1.1 属于版本更新而非全新模型；增量集中在定价下调 30%、缓存输入减半、取消 200K 附加费、服务架构重建把长上下文成本曲线压平，以及 Meta 自报的基准分数全面上升，另有免费 API 窗口与多平台分发扩展。</div>
+            <div class="tags-row"><span class="tag">Meta</span><span class="tag">Muse Ember</span><span class="tag">推理成本</span><span class="tag">多智能体</span></div>
+            <div class="links-row"><a class="ext-link" href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener">Source <span class="domain">venturebeat.com</span></a></div>
         </div>
-<div class="article-card" data-id="raw-7069f19c3769">
-            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">research</span><span class="score-tag">评分 6.9/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://huggingface.co/papers/2612.04855" target="_blank" rel="noopener">BLIP-3D 开源发布，一个模型统一三种 3D 生成</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>论文 BLIP-3D（arXiv 2612.04855）把文本生成 3D、单图生成 3D、多视图生成 3D 三种任务统一到同一个 3D 生成器里，论文与模型页面现已挂在 Hugging Face 论文区。模型用约 113 万条 3D 资产训练，权重、数据集、基准和训练代码全部公开。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>过去的 3D 生成模型大多只认一种输入，换个用法就得换模型。BLIP-3D 在统一三种输入的同时，对比成绩仍领先开源基线，说明统一和质量可以兼得。数据集、基准和代码一起放出，之后的研究者不必从零攒数据，可以直接在它上面改进。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>做出一个 3D 资产，可以给模型一句话、一张图，或者几张不同角度的图，过去多数 3D 生成模型只专精其中一种输入。论文 BLIP-3D（arXiv 2612.04855）把这三种任务交给同一个共享的 3D 生成器，模型权重、数据集、基准和训练代码全部公开。</p>
-<p>训练数据约 113 万条 3D 资产，分两部分。BLIP3D-Real 收录 64.6 万条真实资产，取自 Sketchfab 和 Software Heritage，经过滤清洗，带多粒度描述和逐部件材质标注；BLIP3D-Synthetic 补充 48.2 万条合成资产，填上真实采集里缺失的概念。</p>
-<p>对比开源基线，image-to-3D 的人类偏好里它拿到 60%，次优模型只有 22%，几何和七项材质指标全面提升；text-to-3D 偏好率 67%，组合提示词的属性绑定正确率 90%，TRELLIS-text 只有 58%；输入四个未知位姿的视图时，背面相似度从 .804 提到 .858。</p>
-<p>这仍是一次论文级发布，谈不上拿来即用的工具，但想做 3D 生成的研究者，从数据到训练代码的参照已经齐了。</p></div></details>
+<div class="article-card" data-id="raw-cc87b25e8611">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">OpenAI 案例披露 Perplexity 内部工程栈</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 官方博客发布 Perplexity 客户案例，属于一方口径，首次披露其内部工程栈。知识工作智能体平台 Computer 协调 GPT-6 Astra 与 GPT-6 Sol 等模型，可由系统按任务难度自动选型；工程团队用 Codex 承载端到端软件生命周期；安全团队测试 Cyber 模型与 Daybreak 平台做跨系统关联分析。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这是少见的头部 AI 公司公开自家 agent 工作方式的样本。对普通读者来说，它的价值在于把「AI 协调模型干活」落到具体细节，编码任务能从手机或 Slack 触发，远程实例跑完自动出 PR。同时这是一方口径的案例稿，引语没有量化数字，不宜直接当成效果评测来读。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Perplexity 内部怎么用 OpenAI 的模型，外界此前只能靠猜。这次的答案来自 OpenAI 官方博客的客户案例栏目，属于厂商一方口径，受访者是 Perplexity 工程副总裁 Nate Kupp，他负责 Enterprise and Infrastructure 事务。</p>
+<p>信息量最大的部分是平台架构。Perplexity 面向知识工作的智能体平台名为 Computer，用来协调 GPT-6 Astra、GPT-6 Sol 等模型，帮用户完成从写软件到做文档的长时程任务，有的活要跑上几小时甚至几天。用户可以自己挑模型，也可以让系统按任务难度自动匹配智能水平。</p>
+<p>工程侧的用法走得更远。团队把写代码、写测试、代码评审直到 pull request（代码合并请求）安全审查的整条软件生命周期交给 Codex 承载，Codex 主要跑在一批远程开发实例上。Nate Kupp 描述的场景是工程师在手机上、甚至直接在 Slack 里触发任务，随后由 Codex 产出 PR。</p>
+<p>安全侧则在产品与基础设施的大规模安全审查中测试 Cyber 模型与 Daybreak 平台。Daybreak 擅长跨系统关联分析，单个系统看起来没有问题，几个系统的线索拼在一起才暴露隐患。Nate Kupp 说这两个工具对安全团队是「huge value」，原文没有给出量化数字，实际效果先不下结论。</p>
+<p>案例还顺带印证了 GPT-6.1 Sol 与 Ultrafast 模式是近期新能力，后者面向金融、法律这类对响应速度敏感的工作流。整篇读下来更像一份内部工作流的快照，产品发布成分很淡。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>首次公开发布 BLIP-3D 模型本身，属于全新论文与开源发布：包括统一三种输入模态的 3D 生成架构、两个新数据集（BLIP3D-Real 646K 真实资产来自 Sketchfab 和 Software Heritage、BLIP3D-Synthetic 482K 合成资产）、配套基准测试与全部训练代码。</div>
-            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.04855" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
-<a class="ext-link" href="https://huggingface.co/papers" target="_blank" rel="noopener">Coverage <span class="domain">huggingface.co</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Paper page - BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</div>
-                        <div class="source-url"><a href="https://huggingface.co/papers/2612.04855" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge official">官方</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation | Cool Papers - Immersive Paper Discovery</div>
-                        <div class="source-url"><a href="https://papers.cool/arxiv/2612.04855" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</div>
-                        <div class="source-url"><a href="https://arxiv.org/html/2612.04855" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本次增量是信息面而非产品发布。案例首次官方披露 Perplexity 内部 Computer 平台的多模型架构、基于远程开发实例的 Codex 工作流，以及 Cyber 与 Daybreak 的安全测试进展；Codex 与 Daybreak 并非首次亮相，也无新项目元数据，不判 genuinely_new。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">Perplexity</span><span class="tag">Codex</span><span class="tag">客户案例</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a>
+<a class="ext-link" href="OpenAI Blog 原文" target="_blank" rel="noopener">Coverage</a></div>
         </div>
-<div class="article-card" data-id="raw-12432017eafa">
-            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">tools</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">OpenCLI 迭代再登 Trending，CLI 语法破坏性变更，多标签会话管理已登录浏览器</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>OpenCLI 是一个开源浏览器自动化命令行工具，让 AI agent 通过 Chrome 扩展复用用户已登录的浏览器会话去操作网站，内置 100 多个站点适配器，覆盖小红书、Bilibili、知乎、Reddit、Twitter/X 等，命令默认输出 JSON 供脚本和模型消费。项目 2026 年 3 月创建，现有约 32.2k star，最新版本 v2.0.3 于 2026 年 11 月 7 日发布，最近一次代码推送在 12 月 7 日。本次再登 GitHub Trending 带来一轮活跃迭代，包含 CLI 语法破坏性变更（state --diagnostics 与 network --static 取代 analyze 与 discover）、显式多标签会话管理、Chrome profile 别名、一次性临时站点会话与 tab 池限流。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI agent 要操作必须登录的网站时，OpenCLI 提供了一个确定性入口。页面内容以结构化 DOM 快照传递，README 特意注明不是截图；命令输出固定 JSON 并遵循 Unix 退出码规范（66 为空结果、69 为桥接断开、77 为需要登录），脚本和模型能按错误码分支处理，省去为每个站点单独写自动化代码的功夫。这次的多标签会话、profile 别名和 tab 池限流把浏览器资源分配做成了显式配置，多任务并行更可控。代价同样明确，agent 拿到真实账号权限，误操作的后果也是真实的。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenCLI 又一次登上 GitHub Trending。这个 2026 年 3 月创建的项目目前约 32.2k star，最新版本 v2.0.3 已于 11 月 7 日发布，代码推送持续到 12 月 7 日。它通过 Browser Bridge 扩展把已登录 Chrome 会话开放给 AI agent，内置小红书、Bilibili、知乎、Reddit、Twitter/X 等 100 多个站点适配器，命令默认输出 JSON。</p>
-<p>本次核心增量是 CLI 语法破坏性变更，state --diagnostics 与 network --static 取代 analyze 与 discover；页面操作必须显式带 --session，多标签页用 tab 子命令调度，Chrome profile 支持起别名，另有一次性的临时站点会话与按站点限流的 tab 池。上手有两条路，桌面用户装官网的 OpenCLIApp 应用，服务器和 CI 走 npm 全局安装（Node.js 20.18.1 以上），另需 Chrome 商店里的扩展。风险要说在前面，复用登录态等于把真实账号权限交给 agent，适配器里还有发帖、点赞这类写操作，误操作有真实后果。</p></div></details>
+<div class="article-card" data-id="raw-ceef0914ebd8">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://tomtunguz.com/the-three-models-every-ai-harness-needs/" target="_blank" rel="noopener">那不勒斯三色模型栈，把大半智能体负载搬回一台笔记本</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Tomasz Tunguz 发表《The Neapolitan AI Harness》，把智能体的模型栈分成旗舰架构师、中档工人、小型决策模型三层，并附上一组本地实测数字。128GB 内存的苹果 M5 Max 上，Ollama 跑 Qwen4-35B-A3B 撑起 8 路并发工人线程，把 70-80% 的智能体负载留在本地。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对每天烧 token 的智能体应用来说，这是一份可照抄的成本方案。昂贵的前沿模型只碰 20-30% 需要判断的部分，执行和路由交给便宜一档甚至免费的本地模型，token 账单的结构随之改变。数字都可复现，硬件是消费级笔记本，模型是开源权重。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Tomasz Tunguz 给一套智能体模型栈起了个甜品名字，那不勒斯三色。按他的说法，每个 harness 都需要三种模型。旗舰级的当架构师，负责规划策略和处理疑难问题；剩下两档里，中档模型当工人，承接七到八成的执行步骤，小模型则做分类路由，毫秒级给出答案。</p>
+<p>这个分层思路本身已有出处。Tunguz 在文中提到，Satya Nadella 已在 11 月 17 日的 Microsoft Ignite 圆桌上描述过同一种架构，由决策引擎、自研模型加上对前沿模型的调度映射组成。SemIf 也有来历，那是 Tunguz 自家的决策模型，今年 9 月 21 日他在《AI Comes for the If Statement》里已经提出。这篇新文的增量在于数字。</p>
+<p>他那台 128GB 内存的 M5 Max 是主要证据。Ollama 在本地跑 Qwen4-35B-A3B，固定 8 路并发工人线程，速度接近网页端模型。这个模型在 Artificial Analysis Intelligence Index v5.0.2 上拿到 24.7 分，Tunguz 说水平与免费版 ChatGPT 相当。harness 逐项验证工人的产出，只有失败才升级给旗舰，七到八成的智能体负载就这样留在了笔记本上。路由由 SemIf 负责，本地运行，没有 API 账单，26 次生产路由决策平均耗时 142.1 毫秒，最快 106 毫秒，最慢 312 毫秒。</p>
+<p><img alt="三色模型栈示意图，旗舰在云端规划，工人线程与决策模型在本地执行" src="https://res.cloudinary.com/dzawgnnlr/image/upload/w_1512,h_850,c_limit,q_auto,f_auto/analysis/three-models-harness-diagrams/diagram-cloud-vs-device-9cb46bb2d2bf" /></p>
+<p>账单同样分层。按 200 比 1 的输入输出混合价计算，旗舰每百万 token 要 8.16 美元；Sonnet 级的干活主力是 2.04 美元；到了 GLM 5.3 Flash 和 Luna 级这一档，价格已经掉到 0.15 和 0.10 美元；本地加载的工人模型则一分钱不用再花。贵的判断只发生在少数环节，便宜的执行撑起大多数调用。</p>
+<p>读的时候要留个心眼。那 26 次路由数据来自 Tunguz 自己的生产遥测，样本小，只能当作一个人的实测记录，读成行业基准就过头了。整套东西的价值在于可复现，硬件是现成的笔记本，模型是开源权重，感兴趣的人可以照着搭一套自己的三色栈。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>该项目创建于 2026-03-14，已存在约 9 个月并积累 32.2k stars，并非新项目；但近期仍在活跃迭代（最近推送 2026-12-07，最新 release v2.0.3 于 2026-11-07 发布）。本次新增量包括：CLI 语法与 JSON 输出的破坏性变更（state --diagnostics 和 network --static 取代 analyze/discover）、显式 --session/--tab 的多标签页会话管理、多 Chrome profile 别名（opencli profile rename/use）、站点 tab 池限流（OPENCLI_SITE_SLOTS）、一次性临时会话（--site-session ephemeral）与 OPENCLI_CLOSE_OWNED_TAB 标签清理机制，以及技能体系调整（移除 sitemap 相关技能）</div>
-            <div class="links-row"><a class="ext-link" href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">OpenCLI Browser Automation CLI — FollowAgents</div>
-                        <div class="source-url"><a href="https://followagents.com/en/agents/opencli" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">jackwener/OpenCLI: Browser automation CLI for AI agents | HotRepo</div>
-                        <div class="source-url"><a href="https://hotrepo.ai/jackwener/OpenCLI" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">OpenCLI Guide: AI Agents in Your Logged-In Chrome | explainx.ai Blog</div>
-                        <div class="source-url"><a href="https://explainx.ai/blog/opencli-jackwener-turn-websites-into-cli-agent-logged-in-chrome-github-trending-risks-guide-december-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">OpenCLI for AI Agents: Browser Automation with Logged-In Chrome | fomoxx</div>
-                        <div class="source-url"><a href="https://fomoxx.com/en/posts/opencli-guide" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">OpenCLI Review, Pricing & Guide | UgliAI Hub</div>
-                        <div class="source-url"><a href="https://ugliai.com/en/ai-tools/opencli" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-c9baa337d843">
-            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 7.4/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">20万安装 archify 更新：架构诊断与 PR 图解</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>archify 是一个开源的 Agent Skill，可以理解为给 AI 编码代理装的画图技能包。装进 Claude Code、Codex CLI、Cursor 等工具后，一句指令就能把想法、计划或整个代码库变成 10 类可交互图表，成品是无需安装任何东西的自包含单文件 HTML。当前稳定版 v3.3.5，Apache-2.0 协议，README 徽章显示 skills.sh 安装量超 20 万，仓库累计 3337 次提交，本次再登 GitHub Trending。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>读懂一个陌生仓库、向同事讲清一次改动，画图和改图最耗时间。archify 把这一步交给编码代理，图从描述或代码直接生成，依赖循环、模块耦合这类结构问题还能标回架构图并附上可执行的修复任务，PR 变更也能图解后直接贴进 GitHub 或 GitLab。对天天和代理结对写代码的人，省下的是反复对齐理解的时间。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>archify 让 AI 编码代理代劳画图。装进 Claude Code、Codex、Cursor 等代理后，一句指令就能把想法、计划或代码库变成 10 类可交互图表，输出自包含单文件 HTML，skills.sh 安装量超 20 万（README 徽章口径）。</p>
-<p><img alt="Archify 交互式图表" src="https://github.com/tt-a1i/archify/raw/main/docs/assets/archify-readme-hero.png" /></p>
-<p>项目已积累 3337 次提交，今年 9 月登顶过 GitHub Trending 周榜全语言第一，本次以稳定版 v3.3.5 再进 Trending。近期增量集中在四处，Architecture Diagnosis 读仓库找依赖循环、模块耦合和复杂度热点，可渲染成可旋转 3D 依赖星图；Story 模式可导出 1080p、60 帧讲解视频；archify-pr 在准备 PR 时只对实质改动生成变更图解；Explainer 把复杂问题答成结论先行的一页。边界也清晰，Mermaid 自动解析、托管分享、所见即所得编辑都不做，自动布局仅架构图可选开启。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>该项目并非新发布：仓库已有 3,337 次提交、skills.sh 安装量超 20 万，并曾于 2026 年 9 月 1 日登顶 GitHub Trending 周榜全语言第一，还获得 QbitAI 报道及 Devin、OpenLux、PackyCode 等赞助。本次为成熟项目的持续迭代版本 v3.3.5 再次进入 Trending，近期增量主要体现在 Architecture Diagnosis、Story 视频导出、archify-pr PR 走查、Explainer 单页解答等功能从 3.1 以来逐步成熟，以及 DeepSeek Harness（@tt-a1i/archify-dsh@1.2.0，捆绑 3.3.0 Skill）、Hermes Agent 等社区集成的扩展。</div>
-            <div class="links-row"><a class="ext-link" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Archify Guide 2026: The AI Agent Skill That Draws Verified Architecture Diagrams (Mermaid Alternative) | CloudNavi</div>
-                        <div class="source-url"><a href="https://cldnavi.com/en/blog/archify-diagram-skill-guide-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Claude Code Architecture Diagram Skills (2026)</div>
-                        <div class="source-url"><a href="https://vibecoding.app/blog/claude-code-skills-for-architecture-and-design-docs" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Archify Skill: Interactive Architecture Diagrams</div>
-                        <div class="source-url"><a href="https://freetoolsforweb.com/ai-skills/archify" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Archify — FollowAgents</div>
-                        <div class="source-url"><a href="https://followagents.com/en/agents/archify" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Ilia Bukin</div>
-                        <div class="source-url"><a href="https://www.bukin.io/blog/archify-the-trending-agent-skill-that-makes-coding-agents-draw-diagrams-that-che" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
+            <div class="history-note"><span class="label">📌 新增量：</span>三层架构与 Satya Nadella 11 月 17 日 Microsoft Ignite 的表述同构，SemIf 也是作者 9 月已提出的自有模型，本文增量在可复现的本地数据，包括 8 路并发的 Qwen4-35B-A3B、142.1 毫秒均值路由延迟和完整价格梯度，属重要更新，算不上一套新范式。</div>
+            <div class="tags-row"><span class="tag">AI Agent</span><span class="tag">成本工程</span><span class="tag">本地推理</span><span class="tag">模型路由</span></div>
+            <div class="links-row"><a class="ext-link" href="https://tomtunguz.com/the-three-models-every-ai-harness-needs/" target="_blank" rel="noopener">Source <span class="domain">tomtunguz.com</span></a>
+<a class="ext-link" href="Tomasz Tunguz Blog 原文" target="_blank" rel="noopener">Coverage</a></div>
         </div>
 </section>
 
@@ -1180,15 +843,15 @@ body {
             <div class="radar-card">
                 <div class="radar-rank">#1</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50798372" target="_blank" rel="noopener">四巨头 Interoperable Context 公开信登 HN，热度尚低</a> <span class="radar-category">community</span></div>
-                    <div class="radar-blurb">与本报第 2 篇同一事件，公开信原文可读但社区讨论尚未升温，暂无新增事实</div>
+                    <div class="radar-title"><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Simon Willison 转录 Anthropic 政策：限制用 Claude 研究软件漏洞</a> <span class="radar-category">policy</span></div>
+                    <div class="radar-blurb">Anthropic 收紧 Claude 用于漏洞研究的政策边界（Willison 转录官方声明）；本报 12 月 6 日曾报两家密码学联合声明，此为政策面后续动向，待一手全文核证后详报。</div>
                 </div>
             </div>
             <div class="radar-card">
                 <div class="radar-rank">#2</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/" target="_blank" rel="noopener">Meta 将数据执行引擎 Velox 捐给 Linux Foundation</a> <span class="radar-category">announcements</span></div>
-                    <div class="radar-blurb">一手官宣的开源治理信号，属数据基础设施而非 AI 模型生态，值得观察基金会治理安排</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMU5pcU9DR0RHN3JtdWRRREktdG1SMjMtaDVrbVpLcWc4ZjctSjFnZW5lX1hreXJoMm9iNVd0bllQLWdzbGhYeU9YMTJOaURzNF8yNVFXTjEwc3RFeFhGR3dwQ0hPMkFDeWdRM2lrMk9VZE0tS25qbnhQUG15SFpyWENCa2NOWDdwRElYQmhTRld5bmdwTGVYVkZvRWh0TW1FMlpnUUp4MzF1eDlKeWxRMjJCSlBsaDVEejVn?oc=5" target="_blank" rel="noopener">纽约时报起诉马斯克旗下 xAI：指控用自家报道训练 Grok</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">NYT 把版权战线从 OpenAI 扩展到 Grok（聚合源标题主体写法不一，以法院文书为准）；若成案将直接影响训练数据与生成式回答的边界，持续观察。</div>
                 </div>
             </div>
         </section>
@@ -1198,8 +861,8 @@ body {
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="footer">
-    <div class="stats">20 源<span>|</span>132 条<span>|</span>7 条精选<span>|</span>17 条候选</div>
-    <div class="generated">生成于 2026-12-08T07:43:02.668520</div>
+    <div class="stats">19 源<span>|</span>150 条<span>|</span>6 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-09T07:48:59.254830</div>
 </footer>
 
 </div>
