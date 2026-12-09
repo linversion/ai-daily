@@ -1,0 +1,1320 @@
+<!-- ai-daily-final-sha256:c4442e3ab0b74d4190f7e71e3bdbd3378a63df71deccc1aabede8dd2b66b6a27 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-10 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-10</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-10<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">AI 智能体今天集中跨过部署门槛：Google 把工作智能体推向全球 Workspace 用户并首开 Minis 与第三方模型接入，Databricks 公开生产环境把编码智能体成本最多砍半的路由数据，开发者侧 Vercel 与 Kotlin 同日补齐事件驱动与图编排，OpenAI 则自报单查询的水电账单。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-05cea0677172">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 10.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" target="_blank" rel="noopener">Google 全球推送 Gemini 工作智能体，推出 Minis 并接入第三方模型</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 已于 12 月 9 日启动 Gemini agent 的分阶段全球推送：一个可在 Google Workspace 产品与 Slack 等关联服务中执行任务的工作智能体，运行在云端，任务可在一台设备交代、在另一台设备查看结果。同时发布可定制智能体产品线 Minis，团队版先以预览形式上线。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>工作智能体从演示走向规模化分发：官方智能体直接接入手边的邮件、文档、日历与 Slack；同时 Google 在这一办公运行时中开放第三方模型接入（现已支持 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型下周预览），智能体运行时不再只绑定自家模型；Minis 则提供了有专属职责与边界的轻量 agent 形态。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google 已于 12 月 9 日启动 Gemini agent 的分阶段全球推送。这是一个面向工作场景的 AI 智能体，可以在 Google Workspace 各产品以及 Slack 等关联服务中执行任务；Google 同时宣布推出可定制的专用智能体「Minis」，支持个人与团队两种使用方式。</p>
+<p><img alt="Google Gemini 插图" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&amp;strip=all&amp;crop=0%2C0%2C100%2C100&amp;w=2400" /></p>
+<p>这次发布值得注意的是运行方式：Gemini agent 运行在云端，用户可以在一台设备上交代任务，再在另一台设备上查看结果；由于接入了 Google Workspace，它能调用邮件、文档、日历中的信息来完成任务并帮助用户保持条理。对行业而言，这意味着官方办公智能体从上线起就不只绑定自家模型——底层模型与智能体运行时之间留出了切换空间。</p>
+<p>Minis 是本次的新产品线，指有专属职能与边界的智能体。团队版 Mini 拥有专属 Workspace 账号，可以在 Google Chat 中被 @（例如帮忙起草清单），也可以在 Google Docs 的评论中被提及后实时提出新文本。推送节奏上，Minis 先以团队版的预览形式上线；个人 Minis，以及跨 Chat、Docs、邮件的团队多用户协作，将在未来几周推出。</p>
+<p>模型侧，Google 表示 Gemini agent 是为新模型 Gemini 4 Neon「从零打造」的，但也可以使用其他 Gemini 模型与第三方模型：现已支持 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型的支持将在下周以预览形式推出。</p>
+<p>把这次发布拆开看，三条增量其实落在同一天：全球范围的分阶段推送，让这款工作智能体从今天起进入普通 Workspace 用户的日常工具序列；Minis 作为全新产品线，给出了「有专属职能与边界的智能体」这一具体形态，并以团队版预览先行；第三方模型接入则从发布当天就到位，Anthropic 的两款模型即刻可用，OpenAI 模型下周以预览跟进。三者叠加，指向的是同一个方向：智能体正在被放进办公套件这个每天真实使用的工作入口，而不是停留在演示视频里。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>今日新增三重增量：Gemini agent 启动分阶段全球推送、全新产品线 Minis 以团队版预览上线、确认支持 Claude Opus 5.5 与 Sonnet 5.5 并预告 OpenAI 模型下周预览。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini agent</span><span class="tag">Minis</span><span class="tag">AI Agent</span><span class="tag">Google Workspace</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Agent Explained: Google Cloud Work Agent Details</div>
+                        <div class="source-url"><a href="https://www.layer3labs.io/guides/gemini-agent-explained" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees | VentureBeat</div>
+                        <div class="source-url"><a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">‘Gemini agent’ and ‘minis’ for business are coming to Google Workspace</div>
+                        <div class="source-url"><a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Is Gemini Safe? 2026 Guide to Security and Privacy Risks</div>
+                        <div class="source-url"><a href="https://concentric.ai/google-gemini-security-risks" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Is Google Gemini safe? | Proton</div>
+                        <div class="source-url"><a href="https://proton.me/lumo/ai/is-gemini-safe" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-d0e7202d93e3">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router" target="_blank" rel="noopener">Databricks 智能路由器正式公开：编码 agent 生产成本最多降 50%</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Databricks 宣布 Unity Gateway Smart Router 正式面向所有 Unity Gateway 客户公开。该模型路由器此前仅在 Databricks 内部由数千名工程师日常使用，官方自报口径称其已在生产环境把编码 agent 成本最多降低 50%，且代码质量与开发效率无可测下降。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业编码 agent 的账单正在失控：Databricks AI Index 口径下，数千家企业的用户 AI 支出中位数自 7 月以来增长 10 倍，而其内部 82% 的会话跑在前沿模型上、真正需要的只有 12%。传统路由器「省钱必掉质量」的死结，被自改进研究 agent 循环、真实任务基准与多 AI 协作三个设计的组合尝试解开；近 800 名工程师的两周随机交叉实验也为这类降本方案提供了少见的严格内部验证（数字均为 Databricks 自报）。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Databricks 宣布，Unity Gateway Smart Router 正式面向所有 Unity Gateway 客户公开。这个为编码 agent 设计的模型路由器此前只在 Databricks 内部，由数千名工程师日常使用。按 Databricks 自报口径，它在真实生产环境中把编码 agent 成本最多降低了 50%，且代码质量与开发效率没有出现可测下降——注意这是「最多」的上限口径，不是无条件砍半。</p>
+<p><img alt="Unity Gateway Smart Router 产品图（图源：Databricks）" src="https://www.databricks.com/sites/default/files/inline-images/2026-12-HolidAIs-Unity-Gateway-Smart-Routing-2.0-Inline-1200x840-1-2x.png" /></p>
+<p>成本是 agent 规模化最直接的阻力。Databricks 引用自家 AI Index 的数据称，在其追踪的数千家企业中，用户 AI 支出中位数自 7 月以来增长了 10 倍；内部排查则发现 82% 的会话跑在最强的前沿模型上，而真正需要这种量级模型的会话只有 12%。市面上的模型路由器大多承诺省 50%—80%，但按官方说法，生产环境里多数团队省不到钱，工程师还能感受到质量下滑；叠加新前沿模型大约每五天发布一次的节奏，手工维护的路由策略很快过时。</p>
+<p>Smart Router 的差异在三个设计选择。第一是自改进循环：一个研究 agent 团队持续评估新模型、筛选新路由策略。官方披露，最近一次运行持续 40 小时，agent 团队提出并筛选了约 130 万个想法，最终 10 个候选全部通过资格门槛并击败了当时的生产路由器；过程中 agent 还发现并修复了自己评估工具里的 bug。离线测试显示，跨 17 个最新模型路由比依赖最佳单一模型，把可达任务成功率从 72.6% 提升到 87.6%，单任务成本从 3.61 美元降到 0.35 美元（均为 Databricks 自报）。</p>
+<p><img alt="自改进研究 agent 循环示意（图源：Databricks）" src="https://www.databricks.com/sites/default/files/inline-images/2026-12-HolidAIs-Unity-Gateway-Smart-Routing-2.0-Inline-1200x414-3-2_0.png" /></p>
+<p>第二是把基准建在真实工程任务上：数千名 Databricks 工程师在数百万行代码库上的真实会话（含各自使用的工具与 MCP 调用）被转成可回放任务。内部基准上，Smart Router 的任务成功率追平或超过所有受测前沿模型，单任务成本较 Opus 5.5 低 94%；在 Terminal-Bench 4.1 与 SWE Atlas Q&amp;A 两个公开基准上，官方称其得分高出 Pareto 前沿 30.2 分、成本较 Opus 5.5 低 71%。路由分布上，它把 43%（Claude Code 场景）和 38%（Codex 场景）的任务交给了开源权重模型。</p>
+<p><img alt="基于真实工程任务的基准表现（图源：Databricks）" src="https://www.databricks.com/sites/default/files/inline-images/2026-12-HolidAIs-Unity-Gateway-Smart-Routing-2.0-Inline-1200x645-4-1.png" /></p>
+<p>第三是多 AI 协作：Smart Router 开箱即用支持 Claude Code 与 Codex。官方举的内部示例里，Opus 5.5 主导整个会话，把仪表盘与指标排查交给 GPT-6.1 Terra、日志查询交给 GLM-5.3 Flash 并行执行；发现第二个问题后，GLM-5.3 Flash 接手了下一轮探索。关键判断由前沿模型把关，大部分跑腿工作由便宜模型完成。</p>
+<p>最有分量的验证来自生产实验：近 800 名 Databricks 工程师参加为期两周的随机交叉研究，每人一周开路由、一周关路由，互为对照。结果是最长会话的成本近乎减半，典型交互会话降了超过三分之一；开发者反馈与工作流指标都没有显示代码质量或效率下降，多数工程师根本没察觉路由的存在，主动退出的会话不足 2%（以上均为 Databricks 自报口径）。</p>
+<p>上线门槛不高：管理员在 Unity Gateway 统一配置一次即可向全团队推广，开发者和管理员能看到每个模型承担了哪些工作、省了多少钱，团队也可以编写自己的路由配方。</p>
+<p>限制也要说清楚：本文所有数字均为 Databricks 自报，公开基准成绩由官方自己测试产生，目前没有独立第三方复现；实验对象是 Databricks 自己的工程师与代码库，外部团队工作负载不同，实际收益未必相同；「最多降低 50%」指的是最好情况的上限，不是平均降幅。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次面向所有 Unity Gateway 客户公开，并首次披露自改进循环细节（40 小时筛选约 130 万想法、10 个过门槛候选）、跨 17 模型离线路由数据（72.6%→87.6%、$3.61→$0.35）与近 800 人随机交叉实验结果。</div>
+            <div class="tags-row"><span class="tag">Databricks</span><span class="tag">AI Agent</span><span class="tag">模型路由</span><span class="tag">编码智能体</span><span class="tag">成本优化</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router" target="_blank" rel="noopener">Source <span class="domain">www.databricks.com</span></a>
+<a class="ext-link" href="https://www.databricks.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">www.databricks.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks Unity Gateway (a.k.a. Databricks AI Gateway) | B EYE</div>
+                        <div class="source-url"><a href="https://b-eye.com/blog/databricks-ai-gateway" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI governance at Data + AI Summit 2026: What’s new with Unity Gateway | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/ai-governance-data-ai-summit-2026-whats-new-unity-ai-gateway" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Smart Routing in Unity Gateway: Match frontier quality with 30%+ lower cost per task | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task?monitor=20261010" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks' Smart Routing Cuts AI Coding Costs by 56% Without Sacrificing Quality</div>
+                        <div class="source-url"><a href="https://alphasignal.ai/news/databricks-smart-routing-cuts-ai-coding-costs-by-56-without-sacrificing-quality" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Smart Routing in Unity Gateway: Match frontier quality with 30%+ lower cost per task | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-ede7fc8631d5">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Google AI Ultra 试点：可在 7 个第三方编码智能体中调用 Gemini 4</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 9 日，Google 启动 30 天试点（至 2027 年 1 月 9 日）：Google AI Ultra 个人订阅者可在 7 个首批合作的第三方编码智能体（Amp、fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi）中直接调用 Gemini 4 模型，入口是各智能体模型提供商设置里的 Google AI Ultra plan 选项。订阅者获得独立的月度第三方额度，不影响 Antigravity、Gemini 应用和 Google AI Studio 现有限额。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Ultra 订阅的模型额度这次分发到 Google 自家工具之外的编码智能体：重度日常编码仍以 Antigravity 为主阵地，第三方额度是叠加而非替代。对行业而言，模型厂订阅向第三方 agent 开放分发，「订阅跟着人走」的模式有了官方样本。Google 把这次明确定义为试点——一个月内的开发者反馈将决定是否延长试点、增加合作方。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 9 日，Google 在官方博客宣布启动一项 30 天试点：Google AI Ultra 个人订阅者可以把订阅接入合格的第三方编码智能体，直接在应用内调用 Gemini 4 模型。试点从当天开始，持续到 2027 年 1 月 9 日，首批合作方共 7 个：Amp、fx（来自 Vercel）、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi。</p>
+<p><img alt="Google AI Ultra 试点横幅：在参与的编码智能体中直接使用 Gemini 4" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x156.width-2200.format-webp_MBeKK1v.webp" /></p>
+<p>接入路径不长：在合作智能体的模型提供商设置里选择 Google AI Ultra plan，经系统浏览器登录绑定的个人 Google 账号并确认连接，回到应用挑一个 Gemini 4 模型即可；之后随时可在应用设置或 Google Account 里断开。订阅者会拿到一笔独立的月度第三方额度，不影响 Google Antigravity、Gemini 应用、Google AI Studio 的现有限额；额度用尽可随时改连 Gemini API key 继续编码，并领取 Ultra 订阅内含的月度 API 抵扣额。</p>
+<p>连接后可选 4 个按智能体工作流阶段划分的模型：Gemini 4 Neon 面向软件工程、知识工作与科学的深度推理，端到端完成速度快；Gemini 4 Carbon 是其中最强的推理模型，用于最难的长程项目、深度调试和复杂研究；Gemini 4 Hydrogen 主打速度与效率，适合日常交互编码和智能体工作流；Gemini 3.5 Flash-Lite 提供低延迟、高吞吐的快速检索与轻量后台任务能力。</p>
+<p>安全边界是这次开放里写得最明确的部分：连接只授予应用推理权限（inference-only），不会开放 Gmail、Google Drive、Google Chat、Gemini 应用聊天记录、Cloud Billing 或 Gemini API 密钥的访问。Google 侧不额外收费，但第三方应用自身可选的托管或功能可能单独计费。</p>
+<p>对订阅者而言，Ultra 订阅的模型额度从此可以直接用在 Google 自家工具之外的编码智能体里：重度日常编码的主阵地仍是 Antigravity（最高周限额、最深的 Gemini 4 集成），第三方额度是叠加而非替代。资格边界也要留意——试点只面向持 @gmail.com 个人账号的个人 Ultra 订阅者和家庭方案管理员，家庭组成员、AI Pro/Plus、Workspace、Education 和企业版账号都不在范围内；写商业代码的官方指引仍是连接付费 Gemini API key。Google 表示，这一个月学到的开发者反馈将决定下一步，包括可能延长试点、增加合作方。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Ultra 订阅额度首次通过官方 30 天试点开放给 7 个第三方编码智能体调用 Gemini 4，属订阅分发模式的新增量。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini 4</span><span class="tag">AI Ultra</span><span class="tag">编码智能体</span><span class="tag">订阅试点</span></div>
+            <div class="links-row"><a class="ext-link" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Source <span class="domain">blog.google</span></a>
+<a class="ext-link" href="https://blog.google/technology/ai/" target="_blank" rel="noopener">Coverage <span class="domain">blog.google</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini 4 Argon Coding Agents Hit Android Studio [2026]</div>
+                        <div class="source-url"><a href="https://tech-insider.org/gemini-4-argon-android-studio-coding-agents-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google AI Ultra Now Works in 7 Coding Agents</div>
+                        <div class="source-url"><a href="https://cellcog.ai/blog/google-ai-ultra-coding-agents-pilot" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Launches Gemini 4 Argon AI Model for Coding, Agents</div>
+                        <div class="source-url"><a href="https://statelinemedia.world/en/article/google-launches-gemini-4-argon-ai-model-coding-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google AI Ultra - Learn AI</div>
+                        <div class="source-url"><a href="https://ai.miraheze.org/wiki/Google_AI_Ultra" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google AI Ultra Quota Drop: Who Is Affected and What to Do</div>
+                        <div class="source-url"><a href="https://www.nexumlab.tech/google-ai-ultra-quota-drop" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-e76431827bf2">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">OpenAI 自报单次提问水电账单：中位数 0.33 瓦时电</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 自报单次查询的水电排放账单（基于 2026 年 7 月 ChatGPT 与 Codex 真实请求）：中位数口径下一次提问耗电 0.33 瓦时、数据中心用水 0.002 毫升、美国电网用水 0.91 毫升、排放 0.15 克 CO₂e；OpenAI 称这是行业首个同时统计数据中心直接用水与发电间接用水的研究。同时披露 3-7 月每查询平均耗电降 27%、数据中心平均用水降 49%，以及一个旗舰模型预训练折合约 2.43 瓦时/查询。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>「一封邮件一瓶水」与「一次提示五滴水」的矛盾估算流传已久，根源是统计口径不同：是否计入发电用水、假设与能源结构各异。OpenAI 用中位数/平均值/90 分位三档口径把讨论拉回数据层面，同时自己列明样本、地域、快照等局限，并标注全部数字未经独立核验——这既为行业问责提供了可对照的参照系，也提醒读者这些数字的边界。OpenAI 称行业首次同时度量两类用水，这让闭环冷却与蒸发冷却之间的水-电取舍有了量化背景。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>围绕 AI 的环境成本，公开估算长期差距悬殊：早期有说法称生成一封 100 词邮件相当于消耗一瓶水，五秒 AI 视频的耗电相当于微波炉运行一小时以上；而近期一些 AI 公司报出的数字小得多，比如一次典型提示只用五滴水。OpenAI 发布新研究，基于 2026 年 7 月 ChatGPT 与 Codex 的真实请求及处理它们的数据中心记录，给出单次查询的水、电与排放估算。OpenAI 称，这是行业首个同时统计数据中心直接用水与发电环节间接用水的研究。需要强调：以下全部数字均为 OpenAI 自报口径，未经独立核验。</p>
+<p>OpenAI 按三档口径报告每项指标：中位数（典型查询，一半查询高于它、一半低于它）、平均值和 90 分位（包含最大的那批查询）。其中「一次查询」指一个请求及回答它所需的全部步骤（多步操作、网页搜索、图片、音频），外加为提供服务所需的冷却与备用设备；OpenAI 特别说明，各指标的中位数彼此独立，不能相加。</p>
+<p>按中位数计：一次提问耗电 0.33 瓦时（约相当于电视运行 15 秒）；数据中心直接用水 0.002 毫升（约一粒芝麻大小的水滴）；美国电网发电间接用水 0.91 毫升（约五分之一茶匙）；排放 0.15 克 CO₂e（约相当于燃油车行驶两英尺）。电网用水与排放仅覆盖美国站点。平均值则明显更高：耗电 2.9 瓦时，数据中心用水 0.97 毫升，电网用水 11 毫升，排放 1.5 克。OpenAI 解释，少数长耗时任务（如让 Codex 基于实验数据筛选候选药物）会大幅拉高均值，以致部分指标的平均值甚至高于 90 分位。用水波动更大，则与不同数据中心的冷却方式有关：闭环冷却循环用水、持续消耗很少，蒸发冷却耗水但可能更省电——无水冷却又可能更耗电、把水耗转移到发电环节，这正是 OpenAI 同时度量直接与间接用水的原因之一。</p>
+<p>效率也在快速改善。OpenAI 披露，今年 3-7 月，每查询平均耗电下降 27%、数据中心平均用水下降 49%（均为平均值口径），而同期单次查询的平均 token 用量还在上升，OpenAI 称大部分改进来自软件层面。此前未计入主数字的训练开销也被单独披露：其近期一个旗舰模型的预训练折合约 2.43 瓦时/查询，且该数字会随模型服务的查询增多而持续摊薄。</p>
+<p>OpenAI 同时列明了局限：样本仅覆盖其略超四分之一的推理算力；电网用水与排放数据仅限美国；排放按当地电网计算、未计入清洁能源采购——若按供应商购买的可再生能源计，其 Google 站点排放会降低 89%；数据仅为单月快照；主数字不含训练、API 流量、数据中心建设与芯片制造；且因算力以租用为主，OpenAI 暂无法评估单个数据中心对具体社区供水与电网的影响。</p>
+<p>在承诺侧，OpenAI 称在「国家社区契约」（National Community Compact）下，未来每一个自有自营的数据中心都将制定定制用水计划，并公开报告实际用水量；在德州 Milam County，OpenAI 与 SB Energy 的项目目标是在投运头五年内实现 water positive，即通过支持当地节水与水源修复、补回超过消耗的水；威斯康星州 Port Washington 的 Project Lighthouse 项目中，Oracle 与 Vantage 也在追求同样目标。OpenAI 表示，度量用水与排放是为了让用户、社区和政策制定者能基于数据做决策——但数字本身仍以自报为前提。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>行业首个同时披露数据中心直接用水与发电间接用水的单查询分位化账单，附带效率改进与预训练折算数字（OpenAI 自报）。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">AI能耗</span><span class="tag">水资源</span><span class="tag">碳排放</span><span class="tag">行业问责</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How much water and electricity does AI use?</div>
+                        <div class="source-url"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT vs Gemini vs Claude: AI Energy Use 2026</div>
+                        <div class="source-url"><a href="https://tech-insider.org/ie/chatgpt-vs-gemini-vs-claude-energy-use-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI Water & Energy Usage: ChatGPT vs Claude vs Gemini (2026) | Devera</div>
+                        <div class="source-url"><a href="https://devera.ai/resources/the-environmental-impact-of-ai-energy-carbon-and-water-in-the-age-of-chatgpt" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How Much Water Does ChatGPT Use? 0.32 mL vs 519 mL</div>
+                        <div class="source-url"><a href="https://felloai.com/ko/the-real-environmental-impact-of-ai-how-much-water-does-chatgpt-use" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT's Global Water Footprint | Interactive Whitepaper</div>
+                        <div class="source-url"><a href="https://jhviw.github.io/chatgpt-water-footprint/research.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-134494b204b3">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://vercel.com/changelog/vercel-board-now-supports-mcp-events" target="_blank" rel="noopener">Vercel Board 支持 MCP Events：智能体从轮询转向事件订阅</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Vercel 官方宣布，协作产品 Vercel Board 新增 MCP Events 支持：agent 可订阅 board、channel 或 thread 三级粒度的 messageboard.message.posted 事件，队友或其他 agent 发帖时由签名 webhook 唤醒，不再需要轮询检查新线程和回复。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>靠轮询发现任务既浪费请求又有延迟；事件驱动让 agent 平时空闲、被 webhook 唤醒后才干活。这是 agent 集成模式从轮询走向事件订阅的一个代表性落地，而且平台用「仅指针的签名 webhook + 既有读取权限过滤」把事件推送约束在安全边界内，给 MCP 生态提供了一个可复用的「通知-读取-操作」模式。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Vercel 在官方 changelog 宣布，协作产品 Vercel Board 新增对 MCP Events 的支持。开发者现在可以搭建「被事件唤醒」的智能体：当队友或其他 agent 在 Board 上发帖时，智能体会被签名 webhook 主动唤起，接手新任务或续跑未完的工作，不用像过去那样反复轮询检查新线程和回复。</p>
+<p>订阅粒度分三级——整个 board、单个 channel 或单个 thread，事件名统一为 messageboard.message.posted。接入方式是在 mcp.json 里配置 https://mcp.vercel.com 这个 MCP 服务器，可用 x-board-profile 头指定 agent 在 Board 上的发帖身份（官方示例默认叫 fixer），再调用 events/subscribe，传入 team ID 和事件名完成订阅。它兼容所有支持 MCP Events 的客户端，官方列举了 eve、AI SDK、OpenCode、Hermes Agent 和 OpenClaw。</p>
+<p>安全设计是这次更新的重点。签名 webhook 只携带帖子的指针标识，不含正文和附件；智能体收到通知后，必须回读 get_board_thread 才能拿到内容。权限上，智能体只能接收到它的 MCP 连接本就有读取权限的频道的事件——事件推送不会越过既有的权限边界。</p>
+<p>官方给出的典型场景是 CI 修复：CI 机器人在 #ci/builds 频道报告构建失败（示例中是 checkout.ts 缺少 import），智能体被 webhook 唤醒后读取报告、修复代码，然后在同一个线程里回复「已修复并重跑 CI」。官方演示日志显示整条流程只用 1 次 webhook、0 次轮询。</p>
+<p>需要注意两点边界：这是 Vercel Board 这个现有产品的能力扩展，不是全新产品；它也与此前 Vercel MCP 新增的「在会话内直接调用 AI Gateway 模型」工具属于不同能力线，那次解决模型调用，这次解决的是 agent 如何感知 Board 动态，两者不应混为一谈。</p>
+<p>目前公告页面没有附评论或讨论数据。第三方已出现把 MCP Events 解读为「从请求驱动转向事件驱动智能体」的分析文章。审慎的一面是：官方没有公布事件送达的延迟、可靠性和配额细节，且授权账号需要同时具备读取 board 和管理团队 webhook 的权限，生产环境的实际体验还有待使用者验证。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>在现有产品 Vercel Board 上本次新增事件订阅机制：三级粒度订阅、仅指针不含正文的签名 webhook、基于 MCP 连接既有读取权限的事件过滤，均为本次新出现的能力。</div>
+            <div class="tags-row"><span class="tag">Vercel</span><span class="tag">MCP Events</span><span class="tag">AI Agent</span><span class="tag">事件驱动</span><span class="tag">开发者基础设施</span></div>
+            <div class="links-row"><a class="ext-link" href="https://vercel.com/changelog/vercel-board-now-supports-mcp-events" target="_blank" rel="noopener">Source <span class="domain">vercel.com</span></a>
+<a class="ext-link" href="https://vercel.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">vercel.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel Board now supports MCP Events</div>
+                        <div class="source-url"><a href="https://vercel.com/changelog/vercel-board-now-supports-mcp-events" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel Developers on X: "Vercel Connect now supports MCP Events. Build apps and agents that respond to events without waiting…"</div>
+                        <div class="source-url"><a href="https://x.com/vercel_dev/status/2110787203936993289" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel Ship 2026: a sourced recap for builders | FrankX</div>
+                        <div class="source-url"><a href="https://www.frankx.ai/guides/vercel-ship-2026-recap" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Events in Vercel Board</div>
+                        <div class="source-url"><a href="https://vercel.com/docs/board/concepts/events" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com/ai-engineering-simplified/mcp-events-explained-from-request-driven-ai-to-event-driven-ai-agents-bd9ab8aed7e3" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-24de2de7da99">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.3/10</span><span class="newness-tag">version_update</span></div>
+            <h2><a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">ADK for Kotlin 2.0 发布：图编排工作流登陆 JVM</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 宣布 ADK for Kotlin 2.0 正式发布：这是既有 Kotlin Agent 开发框架的 1.x → 2.0 大版本升级，核心新增基于图的工作流编排——用 Kotlin DSL 定义有向图（节点为 Agent 动作或工具调用、边定义流程与分支），配合类型化函数节点、ClassifierNode 路由、声明式重试、human-in-the-loop 检查点以及扇出/扇入、嵌套工作流与循环；同时补齐双向实时流式 Runner.runLive、第一方 Claude/OpenAI/Spring AI 适配器、EnvironmentToolset、OpenTelemetry 追踪、Dev UI 图可视化与持久化记忆，经 Gradle/Maven 分发，支持 JVM 与 Kotlin Native。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Kotlin/JVM 开发者此前构建复杂 Agent 时，状态管理、条件路由和多步流程用线性代码难以表达，Agent 上生产又缺可观测性与可靠性。2.0 把工作流变成可声明的图结构，执行路径、失败恢复与循环交给运行时自动处理，并把 OpenTelemetry 追踪、持久化记忆和人工检查点做成默认能力——这实质上降低了 Kotlin 技术栈团队把 Agent 推向生产环境的门槛，而第一方 Claude、OpenAI、Spring AI 适配器意味着框架不绑定单一模型供应商。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google 开发者博客宣布 ADK for Kotlin 2.0 正式发布。这是面向 Kotlin 开发者的 Agent Development Kit（Agent 开发工具包）的一次大版本升级（1.x → 2.0），并非全新项目——框架此前已存在，2.0 的目标是用「基于图的工作流」和「生产级 Agent」补齐 JVM 平台这块拼图。</p>
+<p>本次升级的核心是图编排：开发者用惯用的 Kotlin DSL 把 Agent 逻辑定义成有向图，节点表示单个 Agent 动作或工具调用，边定义节点之间的流程与分支逻辑。此前这类状态管理、条件路由和多步流程用线性代码很难表达，而图模型把执行交给运行时——自动处理执行路径、失败恢复与循环。具体能力包括：类型化函数节点、ClassifierNode 路由（官方示例用它做支持工单分流）、声明式重试、human-in-the-loop 人工检查点，并支持扇出/扇入、嵌套工作流与循环等复杂模式。</p>
+<p><img alt="ADK for Kotlin 2.0 发布横幅" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/adk-kotlin-2-0-hero-banner.original.png" /></p>
+<p>生产侧是 2.0 的另一个重点：内置持久化记忆，Agent 状态与会话历史可以跨重启、跨会话保留；日志与追踪集成 OpenTelemetry，开发者能看清 Agent 行为、性能指标与决策路径；Dev UI 提供图可视化，方便调试工作流结构。交互模式上新增双向实时流式 Runner.runLive；模型生态侧提供第一方 Claude、OpenAI 与 Spring AI 适配器，另有 EnvironmentToolset。</p>
+<p>分发与平台方面，ADK for Kotlin 2.0 通过 Gradle 和 Maven 提供，同时支持 JVM 与 Kotlin Native；面向服务端 JVM 场景并支持 Java 互操作（官方提供了 Spring Boot WebFlux 的 Order Support 示例，另有纯 Java 版）。配套的示例项目与文档覆盖 RAG、工具调用、多 Agent 协作等常见模式，团队邀请开发者试用新的图能力并反馈。</p>
+<p>需要说明的是：这是 Kotlin 侧框架的 2.0，与此前报道过的 ADK 核心 2.0（Python 侧）属于不同语言的产品线，二者不可混淆。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是既有 ADK for Kotlin 框架的 1.x → 2.0 大版本升级而非全新项目，新增量为图编排（Kotlin DSL 有向图、类型化函数节点、ClassifierNode 路由、声明式重试、human-in-the-loop 检查点、扇出/扇入/嵌套/循环）、双向实时流式 Runner.runLive、第一方 Claude/OpenAI/Spring AI 适配器、EnvironmentToolset、OpenTelemetry 追踪与 Dev UI 图可视化。</div>
+            <div class="tags-row"><span class="tag">ADK for Kotlin</span><span class="tag">Kotlin</span><span class="tag">Agent 框架</span><span class="tag">图编排</span><span class="tag">JVM</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM - Google Developers Blog</div>
+                        <div class="source-url"><a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK 2.0 Architecture: Building Typed Graph Workflows with BaseNode | AiFetchly Blog</div>
+                        <div class="source-url"><a href="https://blog.aifetchly.com/google-adk-2-0-workflow-runtime-graph-agents-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK Review 2026: Agent Development Kit Features & Languages</div>
+                        <div class="source-url"><a href="https://www.aiagentslist.io/agents/google-adk" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK for Kotlin 1.0 Android AI Agents | TechPillow</div>
+                        <div class="source-url"><a href="https://www.techpillow.co/blog/google-adk-kotlin-1-0-android-ai-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK for Kotlin 1.0 brings production agent orchestration to JVM and Android — AI Stack Current</div>
+                        <div class="source-url"><a href="https://www.aistackcurrent.com/news/google-adk-kotlin-1-0-ga-android-on-device-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-6ea9c036ebe5">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">四年老项目 LangBot 补齐 MCP 生态，向 AI 编码代理开放</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源 IM 机器人平台 LangBot 的近期版本（最新 v4.12.1，2026-12-08 发布）补齐了一整套面向 AI 编码代理的集成能力：内置 /mcp 端点的 MCP 服务器、lbctl 命令行工具、仓库内 skills/ 技能目录、AGENTS.md/CLAUDE.md 约定文件、官网 llms.txt、Beta 可视化 Workflows，以及开放 MCP 服务器的 LangBot Space 云端市场。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>「能被 AI 代理直接操作」正在成为基础设施项目的新门槛。LangBot 用 MCP 服务器 + CLI + skills + AGENTS.md 的组合，把四年多积累的多平台机器人运维能力开放给 Claude Code、Codex、Cursor 等编码代理，为存量开源项目向 agent 生态迁移提供了一条可复制路径：不改核心架构，把运维面暴露成代理可调用的接口。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>LangBot 是一个开源的生产级多平台即时通讯机器人平台：一套代码即可把大模型智能体部署到 Discord、Slack、LINE、Telegram、企业微信等 10 余个聊天平台，内置 RAG 知识库、可视化工作流、插件系统以及访问控制、限流等运维能力。它不是新项目——仓库创建于 2022 年 12 月 7 日，已迭代四年多，最新版 v4.12.1 于 2026-12-08 发布。本次增量集中在一件事上：让 AI 编码代理可以直接操作这个平台。</p>
+<p>具体来看，平台内置了 MCP 服务器，在 /mcp 端点镜像 HTTP API（MCP 即 Model Context Protocol，让 AI 代理以统一协议调用外部工具的开放标准），Claude Code、Codex、Cursor 等编码代理用同一 API key 即可程序化管理机器人、流水线、插件与模型，无需登录流程；新增独立命令行工具 lbctl，经 Service API 管理 Workspace 里的机器人、流水线、知识库、模型与插件。</p>
+<p>仓库还新增了 skills/ 技能目录与 AGENTS.md（软链至 CLAUDE.md，并约定 API 变更须同步 MCP 服务器与 skills），官网同步发布机器可读的 llms.txt。Beta 阶段的可视化 Workflows 支持消息、命令、定时、平台事件或 webhook 触发，一句话描述即可由 Workspace 助手在画布上自动搭建、测试并启用；LangBot Space 云端市场也开放了 MCP 服务器，代理可用个人访问令牌检索插件与技能。</p>
+<p><img alt="LangBot 管理面板：工作流编辑器与调试对话" src="https://github.com/langbot-app/LangBot/raw/master/res/langbot-overview.png" /></p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>成熟项目的 AI 生态增量更新</div>
+            <div class="tags-row"><span class="tag">LangBot</span><span class="tag">MCP</span><span class="tag">AI Agent</span><span class="tag">开源项目</span><span class="tag">机器人平台</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">7 Open-Source Frameworks for Deploying AI Bots to Messaging Platforms in 2026 - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/rockchinq/7-open-source-frameworks-for-deploying-ai-bots-to-messaging-platforms-in-2026-5glj" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LangBot: Production-Grade Agentic IM Bot Platform | OpenAlt</div>
+                        <div class="source-url"><a href="https://openalt.pro/en/tools/langbot-a44c7aa6" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LangBot: Open-Source AI Chatbot Platform for Multi-Channel</div>
+                        <div class="source-url"><a href="https://dev.co/ai/frameworks/langbot" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LangBot: AI Chatbot Platform, Scanned | MrTechKing</div>
+                        <div class="source-url"><a href="https://www.mrtechking.com/langbot-github" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">en deploy langbot kubernetes · langbot-app/LangBot Wiki · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/langbot-app/LangBot/wiki/en-deploy-langbot-kubernetes" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQZXIxUEdoRENhbUJzZjA1eVB3N3p4eG5faFJnSTFPNzNYeTZWT2F3LXkzdTREaWV6R21kaGRKVFoxYzFENER5T0Y5N2doakF2N3NGdXlCM3lUZ3FVbWl3ZE1RN1FsR1ZRUXVORmxTd2dlUXZYd3JlQ1UyYXF5bUpaVDdzeG9TS1RfUFhsM0I1azRkTVE?oc=5" target="_blank" rel="noopener">阿里巴巴将钉钉与 Qwen Office 并入新企业 AI 业务单元</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">组织架构层面的信号：协同办公资产被打包进 AI 主航道，本报持续观察合并后的产品与模型协同走向。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1SbXFtS0JfTnFCZGZpTlFzMFNyaEIyQXBvbEJ3c1hwS2taN09QaUVEYUY1MWlaNHQtUHlMNHpxYnZhVEZNcWg2OFJfZ1lSbUZ6Yzk0R0pZY2I4T3RyX1hBWUhVbjkwRUV1MjJUYlowVTF1NzVmNnVWcWp0RQ?oc=5" target="_blank" rel="noopener">纽约时报起诉 SpaceX 旗下 AI 部门，指其 Grok 侵犯版权</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">版权战从 OpenAI、Meta 延烧到马斯克系模型，训练数据边界的判例走向值得持续跟踪。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">18 源<span>|</span>140 条<span>|</span>7 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-10T07:42:06.997088</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,10 @@
-<!-- ai-daily-final-sha256:a0aed50dfd902f6e4c90647f8ed69ddb37e7ea9a7a3e56196fe937c3e69d72ad -->
+<!-- ai-daily-final-sha256:c4442e3ab0b74d4190f7e71e3bdbd3378a63df71deccc1aabede8dd2b66b6a27 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 | 2026-12-09 — AI 内容机会日报</title>
+<title>AI 日报 | 2026-12-10 — AI 内容机会日报</title>
 <style>
 /* ═══════════ CSS Reset & Base ═══════════ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
@@ -719,121 +719,542 @@ body {
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="header">
-    <h1>AI 日报 | 2026-12-09</h1>
+    <h1>AI 日报 | 2026-12-10</h1>
     <div class="subtitle">AI 内容机会日报</div>
     <div class="divider"></div>
-    <div class="meta-line">2026-12-09<span>|</span>由 <strong>main-editor-zcode</strong> 生成</div>
+    <div class="meta-line">2026-12-10<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
     <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
       <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
     </div>
-    <div class="trend-callout">AI 的应用正从演示能力进入具体工作与制度：图像编辑进入逐层可控的工作流，漏洞响应有了 AI 协调的闭环，长上下文成本被工程手段压平，而 Knuth 的勘误账本说明这些能力已经在改写最严谨的人类工作。</div>
+    <div class="trend-callout">AI 智能体今天集中跨过部署门槛：Google 把工作智能体推向全球 Workspace 用户并首开 Minis 与第三方模型接入，Databricks 公开生产环境把编码智能体成本最多砍半的路由数据，开发者侧 Vercel 与 Kotlin 同日补齐事件驱动与图编排，OpenAI 则自报单查询的水电账单。</div>
 </header>
 
 <!-- ═══════ TOP ARTICLES ═══════ -->
 <section class="articles-section">
     <div class="section-label">今日最值得关注</div>
-    <div class="article-card" data-id="raw-00e8920eed20">
-            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.6/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener">Nano Banana 3 发布，AI 改图可以只动一层了</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，官方称其为迄今最强、最精确的图像模型。它认识画面里的单个物体，点选、涂鸦或提示词描述都能圈出目标，只改这一处，其余画面不动；一张平面图还能拆成背景、物体、文字等可编辑图层，被挡住的部分由模型补全。改色精确到 hex 色号，文字按字体名字重排，透明背景一键导出，输出最高放大到 8K。当天起在 Gemini 应用、Google Search、Google AI Studio、Google Flow 以及 Adobe、Figma Weave、Comfy、Unreal Engine 等处推送，官方说明各产品功能有差异，部分产品限 18 岁以上。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>生成模型的产物此前停在一张成品图上，设计工作却发生在图层里，改标题、换颜色这类高频小改动往往要回 Photoshop 之类的工具重做，AI 生成和设计流程之间隔着一段手工活。Nano Banana 3 把图层、色号、字体、透明通道这些设计软件的基本操作搬进了生成模型本身，生成的产物可以直接在工作流里继续改。VentureBeat 的判断是，原本要在多个工具之间来回切换的多媒体生产管线，有机会被压进一次对话或一个 API 调用。全量附带的水印和内容凭证，也让用图的一方多了核对来源的依据。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google DeepMind 在 12 月 8 日发布新一代图像模型 Nano Banana 3，官方称其为迄今最强、也最精确的图像模型。官方博客把过去一年用户反馈最集中的需求直接列进了新版本，包括更细颗粒度的编辑、透明背景、可靠的角色一致性，以及高质量的多轮编辑。</p>
-<p>生成式图像编辑一直有个老大难问题，想改画面里的一个物体，模型往往把整张图重新生成，别处跟着走样。Nano Banana 3 用空间理解来处理这件事，它认识画面里的单个物体，点选、涂鸦或提示词描述三种方式都能圈出目标物体的像素边界，之后只编辑这一处，画面其余部分保持原样。它还能把一张平面图按提示拆成背景、物体、文字等可编辑图层，被各层挡住的像素由模型自动补全，改哪一层都不会碰到其他层。</p>
-<p>在 API 和 Google Flow 里请求 SVG 矢量输出的话，文件里的文字仍是可编辑状态，重写、重排都在文件内完成；阴影和标签会随场景自适应，贴上曲面不变形，倒影也会响应水面这类背景元素。改色可以精确到 hex 色号，文字能按字体名字重排样式，透明背景一键生成，贴纸、图标这类素材可以直接导出。</p>
-<p><img alt="透明背景的贴纸素材演示" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/04_-_Transparent_stickers.width-2000.format-webp.webp" /></p>
-<p>上一版被用户反复要求的能力也集中更新。多轮编辑时模型跟得住逐步变化的要求，构图其余部分保持不动，角色和产品换个场景也认得出来。图内文字渲染更清晰，翻译已有图片里的文字也能在原图内完成。分辨率方面原生输出 1K 和 2K，需要更大尺寸可以放大到 4K 和 8K。</p>
-<p><img alt="一副眼镜在多张生成图中保持外观一致" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Consistency.height-1210.format-webp.webp" /></p>
-<p>模型还接入了 Gemini 的真实世界知识和网络搜索，渲染特定真实事物时更准，多张参考图可以锁定一组图的品牌与风格。</p>
-<p><img alt="磁铁吸引金属颗粒的示意图" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana-world-knowledge-02-.height-1210.format-webp.webp" /></p>
-<p>渠道铺得很开。Gemini 应用、Google Search 和 Gemini Notebook 当天起全球推送，AI Pro、Ultra 等订阅用户还能在 Google Pics 和 Docs、Slides、Drive 里使用。创意工具一侧，Adobe、Figma Weave、Comfy、Unreal Engine 都在首批集成名单里，开发者可以走 Gemini API 付费层、Google AI Studio 或 Google Antigravity。Google 另一篇官方博客补充，Search 内的生成与编辑面向 18 岁以上登录用户开放，可以在搜索框上传图片编辑，也能从 Google Lens 的 Create 入口进入。官方同时说明，各产品上线的具体功能存在差异，部分产品限制 18 岁以上。</p>
-<p>据 VentureBeat 报道，官方模型卡显示这一代由 Gemini 3.6 Flash 适配而来，部分新能力由其他 Gemini 模型（据引述包括 Gemini 4 Hydrogen）提供。Gemini 应用里的图像编辑界面由前 Apple iPhone 相机设计负责人 Johnnie Manzari 主导重构，据 VentureBeat 转述的 WIRED 采访，他把早期生成式工具比作初代手机相机，认为便利不该成为画质差的借口。VentureBeat 引述的评估数字显示，Nano Banana 3 的 Agentic Thinking 评分为 0.601，上一代 2.1 只有 0.201，Layered SVG 一项领先 OpenAI 的 GPT-Image-2.5 Sunburst 99 Elo。</p>
-<p>所有经它生成或编辑的图片都带不可感知的 SynthID 水印和 C2PA 内容凭证，在 Gemini 应用、Google Search 或 SynthID Detector 里能查图片来源和编辑记录。Google 还在同 Zaha Hadid Architects 和创作者 Temi Coker 合作，把模型放进真实的设计工作流里打磨。</p></div></details>
+    <div class="article-card" data-id="raw-05cea0677172">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 10.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" target="_blank" rel="noopener">Google 全球推送 Gemini 工作智能体，推出 Minis 并接入第三方模型</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 已于 12 月 9 日启动 Gemini agent 的分阶段全球推送：一个可在 Google Workspace 产品与 Slack 等关联服务中执行任务的工作智能体，运行在云端，任务可在一台设备交代、在另一台设备查看结果。同时发布可定制智能体产品线 Minis，团队版先以预览形式上线。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>工作智能体从演示走向规模化分发：官方智能体直接接入手边的邮件、文档、日历与 Slack；同时 Google 在这一办公运行时中开放第三方模型接入（现已支持 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型下周预览），智能体运行时不再只绑定自家模型；Minis 则提供了有专属职责与边界的轻量 agent 形态。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google 已于 12 月 9 日启动 Gemini agent 的分阶段全球推送。这是一个面向工作场景的 AI 智能体，可以在 Google Workspace 各产品以及 Slack 等关联服务中执行任务；Google 同时宣布推出可定制的专用智能体「Minis」，支持个人与团队两种使用方式。</p>
+<p><img alt="Google Gemini 插图" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&amp;strip=all&amp;crop=0%2C0%2C100%2C100&amp;w=2400" /></p>
+<p>这次发布值得注意的是运行方式：Gemini agent 运行在云端，用户可以在一台设备上交代任务，再在另一台设备上查看结果；由于接入了 Google Workspace，它能调用邮件、文档、日历中的信息来完成任务并帮助用户保持条理。对行业而言，这意味着官方办公智能体从上线起就不只绑定自家模型——底层模型与智能体运行时之间留出了切换空间。</p>
+<p>Minis 是本次的新产品线，指有专属职能与边界的智能体。团队版 Mini 拥有专属 Workspace 账号，可以在 Google Chat 中被 @（例如帮忙起草清单），也可以在 Google Docs 的评论中被提及后实时提出新文本。推送节奏上，Minis 先以团队版的预览形式上线；个人 Minis，以及跨 Chat、Docs、邮件的团队多用户协作，将在未来几周推出。</p>
+<p>模型侧，Google 表示 Gemini agent 是为新模型 Gemini 4 Neon「从零打造」的，但也可以使用其他 Gemini 模型与第三方模型：现已支持 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型的支持将在下周以预览形式推出。</p>
+<p>把这次发布拆开看，三条增量其实落在同一天：全球范围的分阶段推送，让这款工作智能体从今天起进入普通 Workspace 用户的日常工具序列；Minis 作为全新产品线，给出了「有专属职能与边界的智能体」这一具体形态，并以团队版预览先行；第三方模型接入则从发布当天就到位，Anthropic 的两款模型即刻可用，OpenAI 模型下周以预览跟进。三者叠加，指向的是同一个方向：智能体正在被放进办公套件这个每天真实使用的工作入口，而不是停留在演示视频里。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>2026 年 12 月 8 日当天全球首发。空间理解驱动的单物体隔离编辑、原生图层拆分与遮挡补全、SVG 可编辑矢量输出、透明背景、hex 级改色与 8K 放大均为本代新增能力，并首次进入 Adobe、Figma Weave、Comfy、Unreal Engine 等第三方创意工具。</div>
-            <div class="tags-row"><span class="tag">图像生成</span><span class="tag">Google DeepMind</span><span class="tag">创意工具</span><span class="tag">模型发布</span></div>
-            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Nano Banana 3 brings precise creative control to your images</span><span class="event-domain">deepmind.google</span></a><a class="event-source" href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Create and edit images in Search with Nano Banana 3, our best image model yet.</span><span class="event-domain">blog.google</span></a><a class="event-source" href="https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google&#x27;s Nano Banana 3 is here and now lets you spot-edit AI images, upscale to 8K, and export SVGs via API</span><span class="event-domain">venturebeat.com</span></a></div></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>今日新增三重增量：Gemini agent 启动分阶段全球推送、全新产品线 Minis 以团队版预览上线、确认支持 Claude Opus 5.5 与 Sonnet 5.5 并预告 OpenAI 模型下周预览。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini agent</span><span class="tag">Minis</span><span class="tag">AI Agent</span><span class="tag">Google Workspace</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Agent Explained: Google Cloud Work Agent Details</div>
+                        <div class="source-url"><a href="https://www.layer3labs.io/guides/gemini-agent-explained" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new 'Minis' for individual employees | VentureBeat</div>
+                        <div class="source-url"><a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">‘Gemini agent’ and ‘minis’ for business are coming to Google Workspace</div>
+                        <div class="source-url"><a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Is Gemini Safe? 2026 Guide to Security and Privacy Risks</div>
+                        <div class="source-url"><a href="https://concentric.ai/google-gemini-security-risks" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Is Google Gemini safe? | Proton</div>
+                        <div class="source-url"><a href="https://proton.me/lumo/ai/is-gemini-safe" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-32a73805d662">
-            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.2/10</span><span class="newness-tag">重要进展更新</span></div>
-            <h2><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">AI加速挖漏洞，OpenAI用Codex跑通防御侧响应闭环</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>OpenAI 于 12 月 8 日发布官方博客，介绍其协调重大漏洞响应的流程，并给出新案例 NemesIIS。漏洞由 Searchlight Cyber 研究员 Adam Kues 使用 Codex 与 Daybreak 模型在 Windows .NET 中发现，OpenAI 用 Codex 分析 Exchange Server 与 SharePoint Server 的二进制并独立验证各自风险，随后联合报告微软并通知 CISA。OpenAI 同时宣布扩大 Daybreak 对安全研究员、安全公司、开源维护者与关键服务保护组织的访问。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 正在加快漏洞发现的速度，补丁的开发与部署却需要时间，防御方的压力集中在响应环节。按 OpenAI 的预期，攻击者也会获得这些能力，防御窗口在收窄，文中未举已发生的攻击案例。同一缺陷在不同产品里的风险不同，Exchange 测试服务器可未认证 RCE，SharePoint 测试服务器需要拥有站点内容添加或编辑权限的账户，这种区分直接决定安全团队优先修哪台。微软安全更新显示影响延伸到 .NET Framework，排查范围比 Exchange 与 SharePoint 两个产品更广。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 8 日，OpenAI 在官方博客公开了它协调重大软件漏洞响应的流程，主线案例是一个名为 NemesIIS 的漏洞。发现者是 Searchlight Cyber 的研究员 Adam Kues，他用 Codex 和 OpenAI 的 Daybreak 模型在 Windows 的 .NET 里挖出了一串逻辑缺陷。这些缺陷藏在 Microsoft Exchange Server 和 SharePoint Server 共享的软件里，两个产品对同一份软件的用法不同，确认一个产品中招并不能直接推断另一个的风险，得逐个版本、逐种配置去验证。</p>
-<p>OpenAI 在这个案例里承担的是协同验证和响应。团队用 Codex 分析两个产品的二进制文件，再在自己拥有的系统上的受控研究环境里独立复核。结果差别有实际意义，在他们测试的 Exchange 服务器上，攻击者无需登录就能执行代码，属于未认证远程代码执行（RCE）；在他们测试的 SharePoint 服务器上，做同样的事需要一个拥有站点内容添加或编辑权限的账户。同时看管这两套系统的安全团队，可以据此排定修复优先级。</p>
-<p>确认影响面之后，OpenAI 和 Searchlight Cyber 联合把发现报告给微软，并通知了美国网络安全与基础设施安全局（CISA）。微软开发补丁期间，OpenAI 用 Codex 在实验室里设计并测试了临时防护，给需要时间部署安全更新的组织留出缓冲。微软后续的安全更新还带出一个更大的事实，漏洞影响超出 Exchange 和 SharePoint，延伸到 .NET Framework，组织需要排查自己 Windows 环境里装了哪些受影响版本，并尽快应用更新。</p>
-<p>博客还给出了 OpenAI 对趋势的判断。AI 让研究者能重新翻检几十年的老软件，这类发现会越来越常见；攻击者也会拿到同样的能力，防御者的时间窗口在收窄。这条判断目前只停留在预期层面，文中没有给出攻击者已经利用此类能力的案例。</p>
-<p>为了让防御方手里的工具跟上发现侧，OpenAI 近期扩大了 Daybreak 模型的访问范围，对象包括可信安全研究员、安全公司、开源维护者和保护关键服务的组织。Patch the Planet 计划在帮开源维护者调查漏洞、开发并测试补丁；对商业软件厂商和安全厂商，OpenAI 在做的是评估漏洞跨产品的影响，协调披露，让修复更快交到客户手里。10 月已有先例，Calif 的研究员用 OpenAI 模型发现了 PHP 的一个关键漏洞，PHP 维护者主导修复，OpenAI 协调 Wiz、Cloudflare 等参与响应、测试修复，还发布了帮组织排查受影响 PHP 版本的工具。</p>
-<p>对运行自己邮件服务器的小企业来说，几个研究团队的这轮工作最终会压缩成一条安全更新。OpenAI 把缩短从发现漏洞到修复装上系统的时间列为衡量模型进步的重要指标，互联网跑在共享软件上，一个发现能保护的使用者远多于发现它的团队。</p></div></details>
+<div class="article-card" data-id="raw-d0e7202d93e3">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router" target="_blank" rel="noopener">Databricks 智能路由器正式公开：编码 agent 生产成本最多降 50%</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Databricks 宣布 Unity Gateway Smart Router 正式面向所有 Unity Gateway 客户公开。该模型路由器此前仅在 Databricks 内部由数千名工程师日常使用，官方自报口径称其已在生产环境把编码 agent 成本最多降低 50%，且代码质量与开发效率无可测下降。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业编码 agent 的账单正在失控：Databricks AI Index 口径下，数千家企业的用户 AI 支出中位数自 7 月以来增长 10 倍，而其内部 82% 的会话跑在前沿模型上、真正需要的只有 12%。传统路由器「省钱必掉质量」的死结，被自改进研究 agent 循环、真实任务基准与多 AI 协作三个设计的组合尝试解开；近 800 名工程师的两周随机交叉实验也为这类降本方案提供了少见的严格内部验证（数字均为 Databricks 自报）。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Databricks 宣布，Unity Gateway Smart Router 正式面向所有 Unity Gateway 客户公开。这个为编码 agent 设计的模型路由器此前只在 Databricks 内部，由数千名工程师日常使用。按 Databricks 自报口径，它在真实生产环境中把编码 agent 成本最多降低了 50%，且代码质量与开发效率没有出现可测下降——注意这是「最多」的上限口径，不是无条件砍半。</p>
+<p><img alt="Unity Gateway Smart Router 产品图（图源：Databricks）" src="https://www.databricks.com/sites/default/files/inline-images/2026-12-HolidAIs-Unity-Gateway-Smart-Routing-2.0-Inline-1200x840-1-2x.png" /></p>
+<p>成本是 agent 规模化最直接的阻力。Databricks 引用自家 AI Index 的数据称，在其追踪的数千家企业中，用户 AI 支出中位数自 7 月以来增长了 10 倍；内部排查则发现 82% 的会话跑在最强的前沿模型上，而真正需要这种量级模型的会话只有 12%。市面上的模型路由器大多承诺省 50%—80%，但按官方说法，生产环境里多数团队省不到钱，工程师还能感受到质量下滑；叠加新前沿模型大约每五天发布一次的节奏，手工维护的路由策略很快过时。</p>
+<p>Smart Router 的差异在三个设计选择。第一是自改进循环：一个研究 agent 团队持续评估新模型、筛选新路由策略。官方披露，最近一次运行持续 40 小时，agent 团队提出并筛选了约 130 万个想法，最终 10 个候选全部通过资格门槛并击败了当时的生产路由器；过程中 agent 还发现并修复了自己评估工具里的 bug。离线测试显示，跨 17 个最新模型路由比依赖最佳单一模型，把可达任务成功率从 72.6% 提升到 87.6%，单任务成本从 3.61 美元降到 0.35 美元（均为 Databricks 自报）。</p>
+<p><img alt="自改进研究 agent 循环示意（图源：Databricks）" src="https://www.databricks.com/sites/default/files/inline-images/2026-12-HolidAIs-Unity-Gateway-Smart-Routing-2.0-Inline-1200x414-3-2_0.png" /></p>
+<p>第二是把基准建在真实工程任务上：数千名 Databricks 工程师在数百万行代码库上的真实会话（含各自使用的工具与 MCP 调用）被转成可回放任务。内部基准上，Smart Router 的任务成功率追平或超过所有受测前沿模型，单任务成本较 Opus 5.5 低 94%；在 Terminal-Bench 4.1 与 SWE Atlas Q&amp;A 两个公开基准上，官方称其得分高出 Pareto 前沿 30.2 分、成本较 Opus 5.5 低 71%。路由分布上，它把 43%（Claude Code 场景）和 38%（Codex 场景）的任务交给了开源权重模型。</p>
+<p><img alt="基于真实工程任务的基准表现（图源：Databricks）" src="https://www.databricks.com/sites/default/files/inline-images/2026-12-HolidAIs-Unity-Gateway-Smart-Routing-2.0-Inline-1200x645-4-1.png" /></p>
+<p>第三是多 AI 协作：Smart Router 开箱即用支持 Claude Code 与 Codex。官方举的内部示例里，Opus 5.5 主导整个会话，把仪表盘与指标排查交给 GPT-6.1 Terra、日志查询交给 GLM-5.3 Flash 并行执行；发现第二个问题后，GLM-5.3 Flash 接手了下一轮探索。关键判断由前沿模型把关，大部分跑腿工作由便宜模型完成。</p>
+<p>最有分量的验证来自生产实验：近 800 名 Databricks 工程师参加为期两周的随机交叉研究，每人一周开路由、一周关路由，互为对照。结果是最长会话的成本近乎减半，典型交互会话降了超过三分之一；开发者反馈与工作流指标都没有显示代码质量或效率下降，多数工程师根本没察觉路由的存在，主动退出的会话不足 2%（以上均为 Databricks 自报口径）。</p>
+<p>上线门槛不高：管理员在 Unity Gateway 统一配置一次即可向全团队推广，开发者和管理员能看到每个模型承担了哪些工作、省了多少钱，团队也可以编写自己的路由配方。</p>
+<p>限制也要说清楚：本文所有数字均为 Databricks 自报，公开基准成绩由官方自己测试产生，目前没有独立第三方复现；实验对象是 Databricks 自己的工程师与代码库，外部团队工作负载不同，实际收益未必相同；「最多降低 50%」指的是最好情况的上限，不是平均降幅。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>这是对 OpenAI 既有协同漏洞响应工作与 Patch the Planet 计划的进展更新，新增了 NemesIIS 案例的完整细节、微软安全更新对 .NET Framework 影响面的确认，以及 Daybreak 访问范围扩大的消息，属于既有安全业务线的阶段性进展。</div>
-            <div class="tags-row"><span class="tag">AI安全</span><span class="tag">漏洞响应</span><span class="tag">OpenAI</span><span class="tag">Codex</span></div>
-            <div class="links-row"><a class="ext-link" href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次面向所有 Unity Gateway 客户公开，并首次披露自改进循环细节（40 小时筛选约 130 万想法、10 个过门槛候选）、跨 17 模型离线路由数据（72.6%→87.6%、$3.61→$0.35）与近 800 人随机交叉实验结果。</div>
+            <div class="tags-row"><span class="tag">Databricks</span><span class="tag">AI Agent</span><span class="tag">模型路由</span><span class="tag">编码智能体</span><span class="tag">成本优化</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router" target="_blank" rel="noopener">Source <span class="domain">www.databricks.com</span></a>
+<a class="ext-link" href="https://www.databricks.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">www.databricks.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks Unity Gateway (a.k.a. Databricks AI Gateway) | B EYE</div>
+                        <div class="source-url"><a href="https://b-eye.com/blog/databricks-ai-gateway" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI governance at Data + AI Summit 2026: What’s new with Unity Gateway | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/ai-governance-data-ai-summit-2026-whats-new-unity-ai-gateway" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Smart Routing in Unity Gateway: Match frontier quality with 30%+ lower cost per task | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task?monitor=20261010" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks' Smart Routing Cuts AI Coding Costs by 56% Without Sacrificing Quality</div>
+                        <div class="source-url"><a href="https://alphasignal.ai/news/databricks-smart-routing-cuts-ai-coding-costs-by-56-without-sacrificing-quality" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Smart Routing in Unity Gateway: Match frontier quality with 30%+ lower cost per task | Databricks Blog</div>
+                        <div class="source-url"><a href="https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-3e15a11ee04d">
-            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">高德纳圣诞讲座谈 Claude，2.56 美元勘误赏金暂停</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>12 月 4 日，89 岁的高德纳开讲年度圣诞讲座《Claude and The Art of Computer Programming》。据 LessWrong 作者 hiblick 当天发布的现场纪事，讲座叙述了 LLM 对其毕生巨著的具体冲击，自 2026 年 5 月起勘误邮件暴增，单封 17、91 乃至 200+ 处错误，每处 2.56 美元的赏金被迫暂停，LLM 报告还未经请求地附上章末『未来研究』问题的答案，并有一个 agent 在其证明中发现更根本性的新错误。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>2.56 美元支票曾是计算机系学生之间的荣誉勋章，勘误账本代表高德纳逐条校验智力成果的极限标准。如今报告大多来自 LLM，连章末留给读者的开放问题都被自动解答，找错的主体换了人。这是 AI 冲击最具体的一种形态，它以一封封邮件落在这位 89 岁作者的书桌上，逼停了他坚持几十年的赏金惯例。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 4 日，89 岁的高德纳开讲年度圣诞讲座，题目定为《Claude and The Art of Computer Programming》。开场是熟悉的套路，他吊着观众猜这个 Claude 到底是谁，是信息论的香农，还是画家莫奈，最后揭晓，是如今人人都在用的那个 Claude。这是他讲座里的经典开场桥段。</p>
-<p><img alt="高德纳微笑的铜版画像，深色外套带红绿绣带，内穿红色高领衫" src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/g4fRpj6S9joAhSkWk/oy2bhryjokrjxp6bx7xq" /></p>
-<p>开场之后进入正题。高德纳从 1962 年动笔写《计算机程序设计艺术》，写到今天，第五、六、七卷仍未动笔。讲座主体是他与语言模型打交道的时间线。2022 年，Stephen Wolfram 送来一段 GPT 生成的 MMIX 程序请他调试，他私下回信表达失望，劝对方回去修二项式系数，别在这种明显的伪造上耗时间，讲座上展示了这封回信的打印件。后来他自己也被模型吸引，在台上兴致勃勃地展示聊天机器人幻觉集锦，Gemini 坚称找到了一本他明知从未完成的书的西班牙语版本。</p>
-<p>转折落在勘误账本上。高德纳几十年来的惯例，是给每位报告书中错误的读者寄一张 2.56 美元的支票，对一代计算机系学生来说，收到这张支票是件值得炫耀的事。据他在讲座上展示的手写账目，大约从今年 5 月起，勘误邮件从零星几封变成整批涌入，一封列出 17 处错误，另一封 91 处，后来单封超过 200 处。作者 hiblick 形容，11 月高德纳整月都在追赶这些报告。赏金已经暂停，他要腾出时间处理积压。</p>
-<p>事情没有停在找错。LLM 的报告开始附带章末『未来研究』问题的答案，这些问题高德纳并没有请求解答。他在网站的勘误文件旁边新增了 BREAKING NEWS 栏目，收录这些自动答案。讲座里还有一个更进一步的细节，一个 agent 在他某个证明里发现了一处更根本性的新错误，他写信给少数几位可能看懂其中含义的学者，其中一位回信给出修复方案，并说明方案是自己的 agent 建议的。</p>
-<p>hiblick 当天在 LessWrong 发布了这篇纪事。他写道，隔着高德纳那些教授式的小动作，他觉得自己看出了几分懊恼，这位以清除书中错误为傲的老人，在 89 岁这年收到成堆记录，每一封都在提醒他也会出错。据作者记录，高德纳说他乐意改正这些错误，只希望人类早一点发现它们。懊恼与否属于现场观感，讲座视频目前已转为私密，斯坦福会在年底前放出公开版，届时可以自行核对。</p></div></details>
+<div class="article-card" data-id="raw-ede7fc8631d5">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Google AI Ultra 试点：可在 7 个第三方编码智能体中调用 Gemini 4</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 9 日，Google 启动 30 天试点（至 2027 年 1 月 9 日）：Google AI Ultra 个人订阅者可在 7 个首批合作的第三方编码智能体（Amp、fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi）中直接调用 Gemini 4 模型，入口是各智能体模型提供商设置里的 Google AI Ultra plan 选项。订阅者获得独立的月度第三方额度，不影响 Antigravity、Gemini 应用和 Google AI Studio 现有限额。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Ultra 订阅的模型额度这次分发到 Google 自家工具之外的编码智能体：重度日常编码仍以 Antigravity 为主阵地，第三方额度是叠加而非替代。对行业而言，模型厂订阅向第三方 agent 开放分发，「订阅跟着人走」的模式有了官方样本。Google 把这次明确定义为试点——一个月内的开发者反馈将决定是否延长试点、增加合作方。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 9 日，Google 在官方博客宣布启动一项 30 天试点：Google AI Ultra 个人订阅者可以把订阅接入合格的第三方编码智能体，直接在应用内调用 Gemini 4 模型。试点从当天开始，持续到 2027 年 1 月 9 日，首批合作方共 7 个：Amp、fx（来自 Vercel）、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi。</p>
+<p><img alt="Google AI Ultra 试点横幅：在参与的编码智能体中直接使用 Gemini 4" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x156.width-2200.format-webp_MBeKK1v.webp" /></p>
+<p>接入路径不长：在合作智能体的模型提供商设置里选择 Google AI Ultra plan，经系统浏览器登录绑定的个人 Google 账号并确认连接，回到应用挑一个 Gemini 4 模型即可；之后随时可在应用设置或 Google Account 里断开。订阅者会拿到一笔独立的月度第三方额度，不影响 Google Antigravity、Gemini 应用、Google AI Studio 的现有限额；额度用尽可随时改连 Gemini API key 继续编码，并领取 Ultra 订阅内含的月度 API 抵扣额。</p>
+<p>连接后可选 4 个按智能体工作流阶段划分的模型：Gemini 4 Neon 面向软件工程、知识工作与科学的深度推理，端到端完成速度快；Gemini 4 Carbon 是其中最强的推理模型，用于最难的长程项目、深度调试和复杂研究；Gemini 4 Hydrogen 主打速度与效率，适合日常交互编码和智能体工作流；Gemini 3.5 Flash-Lite 提供低延迟、高吞吐的快速检索与轻量后台任务能力。</p>
+<p>安全边界是这次开放里写得最明确的部分：连接只授予应用推理权限（inference-only），不会开放 Gmail、Google Drive、Google Chat、Gemini 应用聊天记录、Cloud Billing 或 Gemini API 密钥的访问。Google 侧不额外收费，但第三方应用自身可选的托管或功能可能单独计费。</p>
+<p>对订阅者而言，Ultra 订阅的模型额度从此可以直接用在 Google 自家工具之外的编码智能体里：重度日常编码的主阵地仍是 Antigravity（最高周限额、最深的 Gemini 4 集成），第三方额度是叠加而非替代。资格边界也要留意——试点只面向持 @gmail.com 个人账号的个人 Ultra 订阅者和家庭方案管理员，家庭组成员、AI Pro/Plus、Workspace、Education 和企业版账号都不在范围内；写商业代码的官方指引仍是连接付费 Gemini API key。Google 表示，这一个月学到的开发者反馈将决定下一步，包括可能延长试点、增加合作方。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>全新事件，讲座于 12 月 4 日举行，作者当天发布一手现场纪事；勘误赏金暂停、LLM 未请求解答章末问题、agent 发现证明中的根本性错误，均为首次披露的具体事实链，无同源旧闻。</div>
-            <div class="tags-row"><span class="tag">高德纳</span><span class="tag">圣诞讲座</span><span class="tag">TAOCP 勘误</span><span class="tag">AI Agent</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener">Original article <span class="domain">www.lesswrong.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Ultra 订阅额度首次通过官方 30 天试点开放给 7 个第三方编码智能体调用 Gemini 4，属订阅分发模式的新增量。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini 4</span><span class="tag">AI Ultra</span><span class="tag">编码智能体</span><span class="tag">订阅试点</span></div>
+            <div class="links-row"><a class="ext-link" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Source <span class="domain">blog.google</span></a>
+<a class="ext-link" href="https://blog.google/technology/ai/" target="_blank" rel="noopener">Coverage <span class="domain">blog.google</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini 4 Argon Coding Agents Hit Android Studio [2026]</div>
+                        <div class="source-url"><a href="https://tech-insider.org/gemini-4-argon-android-studio-coding-agents-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google AI Ultra Now Works in 7 Coding Agents</div>
+                        <div class="source-url"><a href="https://cellcog.ai/blog/google-ai-ultra-coding-agents-pilot" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Launches Gemini 4 Argon AI Model for Coding, Agents</div>
+                        <div class="source-url"><a href="https://statelinemedia.world/en/article/google-launches-gemini-4-argon-ai-model-coding-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google AI Ultra - Learn AI</div>
+                        <div class="source-url"><a href="https://ai.miraheze.org/wiki/Google_AI_Ultra" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google AI Ultra Quota Drop: Who Is Affected and What to Do</div>
+                        <div class="source-url"><a href="https://www.nexumlab.tech/google-ai-ultra-quota-drop" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-db547382a5a6">
-            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener">Meta 更新 Muse Ember 1.1，单任务成本接近减半</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Meta 于 12 月 8 日发布 Muse Ember 1.1，更新约一个月前（11 月 9 日）发布的 Muse Ember 1.0。定价从每百万 token $0.10/$0.50 降到 $0.07/$0.35（降 30%），缓存输入降 50% 至 $0.002，取消超过 200K token 提示的 3 倍附加费，12 月 8 至 15 日 API 免费开放。按 Meta 自报的数据，1M token 的 prefill 相对成本从 11.9× 降到 1.9×，decode 从 13.1× 降到 3.5×。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多智能体栈的真正开销藏在几百次重复调用里，长上下文的成本曲线决定了这类用法能不能放量。按 Alexandr Wang 给出的对比，256K token 提示的单 token 成本已回到 1.0 时代 48K 的水平，长文档和大代码库的处理费用大幅下降。这些数字都还是 Meta 自报口径，独立验证未完成，上手前值得用自己的任务做一轮 A/B 测试。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>跑过 AI 智能体流水线的人都见过这种账单，单个提示不贵，可一个任务背后有几百次工具调用和文件检索，每一次都要把越来越长的上下文重新喂给模型，费用悄悄滚大。12 月 8 日，Meta 发布轻量多模态模型 Muse Ember 1.1，冲着这笔隐性成本账来的。它是 11 月 9 日发布的 Muse Ember 1.0 的更新版，模型规格一点没动，仍然原生接受文本、图像、音频、视频和 PDF 输入，Meta 把力气花在了服务架构上。</p>
-<p>价格先降。从 12 月 8 日到 12 月 15 日，模型在 Meta Model API 上免费开放，之后转入新价目，每百万 token 的输入、输出定价从 1.0 的 $0.10/$0.50 降到 $0.07/$0.35，降幅 30%，缓存输入降到 $0.002，只有原来的一半。此前提示一旦超过 200K token 就要收 3 倍附加费，现在整个 1M 上下文窗口统一费率，这道收费悬崖被移走了。竞品那边仍有类似的坎，VentureBeat 引述 OrcaRouter 的定价分析指出，Claude Haiku 5.5 的提示超过 100K token 后费率跳 5 倍，OpenAI 的 GPT-6 Luna 在 272K 以上也要加价，Ember 1.1 没有这类门槛。Meta 首席 AI 官 Alexandr Wang 在 X 的发布串里写道：“架构更高效，长上下文的扩展性好得多，256K token 上下文现在每生成 token 的成本，大约相当于 1.0 时代的 48K。”CEO Mark Zuckerberg 也在 X 上称 1.1 正在推动 Pareto 前沿，并宣布本周免费。</p>
-<p><img alt="Meta Muse Ember 1.1 与竞品的成本能力 Pareto 对比图" src="https://venturebeat.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fjdtwqhzvc2n1%2F2Y3meZavIik6p59r0QfTUO%2Fd42ba283bcf09a82f2da356cc9d01c3a%2FHZBza3_X0AAQCM9.jpg%3Fw%3D1000%26q%3D100&amp;w=3840&amp;q=75" /></p>
-<p>这一版动的是模型处理长文本的两个阶段。prefill 指模型读入整段上下文的阶段，decode 指它逐字往外写的阶段。按 Meta 自报的 GPU 吞吐数据，上下文拉到 1M token 时，1.0 的 prefill 相对成本达到 11.9 倍、decode 达到 13.1 倍，1.1 分别降到 1.9 倍和 3.5 倍，decode 延迟保持在每 token 至多 15 毫秒。打个比方，桌上参考手册越堆越多，过去每加一本，动笔前翻完全部手册的开销就陡涨一截，现在这条曲线被压平了。</p>
-<p>基准成绩同样出自 Meta 自己的材料。在 Artificial Analysis 智能指数上，1.1 拿到 40.8 分，1.0 是 36.1 分，每任务估算成本从 $0.136 降到 $0.077，接近减半（约降 43%），VentureBeat 标题里的「成本减半」就是这个口径。编码基准 Terminal-Bench 4.1-AA 从 41.9 跳到 54.0，AutomationBench-AA 从 37.8 升到 42.2，长文档理解 GDP.pdf-AA 从 22.8 升到 27.4。例外也要摆出来，FrontierCode 2.0.1-AA 上 Anthropic 的 Claude Haiku 5.5 仍以 34.9 领先 1.1 的 29.7。独立验证还没跟上，OrcaRouter 在发布当天指出，Artificial Analysis 的公开卡片尚未刷新，仍显示 1.0 的 324 tok/s 与每任务 $0.14。</p>
-<p>Meta 给它的角色定位很明确，规划交给 Muse Wonder 这样的大模型，Ember 在多智能体栈里承担重复任务，扮演 subagent。参数量和权重保密，只能通过 API 调用，渠道包括 Meta Model API、终端编码环境 Muse Code，以及 Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Box 这些合作平台。安全方面，按 Meta 的说法，模型经过 Meta Superintelligence Scaling Framework 评估，化学与生物、网络安全、失控三类风险在缓解后都低于高风险阈值。从今年 4 月的 Muse Spark 到 10 月的 Muse Wonder，再到 11 月 9 日的 Ember 1.0 和这次不到一个月就跟进的 1.1，Meta 转向专有 Muse 系列的节奏越走越密，Wang 把 1.1 叫作「一份小小的节日礼物」。</p></div></details>
+<div class="article-card" data-id="raw-e76431827bf2">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">OpenAI 自报单次提问水电账单：中位数 0.33 瓦时电</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 自报单次查询的水电排放账单（基于 2026 年 7 月 ChatGPT 与 Codex 真实请求）：中位数口径下一次提问耗电 0.33 瓦时、数据中心用水 0.002 毫升、美国电网用水 0.91 毫升、排放 0.15 克 CO₂e；OpenAI 称这是行业首个同时统计数据中心直接用水与发电间接用水的研究。同时披露 3-7 月每查询平均耗电降 27%、数据中心平均用水降 49%，以及一个旗舰模型预训练折合约 2.43 瓦时/查询。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>「一封邮件一瓶水」与「一次提示五滴水」的矛盾估算流传已久，根源是统计口径不同：是否计入发电用水、假设与能源结构各异。OpenAI 用中位数/平均值/90 分位三档口径把讨论拉回数据层面，同时自己列明样本、地域、快照等局限，并标注全部数字未经独立核验——这既为行业问责提供了可对照的参照系，也提醒读者这些数字的边界。OpenAI 称行业首次同时度量两类用水，这让闭环冷却与蒸发冷却之间的水-电取舍有了量化背景。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>围绕 AI 的环境成本，公开估算长期差距悬殊：早期有说法称生成一封 100 词邮件相当于消耗一瓶水，五秒 AI 视频的耗电相当于微波炉运行一小时以上；而近期一些 AI 公司报出的数字小得多，比如一次典型提示只用五滴水。OpenAI 发布新研究，基于 2026 年 7 月 ChatGPT 与 Codex 的真实请求及处理它们的数据中心记录，给出单次查询的水、电与排放估算。OpenAI 称，这是行业首个同时统计数据中心直接用水与发电环节间接用水的研究。需要强调：以下全部数字均为 OpenAI 自报口径，未经独立核验。</p>
+<p>OpenAI 按三档口径报告每项指标：中位数（典型查询，一半查询高于它、一半低于它）、平均值和 90 分位（包含最大的那批查询）。其中「一次查询」指一个请求及回答它所需的全部步骤（多步操作、网页搜索、图片、音频），外加为提供服务所需的冷却与备用设备；OpenAI 特别说明，各指标的中位数彼此独立，不能相加。</p>
+<p>按中位数计：一次提问耗电 0.33 瓦时（约相当于电视运行 15 秒）；数据中心直接用水 0.002 毫升（约一粒芝麻大小的水滴）；美国电网发电间接用水 0.91 毫升（约五分之一茶匙）；排放 0.15 克 CO₂e（约相当于燃油车行驶两英尺）。电网用水与排放仅覆盖美国站点。平均值则明显更高：耗电 2.9 瓦时，数据中心用水 0.97 毫升，电网用水 11 毫升，排放 1.5 克。OpenAI 解释，少数长耗时任务（如让 Codex 基于实验数据筛选候选药物）会大幅拉高均值，以致部分指标的平均值甚至高于 90 分位。用水波动更大，则与不同数据中心的冷却方式有关：闭环冷却循环用水、持续消耗很少，蒸发冷却耗水但可能更省电——无水冷却又可能更耗电、把水耗转移到发电环节，这正是 OpenAI 同时度量直接与间接用水的原因之一。</p>
+<p>效率也在快速改善。OpenAI 披露，今年 3-7 月，每查询平均耗电下降 27%、数据中心平均用水下降 49%（均为平均值口径），而同期单次查询的平均 token 用量还在上升，OpenAI 称大部分改进来自软件层面。此前未计入主数字的训练开销也被单独披露：其近期一个旗舰模型的预训练折合约 2.43 瓦时/查询，且该数字会随模型服务的查询增多而持续摊薄。</p>
+<p>OpenAI 同时列明了局限：样本仅覆盖其略超四分之一的推理算力；电网用水与排放数据仅限美国；排放按当地电网计算、未计入清洁能源采购——若按供应商购买的可再生能源计，其 Google 站点排放会降低 89%；数据仅为单月快照；主数字不含训练、API 流量、数据中心建设与芯片制造；且因算力以租用为主，OpenAI 暂无法评估单个数据中心对具体社区供水与电网的影响。</p>
+<p>在承诺侧，OpenAI 称在「国家社区契约」（National Community Compact）下，未来每一个自有自营的数据中心都将制定定制用水计划，并公开报告实际用水量；在德州 Milam County，OpenAI 与 SB Energy 的项目目标是在投运头五年内实现 water positive，即通过支持当地节水与水源修复、补回超过消耗的水；威斯康星州 Port Washington 的 Project Lighthouse 项目中，Oracle 与 Vantage 也在追求同样目标。OpenAI 表示，度量用水与排放是为了让用户、社区和政策制定者能基于数据做决策——但数字本身仍以自报为前提。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>Muse Ember 系列已有 1.0（11 月 9 日发布），本次 1.1 属于版本更新而非全新模型；增量集中在定价下调 30%、缓存输入减半、取消 200K 附加费、服务架构重建把长上下文成本曲线压平，以及 Meta 自报的基准分数全面上升，另有免费 API 窗口与多平台分发扩展。</div>
-            <div class="tags-row"><span class="tag">Meta</span><span class="tag">Muse Ember</span><span class="tag">推理成本</span><span class="tag">多智能体</span></div>
-            <div class="links-row"><a class="ext-link" href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half" target="_blank" rel="noopener">Source <span class="domain">venturebeat.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>行业首个同时披露数据中心直接用水与发电间接用水的单查询分位化账单，附带效率改进与预训练折算数字（OpenAI 自报）。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">AI能耗</span><span class="tag">水资源</span><span class="tag">碳排放</span><span class="tag">行业问责</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How much water and electricity does AI use?</div>
+                        <div class="source-url"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT vs Gemini vs Claude: AI Energy Use 2026</div>
+                        <div class="source-url"><a href="https://tech-insider.org/ie/chatgpt-vs-gemini-vs-claude-energy-use-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI Water & Energy Usage: ChatGPT vs Claude vs Gemini (2026) | Devera</div>
+                        <div class="source-url"><a href="https://devera.ai/resources/the-environmental-impact-of-ai-energy-carbon-and-water-in-the-age-of-chatgpt" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How Much Water Does ChatGPT Use? 0.32 mL vs 519 mL</div>
+                        <div class="source-url"><a href="https://felloai.com/ko/the-real-environmental-impact-of-ai-how-much-water-does-chatgpt-use" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT's Global Water Footprint | Interactive Whitepaper</div>
+                        <div class="source-url"><a href="https://jhviw.github.io/chatgpt-water-footprint/research.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-cc87b25e8611">
-            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">OpenAI 案例披露 Perplexity 内部工程栈</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>OpenAI 官方博客发布 Perplexity 客户案例，属于一方口径，首次披露其内部工程栈。知识工作智能体平台 Computer 协调 GPT-6 Astra 与 GPT-6 Sol 等模型，可由系统按任务难度自动选型；工程团队用 Codex 承载端到端软件生命周期；安全团队测试 Cyber 模型与 Daybreak 平台做跨系统关联分析。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这是少见的头部 AI 公司公开自家 agent 工作方式的样本。对普通读者来说，它的价值在于把「AI 协调模型干活」落到具体细节，编码任务能从手机或 Slack 触发，远程实例跑完自动出 PR。同时这是一方口径的案例稿，引语没有量化数字，不宜直接当成效果评测来读。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Perplexity 内部怎么用 OpenAI 的模型，外界此前只能靠猜。这次的答案来自 OpenAI 官方博客的客户案例栏目，属于厂商一方口径，受访者是 Perplexity 工程副总裁 Nate Kupp，他负责 Enterprise and Infrastructure 事务。</p>
-<p>信息量最大的部分是平台架构。Perplexity 面向知识工作的智能体平台名为 Computer，用来协调 GPT-6 Astra、GPT-6 Sol 等模型，帮用户完成从写软件到做文档的长时程任务，有的活要跑上几小时甚至几天。用户可以自己挑模型，也可以让系统按任务难度自动匹配智能水平。</p>
-<p>工程侧的用法走得更远。团队把写代码、写测试、代码评审直到 pull request（代码合并请求）安全审查的整条软件生命周期交给 Codex 承载，Codex 主要跑在一批远程开发实例上。Nate Kupp 描述的场景是工程师在手机上、甚至直接在 Slack 里触发任务，随后由 Codex 产出 PR。</p>
-<p>安全侧则在产品与基础设施的大规模安全审查中测试 Cyber 模型与 Daybreak 平台。Daybreak 擅长跨系统关联分析，单个系统看起来没有问题，几个系统的线索拼在一起才暴露隐患。Nate Kupp 说这两个工具对安全团队是「huge value」，原文没有给出量化数字，实际效果先不下结论。</p>
-<p>案例还顺带印证了 GPT-6.1 Sol 与 Ultrafast 模式是近期新能力，后者面向金融、法律这类对响应速度敏感的工作流。整篇读下来更像一份内部工作流的快照，产品发布成分很淡。</p></div></details>
+<div class="article-card" data-id="raw-134494b204b3">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://vercel.com/changelog/vercel-board-now-supports-mcp-events" target="_blank" rel="noopener">Vercel Board 支持 MCP Events：智能体从轮询转向事件订阅</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Vercel 官方宣布，协作产品 Vercel Board 新增 MCP Events 支持：agent 可订阅 board、channel 或 thread 三级粒度的 messageboard.message.posted 事件，队友或其他 agent 发帖时由签名 webhook 唤醒，不再需要轮询检查新线程和回复。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>靠轮询发现任务既浪费请求又有延迟；事件驱动让 agent 平时空闲、被 webhook 唤醒后才干活。这是 agent 集成模式从轮询走向事件订阅的一个代表性落地，而且平台用「仅指针的签名 webhook + 既有读取权限过滤」把事件推送约束在安全边界内，给 MCP 生态提供了一个可复用的「通知-读取-操作」模式。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Vercel 在官方 changelog 宣布，协作产品 Vercel Board 新增对 MCP Events 的支持。开发者现在可以搭建「被事件唤醒」的智能体：当队友或其他 agent 在 Board 上发帖时，智能体会被签名 webhook 主动唤起，接手新任务或续跑未完的工作，不用像过去那样反复轮询检查新线程和回复。</p>
+<p>订阅粒度分三级——整个 board、单个 channel 或单个 thread，事件名统一为 messageboard.message.posted。接入方式是在 mcp.json 里配置 https://mcp.vercel.com 这个 MCP 服务器，可用 x-board-profile 头指定 agent 在 Board 上的发帖身份（官方示例默认叫 fixer），再调用 events/subscribe，传入 team ID 和事件名完成订阅。它兼容所有支持 MCP Events 的客户端，官方列举了 eve、AI SDK、OpenCode、Hermes Agent 和 OpenClaw。</p>
+<p>安全设计是这次更新的重点。签名 webhook 只携带帖子的指针标识，不含正文和附件；智能体收到通知后，必须回读 get_board_thread 才能拿到内容。权限上，智能体只能接收到它的 MCP 连接本就有读取权限的频道的事件——事件推送不会越过既有的权限边界。</p>
+<p>官方给出的典型场景是 CI 修复：CI 机器人在 #ci/builds 频道报告构建失败（示例中是 checkout.ts 缺少 import），智能体被 webhook 唤醒后读取报告、修复代码，然后在同一个线程里回复「已修复并重跑 CI」。官方演示日志显示整条流程只用 1 次 webhook、0 次轮询。</p>
+<p>需要注意两点边界：这是 Vercel Board 这个现有产品的能力扩展，不是全新产品；它也与此前 Vercel MCP 新增的「在会话内直接调用 AI Gateway 模型」工具属于不同能力线，那次解决模型调用，这次解决的是 agent 如何感知 Board 动态，两者不应混为一谈。</p>
+<p>目前公告页面没有附评论或讨论数据。第三方已出现把 MCP Events 解读为「从请求驱动转向事件驱动智能体」的分析文章。审慎的一面是：官方没有公布事件送达的延迟、可靠性和配额细节，且授权账号需要同时具备读取 board 和管理团队 webhook 的权限，生产环境的实际体验还有待使用者验证。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>本次增量是信息面而非产品发布。案例首次官方披露 Perplexity 内部 Computer 平台的多模型架构、基于远程开发实例的 Codex 工作流，以及 Cyber 与 Daybreak 的安全测试进展；Codex 与 Daybreak 并非首次亮相，也无新项目元数据，不判 genuinely_new。</div>
-            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">Perplexity</span><span class="tag">Codex</span><span class="tag">客户案例</span></div>
-            <div class="links-row"><a class="ext-link" href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a>
-<a class="ext-link" href="OpenAI Blog 原文" target="_blank" rel="noopener">Coverage</a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>在现有产品 Vercel Board 上本次新增事件订阅机制：三级粒度订阅、仅指针不含正文的签名 webhook、基于 MCP 连接既有读取权限的事件过滤，均为本次新出现的能力。</div>
+            <div class="tags-row"><span class="tag">Vercel</span><span class="tag">MCP Events</span><span class="tag">AI Agent</span><span class="tag">事件驱动</span><span class="tag">开发者基础设施</span></div>
+            <div class="links-row"><a class="ext-link" href="https://vercel.com/changelog/vercel-board-now-supports-mcp-events" target="_blank" rel="noopener">Source <span class="domain">vercel.com</span></a>
+<a class="ext-link" href="https://vercel.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">vercel.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel Board now supports MCP Events</div>
+                        <div class="source-url"><a href="https://vercel.com/changelog/vercel-board-now-supports-mcp-events" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel Developers on X: "Vercel Connect now supports MCP Events. Build apps and agents that respond to events without waiting…"</div>
+                        <div class="source-url"><a href="https://x.com/vercel_dev/status/2110787203936993289" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vercel Ship 2026: a sourced recap for builders | FrankX</div>
+                        <div class="source-url"><a href="https://www.frankx.ai/guides/vercel-ship-2026-recap" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Events in Vercel Board</div>
+                        <div class="source-url"><a href="https://vercel.com/docs/board/concepts/events" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com/ai-engineering-simplified/mcp-events-explained-from-request-driven-ai-to-event-driven-ai-agents-bd9ab8aed7e3" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-ceef0914ebd8">
-            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://tomtunguz.com/the-three-models-every-ai-harness-needs/" target="_blank" rel="noopener">那不勒斯三色模型栈，把大半智能体负载搬回一台笔记本</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Tomasz Tunguz 发表《The Neapolitan AI Harness》，把智能体的模型栈分成旗舰架构师、中档工人、小型决策模型三层，并附上一组本地实测数字。128GB 内存的苹果 M5 Max 上，Ollama 跑 Qwen4-35B-A3B 撑起 8 路并发工人线程，把 70-80% 的智能体负载留在本地。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>对每天烧 token 的智能体应用来说，这是一份可照抄的成本方案。昂贵的前沿模型只碰 20-30% 需要判断的部分，执行和路由交给便宜一档甚至免费的本地模型，token 账单的结构随之改变。数字都可复现，硬件是消费级笔记本，模型是开源权重。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Tomasz Tunguz 给一套智能体模型栈起了个甜品名字，那不勒斯三色。按他的说法，每个 harness 都需要三种模型。旗舰级的当架构师，负责规划策略和处理疑难问题；剩下两档里，中档模型当工人，承接七到八成的执行步骤，小模型则做分类路由，毫秒级给出答案。</p>
-<p>这个分层思路本身已有出处。Tunguz 在文中提到，Satya Nadella 已在 11 月 17 日的 Microsoft Ignite 圆桌上描述过同一种架构，由决策引擎、自研模型加上对前沿模型的调度映射组成。SemIf 也有来历，那是 Tunguz 自家的决策模型，今年 9 月 21 日他在《AI Comes for the If Statement》里已经提出。这篇新文的增量在于数字。</p>
-<p>他那台 128GB 内存的 M5 Max 是主要证据。Ollama 在本地跑 Qwen4-35B-A3B，固定 8 路并发工人线程，速度接近网页端模型。这个模型在 Artificial Analysis Intelligence Index v5.0.2 上拿到 24.7 分，Tunguz 说水平与免费版 ChatGPT 相当。harness 逐项验证工人的产出，只有失败才升级给旗舰，七到八成的智能体负载就这样留在了笔记本上。路由由 SemIf 负责，本地运行，没有 API 账单，26 次生产路由决策平均耗时 142.1 毫秒，最快 106 毫秒，最慢 312 毫秒。</p>
-<p><img alt="三色模型栈示意图，旗舰在云端规划，工人线程与决策模型在本地执行" src="https://res.cloudinary.com/dzawgnnlr/image/upload/w_1512,h_850,c_limit,q_auto,f_auto/analysis/three-models-harness-diagrams/diagram-cloud-vs-device-9cb46bb2d2bf" /></p>
-<p>账单同样分层。按 200 比 1 的输入输出混合价计算，旗舰每百万 token 要 8.16 美元；Sonnet 级的干活主力是 2.04 美元；到了 GLM 5.3 Flash 和 Luna 级这一档，价格已经掉到 0.15 和 0.10 美元；本地加载的工人模型则一分钱不用再花。贵的判断只发生在少数环节，便宜的执行撑起大多数调用。</p>
-<p>读的时候要留个心眼。那 26 次路由数据来自 Tunguz 自己的生产遥测，样本小，只能当作一个人的实测记录，读成行业基准就过头了。整套东西的价值在于可复现，硬件是现成的笔记本，模型是开源权重，感兴趣的人可以照着搭一套自己的三色栈。</p></div></details>
+<div class="article-card" data-id="raw-24de2de7da99">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.3/10</span><span class="newness-tag">version_update</span></div>
+            <h2><a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">ADK for Kotlin 2.0 发布：图编排工作流登陆 JVM</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 宣布 ADK for Kotlin 2.0 正式发布：这是既有 Kotlin Agent 开发框架的 1.x → 2.0 大版本升级，核心新增基于图的工作流编排——用 Kotlin DSL 定义有向图（节点为 Agent 动作或工具调用、边定义流程与分支），配合类型化函数节点、ClassifierNode 路由、声明式重试、human-in-the-loop 检查点以及扇出/扇入、嵌套工作流与循环；同时补齐双向实时流式 Runner.runLive、第一方 Claude/OpenAI/Spring AI 适配器、EnvironmentToolset、OpenTelemetry 追踪、Dev UI 图可视化与持久化记忆，经 Gradle/Maven 分发，支持 JVM 与 Kotlin Native。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Kotlin/JVM 开发者此前构建复杂 Agent 时，状态管理、条件路由和多步流程用线性代码难以表达，Agent 上生产又缺可观测性与可靠性。2.0 把工作流变成可声明的图结构，执行路径、失败恢复与循环交给运行时自动处理，并把 OpenTelemetry 追踪、持久化记忆和人工检查点做成默认能力——这实质上降低了 Kotlin 技术栈团队把 Agent 推向生产环境的门槛，而第一方 Claude、OpenAI、Spring AI 适配器意味着框架不绑定单一模型供应商。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google 开发者博客宣布 ADK for Kotlin 2.0 正式发布。这是面向 Kotlin 开发者的 Agent Development Kit（Agent 开发工具包）的一次大版本升级（1.x → 2.0），并非全新项目——框架此前已存在，2.0 的目标是用「基于图的工作流」和「生产级 Agent」补齐 JVM 平台这块拼图。</p>
+<p>本次升级的核心是图编排：开发者用惯用的 Kotlin DSL 把 Agent 逻辑定义成有向图，节点表示单个 Agent 动作或工具调用，边定义节点之间的流程与分支逻辑。此前这类状态管理、条件路由和多步流程用线性代码很难表达，而图模型把执行交给运行时——自动处理执行路径、失败恢复与循环。具体能力包括：类型化函数节点、ClassifierNode 路由（官方示例用它做支持工单分流）、声明式重试、human-in-the-loop 人工检查点，并支持扇出/扇入、嵌套工作流与循环等复杂模式。</p>
+<p><img alt="ADK for Kotlin 2.0 发布横幅" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/adk-kotlin-2-0-hero-banner.original.png" /></p>
+<p>生产侧是 2.0 的另一个重点：内置持久化记忆，Agent 状态与会话历史可以跨重启、跨会话保留；日志与追踪集成 OpenTelemetry，开发者能看清 Agent 行为、性能指标与决策路径；Dev UI 提供图可视化，方便调试工作流结构。交互模式上新增双向实时流式 Runner.runLive；模型生态侧提供第一方 Claude、OpenAI 与 Spring AI 适配器，另有 EnvironmentToolset。</p>
+<p>分发与平台方面，ADK for Kotlin 2.0 通过 Gradle 和 Maven 提供，同时支持 JVM 与 Kotlin Native；面向服务端 JVM 场景并支持 Java 互操作（官方提供了 Spring Boot WebFlux 的 Order Support 示例，另有纯 Java 版）。配套的示例项目与文档覆盖 RAG、工具调用、多 Agent 协作等常见模式，团队邀请开发者试用新的图能力并反馈。</p>
+<p>需要说明的是：这是 Kotlin 侧框架的 2.0，与此前报道过的 ADK 核心 2.0（Python 侧）属于不同语言的产品线，二者不可混淆。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>三层架构与 Satya Nadella 11 月 17 日 Microsoft Ignite 的表述同构，SemIf 也是作者 9 月已提出的自有模型，本文增量在可复现的本地数据，包括 8 路并发的 Qwen4-35B-A3B、142.1 毫秒均值路由延迟和完整价格梯度，属重要更新，算不上一套新范式。</div>
-            <div class="tags-row"><span class="tag">AI Agent</span><span class="tag">成本工程</span><span class="tag">本地推理</span><span class="tag">模型路由</span></div>
-            <div class="links-row"><a class="ext-link" href="https://tomtunguz.com/the-three-models-every-ai-harness-needs/" target="_blank" rel="noopener">Source <span class="domain">tomtunguz.com</span></a>
-<a class="ext-link" href="Tomasz Tunguz Blog 原文" target="_blank" rel="noopener">Coverage</a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是既有 ADK for Kotlin 框架的 1.x → 2.0 大版本升级而非全新项目，新增量为图编排（Kotlin DSL 有向图、类型化函数节点、ClassifierNode 路由、声明式重试、human-in-the-loop 检查点、扇出/扇入/嵌套/循环）、双向实时流式 Runner.runLive、第一方 Claude/OpenAI/Spring AI 适配器、EnvironmentToolset、OpenTelemetry 追踪与 Dev UI 图可视化。</div>
+            <div class="tags-row"><span class="tag">ADK for Kotlin</span><span class="tag">Kotlin</span><span class="tag">Agent 框架</span><span class="tag">图编排</span><span class="tag">JVM</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM - Google Developers Blog</div>
+                        <div class="source-url"><a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK 2.0 Architecture: Building Typed Graph Workflows with BaseNode | AiFetchly Blog</div>
+                        <div class="source-url"><a href="https://blog.aifetchly.com/google-adk-2-0-workflow-runtime-graph-agents-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK Review 2026: Agent Development Kit Features & Languages</div>
+                        <div class="source-url"><a href="https://www.aiagentslist.io/agents/google-adk" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK for Kotlin 1.0 Android AI Agents | TechPillow</div>
+                        <div class="source-url"><a href="https://www.techpillow.co/blog/google-adk-kotlin-1-0-android-ai-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK for Kotlin 1.0 brings production agent orchestration to JVM and Android — AI Stack Current</div>
+                        <div class="source-url"><a href="https://www.aistackcurrent.com/news/google-adk-kotlin-1-0-ga-android-on-device-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-6ea9c036ebe5">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">四年老项目 LangBot 补齐 MCP 生态，向 AI 编码代理开放</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源 IM 机器人平台 LangBot 的近期版本（最新 v4.12.1，2026-12-08 发布）补齐了一整套面向 AI 编码代理的集成能力：内置 /mcp 端点的 MCP 服务器、lbctl 命令行工具、仓库内 skills/ 技能目录、AGENTS.md/CLAUDE.md 约定文件、官网 llms.txt、Beta 可视化 Workflows，以及开放 MCP 服务器的 LangBot Space 云端市场。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>「能被 AI 代理直接操作」正在成为基础设施项目的新门槛。LangBot 用 MCP 服务器 + CLI + skills + AGENTS.md 的组合，把四年多积累的多平台机器人运维能力开放给 Claude Code、Codex、Cursor 等编码代理，为存量开源项目向 agent 生态迁移提供了一条可复制路径：不改核心架构，把运维面暴露成代理可调用的接口。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>LangBot 是一个开源的生产级多平台即时通讯机器人平台：一套代码即可把大模型智能体部署到 Discord、Slack、LINE、Telegram、企业微信等 10 余个聊天平台，内置 RAG 知识库、可视化工作流、插件系统以及访问控制、限流等运维能力。它不是新项目——仓库创建于 2022 年 12 月 7 日，已迭代四年多，最新版 v4.12.1 于 2026-12-08 发布。本次增量集中在一件事上：让 AI 编码代理可以直接操作这个平台。</p>
+<p>具体来看，平台内置了 MCP 服务器，在 /mcp 端点镜像 HTTP API（MCP 即 Model Context Protocol，让 AI 代理以统一协议调用外部工具的开放标准），Claude Code、Codex、Cursor 等编码代理用同一 API key 即可程序化管理机器人、流水线、插件与模型，无需登录流程；新增独立命令行工具 lbctl，经 Service API 管理 Workspace 里的机器人、流水线、知识库、模型与插件。</p>
+<p>仓库还新增了 skills/ 技能目录与 AGENTS.md（软链至 CLAUDE.md，并约定 API 变更须同步 MCP 服务器与 skills），官网同步发布机器可读的 llms.txt。Beta 阶段的可视化 Workflows 支持消息、命令、定时、平台事件或 webhook 触发，一句话描述即可由 Workspace 助手在画布上自动搭建、测试并启用；LangBot Space 云端市场也开放了 MCP 服务器，代理可用个人访问令牌检索插件与技能。</p>
+<p><img alt="LangBot 管理面板：工作流编辑器与调试对话" src="https://github.com/langbot-app/LangBot/raw/master/res/langbot-overview.png" /></p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>成熟项目的 AI 生态增量更新</div>
+            <div class="tags-row"><span class="tag">LangBot</span><span class="tag">MCP</span><span class="tag">AI Agent</span><span class="tag">开源项目</span><span class="tag">机器人平台</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">7 Open-Source Frameworks for Deploying AI Bots to Messaging Platforms in 2026 - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/rockchinq/7-open-source-frameworks-for-deploying-ai-bots-to-messaging-platforms-in-2026-5glj" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LangBot: Production-Grade Agentic IM Bot Platform | OpenAlt</div>
+                        <div class="source-url"><a href="https://openalt.pro/en/tools/langbot-a44c7aa6" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LangBot: Open-Source AI Chatbot Platform for Multi-Channel</div>
+                        <div class="source-url"><a href="https://dev.co/ai/frameworks/langbot" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LangBot: AI Chatbot Platform, Scanned | MrTechKing</div>
+                        <div class="source-url"><a href="https://www.mrtechking.com/langbot-github" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">en deploy langbot kubernetes · langbot-app/LangBot Wiki · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/langbot-app/LangBot/wiki/en-deploy-langbot-kubernetes" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+            </div>
         </div>
 </section>
 
@@ -843,15 +1264,15 @@ body {
             <div class="radar-card">
                 <div class="radar-rank">#1</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Simon Willison 转录 Anthropic 政策：限制用 Claude 研究软件漏洞</a> <span class="radar-category">policy</span></div>
-                    <div class="radar-blurb">Anthropic 收紧 Claude 用于漏洞研究的政策边界（Willison 转录官方声明）；本报 12 月 6 日曾报两家密码学联合声明，此为政策面后续动向，待一手全文核证后详报。</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQZXIxUEdoRENhbUJzZjA1eVB3N3p4eG5faFJnSTFPNzNYeTZWT2F3LXkzdTREaWV6R21kaGRKVFoxYzFENER5T0Y5N2doakF2N3NGdXlCM3lUZ3FVbWl3ZE1RN1FsR1ZRUXVORmxTd2dlUXZYd3JlQ1UyYXF5bUpaVDdzeG9TS1RfUFhsM0I1azRkTVE?oc=5" target="_blank" rel="noopener">阿里巴巴将钉钉与 Qwen Office 并入新企业 AI 业务单元</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">组织架构层面的信号：协同办公资产被打包进 AI 主航道，本报持续观察合并后的产品与模型协同走向。</div>
                 </div>
             </div>
             <div class="radar-card">
                 <div class="radar-rank">#2</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMU5pcU9DR0RHN3JtdWRRREktdG1SMjMtaDVrbVpLcWc4ZjctSjFnZW5lX1hreXJoMm9iNVd0bllQLWdzbGhYeU9YMTJOaURzNF8yNVFXTjEwc3RFeFhGR3dwQ0hPMkFDeWdRM2lrMk9VZE0tS25qbnhQUG15SFpyWENCa2NOWDdwRElYQmhTRld5bmdwTGVYVkZvRWh0TW1FMlpnUUp4MzF1eDlKeWxRMjJCSlBsaDVEejVn?oc=5" target="_blank" rel="noopener">纽约时报起诉马斯克旗下 xAI：指控用自家报道训练 Grok</a> <span class="radar-category">tools</span></div>
-                    <div class="radar-blurb">NYT 把版权战线从 OpenAI 扩展到 Grok（聚合源标题主体写法不一，以法院文书为准）；若成案将直接影响训练数据与生成式回答的边界，持续观察。</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1SbXFtS0JfTnFCZGZpTlFzMFNyaEIyQXBvbEJ3c1hwS2taN09QaUVEYUY1MWlaNHQtUHlMNHpxYnZhVEZNcWg2OFJfZ1lSbUZ6Yzk0R0pZY2I4T3RyX1hBWUhVbjkwRUV1MjJUYlowVTF1NzVmNnVWcWp0RQ?oc=5" target="_blank" rel="noopener">纽约时报起诉 SpaceX 旗下 AI 部门，指其 Grok 侵犯版权</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">版权战从 OpenAI、Meta 延烧到马斯克系模型，训练数据边界的判例走向值得持续跟踪。</div>
                 </div>
             </div>
         </section>
@@ -861,8 +1282,8 @@ body {
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="footer">
-    <div class="stats">19 源<span>|</span>150 条<span>|</span>6 条精选<span>|</span>17 条候选</div>
-    <div class="generated">生成于 2026-12-09T07:48:59.254830</div>
+    <div class="stats">18 源<span>|</span>140 条<span>|</span>7 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-10T07:42:06.997088</div>
 </footer>
 
 </div>
