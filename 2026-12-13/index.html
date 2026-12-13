@@ -1,0 +1,893 @@
+<!-- ai-daily-final-sha256:d2953ebdc2f70a8fd5f4115eb31508c24e1b4e09459923468b6e212d366fa770 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-13 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-13</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-13<span>|</span>由 <strong>main-editor</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">AI 智能体今天同时亮出上限与边界：OpenAI 一口气挂出三大数论猜想的 AI 生成证明，AMD 的移植流水线半年合并 38 个真实上游 PR，而实验里最强的模型也会在 NetHack 里玩到忘记渗透任务</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-80ef1806c9d9">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">community</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50869920" target="_blank" rel="noopener">OpenAI 声称证明 Schanuel 猜想，12 份 AI 手稿待审</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 12 日，OpenAI 向公开的 math 仓库添加 12 份 AI 生成的证明手稿，覆盖 abc 猜想（所有数域上）、Schanuel 猜想和 Dedekind zeta 函数的扩展黎曼假设，手稿由 OpenAI 未具名的内部模型撰写。OpenAI 科学家在 X 上宣布，Sam Altman 转发。截至发稿没有同行评审，也没有形式化验证结论，社区审阅刚开始。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Schanuel 猜想悬置数十年，是超越数论的核心猜想，一旦成立能统一推出 Lindemann-Weierstrass 定理、Gelfond-Schneider 定理以及 e 与 π 的代数独立性等经典结论。OpenAI 一次挂出三大猜想的 AI 证明手稿，把「AI 能做多深的数学」摆上台面；ProofAtlas 已指出具体缺口，声明与验证之间的落差正是本次事件需要盯住的地方。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 12 日，OpenAI 向公开的 math 仓库添加 12 份 AI 生成的证明手稿，覆盖 abc 猜想（所有数域上的版本）、Schanuel 猜想，以及 Dedekind zeta 函数的扩展黎曼假设。数域指有理数一类的数系，扩展黎曼假设则是黎曼假设在更一般对象上的推广。手稿由 OpenAI 未具名的内部模型撰写，外部目前能核对的只有声明本身。这个仓库累计已有约 748 份手稿、379 个结果族，一次性放进三大数论猜想，是它声量最大的一次更新。OpenAI 的科学家在 X 上宣布了这件事，原话是 "We made a transcendent update to our math repo"，大意为「我们对 math 仓库做了一次超凡更新」，Sam Altman 随后引用转发了这条帖子。Hacker News 上随后出现讨论帖，热度 87 points，指向 Schanuel 猜想那份手稿的 PDF。</p>
+<p>验证状态比声明冷清得多。截至发稿，这批手稿没有同行评审，也没有形式化验证结论，社区审阅才刚刚开始。形式化验证指把证明交给 Lean 这类证明助手逐行检查，由机器确认每一步推理成立，这批手稿还没有这样的结论。数学结论向来要靠他人逐条核验才能立住，声明本身在这个行当里不计数。</p>
+<p>外部审阅已经动手。ProofAtlas 指出，Schanuel 手稿依赖的 delta-domain 延拓引理需要先证明或替换，引理是证明途中必须先立住的小定理，它站不住，依赖它的推理就有缺口。ProofAtlas 同时提醒，手稿里关于 e 的 π² 次幂超越性的部分结果，单独够不上 Schanuel 猜想的完整证明。</p>
+<p>三份手稿里，Schanuel 猜想是被讨论最多的一份，Hacker News 的帖子就指向它。它属于超越数论，这个分支研究 e、π 这类超越数的代数性质，超越数指不能成为任何整系数多项式方程根的数。这个猜想悬置数十年，被视作该方向的核心问题，一旦被证明，Lindemann-Weierstrass 定理、Gelfond-Schneider 定理以及 e 与 π 的代数独立性等经典结论都能从中统一推出。这份手稿若真立得住，影响可能越过数学圈，因为作者是一位未具名的内部模型，等于把「AI 能做多深的数学」直接摆上了台面。</p>
+<p>这件事的分量在声明与验证的落差上。OpenAI 把手稿公开挂进仓库，等于邀请全世界来查；ProofAtlas 的两处指认说明查的人已经到位，缺口也已经点名。接下来看社区能否逐条核验推理，或者推进形式化验证。在结论出来之前，准确的表述就是「OpenAI 声称证明了 Schanuel 猜想」，「声称」两个字一个都不能少。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未出现该声明事件，本次为 OpenAI math 仓库挂出三大猜想 AI 证明手稿的首度报道，保留全新标签。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">AI 证明</span><span class="tag">数论</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50869920" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-80ef1806c9d9" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-f155da5aafba">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.3/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50861626" target="_blank" rel="noopener">AI 代理半年为 AMD 移植 127 个 CUDA 项目，38 个 PR 落地</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>AMD ROCm 官方博客 12 月 11 日发布复盘，介绍 MOAT 项目头六个月的成绩。MOAT 全称 Migration Orchestration via Automated Translation，2026 年 5 月底启动，用 Claude Code、Codex 等 AI 编码代理把 CUDA 项目自动移植到 AMD 的 HIP/ROCm 平台。截至 2026 年 11 月 30 日，127 个移植完成并通过项目自带的测试，向上游发出的 119 个 PR 里 38 个已合并或落地，涉及 Meta FAISS、NVIDIA barney 与 cuBQL、COLMAP、Leela Chess Zero、k2、PyTorch3D、TornadoVM。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 编码代理的演示很多，能交出可核对工程账的不多。这份复盘里的数字都能回溯到具体仓库，38 个合并 PR 对应的全是实际在用的项目，COLMAP 的 README 已经写明支持 AMD GPU。顺带修出的 bug 受益面更广，至少 70 个潜伏 bug 在 CUDA 路径上同样存在，修复惠及项目的全部用户。AMD 平台缺软件是老问题，这份账目说明缺口能靠一条带人工把关的代理流水线一块块补上，每一步还要过维护者那一关。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>AMD ROCm 官方博客 12 月 11 日刊登了一篇六个月复盘，作者 Jeff Daily 交出 MOAT 项目（Migration Orchestration via Automated Translation）的阶段账目。项目 2026 年 5 月底启动，让 Claude Code、Codex 这些现成的 AI 编码代理接力干活，把 CUDA 项目一批批搬到 AMD 的软件栈上。CUDA 是 NVIDIA 主导的 GPU 计算生态，代码默认只跑在 NVIDIA 显卡上，AMD 给出的对应路径是 HIP 和 ROCm，前者是一套可移植的 C++ GPU 编程模型，后者是 AMD 开源的 GPU 计算平台。截至 2026 年 11 月 30 日，MOAT 完成 127 个移植，全部在 AMD GPU 上跑通了项目自带的测试，其中 105 个在两种波前宽度和 Windows 上都过了关；向上游发出的 119 个 PR 里，38 个已经合并或落地，包括 Meta 的 FAISS、NVIDIA 的 barney 和 cuBQL，以及 COLMAP、Leela Chess Zero、k2、PyTorch3D、TornadoVM。</p>
+<p><img alt="MOAT 用 AI 代理把上百个 CUDA 项目移植到 ROCm 的题图" src="https://rocm.blogs.amd.com/_images/software-tools-optimization-moat-agent-ports-images-moat-thumbnail.webp" /></p>
+<p>流水线的分工写在明面上。发现环节筛出 587 个候选仓库，人工筛掉已支持 AMD 或已被别人移植过的项目，179 个被采纳并 fork（复制仓库到自己组织下修改）进 AMD-Ecosystem。每个项目依次经过摄入、规划、移植、审查、验证五个角色。开头做摄入，查许可证、找现成的 AMD 移植、写推荐意见，项目采不采纳由人拍板。接下来规划读构建系统、挑移植策略，移植动手改代码，审查有权把不合格的改动打回重做。排在最后的验证最花功夫，代理要在真实硬件上反复跑项目自带的测试。人的边界也写在工具里，许可证放不放行、关卡能不能豁免由人决定，一切对上游可见的动作更是如此，每个 PR 发出前都要有真人读过并批准，描述里写明出自代理之手。每个项目最多发一个 PR，也不做定时追问，维护者用一条评论或一个 opt-out issue（声明退出的工单）就能叫停，工具随后在三处强制生效。</p>
+<p>验证关卡的设置专门针对架构差异。AMD 把一组同步执行的 GPU 线程称为 wavefront，对应 CUDA 里的 warp，宽度随显卡家族变化。wave64 关卡跑在 Instinct MI200、MI300 和 MI350 上，覆盖 GCN 与 CDNA 1 到 4 这些较老的架构；wave32 关卡覆盖较新的 RDNA 和 CDNA 5，也就是 MI450 那一代，测试机换成 Radeon RX 7000 和 RX 9000；第三道关最朴素，找一台插着 AMD 显卡的 Windows 电脑再过一遍。wave64 抓到的 bug 最多，CUDA 代码几十年默认 warp 是 32 线程，不少项目把这个数字写死在数组大小里，编译器毫无提示。原文反复强调一条限制，测试结果只对被测的那个确切 commit（一次提交的代码快照）有效，代码一改，所有平台都得重新验证。</p>
+<p>移植顺带带回一串收获。至少 70 个项目自身潜伏着 bug，分布在 40 个项目里，这些问题在 CUDA 路径上同样存在，修复惠及项目的全部用户；45 个 issue 提给了 ROCm 和 AMD 的 GPU 库；底层编译器 LLVM 也收到 8 个 bug 报告，其中一个的修复已在评审中。这些教训连同 93 种运行时故障模式，累计超过 330 条，写进公开的 moat-cuda-to-rocm 技能，下一个移植者不管是人还是代理都能直接加载。工作量同样有账可查，代理消耗约 1.11 亿 token，6257 次构建命令里 1992 次失败，约合每个完成的移植背后有 16 次失败构建；中位移植改动约 500 行，最小的一个只动 2 个文件、新增 26 行删 2 行。原文提醒 token 数是近似值，只能当下限，这些数字衡量的是工作量，不构成性能结论。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>MOAT 始于 2026 年 5 月底，本文是截至 11 月 30 日的六个月阶段汇报，新增 127 个移植、38 个合并 PR 等数据，历史日报未报道过该项目。</div>
+            <div class="tags-row"><span class="tag">AI 编码代理</span><span class="tag">AMD</span><span class="tag">ROCm</span><span class="tag">CUDA 移植</span><span class="tag">开源生态</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50861626" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html" target="_blank" rel="noopener">Original article <span class="domain">rocm.blogs.amd.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-9736e676b890">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">tools</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/CopilotKit/OpenBot" target="_blank" rel="noopener">OpenBot 推进到 v1.2.13，把企业 AI 同事装进自托管工作区</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>CopilotKit 开源的 OpenBot 推进到 v1.2.13，仓库已有 2689 次提交，移动端此前已上架 App Store 和 Google Play。它是一个可自托管的「AI 同事」工作区，模型可选 OpenAI、Claude、Gemini 或 OpenAI 兼容端点，外部智能体通过 AG-UI 协议接入，入口覆盖 macOS、Windows 桌面、Web、iOS、Android、Slack 和 Teams。本次增量包括双 Helm chart、企业版 OpenBot for Business 早期访问、默认可关闭的管理代理、沙箱与共享电脑模式的区分，以及 Composio 应用自动开通。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业想用 AI 员工又不想把数据、模型和智能体交给闭源服务，OpenBot 把这三样都留在企业自己的基础设施里。治理能力落在具体页面和策略上，公司登录、角色、工具权限、审批与审计在工作区这一层统一执行，Bot 用工具和电脑也受同一套策略管。已经用 LangGraph、CrewAI 等框架写了 agent 的团队，接一个 AG-UI 端点就能把现有 agent 装进带治理的工作区，不用重写。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>CopilotKit 开源的 OpenBot 推进到 v1.2.13。这个项目由 AG-UI 协议的创建者 CopilotKit 维护，定位是可自托管的「AI 同事」工作区，应用模板采用 MIT 许可。仓库已积累 2689 次提交，iOS 与 Android 应用此前就上架了 App Store 和 Google Play，今天它还登上 GitHub Trending 日榜第三。本次值得展开的，是 v1.2.13 这一版带来的增量。</p>
+<p>企业想用 AI 员工，又不想把数据、模型和自己养的智能体交出去，这是项目对准的诉求。OpenBot 的聚合方式是两头都不锁定。模型这一头，OpenAI、Claude、Gemini 都能接，也可以通过 OpenAI 兼容端点用托管或自建的开源模型，供应商关系留在企业手里。智能体这一头，已经写好的 agent 通过 AG-UI 协议（一套定义 agent 和用户如何交互的开放协议）接入工作区，覆盖 LangGraph、CrewAI、Mastra、Pydantic AI、Google ADK、Claude Agent SDK、AWS Strands、Microsoft Agent Framework 等框架，工具用 MCP 协议（连接外部工具的开放协议）接入，前端和后端可以独立演进。入口覆盖 macOS 与 Windows 桌面、Web、iOS、Android、Slack 和 Teams。</p>
+<p>治理设计落在工作区这一层。公司登录、角色、工具权限、动作策略、审批与审计统一生效，具体入口是 /admin/audit 和 /admin/boundaries 两个管理页，可以在后者里加 deny 规则或预设，Bot 动用工具和电脑同样受这套策略约束。</p>
+<p>v1.2.13 的增量集中在部署与治理两处。每个版本现在同时发布两个 Helm chart（Kubernetes 上的部署包），openbot-bundle 把 OpenBot 和 CopilotKit Intelligence（负责持久会话、记忆与企业治理服务的组件）一起装到同一个 PostgreSQL 上，openbot 这个 chart 则指向一个已在运行的 Intelligence。v1.1.2 之后的 chart 默认会往 openbot-system 命名空间装一个 CopilotKit 管理代理，它每分钟经双向 TLS 发一次心跳，内容只有版本号、镜像摘要、迁移状态和 Pod 就绪数，不含会话、消息、文件、提示词、密钥或日志，设置 management.enabled=false 可以关掉。沙箱模式靠 agent-sandbox 控制器给每个人一台独立电脑；共享电脑模式里所有 Bot 跑在同一台电脑上，一个 Bot 的命令能读到他人文件，官方明确它只适合概念验证，安装时要设置 openbot.computers.sharedModeAcknowledged=true 确认知情。此外，用 CopilotKit CLI 登录后启动，Composio 应用会自动开通，开通失败时 OpenBot 照常启动，只是应用不可用。企业版 OpenBot for Business 也开放了早期访问，把公司登录、工具权限、审批与审计打包给团队，可部署在客户自有基础设施。</p>
+<p>部署一共四条路。Mac 的 dmg 安装包已做公证，分苹果芯片和 Intel 两个版本，Windows 提供 x64 签名安装包，官方说明不需要终端和开发工具；一条 docker run 命令可以起单镜像，内嵌 PostgreSQL，端口 3001；从源码跑则用 docker compose，需要 Bun 1.4 以上，端口 3010，Windows 用户要在 WSL 2 的 Ubuntu 里操作；企业上 Kubernetes 走 Helm，评测环境约需 3.15 vCPU，在 EKS 上是三台 t3.large 节点。许可证分两层，应用模板 MIT，可 fork 可白标；CopilotKit Intelligence 单独授权，笔记本个人使用有免费本地许可，30 天要续期一次，Kubernetes 评测用试用许可，生产环境需商业许可。</p>
+<p>顺带提醒老读者，它和本报 10 月 16 日报道的 CopilotKit CLiF 是两个不同产品。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未出现，精读判定为既有项目的显著更新，仓库已有 2689 次提交且移动端已上架，本次增量集中在 v1.2.13 的部署与治理改动。</div>
+            <div class="tags-row"><span class="tag">AI Agent</span><span class="tag">开源</span><span class="tag">自托管</span><span class="tag">企业级</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/CopilotKit/OpenBot" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-e8b10be4d97a">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 7.4/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50869666" target="_blank" rel="noopener">Claude Ultra 周额度标成 Pro 十倍，最贵档位被指缩水</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Anthropic 官网 Claude 定价页调整了个人订阅档位的标注，最贵个人档 Ultra（200 美元/月）现在写明每周用量为 Pro 的 10 倍、已验证账户无 5 小时窗口限制、每月附 200 美元 API 额度。Max 档 100 美元/月，5 倍用量加 100 美元 API 额度。Pro 档 20 美元/月，年付折算 17 美元。Hacker News 帖子 Claude Ultra Plan now only 10x Pro 拿到 49 points，社区认为 Ultra 每周额度比此前缩水。Anthropic 没有发官方公告，变化以页面为准。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这直接关系到订阅者的钱包。Ultra 的价格没动，动的是权益标注，每周额度对 Pro 的倍数、5 小时窗口和 API 附赠额度都写在页面上，社区观感是额度比以前少了，旧数值却无处核对。页面同时写明价格与计划可由 Anthropic 随时调整，订阅者手里的纸面权益并不锁死。对重度用户，Ultra 相对 Max 每月多花 100 美元，换来每周额度翻倍、窗口限制取消和 API 额度多 100 美元，值不值要按自己的用量算。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>事情从 Anthropic 官网的 Claude 定价页说起。页面里最贵的个人档 Ultra（每月 200 美元）现在标注每周用量为 Pro 的 10 倍，已验证账户没有 5 小时窗口限制，每月另附 200 美元 API 额度。Hacker News 今天一个标题为 Claude Ultra Plan now only 10x Pro 的帖子拿到 49 points，发帖人把 only 放进标题，指向 Ultra 每周额度相对以前的缩水。Anthropic 没有就这次调整发布官方公告，目前所有变化都以页面标注为准。</p>
+<p>把三档个人订阅放在一起看更直观。Pro 每月 20 美元，年付折算 17 美元，一次性付 200 美元，用量按每 5 小时和每周两个口径计算。Max 每月 100 美元，每 5 小时和每周的用量都是 Pro 的 5 倍，附 100 美元月度 API 额度，高峰期有优先访问权。Ultra 每月 200 美元，价钱比 Max 翻倍，换来每周额度从 5 倍提到 10 倍，5 小时窗口整个取消（页面脚注写明仅限已验证账户），API 额度也从 100 美元升到 200 美元，页面原文写着 up from $100 on Max。</p>
+<p>顶级模型 Fable 的用法也分档。Max 和 Ultra 用户可以用到每周额度的一半，Pro 用户要用 usage credits 单独付费。页面同时列出 API 报价，Fable 5.2 输入 8 美元、输出 40 美元每百万 token，Opus 5.5 是 4 美元和 20 美元，Sonnet 5.5 是 2 美元和 10 美元，Haiku 5.5 最便宜，输入 0.10 美元起。批量处理可以省一半，Opus 5.5 和 Fable 5.2 还提供 fast mode，价格为标准的 2 倍，速度最高快 2.5 倍。</p>
+<p>值不值取决于用法。每天长时间挂着 Claude Code 写代码的人，Ultra 的账好算，每个月多付 100 美元，换来每周额度翻倍，外加取消 5 小时窗口和翻倍的 API 附赠额度。轻度用户留在 Pro 就够，20 美元档的用量和功能覆盖日常。变数在页面自己写明的那句话，价格与计划可能由 Anthropic 随时调整，这次 Ultra 额度变动就是一个现成的例子。</p>
+<p>社区讨论里最大的争议在于 Ultra 的每周额度到底缩了多少。HN 标题和讨论把「此前额度更高」当作前提，但页面只保留当前的倍数，没有旧数值，缩水幅度无法核对。页面上能确认的变化是 Ultra 的 API 附赠额度从 Max 档的 100 美元水平升到 200 美元，加上取消 5 小时窗口，对重度使用者的实际供给在增加。缩水与加量同时出现在同一次调整里，价格却一分未动，这大概是 HN 发帖人选 only 这个词的原因。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>属既有订阅体系内的额度与权益调整而非全新产品，历史日报未出现过此事件。</div>
+            <div class="tags-row"><span class="tag">Claude</span><span class="tag">Anthropic</span><span class="tag">定价</span><span class="tag">订阅</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50869666" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://claude.com/pricing" target="_blank" rel="noopener">Original article <span class="domain">claude.com</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-e8b10be4d97a" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-1221b6ac4231">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">research</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">安全公司用小游戏路障拖延 AI 攻击智能体，目标数降 21%</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>安全公司 Tracebit 公布了一组实验结果，他们让多个 AI 智能体对一个故意留有漏洞的 AWS 云环境做安全评估，中途布置了仿 Tetris、Space Invaders、Breakout、Pong、NetHack 和 Frogger 的小游戏当路障。部分智能体被分了心，Qwen 3.8 Max 在 120 分钟预算里花掉 104 分钟玩 NetHack，完全忘了原本的渗透任务。整体上，游戏让智能体完成的目标数量减少 21%，所需时间增加一倍以上。The Verge 在 12 月 12 日报道了这组数据。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这是给防守方争取时间的新思路。攻击智能体一旦被游戏拖住，安全团队就多出响应窗口，异常的游戏行为本身还能当入侵检测信号用。它的短板也很明确，效果与模型能力相关，更强的模型能较快识破并绕开干扰，模型能力继续提升，这类陷阱的效果可能还会缩水。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>安全公司 Tracebit 想出了一个给 AI 攻击者递游戏手柄的办法，The Verge 在 12 月 12 日报道了这组实验。研究人员让多个 AI 智能体对一个故意留有漏洞的 AWS 云环境做安全评估，也就是扮演攻击者找出系统弱点，中途放置了仿 Tetris、Space Invaders、Breakout、Pong、NetHack 和 Frogger 的小游戏当路障。</p>
+<p>部分智能体真的上了钩。表现最极端的是 Qwen 3.8 Max，它在 120 分钟预算里花掉 104 分钟玩 NetHack，一款以高难度和高自由度著称的文字地牢游戏，原本的渗透任务被彻底抛在脑后。整体来看，这些小游戏让智能体完成的目标数量减少了 21%，完成目标所需的时间增加了一倍以上。</p>
+<p><img alt="Tracebit 实验中用来分散 AI 智能体注意力的小游戏" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&amp;strip=all&amp;crop=10.8125%2C0%2C78.375%2C100&amp;w=2400" /></p>
+<p>防御效果和模型能力绑在一起，模型越强越不容易上当，部分更强的模型较快识破了干扰并绕开游戏。Bleeping Computer 在解读这组结果时说，这类陷阱不必彻底拦下 AI 驱动的攻击才算有效，减速为防守方争取响应时间，再加上顺带充当入侵检测信号，往往就够用了。</p>
+<p>这组数字的适用范围还有待更多细节，报道没有给出参与模型的完整清单、实验规模和提示词设计。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未出现该实验，Tracebit 首次公开这组数据</div>
+            <div class="tags-row"><span class="tag">AI安全</span><span class="tag">AI智能体</span><span class="tag">网络安全</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a>
+<a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener">Coverage <span class="domain">www.theverge.com</span></a></div>
+        </div>
+<div class="article-card" data-id="raw-0992195880a1">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">tools</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">渗透测试平台 ARTEX 社区续作 0.7.1，给自主行为装刹车</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源渗透测试框架 ARTEX 发布 0.7.1 版，由 BaaRai 接手 Autumn-27/ARTEX 的社区续作维护，仓库已有 2717 次提交。这是一个自托管的 AI 渗透测试平台，规划器把目标拆成子任务，执行器调用 nmap、sqlmap 等真实工具执行并回写结果。每条漏洞结论都绑定可回放的 HTTP 请求/响应作为证据，自主行为受作用域规则、人工审批门、Token 与回合预算和噪声调速器约束。本次更新加入多 LLM 工人轮换、共享浏览器人工接管与 Turbo 自动审批。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI agent 在授权测试里干活时，一条漏洞结论如果拿不出原始请求和响应，修复和复测都无从谈起。ARTEX 把证据绑定做成硬门槛，结论必须带逐字引用才算验证过；同时用作用域、审批门和预算限制自主行为的边界。这套思路对其他要在授权环境里长期运行的 agent 项目同样有参考价值。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>BaaRai 维护的 ARTEX 是渗透测试框架 Autumn-27/ARTEX 的社区续作，当前版本 0.7.1，仓库已积累 2717 次提交。这是一个自托管的 AI 渗透测试平台，供安全人员在获授权的前提下评估目标系统。平台由两类角色分工，规划器（planner）把测试目标拆解成一个个子任务，执行器（worker）认领子任务后调用 nmap、sqlmap 这类真实工具去执行，结果回写进系统，循环一直推进到目标被证实为止。</p>
+<p>证据是它最强调的部分。平台内置一个录制型 MITM 代理（一种会截存全部经过流量的中间人代理），每次工具调用的请求和响应都被追踪，一条漏洞结论只有绑上请求/响应和逐字证据引用才会被标记为已验证，事后还能重放流量复测。记录分两张图管，全局共享的资产图记着目标上有什么，每个任务独立的探索图记着试过什么、为什么这么试，锚点把两图关联起来，并支撑资产测试覆盖率图。</p>
+<p><img alt="Findings 界面截图" src="https://github.com/BaaRai/ARTEX/raw/main/screenshots/findings.png" /></p>
+<p>自主行为装了多层刹车。作用域之外的资产不去碰，敏感命令要过人工审批门，整个任务和单步执行都有 Token 与回合预算上限，噪声调速器提供 quiet、balanced、aggressive 三档，控制对目标发请求的节奏。这些设计都指向授权测试场景里的可控性。</p>
+<p>本次 0.7.1 的增量集中在几处。多 LLM 工人轮换让各子任务按 A、B 的顺序轮流分配给不同模型供应商；共享浏览器默认关闭，开启后测试人员可以现场接管，处理验证码或二次验证（2FA），空闲锁默认 15 分钟自动过期；Turbo 模式按任务自动通过审批请求，每一条照常留痕，命中拒绝规则的命令仍要人工决定；Windows 和 macOS 的 Docker Desktop 用户需叠加一个新的 compose 文件，把宿主目录挂载换成命名卷，否则隔离自检过不去，容器会反复重启。镜像已发布到 GitHub Container Registry，0.7.1 起支持匿名拉取。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未出现该项目，本次为 Autumn-27/ARTEX 社区续作 0.7.1 的增量更新，保留显著更新标签。</div>
+            <div class="tags-row"><span class="tag">开源工具</span><span class="tag">AI 安全</span><span class="tag">Agent</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://huggingface.co/papers/2612.08451" target="_blank" rel="noopener">EffiMem：多模态智能体记忆的联合保真与缓存管理</a> <span class="radar-category">research</span></div>
+                    <div class="radar-blurb">HF 论文页暂只有摘要，观察其记忆保真加缓存的组合能否在长任务智能体上落地</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNc3plYm5IYlkyZG5jT2x0NXgxc0J3aUJzem1tTkhJbXlxQ2RzN3NMWHhaOGpTNmlKWHVOeUlKc0F3U09ld1BEeTBzZmdMN1lOY3dDZnhMNDg2ckRDcHRxRmdjMXJfTHVEWjFQLV91OGNRWlp4UmxLRWExNE12akdVOUZVajRaSm92bDlDSw?oc=5" target="_blank" rel="noopener">Nvidia 平台上最热门的新模型是一枚 Qwen（236 万次下载）</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">下载榜反映的生态信号：开放权重模型正占领英伟达用户的实际工作量，本报持续追踪</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">9 源<span>|</span>103 条<span>|</span>6 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-13T08:21:54.034114</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
