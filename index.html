@@ -1,10 +1,10 @@
-<!-- ai-daily-final-sha256:d2953ebdc2f70a8fd5f4115eb31508c24e1b4e09459923468b6e212d366fa770 -->
+<!-- ai-daily-final-sha256:7cd44997552eb97dc3fd3358353b087f5020cf01eebee0f1dc83637818e3f0a7 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 | 2026-12-13 — AI 内容机会日报</title>
+<title>AI 日报 | 2026-12-14 — AI 内容机会日报</title>
 <style>
 /* ═══════════ CSS Reset & Base ═══════════ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
@@ -719,115 +719,396 @@ body {
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="header">
-    <h1>AI 日报 | 2026-12-13</h1>
+    <h1>AI 日报 | 2026-12-14</h1>
     <div class="subtitle">AI 内容机会日报</div>
     <div class="divider"></div>
-    <div class="meta-line">2026-12-13<span>|</span>由 <strong>main-editor</strong> 生成</div>
+    <div class="meta-line">2026-12-14<span>|</span>由 <strong>main-editor-zcode</strong> 生成</div>
     <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
       <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
     </div>
-    <div class="trend-callout">AI 智能体今天同时亮出上限与边界：OpenAI 一口气挂出三大数论猜想的 AI 生成证明，AMD 的移植流水线半年合并 38 个真实上游 PR，而实验里最强的模型也会在 NetHack 里玩到忘记渗透任务</div>
+    <div class="trend-callout">强模型的能力叙事进入拆解期，实测开始检验宣传，Astra 的视频被拆成代码工程，Superpowers 的对照实验质疑流程插件收益，AlphaFold Kinome 和小模型开源各自补上科学与部署的新块</div>
 </header>
 
 <!-- ═══════ TOP ARTICLES ═══════ -->
 <section class="articles-section">
     <div class="section-label">今日最值得关注</div>
-    <div class="article-card" data-id="raw-80ef1806c9d9">
-            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">community</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50869920" target="_blank" rel="noopener">OpenAI 声称证明 Schanuel 猜想，12 份 AI 手稿待审</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>12 月 12 日，OpenAI 向公开的 math 仓库添加 12 份 AI 生成的证明手稿，覆盖 abc 猜想（所有数域上）、Schanuel 猜想和 Dedekind zeta 函数的扩展黎曼假设，手稿由 OpenAI 未具名的内部模型撰写。OpenAI 科学家在 X 上宣布，Sam Altman 转发。截至发稿没有同行评审，也没有形式化验证结论，社区审阅刚开始。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Schanuel 猜想悬置数十年，是超越数论的核心猜想，一旦成立能统一推出 Lindemann-Weierstrass 定理、Gelfond-Schneider 定理以及 e 与 π 的代数独立性等经典结论。OpenAI 一次挂出三大猜想的 AI 证明手稿，把「AI 能做多深的数学」摆上台面；ProofAtlas 已指出具体缺口，声明与验证之间的落差正是本次事件需要盯住的地方。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 12 日，OpenAI 向公开的 math 仓库添加 12 份 AI 生成的证明手稿，覆盖 abc 猜想（所有数域上的版本）、Schanuel 猜想，以及 Dedekind zeta 函数的扩展黎曼假设。数域指有理数一类的数系，扩展黎曼假设则是黎曼假设在更一般对象上的推广。手稿由 OpenAI 未具名的内部模型撰写，外部目前能核对的只有声明本身。这个仓库累计已有约 748 份手稿、379 个结果族，一次性放进三大数论猜想，是它声量最大的一次更新。OpenAI 的科学家在 X 上宣布了这件事，原话是 "We made a transcendent update to our math repo"，大意为「我们对 math 仓库做了一次超凡更新」，Sam Altman 随后引用转发了这条帖子。Hacker News 上随后出现讨论帖，热度 87 points，指向 Schanuel 猜想那份手稿的 PDF。</p>
-<p>验证状态比声明冷清得多。截至发稿，这批手稿没有同行评审，也没有形式化验证结论，社区审阅才刚刚开始。形式化验证指把证明交给 Lean 这类证明助手逐行检查，由机器确认每一步推理成立，这批手稿还没有这样的结论。数学结论向来要靠他人逐条核验才能立住，声明本身在这个行当里不计数。</p>
-<p>外部审阅已经动手。ProofAtlas 指出，Schanuel 手稿依赖的 delta-domain 延拓引理需要先证明或替换，引理是证明途中必须先立住的小定理，它站不住，依赖它的推理就有缺口。ProofAtlas 同时提醒，手稿里关于 e 的 π² 次幂超越性的部分结果，单独够不上 Schanuel 猜想的完整证明。</p>
-<p>三份手稿里，Schanuel 猜想是被讨论最多的一份，Hacker News 的帖子就指向它。它属于超越数论，这个分支研究 e、π 这类超越数的代数性质，超越数指不能成为任何整系数多项式方程根的数。这个猜想悬置数十年，被视作该方向的核心问题，一旦被证明，Lindemann-Weierstrass 定理、Gelfond-Schneider 定理以及 e 与 π 的代数独立性等经典结论都能从中统一推出。这份手稿若真立得住，影响可能越过数学圈，因为作者是一位未具名的内部模型，等于把「AI 能做多深的数学」直接摆上了台面。</p>
-<p>这件事的分量在声明与验证的落差上。OpenAI 把手稿公开挂进仓库，等于邀请全世界来查；ProofAtlas 的两处指认说明查的人已经到位，缺口也已经点名。接下来看社区能否逐条核验推理，或者推进形式化验证。在结论出来之前，准确的表述就是「OpenAI 声称证明了 Schanuel 猜想」，「声称」两个字一个都不能少。</p></div></details>
+    <div class="article-card" data-id="raw-5e8603ec6ca2">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">GPT-6.3 Astra 拆解，静图加代码做视频与 3D</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 开放 GPT-6.3 Astra 约 48 小时后，开发者 Simon Willison 于 12 月 13 日发表个人博客，拆解这款模型生成视频和 3D 内容的实测路径。按他在文中的说明，OpenAI 今年早些时候已退役视频模型 Sora，GPT-6.3 Astra 转而调用静态生图工具并自写 C++ 等代码来合成 30 秒动画，还能在 Codex 里改造游戏、驱动本地 Blender 建模。实测也记录了模型的明显短板，包括游戏界面审美趋同与 Blender 镜头外偷工减料，此外 ChatGPT 的 memory 功能会在未经请求时把个人上下文悄悄带进对话。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>社交平台上刷屏的 Astra 视频和 3D 作品，经由 Simon Willison 拆解后，展现出了一条完全可审计的软件工程路径。参考图、动画逻辑和音频合成都以源码形式落地，开发者可以直接修改局部代码参数，省去反复抽卡重生成的成本。对打算用 GPT-6.3 Astra 做游戏原型或 3D 演示的团队而言，这篇实测还提前指出了默认美术风格雷同与镜头死角漏建模型的问题，同时提醒使用者防范后台记忆悄悄改写提示词上下文。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 开放 GPT-6.3 Astra 大约 48 小时后，开发者 Simon Willison 在 12 月 13 日发表个人博客，用几组亲手跑出来的实验，把这款模型在视频和 3D 创作上的底层做法拆了一遍。根据 Simon Willison 在文中的说明，OpenAI 已于今年早些时候退役视频生成模型 Sora，GPT-6.3 Astra 输出动画时走的是静态图像加自写代码的合成路线。</p>
+<p>为了看清具体链路，Simon Willison 在 ChatGPT iOS 应用的新建 Work 会话中开启 GPT-6.3 Astra Ultra 模式，照搬了 Matthew Berman 用过的提示词，让模型制作一段尽可能低俗浮夸的 AI 风格短片。模型先调用 image_gen 工具画出 6 张参考图，每张图按三联画排布包含 3 个分镜。该工具未对外暴露底层图像模型的版本号，Simon Willison 推测背后是 11 月 4 日发布的 ChatGPT Images 2.6。</p>
+<p><img alt="Astra 用 image_gen 生成的三联参考图，展示鹈鹕骑车送点赞救小猫的三个分镜" src="https://static.simonwillison.net/static/2026/triptych.jpg" /></p>
+<p>拿到静态分镜后，Astra 给这段 30 秒短片专门写了一套 C++ 动画引擎。Simon Willison 要来全部构建脚本并上传到 GitHub 后统计，整个工程包含 1635 行 C++、660 行 Python 和 158 行 JavaScript，这也是他首次遇到热衷于写 C++ 的大模型。在具体模块里，tears.h 负责模拟眼泪的流体运动，money.h 完全用代码绘制旋转硬币和飘落钞票。为了表现鹈鹕蹬车，cycling.h 直接从静态图里抠出腿部像素，再变形模拟蹬腿动作。</p>
+<p>声音和字幕同样由代码拼装出来。旁白调用了 CMU 的轻量级开源语音合成引擎 Flite，脚本 speech.py 通过 Python 的 ctypes 接口把指令传给底层 C 语言库来发声。配乐由 Python 经 ctypes 驱动软件合成器 FluidSynth，加载 TimGM6mb.sf2 音色库把乐谱转成乐器音频，字幕则交由 Node 脚本 type.js 搭配 OpenSans-ExtraBold.ttf 与 NotoColorEmoji.ttf 字体渲染。</p>
+<p>这段短片也暴露出 ChatGPT 记忆功能的隐蔽干预。小猫生日零点赞哭淹迪拜的剧情里，突然冒出一只骑自行车的肌肉鹈鹕前来救援。Simon Willison 起初怀疑模型权重记住了他常年用来测试模型的鹈鹕梗，排查后才发现是 ChatGPT 的 memory 功能在未经请求的情况下，把鹈鹕骑单车等一大串个人上下文悄悄塞进了对话。他在文中直言自己一直不喜欢这个设计。</p>
+<p>谈到算力开销，Simon Willison 表示自己在 ChatGPT Work 和 Codex 的大部分实测里都开着 Ultra 模式。他目前订阅 200 美元月费的 OpenAI 套餐，GPT-6.3 相比 6.2 提供了 3 倍用量额度，默认使用 Ultra 仍未超出预算。</p>
+<p>走出纯视频测试，Simon Willison 在 Codex 里把 Astra 放进自己的 Battle Drones 即时战略游戏仓库，让它基于此前主要由 Claude Opus 5.5 搭建的代码改进玩法和画面。Astra 新增了可操控单台 Goliath 机甲的 Afterglow 街机模式，并给坦克加上驶过的履带痕迹。它还重绘了整个启动界面，画面左边立着蓝色巨型机器人和斜体粗标题，背景是橙色天空，配上醒目的黄色按钮。</p>
+<p><img alt="Astra 为 Battle Drones 重做的游戏启动界面，采用斜体粗标题、橙色天空与黄色按钮" src="https://static.simonwillison.net/static/2026/battle-drones-astra.jpg" /></p>
+<p>不过模型在美术风格上的固定套路很快露了出来。另一位开发者 David Cramer 贴出了 Astra 帮他生成的 Riftfront 游戏启动页，同样摆着斜体粗标题和显眼的黄色开局按钮，布局几乎同款。David Cramer 坦言，自己当天已经见过半打长相雷同的作品。</p>
+<p>换到本机 3D 软件 Blender 里，Astra 的取巧方式更加直观。Simon Willison 让模型先上网搜集参考图，再调用开源 3D 建模软件 Blender 制作一段逼真的新西兰鸮鹦鹉短视频。第一帧的橄榄棕色羽毛质感很亮眼，点击播放后却发现鹦鹉的面部与身体动作完全脱节。</p>
+<p><img alt="Blender 中的鸮鹦鹉模型，羽毛在镜头不可见的下方戛然而止且没有腿脚" src="https://static.simonwillison.net/static/2026/kakapo-blender.jpg" /></p>
+<p>Simon Willison 打开这个足有 130MB 的 Blender 工程文件一看，模型为了堆羽毛占掉大量体积，却只建了镜头拍得到的那一面，鸟体下方光滑漆黑，连腿和脚都没建。他认为如果提示模型去查鸮鹦鹉的视频并用视频分析能力参考动作，效果或许会好些。</p>
+<p>同批开放 48 小时内，社交平台上也涌现出不少开发者用 Astra 写代码建成的 3D 场景，比如 Victor E. Nunez 用 Three.js 搭建了占地 184 英亩、种有 38219 棵树的园林，Sharif Shameem 用 Blender 重建了旧金山的 Sutro Baths 浴场。这组实测展示了 Astra 编排多套工具和自写底层代码的硬实力。实际用起来时，既要防着模型在镜头死角省事、输出雷同的美术界面，也要留意 ChatGPT 记忆功能在后台悄悄带入个人上下文。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未出现该声明事件，本次为 OpenAI math 仓库挂出三大猜想 AI 证明手稿的首度报道，保留全新标签。</div>
-            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">AI 证明</span><span class="tag">数论</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50869920" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a>
-<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-80ef1806c9d9" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>GPT-6.3 Astra 开放约 48 小时后，Simon Willison 于 12 月 13 日首次公开代码级拆解，披露其用静态参考图加 1635 行 C++ 等自写引擎合成视频的完整链路，并给出游戏审美趋同与 Blender 建模缺陷等一手实测证据。</div>
+            <div class="tags-row"><span class="tag">GPT-6.3 Astra</span><span class="tag">OpenAI</span><span class="tag">视频生成</span><span class="tag">3D 建模</span><span class="tag">实测拆解</span></div>
+            <div class="links-row"><a class="ext-link" href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">Source <span class="domain">simonwillison.net</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI / Tech on Instagram: "This whole video was made by GPT-6.3 Astra, and it is not AI video. GPT-6.3 Astra is OpenAI’s newest…"</div>
+                        <div class="source-url"><a href="https://www.instagram.com/reel/Dg18oFWT-Ev" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Introducing GPT‑6.3 Astra</div>
+                        <div class="source-url"><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Giải pháp AI & Tự động hóa - Vibe AI Labs on Facebook: "❓ GPT-6.3 Astra đã được OpenAI công bố chưa? Cái tên thì đã đi trước. Nó xuất hiện trong video lập t…"</div>
+                        <div class="source-url"><a href="https://www.facebook.com/groups/openclaw.vietnamcommunity/posts/1722780736526887" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GPT-6.3 Astra: почему возвращение сложнее, чем утечка</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/ru/blog/gpt-6-3-astra-comeback-pattern-leak" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GPT-6.3 Astra Pricing, Access, and Usage Limits Explained | MindStudio</div>
+                        <div class="source-url"><a href="https://www.mindstudio.ai/blog/gpt-6-3-astra-pricing-usage-limits" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-f155da5aafba">
-            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.3/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50861626" target="_blank" rel="noopener">AI 代理半年为 AMD 移植 127 个 CUDA 项目，38 个 PR 落地</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>AMD ROCm 官方博客 12 月 11 日发布复盘，介绍 MOAT 项目头六个月的成绩。MOAT 全称 Migration Orchestration via Automated Translation，2026 年 5 月底启动，用 Claude Code、Codex 等 AI 编码代理把 CUDA 项目自动移植到 AMD 的 HIP/ROCm 平台。截至 2026 年 11 月 30 日，127 个移植完成并通过项目自带的测试，向上游发出的 119 个 PR 里 38 个已合并或落地，涉及 Meta FAISS、NVIDIA barney 与 cuBQL、COLMAP、Leela Chess Zero、k2、PyTorch3D、TornadoVM。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 编码代理的演示很多，能交出可核对工程账的不多。这份复盘里的数字都能回溯到具体仓库，38 个合并 PR 对应的全是实际在用的项目，COLMAP 的 README 已经写明支持 AMD GPU。顺带修出的 bug 受益面更广，至少 70 个潜伏 bug 在 CUDA 路径上同样存在，修复惠及项目的全部用户。AMD 平台缺软件是老问题，这份账目说明缺口能靠一条带人工把关的代理流水线一块块补上，每一步还要过维护者那一关。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>AMD ROCm 官方博客 12 月 11 日刊登了一篇六个月复盘，作者 Jeff Daily 交出 MOAT 项目（Migration Orchestration via Automated Translation）的阶段账目。项目 2026 年 5 月底启动，让 Claude Code、Codex 这些现成的 AI 编码代理接力干活，把 CUDA 项目一批批搬到 AMD 的软件栈上。CUDA 是 NVIDIA 主导的 GPU 计算生态，代码默认只跑在 NVIDIA 显卡上，AMD 给出的对应路径是 HIP 和 ROCm，前者是一套可移植的 C++ GPU 编程模型，后者是 AMD 开源的 GPU 计算平台。截至 2026 年 11 月 30 日，MOAT 完成 127 个移植，全部在 AMD GPU 上跑通了项目自带的测试，其中 105 个在两种波前宽度和 Windows 上都过了关；向上游发出的 119 个 PR 里，38 个已经合并或落地，包括 Meta 的 FAISS、NVIDIA 的 barney 和 cuBQL，以及 COLMAP、Leela Chess Zero、k2、PyTorch3D、TornadoVM。</p>
-<p><img alt="MOAT 用 AI 代理把上百个 CUDA 项目移植到 ROCm 的题图" src="https://rocm.blogs.amd.com/_images/software-tools-optimization-moat-agent-ports-images-moat-thumbnail.webp" /></p>
-<p>流水线的分工写在明面上。发现环节筛出 587 个候选仓库，人工筛掉已支持 AMD 或已被别人移植过的项目，179 个被采纳并 fork（复制仓库到自己组织下修改）进 AMD-Ecosystem。每个项目依次经过摄入、规划、移植、审查、验证五个角色。开头做摄入，查许可证、找现成的 AMD 移植、写推荐意见，项目采不采纳由人拍板。接下来规划读构建系统、挑移植策略，移植动手改代码，审查有权把不合格的改动打回重做。排在最后的验证最花功夫，代理要在真实硬件上反复跑项目自带的测试。人的边界也写在工具里，许可证放不放行、关卡能不能豁免由人决定，一切对上游可见的动作更是如此，每个 PR 发出前都要有真人读过并批准，描述里写明出自代理之手。每个项目最多发一个 PR，也不做定时追问，维护者用一条评论或一个 opt-out issue（声明退出的工单）就能叫停，工具随后在三处强制生效。</p>
-<p>验证关卡的设置专门针对架构差异。AMD 把一组同步执行的 GPU 线程称为 wavefront，对应 CUDA 里的 warp，宽度随显卡家族变化。wave64 关卡跑在 Instinct MI200、MI300 和 MI350 上，覆盖 GCN 与 CDNA 1 到 4 这些较老的架构；wave32 关卡覆盖较新的 RDNA 和 CDNA 5，也就是 MI450 那一代，测试机换成 Radeon RX 7000 和 RX 9000；第三道关最朴素，找一台插着 AMD 显卡的 Windows 电脑再过一遍。wave64 抓到的 bug 最多，CUDA 代码几十年默认 warp 是 32 线程，不少项目把这个数字写死在数组大小里，编译器毫无提示。原文反复强调一条限制，测试结果只对被测的那个确切 commit（一次提交的代码快照）有效，代码一改，所有平台都得重新验证。</p>
-<p>移植顺带带回一串收获。至少 70 个项目自身潜伏着 bug，分布在 40 个项目里，这些问题在 CUDA 路径上同样存在，修复惠及项目的全部用户；45 个 issue 提给了 ROCm 和 AMD 的 GPU 库；底层编译器 LLVM 也收到 8 个 bug 报告，其中一个的修复已在评审中。这些教训连同 93 种运行时故障模式，累计超过 330 条，写进公开的 moat-cuda-to-rocm 技能，下一个移植者不管是人还是代理都能直接加载。工作量同样有账可查，代理消耗约 1.11 亿 token，6257 次构建命令里 1992 次失败，约合每个完成的移植背后有 16 次失败构建；中位移植改动约 500 行，最小的一个只动 2 个文件、新增 26 行删 2 行。原文提醒 token 数是近似值，只能当下限，这些数字衡量的是工作量，不构成性能结论。</p></div></details>
+<div class="article-card" data-id="raw-0cbb7db22e60">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/" target="_blank" rel="noopener">DeepMind 发布 AlphaFold Kinome，1.5 亿多条预测为激酶筛选排序</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google DeepMind 于 12 月 10 日发布（据多方报道）激酶信号预测模型 AlphaFold Kinome，本文依据 MarkTechPost 12 月 13 日的整理稿梳理。该模型基于 AlphaFold 3 改造，针对蛋白质上指定的磷酸化位点，能对全部候选丝氨酸/苏氨酸激酶排出概率顺序并附带校准置信度，帮助研究者优先测试最靠前的候选激酶。团队同步在 AlphaFold 数据库上线了 154,683,151 条预计算预测，覆盖人类、小鼠、果蝇、线虫和两种酵母共 6 个物种并链接 UniProtKB 编号，但模型不覆盖酪氨酸激酶，代码与权重也需等待同行评审后才发布。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>超过 95% 的已知蛋白磷酸化位点目前找不到对应激酶，而传统多肽筛选只能测短片段，难以捕捉完整蛋白质的三维折叠信息。AlphaFold Kinome 在三维结构层面给全长底物与激酶配对打分，在 617 个留出人类位点、372 个活性激酶的论文自报测试中，将真实激酶中位排名从多肽筛选的 33 压到 12；仅凭人类和小鼠数据训练，模型就在裂殖酵母零样本测试中拿到中位排名 4，并在 Paul Nurse 实验室活体关闭 Ark1 的实验中，16 个依赖位点里有 8 个把 Ark1 排到第 1 位。配合 5 级置信度分层，它能把昂贵的湿实验排查变成可排序的短名单，但 47.00% 的 Top-10 准确率也说明超过一半真实激酶仍排在前十之外，最终确认因果关系仍须依靠湿实验。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>细胞里的蛋白质随时要开关切换，负责拨动开关的激酶会往蛋白特定位点贴上磷酸基团标签。质谱仪已经能批量扫出这些磷酸化位点，但超过 95% 的已知位点至今不知道由哪个激酶负责，靠实验室逐一排查耗时又费钱。Google DeepMind 的新模型 AlphaFold Kinome 于 12 月 10 日发布（据多方报道），本文依据 MarkTechPost 12 月 13 日的整理稿梳理其架构、实测与边界。这套基于 AlphaFold 3 改造的模型，能针对给定的蛋白位点给所有候选丝氨酸/苏氨酸激酶排出概率顺序并给出校准置信度，把原本昂贵的湿实验筛选变成一份可排序的短名单。团队同步在 AlphaFold 数据库上线了 154,683,151 条预计算预测，覆盖人类、小鼠、果蝇、线虫和两种酵母共 6 个物种，条目直接关联 UniProtKB 编号。</p>
+<p>传统多肽筛选只能测短短的氨基酸片段，难以反映完整蛋白质的三维折叠环境，AlphaFold Kinome 直接基于三维结构给激酶和底物配对打分。模型沿用冻结后的 AlphaFold 3 主干，在主干每一层加入 LoRA 低秩适配器（只训练少量新增参数，原主干参数保持不变），输入激酶序列、全长底物蛋白以及镁离子（Mg2+）和 ADP 辅因子。受限于窗口长度，输入按 768 个 token 裁剪，保留激酶催化域以及目标位点两侧各 7 个残基。主干之上接出一组 16 头集成模块，专门读取激酶与底物结合界面的注意力信息，路由器在训练时调用 4 个头，推理时启用全部 16 个头。每个头同时预测亲和力与不确定性，汇总后输出排序分和校准概率 P(k,s)。团队还把前 10 位激酶的 P(k,s) 加总定义为信任分 ETD@10，将位点划分为从极高到极低共 5 个置信等级。如果要在全蛋白质组上做快速扫描，推理阶段也能省去结构头，切到纯序列模式提速。模型总参数量尚未披露，训练先用来自 GPS 6.0 的约 15,000 对人工整理人类与小鼠样本，再用细胞提取物质谱筛选补充约 4,400 对自训练样本，去掉自训练环节会让排序综合指标 auCDF@25 相对下降约 15%。</p>
+<p>在论文自报的留出人类基准上，团队用 617 个位点测试全部 372 个活性人类丝氨酸/苏氨酸激酶。衡量指标 MTKR 指真实激酶的中位排名，数值越低越好。对比 6 种方法，AlphaFold Kinome 的 MTKR 为 12.0，明显领先多肽筛选工具 Kinase Library（PSSMs）的 33.0，也优于蛋白语言模型 KolossuS（ESM2-15B）的 44.0 和 DARKIN 基线（ESM1v）的 46.0；原生 AlphaFold 3 直接做探针（AF3-Pairformer probe）或零样本打分（AF3-iPAE）则只排到 100.0 和 131.0。即使把候选池限定在多肽筛选覆盖的 310 个激酶内，AlphaFold Kinome 依然以 12 比 31 保持优势。置信度分层也和实际准确度对得上，最低信任档位的中位排名为 51，最高档位收窄到 5，主动放弃最低档位预测仍能保留 89.8% 的位点。不过 Top-10 准确率（Acc@10）为 47.00%，虽高于 Kinase Library 的 29.98%，但这个数字也说明超过一半的真实激酶仍排在前十之外，且上述全部榜单分数目前均来自预印本论文自报。</p>
+<p>跨物种测试和活体实验进一步检验了模型的实用性。模型全程只使用人类和小鼠数据训练，直接零样本迁移到包含 109 个激酶的裂殖酵母（S. pombe）上，真实激酶中位排名达到 4，好于人类 PSSMs 的 17，42 条已标注通路关联中有 33 条（79%）排进前 5。研究团队随后与弗朗西斯·克里克研究所（Francis Crick Institute）的 Paul Nurse 实验室合作，在活体酵母里关闭激酶 Ark1。磷酸化蛋白质组学实验检出了 14 个蛋白上的 16 个 Ark1 依赖位点，其中 11 个此前未被标注。在这 16 个位点中，AlphaFold Kinome 有 8 个将 Ark1 排在第 1 位，中位排名达到 1.5。此外，Google Antigravity 平台已上线 AlphaFold Kinome 技能，一个 Gemini 代理曾调用它并结合公开癌症数据复原出一条已知通路。</p>
+<p>在把结果用于实验前，几条边界和限制必须先看清。覆盖范围上，AlphaFold Kinome 只处理丝氨酸/苏氨酸激酶，完全不覆盖酪氨酸激酶，作为对照，Kinase Library 覆盖了 75 种以上酪氨酸激酶。开放与许可方面，目前能查到的只有预计算预测库，模型代码与权重需等论文通过同行评审并正式发表后才会公布，EMBL-EBI 标注的学术许可为 CC-BY-NC，DeepMind 也明确限定为非商业研究免费。Unite.AI 还提醒了一点生物学前提，三维结构上合理（plausible）不等于细胞内真实发生磷酸化，激酶和底物能否在活细胞里发生反应，还要看蛋白表达、亚细胞定位与细胞周期时机的配合。对实验室来说，AlphaFold Kinome 给出的是一份用来排优先级的短名单，要确立因果关系仍须依靠湿实验验证。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>MOAT 始于 2026 年 5 月底，本文是截至 11 月 30 日的六个月阶段汇报，新增 127 个移植、38 个合并 PR 等数据，历史日报未报道过该项目。</div>
-            <div class="tags-row"><span class="tag">AI 编码代理</span><span class="tag">AMD</span><span class="tag">ROCm</span><span class="tag">CUDA 移植</span><span class="tag">开源生态</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50861626" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html" target="_blank" rel="noopener">Original article <span class="domain">rocm.blogs.amd.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重与语义历史库均无匹配记录。据多方报道，AlphaFold Kinome 于 12 月 10 日首次公开发布，本文依据 MarkTechPost 12 月 13 日整理稿报道；本次同步上线 6 个物种共 154,683,151 条激酶预测及留出人类基准、裂殖酵母零样本与 Ark1 活体实验结果，属于全新发布。</div>
+            <div class="tags-row"><span class="tag">AI for Science</span><span class="tag">AlphaFold</span><span class="tag">DeepMind</span><span class="tag">蛋白质组学</span><span class="tag">计算生物学</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AlphaFold Kinome: 150M Kinase Predictions Released | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/alphafold-kinome-deepmind-kinase-signaling-predictions-150-million-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google DeepMind 发布 AlphaFold Kinome：基于 AlphaFold 3 预测激酶如何开关蛋白，AlphaFold 数据库新增 6 个物种 1.5 亿多条激酶信号预测 — AICoder</div>
+                        <div class="source-url"><a href="https://aicoder.com/zh/news/news-20261210-google-deepmind-alphafold-kinome-kinase-signaling-150m-predictions-alphafold-database-six-species-antigravity-skill" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">DeepMind Launches AlphaFold Kinome to Map Cellular Wiring | AI News GlobAI</div>
+                        <div class="source-url"><a href="https://www.globai.org/blog/deepmind-launches-alphafold-kinome-to-map-cellular-wiring" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">DeepMind Publishes AlphaFold Kinome to Map Cell Signalling Across Six Species</div>
+                        <div class="source-url"><a href="https://diyai.io/news/deepmind-alphafold-kinome-cell-signalling" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AlphaFold Kinome Predicts Kinase–Substrate Links in Six Species – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/alphafold-kinome-predicts-kinase-substrate-links-in-six-species" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-9736e676b890">
-            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">tools</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://github.com/CopilotKit/OpenBot" target="_blank" rel="noopener">OpenBot 推进到 v1.2.13，把企业 AI 同事装进自托管工作区</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>CopilotKit 开源的 OpenBot 推进到 v1.2.13，仓库已有 2689 次提交，移动端此前已上架 App Store 和 Google Play。它是一个可自托管的「AI 同事」工作区，模型可选 OpenAI、Claude、Gemini 或 OpenAI 兼容端点，外部智能体通过 AG-UI 协议接入，入口覆盖 macOS、Windows 桌面、Web、iOS、Android、Slack 和 Teams。本次增量包括双 Helm chart、企业版 OpenBot for Business 早期访问、默认可关闭的管理代理、沙箱与共享电脑模式的区分，以及 Composio 应用自动开通。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业想用 AI 员工又不想把数据、模型和智能体交给闭源服务，OpenBot 把这三样都留在企业自己的基础设施里。治理能力落在具体页面和策略上，公司登录、角色、工具权限、审批与审计在工作区这一层统一执行，Bot 用工具和电脑也受同一套策略管。已经用 LangGraph、CrewAI 等框架写了 agent 的团队，接一个 AG-UI 端点就能把现有 agent 装进带治理的工作区，不用重写。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>CopilotKit 开源的 OpenBot 推进到 v1.2.13。这个项目由 AG-UI 协议的创建者 CopilotKit 维护，定位是可自托管的「AI 同事」工作区，应用模板采用 MIT 许可。仓库已积累 2689 次提交，iOS 与 Android 应用此前就上架了 App Store 和 Google Play，今天它还登上 GitHub Trending 日榜第三。本次值得展开的，是 v1.2.13 这一版带来的增量。</p>
-<p>企业想用 AI 员工，又不想把数据、模型和自己养的智能体交出去，这是项目对准的诉求。OpenBot 的聚合方式是两头都不锁定。模型这一头，OpenAI、Claude、Gemini 都能接，也可以通过 OpenAI 兼容端点用托管或自建的开源模型，供应商关系留在企业手里。智能体这一头，已经写好的 agent 通过 AG-UI 协议（一套定义 agent 和用户如何交互的开放协议）接入工作区，覆盖 LangGraph、CrewAI、Mastra、Pydantic AI、Google ADK、Claude Agent SDK、AWS Strands、Microsoft Agent Framework 等框架，工具用 MCP 协议（连接外部工具的开放协议）接入，前端和后端可以独立演进。入口覆盖 macOS 与 Windows 桌面、Web、iOS、Android、Slack 和 Teams。</p>
-<p>治理设计落在工作区这一层。公司登录、角色、工具权限、动作策略、审批与审计统一生效，具体入口是 /admin/audit 和 /admin/boundaries 两个管理页，可以在后者里加 deny 规则或预设，Bot 动用工具和电脑同样受这套策略约束。</p>
-<p>v1.2.13 的增量集中在部署与治理两处。每个版本现在同时发布两个 Helm chart（Kubernetes 上的部署包），openbot-bundle 把 OpenBot 和 CopilotKit Intelligence（负责持久会话、记忆与企业治理服务的组件）一起装到同一个 PostgreSQL 上，openbot 这个 chart 则指向一个已在运行的 Intelligence。v1.1.2 之后的 chart 默认会往 openbot-system 命名空间装一个 CopilotKit 管理代理，它每分钟经双向 TLS 发一次心跳，内容只有版本号、镜像摘要、迁移状态和 Pod 就绪数，不含会话、消息、文件、提示词、密钥或日志，设置 management.enabled=false 可以关掉。沙箱模式靠 agent-sandbox 控制器给每个人一台独立电脑；共享电脑模式里所有 Bot 跑在同一台电脑上，一个 Bot 的命令能读到他人文件，官方明确它只适合概念验证，安装时要设置 openbot.computers.sharedModeAcknowledged=true 确认知情。此外，用 CopilotKit CLI 登录后启动，Composio 应用会自动开通，开通失败时 OpenBot 照常启动，只是应用不可用。企业版 OpenBot for Business 也开放了早期访问，把公司登录、工具权限、审批与审计打包给团队，可部署在客户自有基础设施。</p>
-<p>部署一共四条路。Mac 的 dmg 安装包已做公证，分苹果芯片和 Intel 两个版本，Windows 提供 x64 签名安装包，官方说明不需要终端和开发工具；一条 docker run 命令可以起单镜像，内嵌 PostgreSQL，端口 3001；从源码跑则用 docker compose，需要 Bun 1.4 以上，端口 3010，Windows 用户要在 WSL 2 的 Ubuntu 里操作；企业上 Kubernetes 走 Helm，评测环境约需 3.15 vCPU，在 EKS 上是三台 t3.large 节点。许可证分两层，应用模板 MIT，可 fork 可白标；CopilotKit Intelligence 单独授权，笔记本个人使用有免费本地许可，30 天要续期一次，Kubernetes 评测用试用许可，生产环境需商业许可。</p>
-<p>顺带提醒老读者，它和本报 10 月 16 日报道的 CopilotKit CLiF 是两个不同产品。</p></div></details>
+<div class="article-card" data-id="raw-1b267863f2af">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 7.4/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50871497" target="_blank" rel="noopener">编码插件 Superpowers 实测，强模型少解题还更贵</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>12 月 12 日，OpenAI 应用 AI 工程师 Randal S. Olson 在个人博客公布了一项针对热门 AI 编程插件 Superpowers 的对照实验，并开放了复现仓库。他在 Codex 环境中挑选 42 个真实代码仓库 issue，对比 Sol、Terra 和 Luna 三个模型开启与关闭 Superpowers 后的表现。结果显示，较强的 Sol 解题率从 65.5% 降到 54.8%，Terra 从 56.0% 降到 53.6%，能力较弱的 Luna 则从 27.4% 升到 34.5%。三款模型的单任务中位耗时与估算 token 成本全部上升，Sol 单个 issue 的中位成本从 0.75 美元涨到 2.19 美元。这项测试属于作者的个人实测，并不代表 OpenAI 的官方结论。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>过去不少开发者默认给 AI 编程代理叠加上规格文档、计划和审查步骤总归利大于弊，这次对照数据给出了可核验的反例。Olson 推测，强制流程把每一步做法写得太细，让新一代强模型少了自行寻找更优解的余地，他还引用 Anthropic 的报告佐证，称 Anthropic 给较新模型删掉 80% 以上的 Claude Code 系统提示后，编码评测未出现可测量的成绩下滑。对每天重度使用编码代理的开发者而言，最实用的做法是在每次升级底座模型后，重新测试手头沿用的 skills 和 AGENTS.md 规则，按实测效果决定保留还是精简，避免花着近三倍的 token 账单却拿到更低的通过率。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>许多重度使用 Codex 或 Claude Code 的开发者，都习惯装上热门插件 Superpowers，让 AI 编程代理在动手改代码前先写需求规格与实现计划，改完后再执行测试和补丁审查。OpenAI 应用 AI 工程师 Randal S. Olson 此前也是这套插件的忠实用户，过去听到有人建议模型一升级就清掉旧指令和技能包，他常觉得多余。12 月 12 日，他在个人博客上公布了自己跑完的一组对照实测，并公开了基准仓库供外界复现，结果让这位老用户颇感意外。这项测试属于他的个人实验项目，并不代表 OpenAI 的官方结论。</p>
+<p>为了避免主流编程榜单分数接近满分、难分高下的情况，Olson 挑选了 42 个来自真实代码仓库的编程 issue，在 Codex 中分别用 Sol、Terra 和 Luna 三个模型跑了开启与关闭 Superpowers 两组对照。其中 30 个任务取自 Longtail-SWE 的高难度分片，这个评测集专门收录常规榜单里较少出现的小众编程语言任务；另外 12 个取自面向常见语言的 SWE-bench-Live，覆盖 Python、TypeScript 和 Go 项目。每个生成的补丁必须通过全部必需检查，才算真正解决。</p>
+<p>合并统计 42 个 issue 的解题率后，较强模型装上插件后解题率反而下滑。最强的 Sol 关闭 Superpowers 时解题率为 65.5%，开启后降到 54.8%，掉了超过 10 个百分点。居中的 Terra 从 56.0% 降到 53.6%。唯独能力较弱的 Luna 解题率逆势上升，从 27.4% 升到 34.5%。从这组分化数据看，强制流程对能力有限的小模型依然能帮上忙，放到 Sol 这一档强模型上则拉低了通过率。</p>
+<p><img alt="三模型带与不带 Superpowers 的解题率对比" src="https://www.randalolson.com/assets/2026/12/superpowers-issues-solved.png" /></p>
+<p>解题率有升有降，耗时和账单却全部上升。由于 Superpowers 要求代理在改代码前后补写大量文档，并反复执行测试与代码审查，Sol、Terra、Luna 三个模型的单任务中位耗时全部拉长。</p>
+<p><img alt="三模型带与不带 Superpowers 的单任务耗时箱线图" src="https://www.randalolson.com/assets/2026/12/superpowers-runtime.png" /></p>
+<p>比等待时间更让开发者头疼的是 token 开销。计入主会话和全部子代理之后，三款模型的单任务中位估算成本全部上涨，其中 Sol 解决单个 issue 的中位成本从 0.75 美元升到 2.19 美元，接近原来的三倍。多花近三倍预算和更多时间，强模型交出的合格补丁反而变少。</p>
+<p><img alt="三模型带与不带 Superpowers 的单任务估算成本对比" src="https://www.randalolson.com/assets/2026/12/superpowers-cost-usd.png" /></p>
+<p>Olson 坦言自己没有逐一拆测插件里的单个步骤，暂时无法判定究竟是哪一环拖慢了速度或拉低了 Sol 的解题率。他推测症结在于插件管得太细，直接替模型规定了每一步该怎么干，而新一代强模型已经能自行决定解题路径，把步骤写死反而让它们少了寻找更优解的余地。他还引用 Anthropic 的报告佐证这个判断，称 Anthropic 给较新模型删掉 80% 以上的 Claude Code 系统提示后，编码评测未出现可测量的成绩损失。按他的设想，如果指令把重心放在说清目标和验收标准，在模型升级后就能继续管用。</p>
+<p>放到更广泛的社区评测与团队实践里看，Superpowers 的实际价值取决于模型强弱和任务场景。2026 年 6 月，开发者 Norbert Laszlo 曾在 500 个跨仓库任务上对比 Codex 搭载 gpt-5.4 时带与不带 Superpowers 的表现，解题率从 45.6% 微升至 47.8%。BenchKeeper 收录的 AgentStackBench 记录了同样的结果，重算后的 McNemar 检验 p 值约 0.235（一般低于 0.05 才算具有统计学显著性），说明这 2.2 个百分点的差距在统计学上并不显著；该记录同时显示，单个任务的 token 用量从 156 万涨到 218 万（约四成增幅），耗时从 6 分 13 秒拉长到 7 分 26 秒。工程团队在实际项目里则更看重减少返工，开发者 Ewan Mak 在 Medium 撰文分享从 Cursor 迁移到 Claude Code 的经验时提到，Superpowers 强制执行的测试驱动开发（TDD，先写测试用例再写功能代码）明显减少了线上回归 bug，只是构建速度变慢，token 和时间开销也跟着上升。</p>
+<p>对照 Olson 的 42 题实验与社区积累的 500 题基准及团队实践，这套插件的适用范围就比较清楚了。强模型挂载全套强制流程插件，多花的耗时和费用几乎每次都会出现，解题率却未必提高，甚至可能下滑，而较弱模型或对回归缺陷容忍度极低的工程依然能从中获益。Olson 给开发者的行动建议很克制，每次升级底座模型后，把沿用已久的 skills 和 AGENTS.md（用于写明项目规范与偏好的说明文件）拉出来重新测试一遍，根据新模型的实际成绩决定保留或精简，不必急着一刀切地全盘删除。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未出现，精读判定为既有项目的显著更新，仓库已有 2689 次提交且移动端已上架，本次增量集中在 v1.2.13 的部署与治理改动。</div>
-            <div class="tags-row"><span class="tag">AI Agent</span><span class="tag">开源</span><span class="tag">自托管</span><span class="tag">企业级</span></div>
-            <div class="links-row"><a class="ext-link" href="https://github.com/CopilotKit/OpenBot" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>作者于 2026 年 12 月 12 日首次公开 42 个真实编程 issue 上 Codex 三款模型（Sol、Terra、Luna）带与不带 Superpowers 的解题率、耗时与成本对照结果及复现仓库，并引发 Hacker News 讨论，此前未在历史日报中报道。</div>
+            <div class="tags-row"><span class="tag">AI 编程代理</span><span class="tag">Codex</span><span class="tag">Superpowers</span><span class="tag">基准评测</span><span class="tag">工程实践</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50871497" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/" target="_blank" rel="noopener">Original article <span class="domain">www.randalolson.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Superpowers für Coding-Agenten: Bessere Software oder mehr KI-Bürokratie?</div>
+                        <div class="source-url"><a href="https://florian-gahn.de/blog/superpowers-coding-agenten" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">The Superpowers plugin is probably making your AI coding agent worse | Dr. Randal S. Olson</div>
+                        <div class="source-url"><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">https://raw.githubusercontent.com/ESchuderer/BenchKeeper/main/evaluations/workflow-frameworks/superpowers.md</div>
+                        <div class="source-url"><a href="https://raw.githubusercontent.com/ESchuderer/BenchKeeper/main/evaluations/workflow-frameworks/superpowers.md" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Superpowers: What It Is & How It Teaches AI Agents Engineering Discipline - HoangYell</div>
+                        <div class="source-url"><a href="https://hoangyell.com/superpowers-ai-agents-discipline" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Superpowers, GSD, and gstack: What Each Claude Code Framework Actually Constrains | by Ewan Mak | Medium</div>
+                        <div class="source-url"><a href="https://medium.com/@tentenco/superpowers-gsd-and-gstack-what-each-claude-code-framework-actually-constrains-12a1560960ad" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-e8b10be4d97a">
-            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 7.4/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=50869666" target="_blank" rel="noopener">Claude Ultra 周额度标成 Pro 十倍，最贵档位被指缩水</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Anthropic 官网 Claude 定价页调整了个人订阅档位的标注，最贵个人档 Ultra（200 美元/月）现在写明每周用量为 Pro 的 10 倍、已验证账户无 5 小时窗口限制、每月附 200 美元 API 额度。Max 档 100 美元/月，5 倍用量加 100 美元 API 额度。Pro 档 20 美元/月，年付折算 17 美元。Hacker News 帖子 Claude Ultra Plan now only 10x Pro 拿到 49 points，社区认为 Ultra 每周额度比此前缩水。Anthropic 没有发官方公告，变化以页面为准。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这直接关系到订阅者的钱包。Ultra 的价格没动，动的是权益标注，每周额度对 Pro 的倍数、5 小时窗口和 API 附赠额度都写在页面上，社区观感是额度比以前少了，旧数值却无处核对。页面同时写明价格与计划可由 Anthropic 随时调整，订阅者手里的纸面权益并不锁死。对重度用户，Ultra 相对 Max 每月多花 100 美元，换来每周额度翻倍、窗口限制取消和 API 额度多 100 美元，值不值要按自己的用量算。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>事情从 Anthropic 官网的 Claude 定价页说起。页面里最贵的个人档 Ultra（每月 200 美元）现在标注每周用量为 Pro 的 10 倍，已验证账户没有 5 小时窗口限制，每月另附 200 美元 API 额度。Hacker News 今天一个标题为 Claude Ultra Plan now only 10x Pro 的帖子拿到 49 points，发帖人把 only 放进标题，指向 Ultra 每周额度相对以前的缩水。Anthropic 没有就这次调整发布官方公告，目前所有变化都以页面标注为准。</p>
-<p>把三档个人订阅放在一起看更直观。Pro 每月 20 美元，年付折算 17 美元，一次性付 200 美元，用量按每 5 小时和每周两个口径计算。Max 每月 100 美元，每 5 小时和每周的用量都是 Pro 的 5 倍，附 100 美元月度 API 额度，高峰期有优先访问权。Ultra 每月 200 美元，价钱比 Max 翻倍，换来每周额度从 5 倍提到 10 倍，5 小时窗口整个取消（页面脚注写明仅限已验证账户），API 额度也从 100 美元升到 200 美元，页面原文写着 up from $100 on Max。</p>
-<p>顶级模型 Fable 的用法也分档。Max 和 Ultra 用户可以用到每周额度的一半，Pro 用户要用 usage credits 单独付费。页面同时列出 API 报价，Fable 5.2 输入 8 美元、输出 40 美元每百万 token，Opus 5.5 是 4 美元和 20 美元，Sonnet 5.5 是 2 美元和 10 美元，Haiku 5.5 最便宜，输入 0.10 美元起。批量处理可以省一半，Opus 5.5 和 Fable 5.2 还提供 fast mode，价格为标准的 2 倍，速度最高快 2.5 倍。</p>
-<p>值不值取决于用法。每天长时间挂着 Claude Code 写代码的人，Ultra 的账好算，每个月多付 100 美元，换来每周额度翻倍，外加取消 5 小时窗口和翻倍的 API 附赠额度。轻度用户留在 Pro 就够，20 美元档的用量和功能覆盖日常。变数在页面自己写明的那句话，价格与计划可能由 Anthropic 随时调整，这次 Ultra 额度变动就是一个现成的例子。</p>
-<p>社区讨论里最大的争议在于 Ultra 的每周额度到底缩了多少。HN 标题和讨论把「此前额度更高」当作前提，但页面只保留当前的倍数，没有旧数值，缩水幅度无法核对。页面上能确认的变化是 Ultra 的 API 附赠额度从 Max 档的 100 美元水平升到 200 美元，加上取消 5 小时窗口，对重度使用者的实际供给在增加。缩水与加量同时出现在同一次调整里，价格却一分未动，这大概是 HN 发帖人选 only 这个词的原因。</p></div></details>
+<div class="article-card" data-id="raw-ffe58033dcf0">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank" rel="noopener">双语小模型 Bienenelfe-Mini 开源，单卡可跑，全阶段权重公开</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>据 MarkTechPost 12 月 13 日整理，德国 AI 公司 Aleph Alpha 于 12 月 12 日以 Apache 2.0 协议开源了英德双语小语言模型 Bienenelfe-Mini。它总参数 11.9B，采用稀疏混合专家（MoE）结构，每处理一个词元（token）仅激活 0.65B 参数，支持 4 档推理强度与工具调用，并公开了从预训练基座到强化学习各阶段的完整检查点。FP8 权重约 12.2GB 可在单张 H100 或 B200 上运行，压缩到 8GB 的 GGUF Q4_K_M 版本可装进普通笔记本和 CPU。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多数开源模型只放出最终权重，高校实验室和中小团队很难在有限算力下拆解训练过程。Aleph Alpha 把 Bienenelfe-Mini 压到 0.65B 激活参数，单张显卡乃至普通电脑就能运行并做微调和探针实验，强化学习阶段在单节点 8 张 A100 或 H100 上即可复现。由于预训练、中期训练、监督微调（SFT）和每 500 步强化学习（含与不含在线策略蒸馏 OPD）的中间检查点全部公开，研究人员可以直接追踪各训练节点的能力变化，不必从零重训。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>面向学术算力预算场景，德国公司 Aleph Alpha 于 12 月 12 日（多方信源证实发布日期）以 Apache 2.0 协议开源英德双语小模型 Bienenelfe-Mini。据 MarkTechPost 12 月 13 日整理，这款稀疏混合专家（MoE）模型总参数 11.9B，把同家族架构压到每词元（token）仅激活 0.65B 参数，单卡即可开展推理、微调和探针实验。它属 Bienenelfe 家族最小型号，与同社 10 月 5 日被报道的 Kolibri（总参数 78.1B、激活 3.46B）分属不同产品线。</p>
+<p>部署体积覆盖单卡到消费级设备，FP8 权重约 12.2GB 可跑在单张 H100 或 B200，BF16 约 23.8GB 适配单张 A100，GGUF Q4_K_M 量化版 8GB 可进笔记本和 CPU。压缩精度会带来掉分，Q6_K 综合分变动为 +0.2，Q4_K_M 下降 2.0，更低精度的 IQ3_XXS 下降 13.4。官方把各训练阶段的检查点（中途存盘的模型快照）全部放出，包括最终 FP8、每 500 步 BF16 强化学习（RL）检查点（含与不含基于 Bienenelfe 1.1 的在线策略蒸馏 OPD 两版）、独立的 Base 基座（含预训练和中期训练）与 SFT 监督微调仓库，以及 4 档 GGUF，RL 阶段据称单节点 8 张 A100 或 H100 即可完成。</p>
+<p>已公布的基准成绩全部来自 Aleph Alpha 自家评测框架，属于厂商自报，尚无第三方独立复测。后训练模型自报综合分 65.5（英文 63.0、德文 68.0），高于 Qwen3.5 4B 的 59.4，低于 Inkling 2 Mini（激活 3.4B）的 77.5；单项上，数学题 AIME 2026 英文拿到 86.9，科学问答 GPQA Diamond 英文 73.9，编码测试 SWE-Bench Verified 57.8，长文本 RULER 128k 得分 72.6。Hugging Face 模型卡与独立博客 hol.org 都强调了使用边界，官方将其定位为研究用途，明确标注不用于生产，也不作为前沿大模型的替代品。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>属既有订阅体系内的额度与权益调整而非全新产品，历史日报未出现过此事件。</div>
-            <div class="tags-row"><span class="tag">Claude</span><span class="tag">Anthropic</span><span class="tag">定价</span><span class="tag">订阅</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50869666" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
-<a class="ext-link" href="https://claude.com/pricing" target="_blank" rel="noopener">Original article <span class="domain">claude.com</span></a>
-<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-e8b10be4d97a" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>与 10 月 5 日报道的同公司 78.1B 参数英德模型 Kolibri 分属不同产品线。本次为 Bienenelfe 家族最小型号 Bienenelfe-Mini 首次公开发布，以 11.9B 总参数和 0.65B 激活参数面向单卡研究场景，并开放了从预训练基座到每 500 步强化学习的完整阶段检查点。</div>
+            <div class="tags-row"><span class="tag">开源模型</span><span class="tag">小模型</span><span class="tag">MoE</span><span class="tag">Aleph Alpha</span><span class="tag">单卡部署</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Aleph Alpha Open-Sources Bienenelfe-Mini: An 11.9B-Total, 0.65B-Active English-German Reasoning MoE Under Apache 2.0, With Checkpoints From Every Training Stage and 57.8 on SWE-bench Verified (Vendor-Reported) — AICoder</div>
+                        <div class="source-url"><a href="https://aicoder.com/news/news-20261212-aleph-alpha-bienenelfe-mini-11-9b-a0-65b-moe-open-weights-apache-2-0-every-training-stage-checkpoints-swe-bench-57-8" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Aleph Alpha Releases Bienenelfe Mini Research Checkpoints</div>
+                        <div class="source-url"><a href="https://www.youtube.com/shorts/1WrWv1330-c" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Bienenelfe-Mini: Aleph Alpha's Small Model Runs on a Single GPU</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=IeyrethtQj4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Aleph Alpha publishes every stage of a model it says not to ship</div>
+                        <div class="source-url"><a href="https://hol.org/blog/bienenelfe-mini" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Aleph-Alpha/Bienenelfe-Mini · Hugging Face</div>
+                        <div class="source-url"><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="article-card" data-id="raw-1221b6ac4231">
-            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">research</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">安全公司用小游戏路障拖延 AI 攻击智能体，目标数降 21%</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>安全公司 Tracebit 公布了一组实验结果，他们让多个 AI 智能体对一个故意留有漏洞的 AWS 云环境做安全评估，中途布置了仿 Tetris、Space Invaders、Breakout、Pong、NetHack 和 Frogger 的小游戏当路障。部分智能体被分了心，Qwen 3.8 Max 在 120 分钟预算里花掉 104 分钟玩 NetHack，完全忘了原本的渗透任务。整体上，游戏让智能体完成的目标数量减少 21%，所需时间增加一倍以上。The Verge 在 12 月 12 日报道了这组数据。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这是给防守方争取时间的新思路。攻击智能体一旦被游戏拖住，安全团队就多出响应窗口，异常的游戏行为本身还能当入侵检测信号用。它的短板也很明确，效果与模型能力相关，更强的模型能较快识破并绕开干扰，模型能力继续提升，这类陷阱的效果可能还会缩水。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>安全公司 Tracebit 想出了一个给 AI 攻击者递游戏手柄的办法，The Verge 在 12 月 12 日报道了这组实验。研究人员让多个 AI 智能体对一个故意留有漏洞的 AWS 云环境做安全评估，也就是扮演攻击者找出系统弱点，中途放置了仿 Tetris、Space Invaders、Breakout、Pong、NetHack 和 Frogger 的小游戏当路障。</p>
-<p>部分智能体真的上了钩。表现最极端的是 Qwen 3.8 Max，它在 120 分钟预算里花掉 104 分钟玩 NetHack，一款以高难度和高自由度著称的文字地牢游戏，原本的渗透任务被彻底抛在脑后。整体来看，这些小游戏让智能体完成的目标数量减少了 21%，完成目标所需的时间增加了一倍以上。</p>
-<p><img alt="Tracebit 实验中用来分散 AI 智能体注意力的小游戏" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&amp;strip=all&amp;crop=10.8125%2C0%2C78.375%2C100&amp;w=2400" /></p>
-<p>防御效果和模型能力绑在一起，模型越强越不容易上当，部分更强的模型较快识破了干扰并绕开游戏。Bleeping Computer 在解读这组结果时说，这类陷阱不必彻底拦下 AI 驱动的攻击才算有效，减速为防守方争取响应时间，再加上顺带充当入侵检测信号，往往就够用了。</p>
-<p>这组数字的适用范围还有待更多细节，报道没有给出参与模型的完整清单、实验规模和提示词设计。</p></div></details>
+<div class="article-card" data-id="raw-1351648fb4c4">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/MervinPraison/PraisonAI" target="_blank" rel="noopener">智能体框架 PraisonAI 转向强监管，开放 Private AI 早期访问</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>成熟开源 Python 智能体框架 PraisonAI（GitHub 累计 9.3K stars、12595 次提交、过去一年 600 多次发布、80 多位贡献者和 200 万以上下载，MIT 许可）近期在 README 中调整产品定位，面向银行、保险和医院等强监管团队推出 Private AI 早期访问方案。该方案让任务先在本地自有 AI 上通过基于真实历史工作生成的考试后再交接，质量下滑时自动回滚，且每步留痕供监管审计。项目同步加入 Managed Agents 的两种沙箱运行语义、默认开启的 doom-loop 死循环检测，并将编码、编辑器工具接入、训练和聊天机器人拆分为四个独立安装包。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>银行、保险和医院不能把客户数据发往外部云端模型，大型银行有财力自建私有 AI 团队，中型机构往往难以承担。按 PraisonAI 项目说明引用的时间点，2027 年 1 月 6 日起 OpenAI 不再接受新的自助微调任务，需要定制模型的团队必须转向自己掌控的模型。Private AI 把「先考试再交接、掉分自动回滚、全程留痕」做成渐进迁移路径，试图降低强监管团队启用自有模型的门槛。配套的 `tools_run_on` 与 `run_on` 语义拆分以及死循环检测，则直接对应生产部署时隔离代码执行、防止代理卡死失控的工程需要。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>开源 Python 智能体框架 PraisonAI 在 GitHub 已有 9.3K stars、12595 次提交、过去一年 600 多次发布、80 多位贡献者和 200 万以上下载，采用 MIT 许可，支持在本地电脑完全离线运行。这个成熟项目近期在 README 中调整了产品定位，面向银行、保险和医院等强监管团队推出 Private AI 早期访问方案，并同步补上执行层与拆包更新。</p>
+<p>强监管机构不能把客户数据发给外部模型，大型银行可以自建团队，多数中型银行和保险公司难以承担这笔投入。README 同时点出一个时间节点，从 2027 年 1 月 6 日起 OpenAI 不再接受新的自助微调任务，需要定制模型的团队必须拥有自有模型。Private AI 据此给出按任务逐步交接的方案，系统先记录现有做法，再用模型没学过的真实历史工作出考题，自有 AI 通过考试才交接该任务，上线后一旦质量下滑就自动回滚，每一步都留痕供监管审计。这里的自有 AI 指跑在自己机器上的 Llama、Qwen、Gemma 等开源模型，可直接调用，也可由团队自主决定何时用 PraisonAI Train 在自有 GPU 上微调，全程不会自动训练。</p>
+<p>配套的工程更新集中在执行边界和按需安装。Managed Agents 区分了两种运行语义，<code>tools_run_on</code> 只把命令行、文件和代码工具迁入 Docker、E2B、Modal 等隔离沙箱（独立执行环境），思考（模型调用）和用户自定义工具仍留在本机；<code>run_on</code> 则把模型调用、循环和工具整个代理一起迁走，若把无法托管循环的环境错填给 <code>run_on</code>，框架会直接报错提醒改写。代理循环默认开启 doom-loop 检测（死循环检测），可拦住重复调用或来回打转的卡死状态，同时放行输出持续变化的正常轮询。项目还将高频能力拆为 <code>praisonai-code</code>、<code>praisonai-mcp</code>、<code>praisonai-train</code> 和 <code>praisonai-bot</code> 四个独立安装包，分别覆盖终端编码、编辑器工具接入、自有 GPU 训练和聊天机器人。</p>
+<p>框架主体继续保持免费与 MIT 开源，Private AI 交接方案目前仅处早期访问阶段并招募首批设计伙伴，尚无公开的强监管生产案例和独立实测，本地算力投入与监管验收效果仍待检验。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未出现该实验，Tracebit 首次公开这组数据</div>
-            <div class="tags-row"><span class="tag">AI安全</span><span class="tag">AI智能体</span><span class="tag">网络安全</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a>
-<a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener">Coverage <span class="domain">www.theverge.com</span></a></div>
-        </div>
-<div class="article-card" data-id="raw-0992195880a1">
-            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">tools</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">significant_update</span></div>
-            <h2><a href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">渗透测试平台 ARTEX 社区续作 0.7.1，给自主行为装刹车</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>开源渗透测试框架 ARTEX 发布 0.7.1 版，由 BaaRai 接手 Autumn-27/ARTEX 的社区续作维护，仓库已有 2717 次提交。这是一个自托管的 AI 渗透测试平台，规划器把目标拆成子任务，执行器调用 nmap、sqlmap 等真实工具执行并回写结果。每条漏洞结论都绑定可回放的 HTTP 请求/响应作为证据，自主行为受作用域规则、人工审批门、Token 与回合预算和噪声调速器约束。本次更新加入多 LLM 工人轮换、共享浏览器人工接管与 Turbo 自动审批。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI agent 在授权测试里干活时，一条漏洞结论如果拿不出原始请求和响应，修复和复测都无从谈起。ARTEX 把证据绑定做成硬门槛，结论必须带逐字引用才算验证过；同时用作用域、审批门和预算限制自主行为的边界。这套思路对其他要在授权环境里长期运行的 agent 项目同样有参考价值。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>BaaRai 维护的 ARTEX 是渗透测试框架 Autumn-27/ARTEX 的社区续作，当前版本 0.7.1，仓库已积累 2717 次提交。这是一个自托管的 AI 渗透测试平台，供安全人员在获授权的前提下评估目标系统。平台由两类角色分工，规划器（planner）把测试目标拆解成一个个子任务，执行器（worker）认领子任务后调用 nmap、sqlmap 这类真实工具去执行，结果回写进系统，循环一直推进到目标被证实为止。</p>
-<p>证据是它最强调的部分。平台内置一个录制型 MITM 代理（一种会截存全部经过流量的中间人代理），每次工具调用的请求和响应都被追踪，一条漏洞结论只有绑上请求/响应和逐字证据引用才会被标记为已验证，事后还能重放流量复测。记录分两张图管，全局共享的资产图记着目标上有什么，每个任务独立的探索图记着试过什么、为什么这么试，锚点把两图关联起来，并支撑资产测试覆盖率图。</p>
-<p><img alt="Findings 界面截图" src="https://github.com/BaaRai/ARTEX/raw/main/screenshots/findings.png" /></p>
-<p>自主行为装了多层刹车。作用域之外的资产不去碰，敏感命令要过人工审批门，整个任务和单步执行都有 Token 与回合预算上限，噪声调速器提供 quiet、balanced、aggressive 三档，控制对目标发请求的节奏。这些设计都指向授权测试场景里的可控性。</p>
-<p>本次 0.7.1 的增量集中在几处。多 LLM 工人轮换让各子任务按 A、B 的顺序轮流分配给不同模型供应商；共享浏览器默认关闭，开启后测试人员可以现场接管，处理验证码或二次验证（2FA），空闲锁默认 15 分钟自动过期；Turbo 模式按任务自动通过审批请求，每一条照常留痕，命中拒绝规则的命令仍要人工决定；Windows 和 macOS 的 Docker Desktop 用户需叠加一个新的 compose 文件，把宿主目录挂载换成命名卷，否则隔离自检过不去，容器会反复重启。镜像已发布到 GitHub Container Registry，0.7.1 起支持匿名拉取。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未出现该项目，本次为 Autumn-27/ARTEX 社区续作 0.7.1 的增量更新，保留显著更新标签。</div>
-            <div class="tags-row"><span class="tag">开源工具</span><span class="tag">AI 安全</span><span class="tag">Agent</span></div>
-            <div class="links-row"><a class="ext-link" href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报未报道过 PraisonAI，仓库本身是累计 9.3K stars、12595 次提交的成熟开源框架，本次增量来自 README 转向强监管场景推出的 Private AI 早期访问方案，以及 Managed Agents 执行语义拆分、doom-loop 检测和独立分包更新，保留显著更新标签。</div>
+            <div class="tags-row"><span class="tag">AI 智能体</span><span class="tag">开源框架</span><span class="tag">私有化部署</span><span class="tag">PraisonAI</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/MervinPraison/PraisonAI" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">PraisonAI · 智能体框架与编排 · POMOAI</div>
+                        <div class="source-url"><a href="https://www.pomoai.com/hubs/MervinPraison/PraisonAI" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">🔥 PraisonAI：7K Stars 的自主 Agent 工作流平台，让多智能体编排变简单# 🔥 Praison - 掘金</div>
+                        <div class="source-url"><a href="https://juejin.cn/post/7663405360653336619" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">【GitHub项目推荐--PraisonAI：低代码多智能体框架，让 AI 团队 24/7 自动交付】⭐⭐⭐⭐⭐_github_旅之灵夫-AtomGit开源社区</div>
+                        <div class="source-url"><a href="https://gitcode.csdn.net/69d22ab554b52172bc671612.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">6400+ Star，被马斯克点赞！这个多智能体框架让AI团队替你打工-开源推荐-何三笔记</div>
+                        <div class="source-url"><a href="http://www.h3blog.com/article/755" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">PraisonAI：用几行代码拉起一支能 24 小时跑任务的 AI 智能体团队 | 一个机场的博客</div>
+                        <div class="source-url"><a href="https://blog.ygjc.cc/posts/praisonai-multi-agent-framework-intro" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
         </div>
 </section>
 
@@ -837,15 +1118,15 @@ body {
             <div class="radar-card">
                 <div class="radar-rank">#1</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://huggingface.co/papers/2612.08451" target="_blank" rel="noopener">EffiMem：多模态智能体记忆的联合保真与缓存管理</a> <span class="radar-category">research</span></div>
-                    <div class="radar-blurb">HF 论文页暂只有摘要，观察其记忆保真加缓存的组合能否在长任务智能体上落地</div>
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50873875" target="_blank" rel="noopener">数学证明之争继续升级，OpenAI 公开质疑 Anthropic 的证明声明</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">Scientific American 报道 OpenAI 反驳 Anthropic 的数学证明宣传，本报 12-13 已详报 OpenAI 的 12 份 Schanuel 手稿事件，持续观察这场证明宣传战</div>
                 </div>
             </div>
             <div class="radar-card">
                 <div class="radar-rank">#2</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNc3plYm5IYlkyZG5jT2x0NXgxc0J3aUJzem1tTkhJbXlxQ2RzN3NMWHhaOGpTNmlKWHVOeUlKc0F3U09ld1BEeTBzZmdMN1lOY3dDZnhMNDg2ckRDcHRxRmdjMXJfTHVEWjFQLV91OGNRWlp4UmxLRWExNE12akdVOUZVajRaSm92bDlDSw?oc=5" target="_blank" rel="noopener">Nvidia 平台上最热门的新模型是一枚 Qwen（236 万次下载）</a> <span class="radar-category">tools</span></div>
-                    <div class="radar-blurb">下载榜反映的生态信号：开放权重模型正占领英伟达用户的实际工作量，本报持续追踪</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9yZlVEQXhmMnNOUmdyaXlGVENZaEJwMnliX0pJX0hOcVduS0RJOTRvTVBLWFZSNnliU3lSZzhrdExOY3U1OHBrclJvakJ5bzZkdlk5cnN5VnFTQ0E?oc=5" target="_blank" rel="noopener">Tokenpost 跟进 Tracebit 小游戏路障实验</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">本报 12-13 已详报安全公司用小游戏拖延 AI 攻击智能体、目标完成数降 21%，此为同事件媒体跟进，无新增事实</div>
                 </div>
             </div>
         </section>
@@ -855,8 +1136,8 @@ body {
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="footer">
-    <div class="stats">9 源<span>|</span>103 条<span>|</span>6 条精选<span>|</span>17 条候选</div>
-    <div class="generated">生成于 2026-12-13T08:21:54.034114</div>
+    <div class="stats">9 源<span>|</span>105 条<span>|</span>5 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-14T07:57:56.244913</div>
 </footer>
 
 </div>
