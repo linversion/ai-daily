@@ -1,0 +1,1096 @@
+<!-- ai-daily-final-sha256:7d1545a6e46dc60f87d7aa04e7aba841049e1a50b2103f74fd49580928ff552c -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-15 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-15</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-15<span>|</span>由 <strong>zcode-main-editor</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">主力平台今天都在把 agent 从对话框推向真实操作：OpenAI Skydive 让 ChatGPT 实时操控 Mac，Google 把 Gemini Agent 开给四国消费者，DeepSeek 给开源模型补上 computer use 与并行工具调用，企业侧 Salesforce 则展示了把三套 agent 推理引擎合一的迁移工程。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-250fe17bbcbb">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">OpenAI 发布 Skydive，实时操控 Mac 快十倍</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 于 12 月 14 日发布 Skydive，功能做在 macOS 版 ChatGPT 桌面应用里。用户用语音或打字下指令，ChatGPT 就能实时看到屏幕，替你点击、打字并在各应用之间完成任务，全程看得见，随时能插话改方向。官方称速度比 ChatGPT 原有 computer use 能力快 10 倍以上，最快档每分钟约点击 300 次。首批面向欧洲经济区、英国、瑞士以外的 Pro 用户与全球 Business Premium 用户开放，Windows 版即将推出。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>ChatGPT 原有的 computer use 走回合制，模型先要一张截图，执行一步后再要一张，一条指令被切成一串来回；Skydive 改成连续流式的视频和音频输入，动作连贯起来，速度从 10 倍起步，这是消费级 AI 智能体从对话框走向真实操作电脑的关键一步。配套的安全栈同步重写，防护能在动作发生前实时拦截，安全设计跟着实时交互的形态一起换代。对无障碍用户的价值已经很具体，官方视频里 Kurtzman 靠语音就能操作视频剪辑软件。现实约束也在，算力开销大，Pro 500 最快档一周额度只够约 2.7 小时。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenAI 在 12 月 14 日发布 Skydive，一个做进 macOS 版 ChatGPT 桌面应用的新界面。你说句话或打几个字，ChatGPT 就能实时看到屏幕，替你点击、打字，在各应用之间把一整件事做完；全程看得见，随时能插话改方向。官方称它比 ChatGPT 原有的 computer use 能力快 10 倍以上，computer use 指模型看着屏幕替人操作软件的能力。The Verge、TechCrunch 等媒体同步报道了这次发布。</p>
+<p>上手不复杂。ChatGPT 桌面应用左下角、个人资料图标右侧新增了 Skydive 图标，点它就能开会话，之后可从 Dock 图标或键盘快捷键随时进入。语音和打字能在同一会话里混用，Skydive 常在你还没讲完需求时就开始做第一步。它也会在屏幕上叠一层图形跟你交流，官方举的例子是教你用修图软件的图层蒙版时，直接圈出该点哪里；屏幕上的文字反馈比一来一回的语音更快，背景和文字的颜色都能让它当场改。想停下时，点屏幕上的停止按钮、连按两次 Esc 或用同一快捷键都能立刻退出，移动一下鼠标就能把控制权拿回来。</p>
+<p><img alt="ChatGPT 侧边栏里的 Skydive 入口图标" src="https://images.ctfassets.net/kftzwdyauwt9/2LaaQFnFdEFT1Zd8U65sKK/8fed9d66c4e8fb2bf42c392b73e89992/skydive-chatgpt-entry-point.png?w=3840&amp;q=90&amp;fm=webp" /></p>
+<p>这轮更新吃功夫的地方在输入方式和安全系统两处。以前的 computer use 走回合制，模型先要一张截图，执行一步后再要一张，一条指令被切成一串来回；Skydive 换成连续的流式视频和音频输入，模型一直看着屏幕、听着指令，动作就连成了串。官方把提速归功于 GPT-6 模型家族，称其在 computer use 上跑得更快、更准，行为也更贴合人的意图。据 TechCrunch 报道，OpenAI 称 Skydive 比现有的 Voice 产品快 17 倍；研究团队的 Hanson Wang 举例，最快档位下它每分钟能点击约 300 次，约为 ChatGPT 中 Terra 模型的 26 倍。Skydive 产品与工程团队的 Ryan Hileman 解释，模型本身、网络传输，加上客户端程序，每一环都得跑得够快，任何一环拖后腿，整个系统就慢下来。</p>
+<p><img alt="回合制截图与连续流式输入的对比示意" src="https://images.ctfassets.net/kftzwdyauwt9/kelmdpx32kKDJ1PzZTPnX/9521875fc7cd549bdc03e5a3707488ec/meet-skydive-filmstrip-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" /></p>
+<p>代价是算力。Skydive 动手和监听时都从现有的 ChatGPT 与 Codex 额度里扣用量，OpenAI 前沿界面团队负责人 Ari Weinstein 说它跑起来有点吃算力，TechCrunch 提醒这可能还是保守说法。OpenAI 给了换算，一周额度全部花在 Skydive 上的话，Pro 100 档约 5 小时，Pro 200 档约 10 小时，Pro 500 档按默认速度约 25 小时，切到最快的 Fastest 档只剩约 2.7 小时，Business Premium 档约 5 小时。发布时所有人先按默认速度使用，Pro 500 用户可以开 Fastest 档。鼠标速度也能调，想看清它的光标去向就调慢，想让它跑到最快就调快。</p>
+<p>安全系统重做了一套。新的防护实时检查 Skydive 即将说的话和即将做的动作，发现不对就在发生前拦下。OpenAI 安全工程师 Tomer 介绍，新方案分两段，第一段是一个内置检测器，直接读模型内部的中间信号，从中挑出可疑行为，标出来的交给第二个推理系统复查；检测器做得比常规的大，准确率上去之后仍能实时运行，第二段也专门提了速，免得用户在发送付款指令这类操作前干等。隐私方面官方写明，使用 Skydive 时不保存屏幕图像和视频，也不保存麦克风音频；只有安全检查标记出问题时，才保留指令转录、屏幕内容的文字摘要，以及它做过哪些动作的记录。发送消息、永久删除文件这类敏感操作前，它会暂停几秒等你确认。</p>
+<p>可用范围这版先收着。首发只上 macOS，Pro 用户里欧洲经济区、英国和瑞士除外，Business Premium 用户全球可用；Windows 版和这几个地区的 Pro 支持，官方称很快跟上。想试的人把 Mac 版 ChatGPT 桌面应用更新到最新版即可。限制也摆在明面上，Skydive 和人一样要等应用和网页响应，页面加载慢、应用渲染慢都会拖住它，有些应用自己还限制操作频率。</p>
+<p>这次发布带着一段个人动机。Skydive 产品与工程团队的 Ryan Hileman 手部有病，疼起来很剧烈，他因此长期关注无障碍计算。官方视频找了演员兼编剧 Danny Kurtzman 和 Steve Way 演示，两人合作过 2024 年电影 The Good Bad Things，影片取材自他们与肌肉萎缩症共处的经历；视频里 Kurtzman 用语音操控视频剪辑软件，他形容这种体验像收到一件礼物。Hileman 判断，AI 操作电脑的速度已经超过了人用键盘和鼠标。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未出现匹配，Skydive 为首次对外发布；computer use 从回合制截图改为连续流式视频音频输入，并配套重写实时安全栈，属新产品形态的首次亮相，判定为 genuinely_new。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">Skydive</span><span class="tag">ChatGPT</span><span class="tag">computer use</span><span class="tag">无障碍</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Meet Skydive</span><span class="event-domain">openai.com</span></a><a class="event-source" href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">OpenAI’s Skydive offers high-speed voice-controlled computer use</span><span class="event-domain">techcrunch.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Skydive: Real-Time Voice & Live-Video Computer Use on macOS (Developer Guide)</div>
+                        <div class="source-url"><a href="https://www.developersdigest.tech/blog/openai-skydive-realtime-computer-use-developer-guide-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Meet Skydive</div>
+                        <div class="source-url"><a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI unveils Skydive, a persistent audio-visual agent that controls your entire computer by voice in near realtime</div>
+                        <div class="source-url"><a href="https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI’s Skydive Redefines Computer Use, Again</div>
+                        <div class="source-url"><a href="https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI 收购 Sky，为 ChatGPT 带来 Mac 原生控制</div>
+                        <div class="source-url"><a href="https://mundowin.com/zh-CN/Openai-%E6%94%B6%E8%B4%AD-Sky-%E5%B9%B6%E5%AE%9E%E7%8E%B0%E5%AF%B9%E5%8E%9F%E7%94%9F-macOS-%E6%8E%A7%E5%88%B6%E7%9A%84%E9%A3%9E%E8%B7%83%E3%80%82" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-490421641559">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 9.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50889013" target="_blank" rel="noopener">DeepSeek Flash 1214 学会用电脑，干活更快</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>DeepSeek 在 12 月 14 日把主力开源模型 V4.1-Flash 升级到 V4.1-Flash-1214，官方网页端、App 与 API 同步切换，API 名 deepseek-flash 不变，官方口径价格不变。新版补上两块能力。电脑操作方面，用户授予权限并给出明确指令后，模型可在后台自己操作电脑、读取屏幕信息，完成一连串操作达成任务目标。并行工具调用方面，模型能在一轮请求里同时发起多个互不依赖的工具调用，减少等待工具返回的次数，官方称端到端任务耗时明显缩短。Hacker News 主讨论帖拿到 1748 分。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这次更新的分量在于开源阵营把 agent 的两块硬能力补齐了。电脑操作此前主要是闭源旗舰的能力，DeepSeek 把它做进 MIT 许可的开源权重，有服务器的人都能下载自部署，尽管门槛是一台约 614 GB 显存的机器。并行工具调用直接缩短 agent 干活的墙钟时间，对跑长任务的开发者是省时间的改动。需要保留的判断是，分数为自报口径，Terminal-Bench 4.1 的 61.1 距离 Kimi K3.1 Pro 的 68.2 与 Claude Opus 5.5 的 66.4 还有一步，开源模型在追，差距尚未清零。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>DeepSeek 的主力开源模型 V4.1-Flash 昨天迭代到 V4.1-Flash-1214，官方网页端、App 与 API 同步切换，API 调用名仍是 deepseek-flash，官方口径价格不变。Hacker News 上的主讨论帖已冲到 1748 分。这一版真正的新东西有两样，一是电脑操作（Computer Use），二是并行工具调用。</p>
+<p>电脑操作方面，按官方更新日志的说法，用户授予相应权限并给出明确指令后，模型就能在后台自己操作电脑，读取屏幕信息，完成一连串操作来达成任务目标。这套能力可以在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架里调用，适配 DSH CUA、Trycua、Codex CUA 等 Computer Use 后端组合。系统要求为 macOS 14 及以上或 Windows 11 x64，WSL 不受支持，Windows 上遇到锁屏或 UAC 弹窗时 agent 会停下来。</p>
+<p>并行工具调用解决的是等待问题。新模型能在一轮请求里同时发起多个互不依赖的工具调用，官方称总输出长度与上一版 1017 相近，等待工具返回的次数与时间明显减少，端到端任务耗时随之缩短。MarkTechPost 从官方帕累托图读出的数字是，Terminal-Bench 4.1 Max 档的墙钟时间约从 1.45 小时降到 0.97 小时，这两个数取自图上，官方正文没有直接给出。</p>
+<p>基准分数的跳升不小，全部为 DeepSeek 自报口径，coding agent 分数通过 Claude Code 框架测得。相比 10 月的 1017 版，Terminal-Bench 4.1 从 39.2 升到 61.1，涨幅最大的 Terminal-Bench Science 0.1 从 11.3 拉到 46.5。放进同一张对比表，Terminal-Bench 4.1 的 61.1 仍落后 Kimi K3.1 Pro 的 68.2 和 Claude Opus 5.5 的 66.4。SWE-sweep 的 13.1 排在官方对比表首位，高于 GPT 6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1。</p>
+<p>权重继续以 MIT 许可开源于 Hugging Face 与 ModelScope。想自部署的话门槛不低，检查点约 511 GB，vLLM 标注最低约 614 GB 显存，大致一台 8 卡 H200 服务器，且 vLLM 实际验证过的是 9 月检查点，1214 共用同一配置但未重跑。训练方面官方写明，本版由英伟达 GPU 与昇腾 950DT 联合训练。更新日志还提到从零构建项目的能力在增强，例子包括 3D 建模与视频动态场景重建。</p>
+<p>社区热度不小，除 1748 分的主讨论外，HN 上还有一个标题为「用了一小时」的实测帖，拿到 160 分。这版把电脑操作与并行工具调用补进开源权重，对跑长任务的 agent 开发者是直接可用的增量，追赶闭源旗舰的部分榜单座次还没有换过来。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>semantic_history 命中 2026-09-11 的 V4.1-Flash 基础版发布报道，本次属同一产品线的显著更新（significant_update）。9 月报道的主线是 100 万上下文与 KV 缓存压缩，本次 1214 版的增量集中在 agent 能力，新增桌面电脑操作（Computer Use）与并行工具调用两项能力，官方自报基准相比 10 月 1017 版大幅上涨，Terminal-Bench 4.1 从 39.2 升到 61.1，OSWorld V2.1 无网子集从 74.9 升到 83.3，权重维持 MIT 许可开源，API 名与价格不变。架构与 KV 缓存等旧背景不再重复展开。</div>
+            <div class="tags-row"><span class="tag">DeepSeek</span><span class="tag">开源模型</span><span class="tag">AI Agent</span><span class="tag">Computer Use</span><span class="tag">基准测试</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 4 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://news.ycombinator.com/item?id=50889013" target="_blank" rel="noopener"><span class="event-role">社区讨论</span><span class="event-title">DeepSeek-v4.1-Flash-1214</span><span class="event-domain">news.ycombinator.com</span></a><a class="event-source" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener"><span class="event-role">原始发布</span><span class="event-title">DeepSeek-v4.1-Flash-1214</span><span class="event-domain">api-docs.deepseek.com</span></a><a class="event-source" href="https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls</span><span class="event-domain">www.marktechpost.com</span></a><a class="event-source" href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">DeepSeek v4.1 Flash 1214 after an hour of use</span><span class="event-domain">openrouter.ai</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">DeepSeek updates V4.1-Flash-1214 model for long-horizon agent tasks</div>
+                        <div class="source-url"><a href="https://cryptobriefing.com/deepseek-v4-1-flash-1214-agent-update" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">DeepSeek Update V4.1-Flash-1214: Specialized for Long-Task AI Agents ...</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=3mr-hXVvjv8" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">DeepSeek V4.1 Flash 1214: Computer Use, Benchmarks, Price</div>
+                        <div class="source-url"><a href="https://felloai.com/deepseek-v4-1-flash" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">V4.1 Flash全面超越，开发者为何还在喷 DeepSeek：缺的不是能力，是软件工程思维-36氪</div>
+                        <div class="source-url"><a href="https://m.36kr.com/p/3977115918840065" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">DeepSeek-V4.1-Flash安全能力评测与风险维度解析</div>
+                        <div class="source-url"><a href="https://cloud.baidu.com/article/9523521" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9c625edf745d">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">tools</span><span class="score-tag">评分 9.3/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank" rel="noopener">Google Gemini agent 开放美加澳韩四国消费者，可代打电话下单</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 把新的 Gemini agent 开放给普通消费者，12 月 14 日起美国、加拿大、澳大利亚、韩国四国的全部用户可用，覆盖 Android、iOS、web、macOS 和 Windows，2027 年计划扩展到更多国家。入口是 Gemini 应用新增的 Agent 标签页，一条连续对话线程保留跨轮次上下文；它接入 Calendar、Gmail、Drive、Docs、Sheets，美国区 Android 新增 Google Messages 连接器，能调研商品、监控价格、经 Universal Commerce Protocol（UCP）下单，还能基于新语音模型代打电话，锁屏后任务继续执行并推送通知。Gemini Live 同步支持视频画面理解和 70 多种语言。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Google 今年早些时候的 Gemini Spark 在 The Verge 看来比 Meta 更早入局，但最初只面向 AI Ultra 订阅用户，声势没盖过 Meta 免费的 Muse，面向企业的 Gemini agent 上周才启动全球推送，消费者端这次才四国全平台开放。The Verge 把这次更新看作 Google 在 AI agent 竞赛里的加码，代打电话、UCP 下单、锁屏后台执行这些具体操作都由 agent 替用户完成。The Verge 还提到，若用户开启 Personal Intelligence，Gemini 能读到 Gmail、Calendar 里的数据，相对其他 AI 工具可能多一层优势。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>TechCrunch 和 The Verge 报道了 Google 的同一个动作，新的 Gemini agent 正式开放给普通消费者。从 12 月 14 日起，美国、加拿大、澳大利亚、韩国四国的全部用户都能使用，覆盖 Android、iOS、web、macOS 和 Windows，Google 计划 2027 年把它带到更多国家。</p>
+<p>产品住在 Gemini 应用新增的 Agent 标签页里，核心是一条连续的对话线程，之前聊过的内容会带进后面的每一轮。The Verge 提到一个细节，对话顶部的 Gemini 星形图标会随任务变化，用 Docs 时变成 Docs 图标，用 Gmail 时换成 Gmail 图标。在后台和网页上执行的任务，跑在专用的硬件隔离虚拟机里。</p>
+<p><img alt="Gemini agent 界面截图" src="https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-6.47.59-PM.jpg" /></p>
+<p>它能接入的东西不少，包括 Calendar、Gmail、Drive、Docs、Sheets，美国区 Android 还新增了 Google Messages 连接器，可以读取短信内容、总结聊天、帮用户起草和发送回复。一次请求就能让它横跨 Gmail、Calendar、Drive、Docs、Sheets 和网页同时开工，说话中途还能改变方向。购物这条线也打通了，调研商品、盯价格、通过 Universal Commerce Protocol（UCP）下单都在能力清单里。基于 Google 新发布的语音模型，agent 还能替用户给商家打电话，查商品在门店有没有货、问服务价格、预约时间，打完再给一份任务总结。手机锁屏之后任务继续跑，有进展就推送通知。</p>
+<p>语音对话入口 Gemini Live 同步升级，iOS 和 Android 上支持 70 多种语言。用户可以直接给它看视频画面，问画面里的物品，或者让它顺手生成购物清单，门店经理也能用它更新库存。</p>
+<p>The Verge 把这次更新看作 Google 在 AI agent 竞赛里的加码。今年早些时候的 Gemini Spark 在 The Verge 看来比 Meta 更早入局，但最初只面向 AI Ultra 订阅用户，声势没盖过 Meta 免费的 Muse，Spark 最近已改名 Tasks 并转为免费。The Verge 补充的时间线是，面向企业的 Gemini agent 上周才开始全球推送。TechCrunch 则在文末把矛头对准产品线本身，本月早些时候上线的 Minis 是带邮箱地址的 Gemini 头像，Gemini for work 里的 Tasks（原名 Sparks）负责工作自动化，功能互相重叠，读者很难分清哪个 agent 在哪能用、能帮什么忙。作者还调侃，也许 Google 该再发布一个 agent，专门解释其他 agent 都是干嘛的。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>同一产品线面向消费者的显著更新。早期形态 Gemini Spark 今年亮相时仅面向 AI Ultra 订阅用户，本报 6 月曾报道其早期形态；面向企业的 Gemini agent 上周启动全球推送，本报 12 月 10 日报道过企业版推送。本次为消费者端首次开放，美国、加拿大、澳大利亚、韩国四国覆盖 Android、iOS、web、macOS、Windows，新增 Android Google Messages 连接器、基于新语音模型的代打电话、UCP 下单、锁屏后台执行与通知，以及 Gemini Live 视频画面理解与 70 多种语言支持。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini</span><span class="tag">AI Agent</span><span class="tag">Gemini Live</span><span class="tag">消费级 AI</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google’s new Gemini agent takes on Muse and Instinct</span><span class="event-domain">techcrunch.com</span></a><a class="event-source" href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Gemini AI is getting a Muse-like agentic makeover</span><span class="event-domain">www.theverge.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Agent 怎麼用？Task 模式開啟步驟與費用｜OakMega</div>
+                        <div class="source-url"><a href="https://oakmega.com/blog/gemini-agent" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">安興泰 on Facebook: "Gemini新功能開箱，使用「任務（AI agent）功能」，一鍵就生成超過20 秒以上的影片。 ******* 這次Gemini 改版，付費會員有【任務】這個功能，這就是（AI agent）。 可以…"</div>
+                        <div class="source-url"><a href="https://www.facebook.com/anshintai/videos/gemini%E6%96%B0%E5%8A%9F%E8%83%BD%E9%96%8B%E7%AE%B1%E4%BD%BF%E7%94%A8%E4%BB%BB%E5%8B%99ai-agent%E5%8A%9F%E8%83%BD%E4%B8%80%E9%8D%B5%E5%B0%B1%E7%94%9F%E6%88%90%E8%B6%85%E9%81%8E20-%E7%A7%92%E4%BB%A5%E4%B8%8A%E7%9A%84%E5%BD%B1%E7%89%87-%E9%80%99%E6%AC%A1gemini-%E6%94%B9%E7%89%88%E4%BB%98%E8%B2%BB%E6%9C%83%E5%93%A1%E6%9C%89%E4%BB%BB%E5%8B%99%E9%80%99%E5%80%8B%E5%8A%9F%E8%83%BD%E9%80%99%E5%B0%B1%E6%98%AFai-agent-%E5%8F%AF%E4%BB%A5%E4%B8%80%E9%8D%B5/1207105988369541" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">下一代 Gemini Agent 泄露：七个词，未发布</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/zh-CN/blog/gemini-enterprise-next-gen-agent-leak" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Gemini：隐私疑虑</div>
+                        <div class="source-url"><a href="https://www.zerlo.net/zh/blog/google-gemini-yinsi-baohu" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Is Gemini Safe? 2026 Guide to Security and Privacy Risks</div>
+                        <div class="source-url"><a href="https://concentric.ai/google-gemini-security-risks" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-668a0219e8d9">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://engineering.salesforce.com/rebuilding-the-brain-of-agentforce-inside-its-next-generation-ai-reasoning-engine/" target="_blank" rel="noopener">Salesforce 重建 Agentforce 大脑，三套推理引擎合一的工程代价</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Salesforce 工程博客的 Engineering Energizers 系列发布最新一期访谈，工程副总裁 Deepak Tundagura 披露 Agentforce 已把文本、语音和合作伙伴自研的三套 agent 推理引擎合并为一套。新引擎用 Python 重写，基于可复用图引擎加插件模型，客户构建一次 agent 即可部署到语音、网页、短信、WhatsApp 等渠道。随着迁移推进，统一引擎上的周会话量翻倍以上，每周动作执行量增长数倍。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业 agent 平台换引擎最怕弄坏生产行为，Salesforce 这次给出了一份可对照的完整流程。旧 Java 引擎里数百个已修复的客户问题被逐条人工审计，五层验证里 BDD 测试覆盖扩大 5 到 10 倍并要求迁移前 100% 通过，代码完成后还额外投入 2 到 3 个月修复，向后兼容被当成需要持续验证的产品能力来对待。确定性执行（AgentScript）和外部工具安全（MCP 设计期审批加运行期签名比对，默认拒绝）是可以直接借用的工程实践，上线后周会话量翻倍以上也说明这条路走得通。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Salesforce 工程博客的 Engineering Energizers 访谈系列发布了最新一期，受访的工程副总裁 Deepak Tundagura 完整复盘了 Agentforce 团队把三套 AI 推理引擎合并成一套的迁移工程。此前文本和语音各有一套推理引擎，部分合作伙伴还自研了实现，同一份 agent 指令换个引擎跑，行为就可能不同；工程改进要在多份代码里重复实现，缺原生异步能力也拖住了长时任务和 agent 间交互。上一代 Atlas 推理引擎验证过 System 2 推理（心理学里慢而审慎的思考方式）的潜力，但要扛住流量突发和严苛延迟才能上生产。新引擎用 Python 重写，骨架是一张可复用的图引擎，推理流程被组织成可插拔的节点，各团队往里加自定义推理节点、工具和请求处理器时不必再维护独立引擎，监控数据也统一按 OpenTelemetry（一套生成和收集监控数据的开源标准）输出。随着客户迁移推进，统一引擎上的周会话量翻倍以上，每周动作执行量增长数倍。</p>
+<p><img alt="Agentforce 统一推理引擎架构图，含 API、编排与 OTel 集成" src="https://engineering.salesforce.com/wp-content/uploads/2026/12/image-ddba043c.jpeg?w=890&amp;h=512&amp;crop=1" /></p>
+<p>兼容是这项工程里最花功夫的部分。旧 Java 引擎里积累了数百项功能与修复，每一项背后都是一个已经解决过的客户问题，团队把这些工程工作项逐条人工审计，再搭起五层验证。BDD 测试（行为驱动开发，用具体业务场景描述系统该有的行为再自动验证）覆盖扩大到原来的 5 到 10 倍，新旧两套引擎同时跑，迁移前要求 100% 通过；其余几层分别核对核心系统提示词的对齐、Agent API 与计费分析等事件的一致性、新旧实现的推理效果对比，外加每小时和每夜各跑一轮的回归测试。代码写完后团队没有直接切换，又花了 2 到 3 个月修掉测试暴露的问题。迁移分阶段推进，进行中的会话留在原引擎上，客户用升级工具把自家 agent 转换验证后部署。</p>
+<p>确定性执行靠 AgentScript 解决。这是团队在共享运行时上扩展出的一层脚本机制，让条件判断、必做动作和推理前后的关键步骤独立于 LLM（大语言模型）执行，比如用户是否需要先认证，由运行时检查系统状态后直接决定并执行，不询问模型。窄任务则交给专用模型，意图分类用一个 System-1 分类器完成，这个名字取自心理学的快思考，指只做单一分类的轻量模型。外部工具接入走 MCP（Model Context Protocol，把外部工具标准化接入 agent 的协议），设计期由管理员逐个审批工具，运行期把工具 schema 签名与批准版本比对来发现未授权改动，没审批过的工具一律默认拒绝。这套 MCP 支持数天就做出了原型，打磨到生产级用了数月。</p>
+<p>语音是延迟压力最大的场景，电话里超过 300ms 的停顿就会让人觉得对方卡住了。团队让同一个 agent 对网页生成富文本、对语音生成简短口语化的回复，并在编排前加了一步并行推理，请求同时发往一个专管寒暄的小推理器和主引擎，LLM 裁判判断寒暄回复是否已经够用，够用就直接返回并取消主请求，再配合缓存、并行动作执行和专用分类器压延迟。中断处理也重做了底层组件，用户打断时电话层停止播放，并告知引擎对方实际听到了哪几句，后续推理只基于听到的部分；文本侧用锁加一个轻量裁判决定新指令是取消当前执行还是忽略。团队还在做上下文预取，用户问订单时先去取近期订单，省掉一次额外的 API 调用。</p>
+<p><img alt="Salesforce 工程副总裁 Deepak Tundagura" src="https://engineering.salesforce.com/wp-content/uploads/2026/12/Deepak-e1797276853556.jpg?w=384&amp;h=384&amp;crop=1" /></p>
+<p>访谈结尾交代了在研的部分。现有架构的会话只保留 2 到 3 天，追几周目标的 agent 会耗尽 LLM 上下文窗口，遇到的变动可能让原计划作废，一次故障也可能让几天的工作重来。团队正沿五个方向扩展这套架构，包括把到期会话归档进持久存储、建设短期与长期记忆并探索记忆压缩、用持久工作流（durable workflow，可长期挂起再恢复的流程技术）支撑异步执行和暂停恢复、让 agent 在护栏和预算内自主循环执行目标，以及用周期性快照支持从检查点恢复。Deepak Tundagura 把方向概括成让 agent 随着世界变化持续推理并调整行动，更长的执行周期也会带出支出限额、可观测性和人工检查点这些新问题。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>与本日报 10 月 6 日报道的 Agentforce 持久记忆工程访谈同属一个 Engineering Energizers 系列和同一个平台工程叙事，但对象是不同子系统，10 月那篇讲持久记忆的检索时机与记忆管理自动化，本次首次系统性公开统一推理引擎的架构与迁移过程。新增量包括三套引擎合一的图式插件架构、五层兼容验证（BDD 覆盖扩大 5 到 10 倍、100% 通过门槛、额外 2 到 3 个月修复期）、AgentScript 确定性执行、MCP 设计期审批加运行期 schema 签名比对、语音 300ms 以内的并行推理方案，以及面向长时运行 agent 的五项在研能力，并给出上线后周会话量翻倍以上的运行数据。</div>
+            <div class="tags-row"><span class="tag">Salesforce</span><span class="tag">Agentforce</span><span class="tag">AI Agent</span><span class="tag">推理引擎</span><span class="tag">工程实践</span></div>
+            <div class="links-row"><a class="ext-link" href="https://engineering.salesforce.com/rebuilding-the-brain-of-agentforce-inside-its-next-generation-ai-reasoning-engine/" target="_blank" rel="noopener">Source <span class="domain">engineering.salesforce.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How Does Agentforce Work? Data, Reasoning, Actions</div>
+                        <div class="source-url"><a href="https://unboxx.io/articles/how-does-agentforce-work" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agent Script: when deterministic control beats prompt engineering in Agentforce · MindBlaze</div>
+                        <div class="source-url"><a href="https://mindblaze.ai/blog/agent-script-deterministic-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Salesforce AgentScript is a Game Changer | AgentScript Complete Tutorial 2026 | Agentforce</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=dtDCcDtIs_E" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Salesforce Agentforce Explained — Features, Limits & Alternatives | Ai11 Consulting</div>
+                        <div class="source-url"><a href="https://ai11.io/en/blog/salesforce-agentforce-erklaert" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agentforce at scale: Fix limits, timeouts & data issues</div>
+                        <div class="source-url"><a href="https://atrium.ai/resources/agentforce-limitations-developer-workarounds" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://huggingface.co/papers/2612.18396" target="_blank" rel="noopener">Σ-0 人形机器人全身灵巧操作模型：从任意示范来源学习</a> <span class="radar-category">research</span></div>
+                    <div class="radar-blurb">观察具身智能把遥操作、动捕等多源人类示范转成全身灵巧技能的训练路线。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50888828" target="_blank" rel="noopener">Radio ga ga：用模拟旋钮和电子墨水屏替代屏幕的 AI 音频设备</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">观察去屏幕化硬件交互在 AI 音频场景的尝试，与今天的实时语音 agent 潮流互为对照。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">21 源<span>|</span>132 条<span>|</span>4 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-15T07:27:53.108503</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
