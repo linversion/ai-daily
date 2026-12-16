@@ -1,0 +1,1368 @@
+<!-- ai-daily-final-sha256:9d8682c631b2f495c4b8149e168c76948469f9da8639739904a59f70a779fff6 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-17 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-17</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-17<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">Google 同日双线首发专用前沿模型，网络安全专用的 Gemini Titanium 与全双工对话的 Gemini Live 1/Duplex 1 分别把攻防能力和实时音视频对话推到新品类，同日还有评测、框架与插件工具的一批工程化增量，模型能力沿场景分化并加速落地。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-486cd75f8f63">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" target="_blank" rel="noopener">谷歌发布网络安全专用模型 Gemini Titanium，测试研究员 48 小时报告超百个零日</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google DeepMind 于 12 月 16 日发布前沿网络安全专用模型 Gemini Titanium，覆盖漏洞发现、利用验证、渗透测试、补丁生成与验证、恶意软件逆向、安全运营辅助和 AI 红队七项能力。模型通过新设的 Fairwind Beacon 高审核层级开放给关键基础设施运营方、盟国政府和授权红队机构，定价为每百万输入 token 6 美元、输出 30 美元。官方转述，5 个外部研究组在 48 小时早期测试里报告了 100 多个零日漏洞，正在走负责任披露流程。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>攻击者已经用智能体自动化发起攻击，Google 认为常规防御顶不住这种节奏，这是它为防守方单开专用模型产品线的理由。恶意软件逆向、安全运营和 AI 红队是 Gemini 系列首次训练进去的能力，官方自报 SEC-bench Pro 92.2% pass@1、SRE-Bench 99.2% 成功率。成绩虽无第三方复核，配套的高门槛准入设计把前沿攻防能力当成审核通过才可访问的受控资源来发放，这个产品形态本身是新的。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>AI 辅助的网络攻击正在激增，攻击者开始用智能体自动化发起攻击，这是 Google DeepMind 在官方博客里描述的现状，公司同时称常规防御已经不够用。12 月 16 日，这家公司给防守方单独开了一条产品线，发布前沿网络安全模型 Gemini Titanium，官方称其在网络防御任务上达到最先进水平，TechCrunch 直接称它是 Google 第一个专用的前沿网络安全模型。模型不公开售卖，只通过新设的 Fairwind Beacon 层级向通过额外审核的机构开放。</p>
+<p>官方给 Titanium 列了七项基础能力，覆盖漏洞发现、漏洞可利用性验证、渗透测试、补丁生成与验证、恶意软件逆向、安全运营辅助和 AI 红队测试，其中后三项是 Gemini 模型第一次训练进来的新能力。官方自报的基准成绩里，漏洞发现基准 SEC-bench Pro 拿下 92.2% 的 pass@1，也就是一次尝试即成功的比例；逆向工程基准 SRE-Bench 成功率 99.2%；在新发布的 ExploitBench PLUS 上，Titanium 对 Chrome JavaScript 引擎的已知漏洞做到 63.5% 的任意代码执行成功率，官方同时给出前一代 ExploitBench V8 上 100% 的成绩，两个是不同版本的基准。</p>
+<p><img alt="Titanium 与其他模型的基准成绩对比" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-titanium__benchmarks-table.gif" /></p>
+<p>抓眼球的数字来自早期测试。官方转述的口径是，5 个顶级安全研究员和研究组拿到 48 小时的测试窗口，在互联网关键系统上发现并报告了超过 100 个零日漏洞。零日漏洞指厂商尚不知情、还没有补丁的漏洞，这批发现全部在走负责任披露流程，外界暂时无法独立核对。参加测试的研究员 Justin Gardner 称这是他用过的最强的网络安全模型，Hacktron AI 说拿到模型 12 小时就在浏览器里挖出了严重零日。</p>
+<p><img alt="安全研究员 Hacktron AI 的测试评价引用卡" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__testimonial__h.height-1210.format-webp.webp" /></p>
+<p>Google 内部的战绩同样出自官方口径。Chrome 安全团队用自动漏洞挖掘与修补智能体 CodeMender 在 Chromium 多进程 C++ 代码库上测试，Titanium 找到的经验证漏洞数量是同类模型的 5 倍，其中有 140 个此前未知的漏洞，97% 以上案例生成的补丁质量优于其他领先模型。Wiz 把 Titanium 接进 Red Agent 渗透测试智能体，单次运行 15 分钟就走完一条从 JS 文件隐藏路径到内部代理白名单绕过、再到未授权访问云环境的完整链路，此前的 370 多个智能体小时在同一目标上零关键发现。Mandiant 在隔离环境里测出 99.05% 的逐字节程序重建率，上一代网络模型不足 1%；在一个 9 台机器、37 个漏洞的多域测试网络上，Titanium 用不到 2 小时走完全部已知提权路径，达到资深红队的基准水平。</p>
+<p>双用途的治理配套是 Fairwind Beacon。这个新层级面向关键基础设施运营方、盟国政府以及授权红队和安全研究机构，审核与安全控制比原有 Fairwind 层更严，后者继续服务经过审核的企业、AppSec 与 SOC 团队。Armadin、Chainguard、CrowdStrike、Fortinet、Menlo Security、Palo Alto Networks、SentinelOne、Snowflake、Zscaler 九家伙伴已在防御与红队任务里测试过 Titanium。定价为每百万输入 token 6 美元、输出 token 30 美元，几周内接入 CodeMender，之后还会通过 Wiz 的 Red Agent 扩展和 Gemini for business API 逐步放量。安全方面，CBRN 与反蒸馏防护在整条技术栈保持激活，网络滥用控制在 Beacon 层可按授权测试需要配置。</p>
+<p>边界要交待清楚。所有基准成绩都是官方自报，100 多个零日是官方转述研究组的结果且仍在披露流程中。发布当天，Hacker News 上相关帖子拿到约 600 分的讨论热度，社区讨论里不少人把矛头指向封闭准入，质疑只服务可信伙伴的模型让普通企业和小团队用不上，也有评论担心零日的发现速度会跑在全社会补丁节奏前面。VentureBeat 的标题把官方口径里的关键系统零日转述成 100 多个严重漏洞，与原文有细微出入。Google 承诺后续逐步、安全地扩大 Titanium 的访问范围。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未出现匹配。Titanium 模型本体、Fairwind Beacon 新层级、七项能力的完整基准成绩与定价均为首次公开，属全新专用模型产品线首发，无旧闻重叠。</div>
+            <div class="tags-row"><span class="tag">Google DeepMind</span><span class="tag">Gemini Titanium</span><span class="tag">网络安全</span><span class="tag">模型发布</span><span class="tag">漏洞挖掘</span><span class="tag">Fairwind Beacon</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 3 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Advancing frontier cyber defense with Gemini Titanium</span><span class="event-domain">deepmind.google</span></a><a class="event-source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Gemini Titanium</span><span class="event-domain">blog.google</span></a><a class="event-source" href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Google launches Titanium, its first dedicated frontier cyber model</span><span class="event-domain">techcrunch.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Advancing frontier cyber defense with Gemini Titanium</div>
+                        <div class="source-url"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google launches Titanium, its first dedicated frontier cyber model | TechCrunch</div>
+                        <div class="source-url"><a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge media">媒体报道</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Titanium | AI Model | There's An AI For That</div>
+                        <div class="source-url"><a href="https://theresanaiforthat.com/model/gemini-titanium" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours</div>
+                        <div class="source-url"><a href="https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google unveils Gemini Titanium cybersecurity AI model</div>
+                        <div class="source-url"><a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-1b0d3f6ab7d7">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener">Gemini Live Duplex 1 全双工模型发布，语音对话能边说边看随时插话</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google DeepMind 12 月 16 日发布两款实时音视频对话模型。Gemini Live Duplex 1 按官方口径是 Google 第一个全双工对话模型，看、听、说同时进行，摄像头画面、用户声音和模型回答走三条并行通道，你和它能互相打断，它会主动插话，听你说话时用“嗯”“对”这类短应答表示跟上了，还能边说话边看你共享的画面，主要面向英语优化。Gemini Live 1 是给全球规模语音 agent 用的生产级引擎，支持 70 多种语言、2000 多种音色。两款当天起可在 Google AI Studio 和 Live Interactions API 使用，模型名 gemini-live-duplex-1 与 gemini-live-1。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>此前的语音 AI 多数靠轮替机制工作，用户说完模型才开口，中途应一声就可能让对话卡住重来。全双工把对话变成能互相打断、实时回应的形态，语音对话更接近人和人聊天的样子。对开发者，两款模型上线隐式上下文缓存，缓存命中的输入 token 按 95% 折扣计费，多轮长会话的成本降下来。Live 1 提升多语言任务完成率和多步工具调用时的旁白流畅度，正对着做全球化语音 agent 的开发者反馈最集中的几个问题。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>跟语音 AI 打过交道的人都熟悉那种轮流开口的节奏，你说完它才说，中途应一声，对话就卡住重来。Google DeepMind 12 月 16 日推出的 Gemini Live Duplex 1 冲着这个体验来，按官方口径，它是 Google 第一个全双工对话模型，看、听、说同时进行。你的摄像头画面、你的声音和它的回答在三条并行通道里连续流动，谁都不用暂停等谁。你说话时它会用“嗯”“对”这类短应答表示自己跟上了，你边想边说、话说一半停下来，它的思路都不中断，想抢回方向随时插得进去。它也会反过来打断你，在你观点站不住时当场反驳，或在讨论里抓空档插话。开着摄像头时，它一边说话一边持续看画面，你们能对着眼前的东西实时讨论。</p>
+<p><img alt="Artificial Analysis 语音对话榜单成绩" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-gemini-liv.height-1210.format-webp.webp" /></p>
+<p>成绩上，Artificial Analysis Speech-to-Speech Index 是聚合口径的第三方榜单，从任务完成、推理和人类偏好三个维度给音频对话模型排名，Duplex 1 首次上榜就排第 1，Gemini Live 1 升到第 3。衡量模型怎么处理用户打断、倾听应答、背景人声和旁侧对话的 Full-Duplex-Bench v1.5 上，Duplex 1 四项任务平均 88.4%。Google 同时推出自建的 LiveAV-Bench，专测实时视频流下的对话，覆盖说话轮替与打断、实时视觉问答、屏幕理解，以及画面变化时的视觉幻觉，研究论文一并公开。这些数字多数出自 Google 自报和聚合榜单，独立复验可能还需要时间。</p>
+<p><img alt="Full-Duplex-Bench v1.5 交互性成绩" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1__benchmark_.width-2000.format-webp.webp" /></p>
+<p>同场的 Gemini Live 1 走另一条路，面向在全球范围跑生产的语音 agent，支持 70 多种语言和 2000 多种音色。它的多语言任务完成率上了一个台阶，在 Sierra Tau-Bench 3.0 Voice 上领先其他前沿语音模型，执行多步工具调用时的旁白也更顺，查资料不会反复念“我帮你查一下”。Duplex 1 主要面向英语优化，同样支持 2000 多种音色，70 多种语言是 Live 1 的规格。两款模型名字里的 1 沿用 12 月 11 日 Gemini Transcribe 1 发布时启用的新命名体系，那条产品线管音频转写，Live 线管实时对话，各管一段。</p>
+<p><img alt="Sierra Tau-Bench 3.0 Voice 多语言任务完成率" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-1__benchmark__sierra.width-2000.format-webp.webp" /></p>
+<p>当天起就能在 Google AI Studio 试这两款模型，或通过 Live Interactions API 接入，模型名分别是 gemini-live-duplex-1 和 gemini-live-1，Gemini 应用手机端的 Gemini Live 也已换上 Live 1。两款都支持隐式上下文缓存，缓存命中的输入 token 按 95% 折扣计费，多轮长会话的账单能压下来。安全上，Google 自己点出全双工带来的新课题，倾听时的“嗯”“对”可能无意间确认有害内容，连续音视频流也要实时监测，每路音频都嵌了不可感知的 SynthID 水印，AI 生成的语音保持可检出。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>两款模型均为首次发布，历史查重结论为未出现。Duplex 1 是官方口径的 Google 首个全双工音视频对话模型，Live 1 是基于 Gemini 4 Live 底座的生产级升级版本，LiveAV-Bench 基准与隐式上下文缓存支持也属首次推出。</div>
+            <div class="tags-row"><span class="tag">Gemini Live Duplex 1</span><span class="tag">Gemini Live 1</span><span class="tag">全双工对话</span><span class="tag">语音Agent</span><span class="tag">LiveAV-Bench</span><span class="tag">Google DeepMind</span><span class="tag">多模态</span></div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</span><span class="event-domain">deepmind.google</span></a><a class="event-source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Gemini Live 1 and Gemini Live Duplex 1</span><span class="event-domain">blog.google</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google launches upgraded ‘Gemini Live 1’ just 14 days after its last audio model</div>
+                        <div class="source-url"><a href="https://9to5google.com/2026/12/16/gemini-live-duplex-1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</div>
+                        <div class="source-url"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Introducing Gemini Live Duplex 1</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=fUG4HaMqnek" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google's Gemini Live Duplex 1 Tops Voice AI Charts With Full Duplex</div>
+                        <div class="source-url"><a href="https://alphasignal.ai/news/google-s-gemini-live-duplex-1-tops-voice-ai-charts-with-full-duplex" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Live Duplex 1 - Model Card - Google DeepMind</div>
+                        <div class="source-url"><a href="https://deepmind.google/models/model-cards/gemini-live-duplex-1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-7c1570426ce8">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/" target="_blank" rel="noopener">开源评测框架 Harbor 接入 Gemini 平台，沙箱 agent 评测进入公开预览</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 开发者博客发布 Harbor 沙箱 agent 评测框架接入 Gemini 平台评估服务的消息，以 Public Preview（公开预览）形式开放。评测任务跑在用户自己的 Google Cloud 项目内，由 gVisor 沙箱隔离执行。Harbor 本身是已开源的评测框架，本次新增的是官方托管接入，提供确定性校验脚本加轨迹指标的评测组合、版本化数据集与排行榜。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>agent 会改文件、写数据库、调服务，这些动作做完后的实际状态，光看它的回复或执行轨迹验不出来。Harbor 的组合是确定性校验脚本查最终状态，轨迹指标补过程信息，评测基于版本化数据集，成绩可复现、可对比，还能接进 CI/CD 随代码改动持续跑。任务跑在用户自己的云项目里，资源和数据留在用户侧。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>agent 改完文件、数据库之后，看它回复一句做完了，并不等于改过的状态真的对。开源评测框架 Harbor 在 Gemini 平台的评估服务里以 Public Preview（公开预览）形式上线托管版沙箱 agent 评测，任务跑在用户自己的 Google Cloud 项目内，由 gVisor 沙箱隔离执行。Harbor 框架本身此前已经开源，本次的增量是官方托管的平台接入。</p>
+<p><img alt="Harbor 接入 Gemini 平台评估服务" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Figure-2-Harbor-in-Evaluation-Service.original.png" /></p>
+<p>评测方法上，Harbor 用确定性校验脚本验证任务的最终状态，再叠加轨迹指标刻画 agent 的执行过程。数据集带版本号，成绩进排行榜，整套流程可以接进 CI/CD（持续集成流水线），代码每有改动就自动重跑评测。官方给出从打包任务、校验检查器，到跨数据集做技能消融（撤掉某个技能再跑一遍，看成绩掉多少）、最后读取排行榜结果的完整 walkthrough（操作指南），并配有控制台演示视频和 Tokyo Trip 轨迹示例。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重与语义查重均未命中。Harbor 框架本身此前已开源，本次增量是接入 Gemini 平台评估服务并首次进入 Public Preview，属平台托管集成的首发。</div>
+            <div class="tags-row"><span class="tag">Harbor</span><span class="tag">Gemini 平台</span><span class="tag">agent 评测</span><span class="tag">沙箱</span><span class="tag">gVisor</span><span class="tag">CI/CD</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Enterprise Agent Platform Updates by Google - December 2026 - Releasebot</div>
+                        <div class="source-url"><a href="https://releasebot.io/updates/google/gemini-enterprise-agent-platform" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Evaluating sandbox agents with Harbor on Gemini platform</div>
+                        <div class="source-url"><a href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Evaluate your agents  |  Gemini platform  |  Google Cloud Documentation</div>
+                        <div class="source-url"><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Evaluate agents in Harbor sandboxes | Gemini platform | Google Cloud Documentation</div>
+                        <div class="source-url"><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com/google-cloud/your-agent-is-only-as-good-as-the-sandbox-you-measured-it-in-f391b908418c" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-45a35627bc7a">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/" target="_blank" rel="noopener">NVIDIA 开源决策模型 Nemotron 3.5 Decision 8B，一次前向给全部选项打分</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>NVIDIA 发布并开源决策模型 Nemotron 3.5 Decision 8B。这个 8.49B 参数的稠密模型读取证据、问题和候选选项，在一次前向传播里为每个选项输出概率，不生成文本，面向 AI Agent 的工具选择、动作安全判断与人工升级场景。权重以 OpenMDW 1.1 许可发布在 Hugging Face 并允许商用，模型基于 Nemotron-Labs-Diffusion-8B 与 Ministral 3 训练，数据超过 1900 万条决策记录。MarkTechPost 12 月 16 日报道了这次发布。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Agent 的很多日常判断很细碎，选工具、判断动作是否安全、决定何时升级人工，交给生成式大模型要等它逐字写出答案。NVIDIA 把这类判断做成一个只出概率的专用小模型，单次前向最多批量 512 个问题、每题 256 个选项，单张 GPU 可运行，开源且允许商用，自建 agent 的团队可以在自己的硬件上获得响应快、边界清晰的决策能力。这也是开源阵营在 agent 决策环节的一个新品类尝试。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>模型品类又分化出一个只做决策打分的分支。NVIDIA 开源了 Nemotron 3.5 Decision 8B，一个 8.49B 参数的稠密决策模型，权重以 OpenMDW 1.1 许可发布在 Hugging Face，允许商用。它读取证据、问题和候选选项，在一次前向传播里为每个选项输出概率，全程不生成文本。Agent 运行时要决定调用哪个工具，也要判断准备执行的动作是否安全，还常常需要在合适的时机把决策升级给人处理，这类小判断交给它，一次前向就能出结果。</p>
+<p>模型从 NVIDIA 自家的扩散语言模型 Nemotron-Labs-Diffusion-8B 起步（后者构建在 Ministral 3 之上），再用超过 1900 万条决策数据训练。打分支持多选一、是/否和按有序评分细则打分三类问题，每题最多 256 个选项，单次前向最多批量 512 个问题。读取证据分两种模式，默认的 Accurate 模式逐题重读证据，Fast 模式全部问题只读一次证据，吞吐更高但准确率可能下降。</p>
+<p>两份榜单给出的评价并不一致。Artificial Analysis Decision Index v2.1 上它得到 66 分，与 Elephant 9B、Jev 1.14 并列 10B 以下开源决策模型第一；Hugging Face Decision Index 0.4.1 的完整得分是 56.53，低于 Jev 1.14 的 60.24。部署门槛不高，单张 NVIDIA GPU 即可运行，NVFP4 权重约 7.09 GB（需 Blackwell 架构），BF16 约 17 GB（Ampere 或更新），vLLM、SGLang、llama.cpp 和 NVIDIA NIM 都能跑。</p>
+<p>顺带区分一个容易混淆的名字。同属 Nemotron 3.5 名下的 Super VL 120B 本报 10 月 16 日报道过，那是总参数 120B 的多模态 agent 模型，读文本图像视频并输出文本；这次的 Decision 8B 只做选项打分，两者是不同模型。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>NVIDIA 首次推出决策类专用模型，品类本身是新尝试。语义历史匹配到的 Nemotron 3.5 Super VL 120B（2026-10-16 报道）是多模态 agent 模型，与本次 Decision 8B 是不同模型；vLLM Semantic Router 的 Decision 3.0 系列与斯坦福和 NVIDIA 的 CLM-8B 是其他团队的同类探索，本条目此前未被日报报道过。</div>
+            <div class="tags-row"><span class="tag">NVIDIA</span><span class="tag">Nemotron 3.5 Decision</span><span class="tag">决策模型</span><span class="tag">AI Agent</span><span class="tag">开源模型</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</div>
+                        <div class="source-url"><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NVIDIA Nemotron 3.5 Decision: The 8B Open System One Router</div>
+                        <div class="source-url"><a href="https://www.narenvadapalli.com/blog/nvidia-nemotron-3-5-decision-system-one-agent-router" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 · Hugging Face</div>
+                        <div class="source-url"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Nemotron 3.5 Content Safety: Multimodal Moderation With Custom Policies | Kingy AI</div>
+                        <div class="source-url"><a href="https://kingy.ai/news/nemotron-3-5-content-safety-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Nemotron 3.5 Content Safety Moderator: A Compact Multimodal, Multilingual, and Reasoning Enabled Content Safety Moderator</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2608.27548v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-0f9445ae2346">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.5/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/" target="_blank" rel="noopener">ADK for Java 2.0 正式 GA，Java 智能体框架补上图工作流与 Spring 集成</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 宣布 Agent Development Kit for Java 2.0 正式 GA（生产就绪）。Java 开发者可以把 AI 智能体定义成节点和边组成的有向图，执行状态由框架接管，支持条件路由、并行扇出扇入、嵌套子工作流、循环和子智能体交接，并配套流式 Builder DSL、强类型 function/tool 节点、声明式重试与人工介入时的暂停恢复。这是同一产品线在 12 月 10 日 Kotlin 2.0 之后的 Java 版正式版。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业 Java 技术栈此前缺生产级智能体编排，团队要么在代码里手拼流程，要么换语言。ADK for Java 2.0 把状态持久化与检查点做进图引擎，长时间任务中断后能接着跑，故障恢复和跨重启会话保持有了框架级支撑；Spring AI 与 Spring Boot 的双向集成让智能体直接嵌进既有企业应用，复用原有的依赖注入与并发习惯，模型侧接 Gemini。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>维护 Spring 技术栈的 Java 企业开发者，要把 AI 智能体接进既有系统，现在有了一个生产就绪的官方框架可依赖。Google 开发者博客宣布 Agent Development Kit for Java 2.0 正式 GA，即正式发布、生产就绪。这条 JVM 智能体框架产品线 12 月 10 日刚发布 Kotlin 2.0，本报当时已报道其图工作流与生产级 JVM 支持，本次 Java 版属同一产品线的另一半，核心编排能力两版同源，增量集中在 Java 侧工程落地与 Spring 生态集成。</p>
+<p>Java 版把智能体工作流表达成节点和边组成的有向图，执行状态与节点转移由框架接管。图上可以做条件路由、并行扇出扇入（一步拆成多路同时跑再汇合）、嵌套子工作流、循环，也能在专门化的子智能体之间交接任务。写法上提供流式 Builder DSL，用链式调用把节点和边搭出来，function 与 tool 节点带强类型签名，重试可以声明式配置，需要人工介入的流程支持暂停后恢复。持久化与检查点内置在图引擎里，智能体状态在执行到任意位置时都能保存、之后再还原接着跑，长时间任务、故障恢复和重启后接续会话靠这层支撑。</p>
+<p><img alt="ADK for Java 订单处理工作流示例图" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/figure-2-java-order-processing-workflow.original.png" /></p>
+<p>图结构自带追踪挂点，开发者可以实时看到智能体走过的路径，定位问题与优化性能不用再靠翻日志猜。与 Spring 的集成是双向的，Spring AI 的模型和工具能在 ADK 智能体里直接用，ADK 智能体也能作为组件跑在 Spring Boot 应用里，API 沿用 Java 标准的并发与依赖注入习惯。模型侧接入 Gemini 与 Google AI 生态的上下文。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>2026 年 12 月 10 日本报已报道 ADK for Kotlin 2.0 的图工作流与生产级 JVM 支持，本次为同一产品线 Java 版本 GA，核心编排能力同源，增量集中在 Java 侧落地、Spring AI 与 Spring Boot 双向集成与 Gemini 接入，判定为 significant_update。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">ADK</span><span class="tag">Java</span><span class="tag">AI Agent</span><span class="tag">Spring Boot</span><span class="tag">Gemini</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK 2.0: The Framework That Turns Agents Into Teammates | Ashish Mehrotra</div>
+                        <div class="source-url"><a href="https://www.ashishmehrotra.com/blog/google-adk-2-the-framework-that-turns-agents-into-teammates" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK 2.0 Architecture: Building Typed Graph Workflows with BaseNode | AiFetchly Blog</div>
+                        <div class="source-url"><a href="https://blog.aifetchly.com/google-adk-2-0-workflow-runtime-graph-agents-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK 2.0 Alpha: Graph Workflows vs LangGraph</div>
+                        <div class="source-url"><a href="https://www.paperclipped.de/en/blog/google-adk-v2-workflow-runtime" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM - Google Developers Blog</div>
+                        <div class="source-url"><a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9254e713915c">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.5/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank" rel="noopener">Agent Plugins 1.1 发布，可移植 hooks 让插件跨客户端通用</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Vercel 发起的跨客户端插件包格式 Agent Plugins 更新到 1.1，核心新增是 hooks 机制。插件作者在包根目录放一个 hooks.json，把可执行处理器挂到 PostToolUse 等生命周期事件上，agent 调用工具后可自动跑检查并把结果回传；钩子还能在会话开始或用户提交提示时注入上下文，允许或拒绝待执行的工具调用。ChatGPT 与 Codex、GitHub Copilot、Google Antigravity、Grok Build（原 Cursor）、Kiro 在 1.1 发布时即支持。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>插件的可携带性往前推了一步。8 月的初版把任务说明和 MCP 服务器配置打进同一个包，这次把工具调用前后的检查与上下文逻辑也装进包里。各客户端的原生工具输入格式不同，portable tool profiles 用统一档案描述文件修改、MCP 调用、shell 命令、文件读取、网页抓取与搜索，处理器读到同一份 JSON 就能工作，团队可以把编码规范和检查脚本打包成一份插件，分发给用不同客户端的同事。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一套给编码 agent 定好的检查逻辑，往往只活在团队选定的那个客户端里，换一个客户端就得按对方的原生工具格式重写一遍。Vercel 发起的跨客户端插件包格式 Agent Plugins 今年 8 月发布初版，本报当时已作报道，最新版本 1.1 把这类检查逻辑做成了可随插件携带的 hooks。</p>
+<p>插件作者在包根目录放一个 hooks.json，把处理器挂到 PostToolUse 等生命周期事件上。原文给的例子是 agent 每次调用文件编辑工具后自动跑一遍项目 linter，把发现的问题回传给 agent 再继续执行。钩子还能在会话开始或用户提交提示时注入上下文，允许或拒绝一次待执行的工具调用。</p>
+<p>各家客户端编辑文件的输入格式不一样，有的接收替换文本，有的接收补丁。1.1 引入 portable tool profiles，用 file.modify 这类统一档案描述文件修改、MCP 调用、shell 命令、文件读取、网页抓取与网页搜索，处理器拿到同一份 JSON 输入就能跨客户端复用。</p>
+<p>1.1 还加了插件展示名与图标、shared extensions（实现同一扩展的客户端可共享的能力配置）和发布者隐私政策与服务条款链接字段。Google DeepMind 加入该规范的技术指导委员会，由 Tamara Mitrovska 代表，其 Antigravity 客户端在 1.1 发布时即支持 hooks。兼容客户端名单已从初版时的 5 个增至 14 个。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>语义查重命中 2026-08-07 的 Agent Plugins 1.0.0 报道，初版本报已报。本次为 1.1 增量更新，新增 hooks（hooks.json、PostToolUse 等生命周期事件）、portable tool profiles、插件展示名与图标、shared extensions、发布者隐私政策与条款链接字段，Google DeepMind 加入技术指导委员会，兼容客户端从 5 个增至 14 个。</div>
+            <div class="tags-row"><span class="tag">Vercel</span><span class="tag">Agent Plugins</span><span class="tag">hooks</span><span class="tag">portable tool profiles</span><span class="tag">Google DeepMind</span><span class="tag">agent 客户端</span></div>
+            <div class="links-row"><a class="ext-link" href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank" rel="noopener">Source <span class="domain">vercel.com</span></a>
+<a class="ext-link" href="https://vercel.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">vercel.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agent Plugins 1.0: Are Skills and MCP Servers Finally Becoming One Portable Package? - DEV Community</div>
+                        <div class="source-url"><a href="https://yo+challenge@dev.to/suraj_khaitan_f893c243958/agent-plugins-10-are-skills-and-mcp-servers-finally-becoming-one-portable-package-5g83" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - agentplugins/agent-plugins-spec: Agent Plugins — An open standard for packaging agent extensions as distributable plugins · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/agentplugins/agent-plugins-spec" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Proposal: Portable Hooks Component Type · agentplugins/agent-plugins-spec · Discussion #54 · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/agentplugins/agent-plugins-spec/discussions/54" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agent Plugins 1.0 Brings Portable Skills and MCP to AI Tools | Abhishek Gautam</div>
+                        <div class="source-url"><a href="https://abhs.in/blog/agent-plugins-1-portable-skills-mcp-cursor-claude-code-developer-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub Copilot Agent Plugins 1.0: Building Portable Coding Workflows</div>
+                        <div class="source-url"><a href="https://www.c-sharpcorner.com/article/github-copilot-agent-plugins-1-0-building-portable-coding-workflows" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-f3c823453d69">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/" target="_blank" rel="noopener">GitHub 披露 Copilot 技能评测方法，把模糊期望写成可判定的成功标准</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>GitHub 官方工程博客最近发布一篇实操指南，讲怎么给 GitHub Copilot 的技能（skill）做评测（eval）。技能是让 Copilot 反复处理某类任务的指令包。指南给的方法是把模糊期望写成可判定的成功标准，再转成由 stimuli（测试用例）与 graders（评分器）组成的 eval，跑评测找出技能不足，再据此改进。配套工具 GitHub Copilot Evals 支持 VS Code 扩展、VS Code Agents、Visual Studio、GitHub Copilot 应用和 Copilot CLI。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Copilot 技能的效果此前大多靠使用者手工试用判断，换一个输入或换一个模型就不放心。这套方法把「先写成功标准、再写技能」的顺序落成步骤，eval 建好之后可以反复重跑，技能每次改动都能回归验证。对维护团队技能库的人来说，Evals Action 能在 pull request 阶段自动检查技能改动有没有引入退化，官方模板还支持把技能和评测放同一个仓库管理。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>给 Copilot 写好一个技能之后，怎么知道它在不同输入、不同模型下都把活干对？GitHub 工程博客最近发布一篇实操指南，给技能开发者一条可复用的评测路径。做法是把模糊的期望改写成可判定的成功标准，再由 GitHub Copilot Evals 把标准转成一份 eval，里面包含 stimuli（测试用例）和 graders（评分器），跑一遍就能看出技能哪里没达标，再据此改进。</p>
+<p>工具链的形态也一并写清。Evals Canvas 是可视化面板，负责起草、保存、运行评测，并把多次运行并排对比。底层由 Vally 引擎执行。Evals Action 接进 GitHub Actions 后，对同仓库改动技能的 pull request 自动跑评测。工具覆盖 VS Code 扩展、VS Code Agents、Visual Studio、GitHub Copilot 应用和 Copilot CLI 五个入口。指南还教读者横向对比模型，看各评分器是否通过、技能是否真的被加载、每条用例耗时多少、token 消耗和 AI credit 费用各是多少。</p>
+<p>这是一篇官方工程博客的实操指南，全文没有新版本号，也没有产品发布动作。评测运行和让模型当裁判的评分器都会消耗 Copilot AI credits，默认每次执行前需要人工批准。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史日报与语义库均未报道过这条内容，Copilot Evals 工具本身此前有公测消息见于二手转载。本次增量为 GitHub 官方工程博客首次系统披露完整评测方法论与工具链细节，含 Evals Canvas 并排对比、Vally 引擎、Evals Action 对同仓库 PR 的自动评测、五个客户端入口与跨模型对比维度，性质是指南披露而非新版本发布。</div>
+            <div class="tags-row"><span class="tag">GitHub</span><span class="tag">Copilot</span><span class="tag">eval 评测</span><span class="tag">技能开发</span><span class="tag">Vally</span><span class="tag">开发者工具</span></div>
+            <div class="links-row"><a class="ext-link" href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/" target="_blank" rel="noopener">Source <span class="domain">blog.github.com</span></a>
+<a class="ext-link" href="https://github.blog/engineering/" target="_blank" rel="noopener">Coverage <span class="domain">github.blog</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Copilot Evals 公测：skill 改动可回归测试 — AI 之家</div>
+                        <div class="source-url"><a href="https://aiho.net/news/2026/copilot-evals-public-preview.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub Copilot Evalsとは？スキルやエージェントを継続評価する方法 | AI活用ブログ</div>
+                        <div class="source-url"><a href="https://ai.giftx.co.jp/blog/github-copilot-evals" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub Copilot Evals enters public preview for testing agents and…</div>
+                        <div class="source-url"><a href="https://letsdatascience.com/news/github-copilot-evals-enters-public-preview-for-testing-agent-71214999" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Serious Concerns About GitHub Copilot Reliability and Subscription Value · community · Discussion #168085 · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/orgs/community/discussions/168085" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Application card: GitHub Copilot Agents - GitHub Docs</div>
+                        <div class="source-url"><a href="https://docs.github.com/en/copilot/responsible-use/agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-dd219ead6163">
+            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">tools</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener">Claude Code 方法论仓库大幅刷新，新特性表追到 12 月</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>GitHub 仓库 shanraisshan/claude-code-best-practice 在 2026 年 12 月 16 日完成最新一轮内容刷新，登上当日 GitHub Trending。这个仓库专门整理 Anthropic 编码工具 Claude Code 的使用方法，把官方团队成员与社区项目的经验汇成概念表、84 条技巧、12 个开发工作流对比和可运行示例，目前约 7.12 万星标。本次刷新新增的 Hot 特性表把 Auto Mode、Agent Teams 等 Claude Code 新功能逐项对应到入口和配置位置，性质是社区资源的持续更新，仓库没有版本发布记录。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Claude Code 这类编码代理更新节奏很快，新功能散落在更新日志和团队成员的社交媒体帖子里，普通用户很难拼出完整用法。这个仓库把功能入口、经验技巧和成熟工作流集中到一个页面并持续维护，开发者查一次就能对齐当前用法。它收录的 12 个工作流对比还显示，社区的重心正从随手让 AI 写代码转向带研究、规划、执行、评审、发布环节的工程化协作。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Claude Code 用得顺不顺手，差距多半出在用法上。GitHub 上的 shanraisshan/claude-code-best-practice 仓库专门整理这套用法，这次登上 GitHub Trending 靠的是一轮内容大刷新。仓库由社区维护了一年多，2025 年 10 月 31 日创建，最新提交停在 2026 年 12 月 16 日，现有约 7.12 万星标。它没有版本发布这回事，页面上的 release 记录是空的，这次属于社区资源的持续更新，价值在持续追加的内容里。</p>
+<p>仓库的内容构成分几块。概念表讲清子代理、命令、技能、钩子这些扩展机制各放在哪个目录，84 条技巧按提示词、规划、上下文、会话管理等分类，每条都标注出处。仓库还带能直接跑的示例，/weather-orchestrator 演示命令、子代理、技能三层怎么串成一条流程，Ralph Wiggum 循环则示范长任务怎么自动循环推进。</p>
+<p>来源分两层。Anthropic 官方团队成员 Boris Cherny、Thariq 等人的推文和文章是一层，Superpowers、Spec Kit、BMAD、HumanLayer 这些社区项目的公开经验是另一层。整份手册的定位写在副标题里，从 vibe coding（跟着感觉随手让 AI 写代码）走向 agentic engineering（把 AI 编码当作工程来设计）。</p>
+<p>这次刷新挑两处讲。Hot 特性表把 Auto Mode、Agent Teams、Git Worktrees 等 Claude Code 新能力逐项对应到入口和配置位置，官方功能发布得再快，来这里查一眼就知道开关在哪。12 个开发工作流的对比表则把 Superpowers、Spec Kit 等项目的流程并排放好，各家都收敛到研究、规划、执行、评审、发布这条骨架上，选型时对着表格就能比出差异。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2025 年 10 月 31 日创建，最新提交 2026 年 12 月 16 日，维护超过一年，本次为该长期维护项目的持续大幅内容更新，性质是社区资源刷新，与新品发布无关。历史日报查重结果为未出现，该项目此前未被报道过，标签沿用精读结论。</div>
+            <div class="tags-row"><span class="tag">Claude Code</span><span class="tag">最佳实践</span><span class="tag">开发者资源</span><span class="tag">Agentic Engineering</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub 12 月熱搜《claude-code-best-practice》懶人包！從 Vibe Coding 升級嚴謹 Agentic Engineering 的權限與檢查點實戰</div>
+                        <div class="source-url"><a href="https://www.aiposthub.com/claude-code-best-practice-github-agentic-engineering-20261209" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">claude-code-best-practice：从随意编码到智能体工程的完整指南 - 字节笔记本</div>
+                        <div class="source-url"><a href="https://www.bytenote.net/article/claude-code-best-practice" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Code 最佳实践 12 招：从 Vibe Coding 到工程化</div>
+                        <div class="source-url"><a href="https://www.wangjun.dev/2026/05/claude-code-best-practices-12-patterns" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Code 官方最佳实践：50 条没人告诉你的“核心军规” | Tony Bai</div>
+                        <div class="source-url"><a href="https://tonybai.com/2026/01/25/claude-code-official-best-practices-50-core-rules" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">【claude code实践】让 Claude Code 辅助 Code Review：发现风险、遗漏与改进点</div>
+                        <div class="source-url"><a href="https://blog.csdn.net/l35633/article/details/162818337" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBBbWllaVBGLUloaWZvZl9ER1ZtZnlsMV96VndRVFp5QTcwYVczS0cxSnlkUGRJOGdySEZGV2F2TUNpSFZNb1VoOFNsWnF1bnB3UlBQMUdkclozMncwM3ExMm1QNmRWWjJCZWhJdw?oc=5" target="_blank" rel="noopener">OrcaRouter 对比 Gemini Titanium 与 Qwen 4 Max：输入价 4 倍、输出价 6.7 倍差距</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">第三方路由平台把新发的 Titanium 与开源旗舰 Qwen 4 Max 并排比价，可作本报头条之外的定价参照，但数字为单一平台口径。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9falMwMTdGZUt5N19CMTFBWFlVcXY4SDZwMm9DV0FpbWtZSy1WRGZCOU1fTjYwRGtaUzllV0dDd3FlLW5ZNjI0WW1kSjlHY3lqbHo4OHFCS3BtWEk0ZkRQb3YxQkJoem9uSFE?oc=5" target="_blank" rel="noopener">OrcaRouter：Grok 4.8 尚无模型 ID，Titanium 已可按 token 计价</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">同一平台观察到 xAI 新旗舰还没有开放模型 ID，与 Titanium 发布当天即可计价形成对照，反映两家不同的开放节奏。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">19 源<span>|</span>134 条<span>|</span>8 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-17T07:26:26.425384</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
