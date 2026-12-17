@@ -1,0 +1,1373 @@
+<!-- ai-daily-final-sha256:7482a57c84627b028877e62aa4a4ff5607cbb560aba5e8ac03700d043b0d3a8b -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-18 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-18</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-18<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">开源权重模型沿效率路线集中发力：Mistral 5 用小尺寸对标中国旗舰，Perplexity 蒸馏 GLM 做平价研究模型；agent 基础设施同时从聊天窗口走向工程化流水线，而一起 GCP 封禁事故给单云依赖敲响警钟。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-76c0668f7fa6">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank" rel="noopener">Mistral 5 发布，两款小尺寸开源权重模型对标中国旗舰</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Mistral 于 12 月 17 日发布 Mistral 5 家族两款开源权重模型预览版，官方昵称 NemoChonks，包括 95B 总参数、约 7B 激活的 Mistral 5 Nano，以及 422B 总参数、24B 激活的 Mistral 5 Flash。两款模型由 Mistral 与 NVIDIA 在 DSX AI Factory 平台合作从零预训练，属 Nemotron Coalition 合作的一部分，后训练由 Mistral 完成，采用 Mistral Ecosystem Open-Weight 许可（修改版 MIT）。这距上一代旗舰 Flash 4 发布仅四个月。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这次发布让欧洲开源权重重回与中国旗舰正面对比的牌桌。官方称 Flash 5 拿到 Artificial Analysis 智能指数 40.4 分，对标 DeepSeek、GLM 与 Qwen 最新模型；Pierre Stock 进一步称其与 DeepSeek V4.1 Flash 持平，体量只有 Kimi K3.1 的七分之一；Nano 单张 Hopper GPU 可跑，官方称单位美元换到的智能领先。欧洲公司由此拿出了尺寸可比、成本导向的开源产品，加上许可宽松与数据来源可追溯，做本地化部署的企业多了一个选型项。要留意多数成绩为官方口径或单一评测转述，独立验证尚未跟上。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>法国 AI 公司 Mistral 于 12 月 17 日发布 Mistral 5 家族两款开源权重模型的预览版，官方给这个家族起的昵称是 NemoChonks，成员为轻量级的 Mistral 5 Nano 和 422B 参数的 Mistral 5 Flash。两款模型由 Mistral 与 NVIDIA 合作从零预训练，依托 NVIDIA 的 DSX AI Factory 平台，属 Nemotron Coalition 合作的一部分，后训练由 Mistral 自己完成。许可证为 Mistral Ecosystem Open-Weight（修改版 MIT），官方称普通使用免费，模型托管商和大公司需另行安排商用条款。上一代旗舰 Flash 4 发布至今只有四个月。</p>
+<p>这次的卖点是尺寸和智能的比值。按官方规格，Nano 总参数 95B、激活约 7B，官方称单张 Nvidia Hopper GPU 即可运行，单位美元换到的智能领先。Flash 5 总参数 422B、激活 24B，官方口径的 Artificial Analysis 智能指数为 40.4，官方称其对标 DeepSeek、GLM 与 Qwen 的最新模型。Mistral 科学副总裁 Pierre Stock 对 TechCrunch 说 "这两款模型显著推进了开源权重模型的前沿，同等尺寸下的智能水平前所未有"。他给出的具体对比是 Flash 5 与 DeepSeek 本周刚发布的 V4.1 Flash 持平，尚不及 Moonshot 的 Kimi K3.1，但体量只有 Kimi 的七分之一，企业换模型有成本上的理由。TechCrunch 转述 Artificial Analysis 的评测称，Flash 5 在智能指数上超过 Amazon 新模型 Ergo。</p>
+<p><img alt="Mistral 官方发布的 Flash 5 与 DeepSeek 最新模型对比图" src="https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-17-at-12.35.50-PM.png" /></p>
+<p>架构层面重点改了注意力机制，为长序列和智能体场景服务，两款模型的上下文都是 100 万 token。部署门槛由 Stock 给出，Nano 一张 H100 就能跑，适合小实验室和学术界做文档分析这类高频高 token 消耗的任务；Flash 5 要 8 张 H100、4 张 H200 或 2 张更新的 B200/B300，面向金融与网络防御等智能体工程场景。官方预览定价为 Flash 5 每百万 token 输入 0.21 美元、输出 0.60 美元，Nano 价格减半。Stock 称用这两个模型跑智能体，成本只要零头，速度快得多。</p>
+<p><img alt="Artificial Analysis 口径下的效率对比图" src="https://techcrunch.com/wp-content/uploads/2026/12/image-22.png" /></p>
+<p>安全与数据来源是 Mistral 强调的另一条线。Stock 提醒开源不等于安全，Mistral 的模型只用自家与 NVIDIA 的数据训练，后训练在欧洲自有基础设施完成，数据血缘可追溯。他称内部测试显示两款模型拒答恶意请求的比例高于所有开源竞品，此为内部口径，尚无独立验证。客户侧多数要求本地化部署，让数据和 IP 留在自己生态里。Mistral 本周还宣布 2.29 亿欧元（约 2.5 亿美元）债务融资，用于扩建法国数据中心，Stock 称目标是 2027 年按自己的节奏定义前沿。</p>
+<p>两款模型目前均为预览版，官方页自述后续还会继续改进。文中对比成绩多数来自官方口径或单一第三方评测的转述，独立基准的完整结果尚未跟上，实际表现留待验证。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Mistral 首次对外发布 Nano 与 Flash 5 两款模型，距上一代旗舰 Flash 4 仅四个月，并首次公开与 NVIDIA 从零预训练的新架构、官方对比成绩与部署门槛。历史日报中未出现同一事件，语义历史的 5 条匹配均为 Mistral 融资、峰会或 Kimi K3 等旧闻，相似度低，判定为 genuinely_new。</div>
+            <div class="tags-row"><span class="tag">Mistral</span><span class="tag">开源权重</span><span class="tag">NVIDIA</span><span class="tag">DeepSeek</span><span class="tag">Kimi</span><span class="tag">模型发布</span></div>
+            <div class="links-row"><a class="ext-link" href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank" rel="noopener">Source <span class="domain">techcrunch.com</span></a>
+<a class="ext-link" href="https://mistral.ai/news/" target="_blank" rel="noopener">Coverage <span class="domain">mistral.ai</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral 5. Nano and Flash | Mistral</div>
+                        <div class="source-url"><a href="https://mistral.ai/news/mistral-5" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral 5 Nano vs Gemma 4 12B: Laptop Model or H100?</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/blog/mistral-5-nano-vs-gemma-4-12b" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral 5 Debuts With Open-Weight Nano and Flash Models</div>
+                        <div class="source-url"><a href="https://thedefiant.io/frontier/ai/mistral-5-debuts-with-open-weight-nano-and-flash-models" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Large 4: >1T Official vs 1.05T Claim [2026]</div>
+                        <div class="source-url"><a href="https://shattered.io/mistral-large-4-parameter-count-gap-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral 5 Flash | Mistral documentation</div>
+                        <div class="source-url"><a href="https://docs.mistral.ai/models/mistral-5-flash" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-0cf8366ff0a9">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50938539" target="_blank" rel="noopener">谷歌封停整个 GCP 项目，72 分钟跨云救回电话服务</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>里加两人团队 Canarics 的整个 Google Cloud 项目在 12 月 14 日凌晨被暂停，触发邮件于 1:57 到达，主题以 Immediate Action required 开头。Google 在邮件中给出的理由是怀疑该项目违反 GCP 服务专项条款第 17 节 Use Restrictions for AI/ML Services（AI/ML 服务使用限制），项目内 Cloud Run、Firestore、Firebase Auth、Firebase Hosting、Cloud Storage、Vertex AI、Cloud Scheduler、Secret Manager 全部返回 CONSUMER_SUSPENDED。作者当天晚间在 Hacker News 发帖后两小时得到 Google 人工回复，项目当晚恢复。封禁理由仍是疑似违反 Gemini 使用条款，指控来自 Google 自动系统，官方未公布触发判定的具体行为。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>针对 Gemini 一个 API 的怀疑，落到生产环境是整个项目停摆，数据库、登录、网站、存储、密钥在凌晨同时失效，申诉当天没有回应，人工介入要靠社交平台发帖才等来。对把生产系统压在单一云上的团队，这份一手复盘给出了可直接照抄的清单，也划出了备份的边界，同一账号里的备份防得住误删，防不住云厂商停项目，第二朵云只有承接真实流量才算数。Canarics 用 72 分钟恢复电话、用一整天重建登录和账单，两个数字摆在一起，哪些东西必须提前搬出云厂商的账号，答案很直白。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>12 月 14 日凌晨 1:57，拉脱维亚里加的两人团队 Canarics 收到一封主题以 Immediate Action required 开头的邮件。Google 在邮件里写道："我们最近检测到，你的 Google Cloud 项目正以 Google 怀疑违反 Google Cloud 平台服务专项条款第 17 节（AI/ML 服务使用限制）的方式使用 Gemini 平台。因此，你的 Google Cloud 项目已被暂停。"作者 Mikelis 早上 7 点醒来才看到邮件，第一反应是遇到钓鱼，登进控制台发现是真的。从 1:57 到 8:12，他们替车库和停车场商户做的接电话代理一通来电都没能应答，司机站在闸机前拨打招牌上的号码，没有人开门。</p>
+<p>被暂停的是整个项目。Cloud Run、Firestore、Firebase Auth、Firebase Hosting、Cloud Storage、Vertex AI、Cloud Scheduler、Secret Manager，8 项服务的 API 全部返回 CONSUMER_SUSPENDED。怀疑只针对一个 API，凌晨被一起关掉的有数据库、登录、网站、存储和密钥。作者备着的两道保险也帮不上忙，Firestore 的时间点恢复防的是误删，Secret Manager 里存着部分仅此一份的密钥。</p>
+<p>电话是靠第二朵云救回来的。Canarics 的一部分代理每天经由 Azure 的语音模型跑真实通话，agent 配置以 JSON 形式导进 git，DNS 放在独立注册商。8:12，作者在 Azure registry 构建后端容器镜像并启动，切换运营商 webhook，全部来电改走第二朵云。数据库没有现成替代，他把 Firestore emulator 跑在容器里顶替生产库，每 60 秒向 blob 存储做一次快照，后端没有察觉差别。9 点前后重建门禁名单，数据来自客户发来的原始 Excel 和一次性导入脚本，脚本是在 AI 编码助手的旧会话日志里找回来的，人数与旧记录对得上。9:02，第一通真实来电在客户的闸机前由代理开门。按作者的统计，电话在醒来后 72 分钟恢复。10:20，网站和 API 回到自有域名。</p>
+<p>下午最费劲的是 Firebase Auth，够不着的用户数据导不出来，客户登录只能推倒重来，换成邮箱 6 位验证码，面板对 Firestore 的直接读取改走自家 API。账单从抄送邮箱里的发票和银行流水重建。到傍晚，电话、网站、面板和开票全部可用。仍被锁住的有数月通话历史与分析、联系人、日历集成，数据没有泄露，只是拿不回来。11 月上线的 AI Santa 也停在其中，家长留下号码，AI 圣诞老人回拨给孩子讨一首诗，它在圣诞节前十天没了声音。</p>
+<p>作者起初猜是 Santa 惹的祸，机器人打给儿童容易让自动系统起疑。他随后读了第 17 节，内容与儿童无关，限制的是用 Google AI 服务或其输出构建竞争产品或模型，以及逆向工程。申诉周一发出，没有回音。他把经过写成博客发上 Hacker News，两小时后，Google 的一位人工联系了他，项目当晚恢复。至今没有人告诉他最初触发判定的是什么，封禁由 Google 自动系统发起，理由停在疑似，官方没有公布更多细节。</p>
+<p><img alt="举着 Notice me senpai 牌子的小幽灵动图" src="https://canarics.com/blog/notice-me-senpai.gif" /></p>
+<p>作者把备份的边界讲得很具体。同一账号里的备份防得住误删，防不住云厂商停项目；第二朵云只有承接真实流量才算数，他们的 Azure 语音链路每天接真实电话，72 分钟的恢复速度来自这里。Azure 也可能做出 Google 这次做的事，所以他们把数据库迁到 Postgres，每小时快照，计划把副本放到本地机器，并在搭第三条语音链路，其中语音到语音最难。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史检查 0 匹配、语义历史 0 条重排匹配，往期日报未报道过该事件。本次为 Canarics 团队的一手事故复盘，增量集中在完整时间线与恢复细节，包括 1:57 封禁邮件、8 项服务全部 CONSUMER_SUSPENDED、醒来后 72 分钟恢复电话、Firestore emulator 顶替生产库、邮箱验证码替换 Firebase Auth、通话历史与联系人仍被锁、当晚 Google 人工恢复项目，判定为 genuinely_new。</div>
+            <div class="tags-row"><span class="tag">Google Cloud</span><span class="tag">GCP</span><span class="tag">Gemini</span><span class="tag">Firebase</span><span class="tag">Azure</span><span class="tag">事故复盘</span><span class="tag">单云依赖</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50938539" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://canarics.com/blog/google-suspended-our-gcp-project" target="_blank" rel="noopener">Original article <span class="domain">canarics.com</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=0cf8366ff0a9" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Production Google Cloud Project Suspended Under Section 17 – Appeal Pending, Paying Customers Affected | Community</div>
+                        <div class="source-url"><a href="https://security.googlecloudcommunity.com/cloud-security-foundation-7/production-google-cloud-project-suspended-under-section-17-appeal-pending-paying-customers-affected-8685" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">谷歌GCP 300刀被封禁 一直在用json使用vertex ai 如何申诉解封？</div>
+                        <div class="source-url"><a href="https://www.nodeseek.com/post-1082065-1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Cloud Project Suspended After a Gemini Key Leak? What to Do (2026)</div>
+                        <div class="source-url"><a href="https://checkyourvibe.dev/blog/how-to/gemini-key-leak-project-suspended" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google's Gemini API Key Policy: Account Suspension Risk</div>
+                        <div class="source-url"><a href="https://www.promptzone.com/henrik_nair/googles-gemini-api-key-policy-account-suspension-risk-34dl" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Requesting Help: No Response to GCP/Default Gemini API Project Suspension Appeal - Cloud Foundations & Onboarding - Google Developer forums</div>
+                        <div class="source-url"><a href="https://discuss.google.dev/t/requesting-help-no-response-to-gcp-default-gemini-api-project-suspension-appeal/364260" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-747d94317bcd">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/" target="_blank" rel="noopener">Perplexity 开源 Hydra 1 Flash，321B 研究模型把 48 分钟法律任务压到 4 分 41 秒</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Perplexity 发布并开源 Hydra 1 Flash，一个面向联网深度研究的 321B 参数开源权重模型，权重按 MIT 许可放出。它在冻结的智谱 GLM-5.3-Flash 基座上只用强化学习训练 rank-32 LoRA 适配器，最后一轮训练动用 1000 张 NVIDIA GB300 跑约 5 天，覆盖约 212B tokens 与最多 12000 个实时网页沙箱。模型可单智能体运行，也可组成最多 16 个共享同一套权重的 peer 团队分工检索。配套的 hydra-harness CLI 按 Apache 2.0 开源，需要 Rust 1.95 以上版本，技术报告与模型卡同步公开。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这组数字把联网研究任务的开销从美元量级压到几美分。Vals AI 在 2026 年 12 月 17 日核验的对比里，单智能体高投入模式做完一项法律研究任务只要 4 分 41 秒、0.09 美元，基座 GLM-5.3-Flash 同样任务要 48 分 13 秒、0.23 美元；对照的 Claude Opus 5.5 得分略高，单题却要 23.45 美元。模型能自托管，API 价格与基座持平，研究型团队多了一个不绑定单一厂商的选项。限制也要交代清楚，WANDR 成绩全部出自 Perplexity 自报，外部核验目前只有 Vals AI 一家，对比基线未盖住全部竞品。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一项法律研究任务，原先平均要跑 48 分 13 秒、花 0.23 美元，现在 4 分 41 秒、0.09 美元做完，得分从 47.60% 提到 55.77%。这组对比由第三方评测机构 Vals AI 在 2026 年 12 月 17 日核验，被测对象是 Perplexity 刚刚放出权重的 Hydra 1 Flash，一个 321B 参数的开源权重研究模型，定位是联网深度研究。</p>
+<p>Hydra 1 Flash 的底子是智谱 Z.ai 的 GLM-5.3-Flash。Perplexity 把这个基座整个冻住，只用强化学习训练 rank-32 LoRA 适配器，也就是在冻结模型旁边加训的一小块低秩权重，发布前再合并进权重。模型为混合专家结构，总参数 321B，每个 token 激活 288 个专家中的 8 个，上下文窗口 100 万 token。最后一轮训练动用 1000 张 NVIDIA GB300，跑了约 5 天，覆盖约 212B tokens，训练环境里最多同时开着 12000 个实时网页沙箱。</p>
+<p>这次强化学习的训练对象是一支 agent 团队。成员叫 peer，各自写小程序去搜索、抓取、过滤网页，共享一个工作区，异步互发消息，Peer 0 负责拆解任务并提交最终答案。训练方法里有三个关键选择。评分不设固定答案键，评分器对照引用页面核验每条论断。投入按成本计价，奖励里要扣掉网页工具费用和建模延迟。协作没有脚本，peer 互发的消息没接受过直接监督。训练最多只用到 4 个 peer，8 个和 16 个的团队属于零样本测试，没针对那个规模再训过，直接上手。</p>
+<p>Vals AI 的成绩出自单智能体高投入模式，用的是它自己的 harness。法律测试上 Hydra 1 Flash 得 55.77%，基座只有 47.60%，单题开销从 0.23 美元降到 0.09 美元；同一测试里 Claude Opus 5.5 得 57.21%，单题要 23.45 美元、耗时 1 小时 48 分，GPT-6.2 Sol 得 43.27%，单题 3.71 美元。Perplexity 称这是法律测试上最强的开源权重模型，不过领先 GLM 5.3 的幅度只有 0.48 分，落在 ±3.45 分的误差范围内。Finance Agent v2.1 上它得 63.52%，在 54 个模型里排第 23。WANDR 成绩则全部出自 Perplexity 自报，这是它自建的宽覆盖研究基准，高投入下 1 个 agent 得 65.5%，4 个提到 80.6%，16 个到 87.3%，单题成本也从 0.95 美元涨到 5.58 美元。</p>
+<p>开发者现在有两条路。托管路线装一个 hydra-harness CLI 就能用，这个工具按 Apache 2.0 开源，需要 Rust 1.95 以上版本，Perplexity API 每百万 token 收 0.15 美元输入、0.50 美元输出，和基座同价，--allow-shell 参数会把你的系统权限交给 agent，官方建议放进 Docker 沙箱。自托管路线先过显存关，FP8 权重约 328 GB，24GB 消费级显卡和单张 80GB H100 都装不下，官方没给最低硬件门槛，可以选 vLLM 或 SGLang 做推理，内置网页检索仍然需要 Perplexity API key。权重按 MIT 许可放出，技术报告和模型卡同步公开。</p>
+<p>Perplexity 这次交出一份完整配方，把冻结的开源基座用带成本项的多智能体强化学习训成会干检索活的团队，方法、工具和权重一起公开。数字的成色要看后续，Vals AI 是目前唯一的外部核验，WANDR 只有 Perplexity 自己的口径，对比清单也没盖住全部竞品，但价格信号已经足够清楚，同一场研究任务的开销从美元量级掉到了几美分。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>这是 Hydra 1 Flash 的首次对外发布：Perplexity 冻结 GLM-5.3-Flash 基座，仅用强化学习训练 rank-32 LoRA 适配器并合并权重，用 1000 张 NVIDIA GB300 训练约 5 天、覆盖约 212B tokens 与最多 12000 个实时网页沙箱；同步放出 MIT 权重、Apache 2.0 的 hydra-harness（Rust 1.95+ CLI）以及技术报告与模型卡，并附 Vals AI 于 2026 年 12 月 17 日核验的第三方评测数据。</div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a>
+<a class="ext-link" href="https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash/" target="_blank" rel="noopener">Coverage <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Hydra 1 Flash: Perplexity's MIT-Licensed Research Model</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/blog/hydra-1-flash-release-open-weight-research" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Perplexity Hydra 1 Flash: MIT Weights and Benchmarks | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/perplexity-hydra-1-flash-open-weights-321b-mit-glm-5-3-flash-wandr-legal-research-bench-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Perplexity 发布 Hydra 1 Flash：321B 参数开放权重研究模型 | AiBoss</div>
+                        <div class="source-url"><a href="https://www.aiboss88.com/en/news/perplexity-hydra-1-flash" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Perplexity Hydra 1 Flash Is Open Weight Under MIT: 321B Research Model, Legal Bench and Self Host Math - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/paullovelace/perplexity-hydra-1-flash-is-open-weight-under-mit-321b-research-model-legal-bench-and-self-host-2f8g" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Perplexity releases Hydra 1 Flash with open weights and tools for research-agent teams | Superpower Daily</div>
+                        <div class="source-url"><a href="https://superpowerdaily.com/posts/perplexity-releases-hydra-1-flash-with-open-weights-and-tools-for-research-agent-teams" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-a581b72cd0e0">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent" target="_blank" rel="noopener">Databricks 用 Omnigent 跑起 700 多个软件工厂，上月合并 4.6 万个 PR</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Databricks 官方博客宣布为开源 meta-harness Omnigent 新增五项面向软件工厂（software factory）的能力，分别是 orchestration tools、automations、workflows、自更新 Kanban 看板和 cross-harness memory。软件工厂指一套 agent 系统，自己发现工作、执行并校验，把结果交给人审批，并从先前反馈持续改进。博客同时披露，Databricks 内部已在 Omnigent 上建成 700 多个软件工厂，上个月合计合并 46,000 个 PR，用于服务性能调优、遗留代码迁移、客户 UX 摩擦修复和代码评审。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>prompt 只解决一次性任务，automation 让任务跟着事件或计划重跑，软件工厂把触发、编排、流程一致性、会话可视化和经验沉淀补成了一条完整流水线。对想把多 agent 协作从聊天窗口搬进工程环境的团队，这篇提供了一个经过内部规模检验的企业级样本，orchestrator-worker、fan-out、long-lived specialists 三种协作模式各有明确适用场景，审批权和预算始终握在工程师手里。700 多个工厂和 46,000 个 PR 均来自 Databricks 自述，无法独立核验，引用时应作厂商口径看待。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一条 prompt 把一件事做完一次，automation 让这件事在每次事件发生或按计划时重跑，Databricks 官方博客给更高的一层起了名字，叫软件工厂，它跑的是整条工程线，自己发现工作、执行并校验，把结果交给人审批，再从先前的反馈里持续改进。Databricks 披露，公司内部已在开源编排层 Omnigent 上建成 700 多个软件工厂，上个月合计合并 46,000 个 PR，干的活覆盖服务性能调优、遗留代码迁移、客户 UX 摩擦修复和代码评审。这些规模和效果数字全部出自 Databricks 自述，外部无法独立核验。</p>
+<p><img alt="软件工厂在 Omnigent 上的运行流程示意" src="https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-2.png" /></p>
+<p>博客给出的内部例子相当具体。可靠性工厂最近 10 天合并 650 多个 PR，其中 150 个是 bug 修复，还给 Databricks 服务新增了 2000 个测试，92% 的 PR 没有经过额外人工迭代就直接合并。跑 on-call 的工厂负责分诊告警、提出修复，并从值班反馈中学习，博客称它准确根因并修复了 65% 的告警问题，避免了重复宕机。支持工厂那边，58% 的升级工单由 agent 自主解决，24 小时解决率从 27% 提到了 70%。</p>
+<p>Omnigent 本身是一个开源的 meta-harness，架在 Claude Code、Codex 等 harness 之上，用同一个界面运行各家编码 agent，并在其间切换模型。博客认为 meta-harness 的这些底子恰好是工厂的核心原料，这次就顺着这条线发布了五项新能力。orchestration tools 通过 Omnigent MCP server 提供，orchestrator 能跨 harness、跨模型启动子会话，每个 worker 在自己的 git worktree 或沙箱里干活，改动互不覆盖，每个 worker 单独设成本预算，想花得更多得先找工程师审批。automations 管开工，以前得有人盯着 Jira 新工单、手动起跑，或者守着一台一合盖就停的 cron，现在 Jira 工单、Slack 消息、PagerDuty 告警或定时计划都能直接触发 agent，计算可以选在远端跑，合上笔记本任务照常进行。</p>
+<p>workflows 对付的是同一个 prompt 跑不出同一结果的毛病。迁移工厂以前让 agent 自己挑下一步，出现过乱序迁移、跳过校验、worker 互相覆盖改动的情况。把计划固化成可视化流程图之后，依赖图决定下一个目标，每个目标在独立的 git worktree 里走 migrate、build and test、review、merge 四步，build and test 不过关时由 recovery agent 按固定次数重试，merge 这一步必须有人批准。每一步都能展开查看输入、输出和执行时间，方便定位哪里出了问题。</p>
+<p><img alt="迁移工作流的流程图示意" src="https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-5.png" /></p>
+<p>Kanban 看板负责让工程师看得过来。项目里每个 session 一张卡片，卡片按真实运行状态自动流转，团队不用再自己 vibe-code 一块看板来追多个 agent，也不用担心看板信息很快过期。从看板上可以直接分诊工作，打开侧栏查看 transcript 并接管 agent，或者就地起新 session。</p>
+<p><img alt="自更新 Kanban 看板" src="https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-7.png" /></p>
+<p>cross-harness memory 基于 Agent Bricks memory，记忆归用户，不随某个 harness 走，Claude Code 和 Codex 不管跑在哪里，启动时都读同一份记忆，运行中实时写回，写入带不可变版本历史，可回滚，夜间 dreaming 任务在后台重放、压缩并重组记忆。Databricks 内部基准显示，带记忆的运行相对无状态运行 pass rate 提升 3 倍，token 少用 31%，速度快 26%。博客强调 Omnigent 直接沿用现有 harness、MCP server、skills 和 plugins，还能导入各 harness 的历史 session，现有编码 agent 不用换掉。工程师的角色也还在，定方向和优先级、授权限和预算、批准发布都由人做，agent 缺权限或需要决策时会来问人。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重与语义查重均未命中。Omnigent 作为开源 meta-harness 此前已存在，本次增量是五项软件工厂能力的发布，包括 orchestration tools、automations、workflows、自更新 Kanban 看板和 cross-harness memory，并披露了内部 700 多个工厂、上月合并 46,000 个 PR 的规模数据。</div>
+            <div class="tags-row"><span class="tag">Databricks</span><span class="tag">Omnigent</span><span class="tag">软件工厂</span><span class="tag">meta-harness</span><span class="tag">automations</span><span class="tag">cross-harness memory</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent" target="_blank" rel="noopener">Source <span class="domain">www.databricks.com</span></a>
+<a class="ext-link" href="https://www.databricks.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">www.databricks.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks Omnigent: The Meta-Harness for Running Multiple AI Agents — Builder Guide — ChatForest</div>
+                        <div class="source-url"><a href="https://chatforest.com/builders-log/databricks-omnigent-meta-harness-multi-agent-orchestration-builder-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Databricks Omnigent: run your own software factories #Shorts</div>
+                        <div class="source-url"><a href="https://www.youtube.com/shorts/fFeuqaZXhn4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Omnigent - Learn AI</div>
+                        <div class="source-url"><a href="https://ai.miraheze.org/wiki/Omnigent" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">The Coordination Tax: What Nobody Tells You About Running Multiple AI Agents</div>
+                        <div class="source-url"><a href="https://x.com/AlphaSignalAI/article/2067602968397152754" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Omnigent's Meta-Harness Architecture: Swapping Claude Code, Cursor, and Custom Agents Without Rewriting | mech.app</div>
+                        <div class="source-url"><a href="https://www.mech.app/articles/omnigent-s-meta-harness-architecture-swapping-claude-code-cursor-and-custom-agents-without-rewriting" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9846d6d6f7aa">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 8.4/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">Google 官方 Gemini 技能库上新，把视频编辑和实时世界生成装进编码助手</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google Gemini 官方团队维护的技能库 google-gemini/gemini-skills 在 12 月 17 日推送更新，技能清单扩到 6 个。新增 gemini-omni-flash-api，围绕 Gemini Omni 1.2 Flash 做视频编辑、首尾帧过渡和视频延长，每轮延长 3 到 10 秒，累计最长 30 秒。新增 genie-4-live-world，面向 Genie 4 的实时交互式 3D 和视频世界生成与仿真，经 Live Interactions API 交互。安装方式同步扩到 Vercel skills CLI、Context7、Antigravity、Claude Code 插件市场、Cursor 和 OpenAI Codex。仓库 2026 年 2 月 6 日创建，为 Gemini API、SDK 和模型/代理交互提供可安装技能包。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>模型的知识停在训练截止日，SDK 变更和最佳实践演进却不停，编码助手写 Gemini 代码时容易搬出过时接口。这个技能库直接拿评测数字回应，仓库维护者的评测显示装上技能后，代理生成符合最佳实践的正确 API 代码的比例在 Gemini 3 Flash 上达到 87%，在 Gemini 3.1 Pro 上达到 96%。安装入口覆盖 Vercel skills CLI、Context7、Antigravity、Claude Code、Cursor、OpenAI Codex 六处，主流编码助手都能直接装，把最新 API 用法喂给代理的成本从追文档降到装一次插件。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>语言模型的知识停在训练截止那一天，之后 SDK 改了什么、最佳实践怎么走，模型自己并不知道。google-gemini/gemini-skills 是 Google Gemini 官方团队维护的技能库，它把 Gemini API 的最新用法打包成可安装的技能包，装进编码助手后，代理写 Gemini 相关代码时按当前实践来。GitHub 元数据显示仓库 2026 年 2 月 6 日创建，最新推送在 12 月 17 日，这次更新把技能清单扩到 6 个。</p>
+<p>新增的 gemini-omni-flash-api 围绕 Gemini Omni 1.2 Flash（模型名 gemini-omni-1.2-flash）做视频，覆盖视频编辑、以图像和视频为参照的生成、首尾帧过渡，还支持视频延长，每轮 3 到 10 秒，累计最长 30 秒，调用走 Interactions API。另一个新增技能 genie-4-live-world 面向 Genie 4 的实时交互式 3D 和视频世界生成与仿真，经 Live Interactions API 连接（WebRTC 和 WebSocket），支持 world_setup、键盘动作控制和会话中途调整提示词。</p>
+<p>其余四个技能覆盖 Gemini API 开发、shell 命令行调用、嵌入与 RAG、Live API 实时音视频，其中 gemini-api-dev 涵盖 Interactions API、Decisions API、函数调用、结构化输出和 Python、TypeScript 两套 SDK。仓库维护者的评测给了一组数字，装上技能后，代理生成符合最佳实践的正确 API 代码的比例在 Gemini 3 Flash 上达到 87%，在 Gemini 3.1 Pro 上达到 96%。</p>
+<p>安装入口这次也铺开了。除了 Vercel 和 Context7 的命令行，这批技能在 Antigravity 里自带，Claude Code 和 OpenAI Codex 走各自的插件市场，Cursor 用 /add-plugin 命令装。原收录的 vertex-ai-api-dev 技能迁到了 skills/cloud/gemini-api 路径。仓库同时注明它不是官方支持的 Google 产品，也不参与 Google 开源软件漏洞奖励计划。</p>
+<p>它和 8 月报道过的 google/skills 不是同一个仓库，后者面向 Google 产品和技术，这个仓库只做 Gemini API、SDK 和模型/代理交互，给编码场景补最新的 API 知识。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2026-02-06 创建，已存在约 10 个月，非新项目，且本期日报此前未报道过该仓库。2026-12-17 的推送带来明确增量，新增 gemini-omni-flash-api、genie-4-live-world 两个技能并把安装入口扩到六处，符合 significant_update。语义历史命中 3 条均为相关但不同的事件（2026-08-09 google/skills 仓库、2026-08-14 Genkit Agent Skills、2026-09-29 Gems 关停迁移 skills），其中 google/skills 是另一个仓库，不与本次更新构成同一事件。</div>
+            <div class="tags-row"><span class="tag">Gemini</span><span class="tag">Agent Skills</span><span class="tag">编码助手</span><span class="tag">开发者工具</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">google/skills 解读：Google 把产品知识做成了 Agent 技能库 - Text Matrix</div>
+                        <div class="source-url"><a href="https://txtmix.com/posts/tech/google-agent-skills-guide" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Gemini Skills | Ry Walker Research | Ry Walker</div>
+                        <div class="source-url"><a href="https://rywalker.com/research/google-gemini-skills" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">gemini-api（google/skills）：gemini-api skill 是什么、怎么安装使用：Google 官方的 Gemini API 开发 Skill（Agent Platform / 原 Vertex AI） - 贝果科技</div>
+                        <div class="source-url"><a href="https://bigolab.com/apps/2583-google-gemini-api-skill-agent-platform" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI Agent Skills 全解析：由来、发展与落地使用 - 知乎</div>
+                        <div class="source-url"><a href="https://zhuanlan.zhihu.com/p/2029140479166486356" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">裝別人寫的Skill安全嗎？同一份Skill能在Claude、ChatGPT、Gemini通用嗎？ | 數位時代 | LINE TODAY</div>
+                        <div class="source-url"><a href="https://today.line.me/tw/v3/article/EXrDo1n?view=topic&referral=AI" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-add5d60c1258">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.2/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/" target="_blank" rel="noopener">LiteRT 0.4 让桌面 Gemma 4 用上原生加速</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 发布 LiteRT 0.4，为桌面端运行 Gemma 4 新增厂商原生加速路径：NVIDIA TensorRT RTX、Intel OpenVINO、AMD Vulkan，Apple Silicon 经 Metal 加速并可把推理卸载到 Apple Neural Engine，ARM64 架构在本版获得支持。x86 CPU 侧引入 oneDNN 优化，兼容处理器上推理最高 3 倍加速。版本同时加入训练后量化与动态输入 shape 支持。开发者执行 pip install --upgrade litert 升级后，运行时自动探测硬件并选择最优执行路径。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>桌面端跑 Gemma 4 时，NVIDIA、AMD、Apple、Intel 各有一套加速工具链，适配工作分散，开发者要么忍受 CPU 慢速推理，要么为每种硬件单独做适配。LiteRT 0.4 把厂商原生后端收进一个统一运行时，由运行时自动挑选加速路径，Google 自测给出 x86 CPU 最高 3 倍加速与 NVIDIA GPU 接近原生性能的数字。对想在本地跑模型的桌面应用开发者，升级成本只有一条 pip 命令，配套的剖析工具和示例也降低了调优门槛。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>在桌面硬件上把 Gemma 4 跑快，开发者过去要在各家 CPU、GPU、NPU 的加速方案之间自己挑。Google 开发者博客发布 LiteRT 0.4，把 NVIDIA、AMD、Apple、Intel 多家厂商的原生加速路径接进这个统一运行时，x86 CPU 侧的 oneDNN 优化在兼容处理器上最高拿到 3 倍推理加速，开发者用 pip 升级就能用上。</p>
+<p>这一版把多家厂商的加速路径接进统一运行时。NVIDIA GPU 侧集成 TensorRT RTX 加速，官方称 Gemma 4 接近原生性能；AMD GPU 由新增的 Vulkan 后端覆盖，硬件兼容面更宽；Apple Silicon 经 Metal 加速，官方基准演示了把推理卸载到 Apple Neural Engine 的效果；Intel 侧的 OpenVINO 面向 NPU 上的低功耗工作负载。ARM64 架构也在这一版获得支持。</p>
+<p>Google 附上了自测基准，覆盖 Gemma 4 26B-A4B 在 GeForce RTX 5080 与 RTX Spark、Gemma 4 E2B 在 Apple Neural Engine、Gemma 4 12B 在 Intel Core Ultra 9 386H 上的解码速度与能耗。这些数字均出自 Google 自测，目前还没有第三方复测。博客在 Try it out 一节附上演示视频，包括 Foresight 在 Apple Neural Engine 上做长转写摘要的演示。</p>
+<p><img alt="Gemma 4 26B-A4B 在 NVIDIA GeForce RTX 5080 上的速度基准" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Gemma_4_26B-A4B_Speed_on_NVIDIA_GeForce_RTX_508.original_JAOSkh5.jpg" /></p>
+<p>功能侧，这一版加入训练后量化，压缩模型体积而尽量少损失精度，方便边缘部署；动态输入 shape 让模型服务与批量处理更灵活。使用上先执行 pip install --upgrade litert，再用官方转换工具把 Gemma 4 转成 LiteRT 格式，运行时自动探测可用加速器并选择最优执行路径。新版还带性能剖析工具定位瓶颈，model garden 里更新了文本生成、embedding 等 Gemma 4 示例。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史检索未发现 LiteRT 0.4 或本篇公告此前出现在日报；语义历史两条相关记录为 2026-06-10 的 Gemma 4 12B 发布与 2026-09-24 的 Antigravity SDK 本地模型支持（官方代表组合即 Gemma 4 26B A4B via LiteRT），说明 LiteRT 运行时与 Gemma 4 桌面部署此前均有报道。本次增量集中在 0.4 版本能力，即 NVIDIA TensorRT RTX 与 Intel OpenVINO 加速路径、Apple Silicon Metal/ANE 卸载、AMD Vulkan，以及 oneDNN CPU 优化、训练后量化与动态 shape，判定为 significant_update，而非全新发布。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">LiteRT</span><span class="tag">Gemma 4</span><span class="tag">端侧推理</span><span class="tag">TensorRT RTX</span><span class="tag">OpenVINO</span><span class="tag">oneDNN</span><span class="tag">Metal</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemma 4 部署完整指南：本地、桌面、云端全路径实操本文聚焦 Gemma 4 的部署实操：从硬件选型、权重下载，到 - 掘金</div>
+                        <div class="source-url"><a href="https://juejin.cn/post/7648986930509676554" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">On-Device AI on Android (2026): LiteRT, Gemma 4, Nano</div>
+                        <div class="source-url"><a href="https://www.forasoft.com/blog/article/neural-networks-on-android-369" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com@medium.com/@njiang.pin/on-device-ai-on-android-in-2026-gemma-4-litert-and-the-future-of-your-tflite-classifiers-304760f18ad6" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How to Run Gemma 4 On-Device with LiteRT-LM | Blog</div>
+                        <div class="source-url"><a href="https://getaibook.com/blog/how-to-run-gemma-4-on-device-with-litert-lm" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">flutter_gemma 0.15.0 changelog | Flutter package</div>
+                        <div class="source-url"><a href="https://pub.dev/packages/flutter_gemma/versions/0.15.0/changelog" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-eefcfcb858ef">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/" target="_blank" rel="noopener">Gemini Enterprise 开放托管 A2A 代理，外部应用直调企业智能体免自建 server</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 开发者博客发布接入指南，Gemini Enterprise 为每个注册智能体自动暴露托管 A2A 代理端点，协议版本 0.3.0、HTTP+JSON 绑定，外部应用、自定义门户和多智能体编排器无需自建独立 A2A server 即可直接调用。覆盖自定义 ADK、A2A、Dialogflow 智能体与 Workflow Builder 聊天智能体，官方同步给出可运行的 curl、Python 和 ADK 示例代码。A2A 协议本身 2025 年 4 月已发布并捐给 Linux 基金会，本次新增的是 Google 托管实现与接入路径。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业智能体此前大多困在聊天窗口里，外部系统和多智能体编排器要用它，就得自己维护 A2A server、处理能力声明与状态同步这些协议细节。托管代理把这层移给平台，agent manifest 加一段配置即可把智能体开放出去，工程量从协议维护回到智能体逻辑本身。选型界限同步给出，短交互沿用 v1 streamAssist API，跨框架任务委派与长流程编排走 A2A 代理；权限复用平台既有 IAM 策略，调用与被调用两侧都收敛在最小权限，接入方不必另起一套鉴权体系。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>把注册在 Gemini Enterprise 里的智能体接进自家系统，过去要么守着聊天窗口的对话接口，要么自己维护一个 A2A server 把协议细节兜下来。Google 开发者博客发布的这份指南把这一层交给了平台，Gemini Enterprise 会为每个注册智能体自动暴露 A2A 代理端点，协议版本 0.3.0、HTTP+JSON 绑定，外部应用、自定义门户和多智能体编排器直接发请求即可调用。时间线上需要分开看，A2A 协议 2025 年 4 月就已发布，之后捐给 Linux 基金会，本次的增量在 Google 托管的代理实现与接入路径。</p>
+<p>免自建的部分落到具体配置。已注册的自定义智能体，包括 ADK、A2A 和 Dialogflow 三类，加上 Workflow Builder 聊天智能体，默认就 A2A 兼容；ADK 侧在 agent manifest 里加一段 A2A server 配置即可 opt-in，依赖装 google-adk[a2a] 1.29.0 及以上。端点落在 discoveryengine.googleapis.com，us 与 eu 区域有就近前缀，方法覆盖 GET /v1/card、POST /v1/message:send 和 message:stream，消息体要求带 ROLE_USER 角色、文本内容和唯一 messageId。可选的 Agent Registry API 按领域、任务类型和 MIME 类型索引智能体，编排器靠发现端点就能找到合适的协作者。</p>
+<p><img alt="外部应用与编排器经托管 A2A 代理调用 Gemini Enterprise 智能体的架构图" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/fig1-a2a-gateway-architecture.original.png" /></p>
+<p>选型上官方文档给了分工，短交互、单轮问答沿用 v1 streamAssist API，跨框架任务委派和长流程编排走 A2A 代理，博客配了对比流程图与决策矩阵。权限这层复用 Gemini 平台既有 IAM 策略，调用方要有目标智能体的调用角色（Discovery Engine User 或 Gemini Enterprise User，或带 assistants.assist 权限的自定义角色），拉取 agent card 另需 agents.manage 权限或智能体所有权，接收方同样能校验调用者角色，双向收敛在最小权限。</p>
+<p>任务模型沿用协议的状态机，submitted、working、completed、failed、canceled 五种状态，每次变化经 A2A 消息流实时下发，UI 和下游智能体可以即时响应。结果以 artifact 传递，任意 JSON 配 MIME 类型标注，多步工作流里各智能体接力创建、更新和校验。</p>
+<p>官方在 ADK GitHub 仓库放了示例与快速上手教程，覆盖天气智能体委派打包清单、代码审查交接测试生成、客服协同知识库等模式，每个示例带可视化前端，实时展示消息流、任务状态和 artifact，跑通首次调用的工作量集中在 manifest 配置和 IAM 授权两处。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>history_check 与语义历史均未见本报此前报道过 A2A 协议或 Gemini Enterprise 接入路径。A2A 协议本身 2025 年 4 月发布、后捐给 Linux 基金会，早已存在；本次增量是 Gemini Enterprise 托管 A2A 0.3.0（HTTP+JSON）代理端点、免自建 server 的接入路径、与 v1 streamAssist API 的选型矩阵和最小权限 IAM 方案，判定为重要更新而非全新发布。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini Enterprise</span><span class="tag">A2A</span><span class="tag">AI Agent</span><span class="tag">ADK</span><span class="tag">IAM</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Call an agent using its A2A endpoint | Gemini Enterprise | Google Cloud Documentation</div>
+                        <div class="source-url"><a href="https://cloud.google.com/gemini/enterprise/docs/invoke-agent-a2a" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Call an agent using its A2A endpoint | Gemini Enterprise | Google Cloud Documentation</div>
+                        <div class="source-url"><a href="https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-a2a" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">The Best MCP Gateways for Gemini Enterprise in 2026 | StackOne</div>
+                        <div class="source-url"><a href="https://www.stackone.com/blog/best-mcp-gateway-for-gemini-enterprise" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com/google-cloud/running-and-debugging-a2a-agents-in-gemini-enterprise-118a158e7ff1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">When Agent-to-Agent Interoperability Helps in 2026</div>
+                        <div class="source-url"><a href="https://radar.firstaimovers.com/when-agent-to-agent-interoperability-helps-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-bcd734e62911">
+            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run" target="_blank" rel="noopener">Vercel Workflow SDK 新增 QuickJS 快照运行时，长跑 Agent 恢复不再重放全部历史</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Vercel 为 Workflow SDK 新增了可选的 QuickJS 运行时。工作流处理到快照阈值后，挂起时保存运行状态，下次恢复直接载入快照，只重放快照之后记录的事件，不再从头重放完整事件日志。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>默认 node:vm 运行时每次恢复都要重放全部事件日志，逐事件恢复的运行累计重放开销按平方增长，Vercel 还设了 25,000 事件的默认上限。启用快照后恢复时间近似恒定，这条默认上限对启用快照的运行同时豁免。事件持续累积、没有自然终点的场景直接受益，例如逐条处理消息的 agent 与聊天会话、循环轮询的工作流。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>有一类运行看不到自然终点。逐条处理消息的 agent 与聊天会话、循环轮询的工作流，事件日志都会持续累积。在 Vercel Workflow SDK 默认的 node:vm 运行时上，这类运行每次恢复都要从头重放完整事件日志，逐事件恢复一次，累计的重放工作量就按平方增长，积累到 25,000 个事件还会触顶。</p>
+<p>Vercel 现在为 Workflow SDK 增加了可选的 QuickJS 运行时。工作流处理到快照阈值后，挂起时会保存一份运行状态，下次恢复直接载入快照，只重放快照之后记录的事件。恢复时间因此近似恒定，不再随日志变长而变慢，Vercel 平台默认的 25,000 事件单次运行上限，对启用快照的运行也不再适用。</p>
+<p>启用分两个层级。在 Vercel 项目里添加环境变量 WORKFLOW_VM=quickjs 并重新部署，新运行即全局生效，事件上限豁免要求 workflow 5.2.3 或更高版本。也可以按单次运行选择，调用 start() 时传入 runtime: 'quickjs'，这要求 workflow 5.9.0 或更高版本。已在运行的实例继续使用其启动时的运行时，不会被切换。</p>
+<p>QuickJS 是选择性启用而非默认切换，原因是部分全局对象在工作流函数里不可用，短运行也可能比 node:vm 更慢，官方表示大多数工作流代码无需改动即可原样运行。按官方文档，快照在运行处理满 1,000 个事件后保存一次；已在 25,000 事件上限处失败的运行不会自行恢复，需要重新发起。能自然拆分成独立单元的任务，官方仍建议使用子工作流。</p>
+<p>这份 changelog 页面目前还没有可见的社区讨论。官方在公告里主动写明取舍，把全局对象缺失和短运行变慢摆在明面，也把可自然拆分的任务引向子工作流，潜在的反方意见被预先写进了文档。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Workflow SDK 未在历史日报出现过，语义查重也无匹配。本次更新把恢复机制从全量事件日志重放改为快照加增量重放，恢复时间近似恒定并豁免 25,000 事件默认上限，属对既有 SDK 的显著功能增量而非新产品发布。</div>
+            <div class="tags-row"><span class="tag">Vercel</span><span class="tag">Workflow SDK</span><span class="tag">QuickJS</span><span class="tag">agent 基础设施</span></div>
+            <div class="links-row"><a class="ext-link" href="https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run" target="_blank" rel="noopener">Source <span class="domain">vercel.com</span></a>
+<a class="ext-link" href="https://vercel.com/blog" target="_blank" rel="noopener">Coverage <span class="domain">vercel.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Workflow Concepts</div>
+                        <div class="source-url"><a href="https://vercel.com/docs/workflows/concepts#skew-protection" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Workflow Concepts</div>
+                        <div class="source-url"><a href="https://vercel.com/docs/workflows/concepts" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">QuickJS Runtime</div>
+                        <div class="source-url"><a href="https://workflow-sdk.dev/docs/advanced/quickjs-runtime" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiQkFVX3lxTE1WbjU3MjFESVJpc3JsNzBDLVJkWVNodE4xYnY4YzJKYk1jS3M4NDViZUlzT0NoMGhhQy1PZ0VUOU1sUQ?oc=5" target="_blank" rel="noopener">开发者称在无 Windows、Linux 和 CUDA 的机器上从 U 盘启动 Qwen</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">社区把开源模型塞进最小环境运行的极限尝试，观察端侧部署还能被压到多简陋。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=50935785" target="_blank" rel="noopener">报道称 Google 就向儿童默认开启 Gemini 同意支付 10 亿美元</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">若属实，这将是'默认开关'设计的又一张天价账单，持续观察儿童 AI 接入的合规走向。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">22 源<span>|</span>143 条<span>|</span>8 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-18T07:39:17.376632</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
