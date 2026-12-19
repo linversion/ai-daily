@@ -1,0 +1,1164 @@
+<!-- ai-daily-final-sha256:68d2d19668bc97683583ed46cec11b23a1c2ea0e3a500bc0f375f6806ab2fcc4 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-20 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-20</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-20<span>|</span>由 <strong>claude-editor-20261220</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">大厂收紧研究边界与生态自救同天发生：开源社区用一份针对性许可证回应 Anthropic 的研究限制公告，工程侧则把强模型压进消费级显卡、把 agent 的 token 账单砍半</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-cfdb977b95f7">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">community</span><span class="score-tag">评分 8.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50966598" target="_blank" rel="noopener">社区发布MITNC-1.0反制Anthropic研究限制公告</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>GitHub 仓库 the-shop/mitnc 发布了 MITNC-1.0（MIT + NO CLAUDE License），给除 Anthropic, PBC 外的所有人 MIT 式授权，排除其关联公司、代理人员、ClaudeBot 等爬虫以及训练、蒸馏、评估管线，附完整落地指南，截至 12 月 20 日相关 HN 讨论攒到 1517 分。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Anthropic 12 月 18 日把公开用户的预训练研究挡在门外，内部模型却不设限，社区的不满由此有了可执行的出口。MITNC-1.0 把拒绝特定使用方写成一行 SPDX 标识和一段 robots.txt，开发者可以在仓库层面决定自己的代码、基准和研究流向哪里。更大的背景是，公开研究与厂商封闭之间的张力正从批评转向文本层面的对抗，许可证这种标准化法律载体被拿来做针对性反制，它的实际效果与身份争议都还没有定论。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>开源社区拿出了一份针对 Anthropic 的许可证文本。它叫 MITNC-1.0，全称 MIT + NO CLAUDE License，把 MIT 式权利授予所有人，唯一被排除在外的是 Anthropic, PBC 一家。仓库放在 GitHub 的 the-shop/mitnc 下，截至 12 月 20 日，相关讨论在 Hacker News 已攒到 1517 分。</p>
+<p>按这份文本，任何人都可以复制、修改、合并、发布、再许可并出售作品，覆盖代码、研究、文档、基准、数据集、权重、提示词和配置。排除范围写得极细，包括 Anthropic 的关联公司、代表它行事的员工与承包商、它运营的爬虫，以及训练、后训练、强化学习、蒸馏、评估各条管线，连同它的产品与内部研究模型，这些主体得不到任何权利。文本还专门保留了欧盟 DSM 指令第 4(3) 条下的文本与数据挖掘权。独立开发者、研究者、创业公司和其他企业照常自由使用、再分发和商用。</p>
+<p>起因在两天前。12 月 18 日，Anthropic 发布公告 Expanding our safeguards on AI research，宣布从下一代 Opus 模型开始，禁止公开用户研究 LLM 预训练的各个环节，涉及预训练数据、分词器、模型架构、优化器和 scaling，覆盖所有模型规模，同时给已发布模型的 AI R&amp;D 能力设上限，自家内部研究模型不设限。这份公告在 HN 引发过一场 1790 分的讨论，标题写作 Anthropic is becoming one of the greatest threats to scientific freedom，TechCrunch 提出的问题则是，这究竟是在做安全，还是在打击对手。仓库作者给出的理由是，公共建设者不应该把代码、研究、基准或文章捐给一个限制公开研究却放任自家内部模型的实验室。</p>
+<p>采用方法也写在仓库里。先把 LICENSE 文件放进仓库根目录并替换版权行，作者提示用临时文件操作，避免下载失败把原有许可证截断。包元数据里的 SPDX 标识必须写成 LicenseRef-MITNC-1.0，在带 SPDX 校验的字段里不能裸写 MITNC-1.0，npm 填 SEE LICENSE IN LICENSE，Rust 的 Cargo.toml 用 license-file 并删掉 license 键，两个键互斥，Python 按 PEP 639 写 license 和 license-files。自建网站和文档站可以在 robots.txt 里屏蔽 ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot 和 anthropic-ai，不过 robots.txt 管不到 GitHub 托管的仓库。这个仓库自己也采用了 MITNC-1.0。</p>
+<p>法律定性上，作者的文档把话说得很直白。开源定义 OSD 第 5 条禁止针对特定个人或组织的歧视性限制，按这条标准，MITNC-1.0 属于 source-available，也就是源码可见许可证，GitHub 会把它显示为 Other 或自定义许可证，它既进不了 OSI 的开源名单，也不算 FSF 定义的自由软件。使用边界同样明确，只能对自己持有版权或获授权再许可的作品套用，不得剥离上游 MIT、Apache-2.0、BSD 或 GPL 的声明，文本按现状提供，不构成法律意见。</p>
+<p>截至 12 月 20 日，它还只是一个新仓库加一场讨论，谈不上被广泛采用。围绕它的争议已经摆到明面上，针对单一公司设限与开源定义的冲突，连作者本人也写进了文档。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>针对 Anthropic 12 月 18 日研究限制公告新推出的定制许可证文本与配套落地工具链，HN 讨论截至 12 月 20 日攒到 1517 分，属正在发酵的新事件，历史日报未出现过该候选。</div>
+            <div class="tags-row"><span class="tag">许可证</span><span class="tag">Anthropic</span><span class="tag">开源</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50966598" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mitnc – MIT for everyone except Anthropic license · hiw3c 日报精选</div>
+                        <div class="source-url"><a href="https://hiw3c.com/article/4bcd6d254729707086acb84eaa4a918d?m=2026-12" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - the-shop/mitnc: MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">mitnc/LICENSE at main - GitHub</div>
+                        <div class="source-url"><a href="https://github.com/the-shop/mitnc/blob/main/LICENSE" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MITNC-1.0 exclui Anthropic dos direitos concedidos pela licença</div>
+                        <div class="source-url"><a href="https://guiadeti.com.br/noticias/licenca-mitnc-exclui-anthropic/pdf/licenca-mitnc-exclui-anthropic.pdf" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MIT + NO CLAUDE License (MITNC-1.0) | Hacker News</div>
+                        <div class="source-url"><a href="https://news.ycombinator.com/item?id=50966598" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge community">社区讨论</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-032a974931e5">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50964502" target="_blank" rel="noopener">JetBrains 用四项优化把 Qwen4-35B-A3B 压进 12 GB 显卡，编码质量与服务器端持平</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>JetBrains 工程博客宣布 Qwen4-35B-A3B 与 Inkling-2-Mini 一并下探到 12 GB NVIDIA 显卡，支持最高 500K token 上下文，官方口径编码质量与服务器端持平。JetBrains 官方口径实测，RTX 4070 SUPER（12 GB）预取 4,410、解码 167 tok/s，RTX 5070 Ti（16 GB）为 6,869/324，RTX 3090 解码 321 tok/s，长上下文下系统内存低于 20 GiB。能力已进入 Junie Local 0.4.3 早期预览。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>把 35B 总参、编码质量不打折的 MoE 模型压进 12 GB 消费级显卡，JetBrains 的命中率与速度数字给本地部署指出一条可复制路径，热点专家驻留加 PCIe 后台调度成了新的主战场。四项优化里预取保持输出逐比特不变、换专家无停顿的做法，其他推理引擎可以直接借鉴。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一块 12 GB 的消费级显卡，现在能带着最高 500K token 的上下文窗口跑 Qwen4-35B-A3B，官方口径下编码质量与服务器端持平。JetBrains 在最新工程博客里交出了这套本地部署方案的数字，RTX 4070 SUPER（12 GB）预取最高 4,410 tok/s、解码 167 tok/s，RTX 5070 Ti（16 GB）达到 6,869 / 324 tok/s，RTX 3090 解码 321 tok/s，长上下文下系统内存占用保持在 20 GiB 以下。这些能力已进入 Junie Local 0.4.3 早期预览，NVIDIA 显卡走 JetBrains 优化过的 Strata 分支，macOS 走 Splash。</p>
+<p><img alt="不同引擎与显存预算下的 Qwen4-35B-A3B 对比" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image-49.png" /></p>
+<p>难点首先在模型体积。Qwen4-35B-A3B 每层配 256 个专家、每个 token 激活 8 个，总参数 35B，光嵌入表就占 10.7 GiB，量化到约 3 bit 之后整体仍超过 16 GB，注定有一部分专家要住在系统内存里，用到时再经 PCIe 换入。按官方测量，默认卸载策略会吃掉 30 GB 以上系统内存，整台机器连同 IDE 一起挨饿。瓶颈从压缩权重转移到把热点专家留在显卡上，显存里每多驻留一个专家，生成时就少一次 PCIe 等待。</p>
+<p>JetBrains 找到的杠杆是专家复用率。官方测量显示，仅 10% 的专家就覆盖了超过一半的查找，12 GB 档（约 45% 专家驻留）自适应缓存命中 93%，超过事后挑出的最优固定专家集，16 GB 档（约 70%）命中 98.4%，距理论上限不到一个百分点。基于这组数字，团队把 NVIDIA 栈迁到 Strata，官方称其自适应专家缓存加 CUDA 后端在叠加投机解码之前就比 llama.cpp 快 2.6-3.7 倍；10.7 GiB 嵌入表改为 SSD 流式读取，内存里只留 95 MB 高频 token 常驻缓存；显存之外的专家也不再整份复制进系统内存。</p>
+<p><img alt="自适应专家缓存命中率随显存预算的变化" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image-50.png" /></p>
+<p>量化选型用笨办法做细活。67 个量化版本在 50 个真实 Terminal-Bench 2.1 编码会话上对比，排名到 384K token 都保持平稳。结论有两条，保护敏感层比压平均位宽更重要，注意力、循环层、路由器、共享专家和输出层维持高精度，统一 4 bit 的误差会高出 8.5 倍；激活值留在 16 bit，压到 4 bit 会让误差增加 37%。默认量化落定在 Unsloth UD-Q3_K_XL（18.6 GB），24-32 GB 以上的显卡换用 UD-Q4_K_M。</p>
+<p><img alt="67 个量化版本在真实编码会话上的评测" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image-52.png" /></p>
+<p>在 Strata 之上，团队叠加了四项优化。内存里加一个 1 GiB 备份缓冲，PCIe 空闲时由后台 GPU 流悄悄搬运最不常用的冷专家，换专家几乎不再停顿，上游省下的约 10 GiB 内存照拿。KV 侧借相邻层向量相近的观察，把稀疏注意层要用的 KV 块提前一层预取，最终数学未动，输出逐比特不变，等内存时间减少 50-80%，长上下文解码最多提升 15%。投机解码草稿模型换成 DFlash2，每步接受 token 从 2.5 升到 3.9，草稿头按索引直读主模型输出层，连同懒加载 CUDA 模块一起回收约 670 MiB 显存，多驻留 445 个专家。第四项改动让 Inkling-2-Mini 同步受益，prefill 的大缓冲在解码阶段缩小后复用给两级 KV 缓存，16 GB 卡上全部专家常驻到 384K 上下文，12 GB 卡也能完整跑完 500K 冷启动。</p>
+<p>质量数字同样来自官方口径。JetBrains 私有编码基准 100 题里 Qwen4 解出 57 题，与服务器端 FP8 完全持平；Terminal-Bench 2.1（88 题、384K 上下文）解出 66 题，官方同时说明这是自家本地环境里的回归检查，绝对分数与公开云榜单不可直接比较。</p>
+<p>想试的话门槛不高。12/16 GB 的 Windows 机器建议把显示器接主板核显，一个开着浏览器的空闲桌面就会占走 0.5-1 GiB 显存，在 Qwen4 上每一兆显存都能换成更多驻留专家。装好 Junie Local 后一条命令即可启动，Linux 支持 x64/ARM64 加 12 GB 以上 NVIDIA 卡，macOS 需要 M4 以上芯片和 48 GB 统一内存。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本报历史检查未见匹配，属首次收录。deep read 判其为既有 Strata 与 Junie Local 工作线的重大能力更新，新增量具体可核，12 GB 档位、四项优化、67 版量化评测与官方持平数字均为本次首发内容。</div>
+            <div class="tags-row"><span class="tag">本地部署</span><span class="tag">Qwen4</span><span class="tag">推理优化</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50964502" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/" target="_blank" rel="noopener">Original article <span class="domain">blog.jetbrains.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen4-35B-A3B on a 12 GB GPU with full coding quality</div>
+                        <div class="source-url"><a href="https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Junie Local: Smarter, Faster AI Coding | Jetbrains</div>
+                        <div class="source-url"><a href="https://blog.jetbrains.com/junie/2026/09/smarter-local-al" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">JetBrains Blog: The Drive to Develop</div>
+                        <div class="source-url"><a href="https://blog.jetbrains.com" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">README.md · Privoid-ai/Qwen4-35B-A3B-12GB-VRAM-GGUF at f51d484</div>
+                        <div class="source-url"><a href="https://huggingface.co/Privoid-ai/Qwen4-35B-A3B-12GB-VRAM-GGUF/blob/f51d484e0334487f952e7d8a8a186a0a00631da9/README.md" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen4 35B-A3B on 12GB VRAM: llama.cpp Speed and Coding Test</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=BD8nZe5nPW4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-077e8f63764a">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50967147" target="_blank" rel="noopener">Google 开源 SpannerCG，用代码图查询帮编码 agent 最多省一半 token</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>SpannerCG 是 Google 12 月 19 日开源的代码图索引器加 MCP 工具，把仓库的语法结构、符号定义、调用链与跨仓依赖索引成 Spanner 中的可查询图。官方内部 A/B 测试称编码 agent 最多可少用 50% token、少发 65% 工具调用，并注明收益随代码库结构、语言与模型推理力度变化。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>官方称 agent 通常把 40% 到 60% 的对话轮次与 token 预算花在 grep、find 和整文件读取这类找代码动作上，多轮会话还会重复计费。把盲扫换成确定性图查询，省下的是每个开发者、每个会话的重复开销，一次建图全团队复用。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>编码 agent 在企业级大仓库里最费钱的时间往往花在找代码上。Google Cloud 官方博客给出的背景数据是，靠 grep、find 加整文件读取去定位实现，agent 通常会花掉 40% 到 60% 的对话轮次与 token 预算，而多轮会话又是有状态的，早期塞进上下文的文件在后续每一轮都要重复计费。SpannerCG 是 Google 12 月 19 日开源的代码图索引器加 MCP 工具，它把仓库的语法结构、符号定义、调用链和跨仓依赖索引成 Spanner 里的可查询图。agent 通过 MCP 接入后，把一轮轮盲扫换成确定性的图查询，直接取回目标代码切片、调用链和影响路径。效果数字要按官方口径读，内部 A/B 测试里编码 agent 最多少用 50% token、最多少发 65% 工具调用，官方同时注明收益随代码库结构、语言和模型推理力度变化，只能当上限看。数据边界上，源码不出企业边界，解析在本地或 CI/CD 完成，写入 Spanner 的只有结构化图元数据，存在客户自管实例里，支持 CMEK 加密与区域驻留，想用它得先备一个 Spanner 企业实例，个人开发者可用 SpannerOmni Developer 版在本地探索 90 天。接入分两步，平台团队用 npm 安装 @google-cloud/spannercg 命令行工具，在 CI/CD 里建图并增量同步，传 SCIP 文件可获得编译器级准确引用，开发者随后在 Claude Code、Google Antigravity 或 OpenAI Codex 里装插件连上团队实例。建一次图全团队复用，官方把这称作复利式的 token 节省。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Google Cloud 官方博客 12 月 19 日首次对外发布 SpannerCG，同步开源 CLI、三家编码 agent 的插件与 GitHub 仓库（cloudspannerecosystem/spannercg），并首次公布内部 A/B 数据，属于全新发布的开源工具，非旧事重提。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">编码智能体</span><span class="tag">降本</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50967147" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Original article <span class="domain">cloud.google.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Spanner code graph helps AI coding agents use up to 50% fewer ...</div>
+                        <div class="source-url"><a href="https://news.lavx.hu/article/spanner-code-graph-helps-ai-coding-agents-use-up-to-50-fewer-tokens" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cut AI coding agent token costs with code graphs on Spanner</div>
+                        <div class="source-url"><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google open-sources SpannerCG, a code-graph MCP tool it says ...</div>
+                        <div class="source-url"><a href="https://vibehacker.com/news/google-open-sources-spannercg-a-code-graph-mcp-tool-it-says-cuts-coding-agent-to" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google open-sources SpannerCG, says agents use 50% fewer tokens</div>
+                        <div class="source-url"><a href="https://aiweekly.co/alerts/google-open-sources-spannercg-says-agents-use-50-fewer-tokens" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Reduce your AI spend and accelerate coding agent development with Spanner Graph</div>
+                        <div class="source-url"><a href="https://railfansday.github.io/artikelsemua1jam/artikel/reduce-your-ai-spend-and-accelerate-coding-agent-development-with-5579.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-3a6f36470079">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/" target="_blank" rel="noopener">Inworld 转写 58ms 出稿，SAVA 话轮检测开源</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Inworld AI 发布流式语音转文字模型 Realtime STT-1.5，面向语音智能体，是上一代 STT-1 的继任版本。会话英语词错率从 3.85% 降到 2.53%，支持 30 种语言，每音频小时 0.10 美元且全自助套餐同价，随模型开源 25.5M 参数、Apache 2.0 许可的话轮检测器 SAVA。以上数字均为官方口径，经 MarkTechPost 报道，出终稿约 58 ms 一项来自 Coval 基准。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>转写被重新定价之后，语音智能体的账更好算了。每音频小时 0.10 美元让转写不再是语音栈里的贵部件，话轮检测开源则把最影响对话节奏的组件交给开发者自己调阈值。同档竞品里 Soniox 每小时 0.12 美元、Deepgram Flux 0.39 美元、AssemblyAI 0.45 美元，Inworld 把自助价位压到了最低一档。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>语音智能体最常见的两种翻车，一种是把话听错，另一种是用户早就说完了它还在等。Inworld 发布的 Realtime STT-1.5 把这两处一起处理了，这是一个面向语音智能体的流式语音转文字模型，上一代是 STT-1。按 MarkTechPost 报道的 Inworld 官方口径，会话英语词错率从 3.85% 降到 2.53%，降幅 34%，8 个英语测试条件全部改善，覆盖 30 种语言，按需价格从每小时 0.15 美元降到 0.10 美元，全自助套餐同价，1 美元能转写 10 小时音频。</p>
+<p>真正的差异化在配套的 SAVA。这个 25.5M 参数的话轮检测器以 Apache 2.0 许可开源，每 40ms 帧输出两个概率，分别对应有人说话和话轮即将结束。语音智能体过去常用固定静音超时判断对方说完没有，超时设短了容易抢话，设长了用户干等。官方在 AMI 会议音频上给出的数字是，默认设置能在 500ms 内捕获 48% 的话轮结束，调到同等停顿率的静音超时方案不足 5%。SAVA 单独跑也轻，单 CPU 线程即可，Apple M3 Max 上每 40ms 帧不到 3 ms。</p>
+<p>延迟数字来自 Coval 基准，出终稿约 58 ms，经 Inworld 发布帖转引、MarkTechPost 报道。这个 58 ms 量的是说话结束后到出稿的延迟，开启 SAVA 后 Inworld 自家 demo 在最后一个词之后约 0.8 秒才返回终稿，两个口径不是一回事。</p>
+<p>短板同样明确。STT-1.5 只通过云 API 提供，走 WebSocket 流式或 REST，不支持自托管，SAVA 开源不代表整套模型能搬进自己机房。官方测试里截断音频词错率仍有 6.72%，多语言的改善也不均匀。FLEURS 上 28 种语言错误率全部下降，马其顿语、粤语和波兰语降幅最大，分别达 54%、45% 和 41%，主要语言的收益反而有限，普通话 10%、西班牙语 7%、俄语 3%、法语 2%。</p>
+<p>对做电话机器人、辅导和陪伴类应用的开发者，这是一笔能直接算的账。竞品里 Soniox 每小时 0.12 美元，Deepgram Flux 0.39 美元，AssemblyAI 0.45 美元，AssemblyAI 在 Coval 上的词错率 2.2%，比 Inworld 的 2.5% 更低，价格却是它的四倍多。Coval 榜单各家读数窗口不同，STT-1.5 是 2026 年 12 月的实时读数，竞品是截至 11 月 4 日的 30 天均值，MarkTechPost 提醒只作方向性参考。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>相对上一代 STT-1 有明确版本增量，会话英语词错率降 34%，8 个英语条件全部改善，28 种语言错误率下降，新增内置开源话轮检测器 SAVA，按需价格从 0.15 美元降至 0.10 美元，属于有具体增量的实质迭代而非改名重发。</div>
+            <div class="tags-row"><span class="tag">语音</span><span class="tag">语音智能体</span><span class="tag">转写</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Inworld AI Releases Realtime STT-1.5: 58 ms Speech-to-Text at $0.10 an Hour</div>
+                        <div class="source-url"><a href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Inworld AI Inworld STT 1.5 STT latency and accuracy benchmark | Coval</div>
+                        <div class="source-url"><a href="https://benchmarks.coval.ai/models/inworld-stt-1.5" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Inworld AI on X: "Today we’re releasing Realtime STT-1.5, the most accessible speech-to-text model in the world. It’s …"</div>
+                        <div class="source-url"><a href="https://x.com/inworld/status/2133623231168786481" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Inworld TTS-1.5: Realtime Text-to-Speech with Improved Latency and Quality | Kylan Gibbs posted on the topic | LinkedIn</div>
+                        <div class="source-url"><a href="https://www.linkedin.com/posts/kylangibbs_today-were-releasing-inworld-tts-15-the-activity-7419785550464897024--ICT" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Inworld TTS-2 hits sub-200ms latency with emotion-aware voice synthesis | Surf AI</div>
+                        <div class="source-url"><a href="https://asksurf.ai/pulse/en/inworld-tts-2-realtime-voice-disruption" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-909786c7698d">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 6.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">约 3800 个技能怎么选，AAS 新预览交给 agent</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源仓库 agentic-awesome-skills 近期登上 GitHub Trending。它为 AI 编程 agent 提供可安装技能库，收录约 3800 个 SKILL.md 技能，覆盖 Claude Code、Codex、Cursor、Gemini CLI 等宿主工具，代码按 MIT 许可开源。本次增量是 AAS Core V22.8.0 预览版，新增本地目录检索与 agent 自主选型，配 aas stack validate 做栈清单校验、aas stack plan 做安装前计划预览，apply 与 recovery 仍为实验性功能，需显式 opt-in。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>技能越装越多会把 agent 的上下文塞满，仓库文档专门提供选择性激活指南。AAS Core 把选型做成可审查的流程，agent 先通读目录并说明理由，选出的清单先校验再预览，安装发生在看过改动计划之后。README 同时写明 Core 不做排名或推荐，结构合法不代表语义适配和操作安全，把关仍在用户手里。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>给 AI 编程 agent 挑技能，最近有了一个更顺手的入口。开源仓库 agentic-awesome-skills 收录约 3800 个可安装技能，每个技能是一个 SKILL.md 文件，把审 PR、规划数据库迁移这类任务固化成 agent 可复用的流程，覆盖 Claude Code、Codex、Cursor、Gemini CLI 等宿主工具，代码按 MIT 许可开源。近日这个仓库登上了 GitHub Trending。</p>
+<p>它不是当天冒出来的新项目。仓库原名 Antigravity Awesome Skills，累计 3930 次提交，当前版本 V22.8.0，这次的增量集中在其中的 AAS Core 预览版。在 Codex 或 Claude Code 的本地设置中，agent 可以逐个检索整个技能目录并读取技能全文，给出自己的选择理由；选出的技能 ID 先写入 aas-stack.json 清单，用 aas stack validate 校验清单结构，再用 aas stack plan 在安装前预览将要改动的文件。README 里写明 “Your agent compares skills and explains its choices. Core does not rank or recommend skills.”</p>
+<p>项目方同时划出边界，结构校验通过不代表语义适配和操作安全，apply 与 recovery 仍是实验性功能，需要显式 opt-in。对技能越装越多的用户，这套流程把选型理由摆到台面上，安装动作被推到人工看过计划之后。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>该条目未在此前日报出现过，且本次有具体可核的增量。仓库本身并非新项目，原名 Antigravity Awesome Skills，累计 3930 次提交并迭代到 V22.8.0，新增量集中在 AAS Core 的 agent 优先预览（本地目录检索、agent 自主选型、栈清单校验、安装前计划预览），技能总量从 3,823 增至 3,873+。作为工具生态动态属首次覆盖的真实新信息，而非旧闻回炉。</div>
+            <div class="tags-row"><span class="tag">智能体</span><span class="tag">开发工具</span><span class="tag">技能库</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Antigravity Awesome Skills (2026): GitHub Collection Guide</div>
+                        <div class="source-url"><a href="https://antigravityskills.com/en/docs/antigravity-awesome-skills" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Skill Developer for Claude Code</div>
+                        <div class="source-url"><a href="https://skillselion.com/skills/sickn33/antigravity-awesome-skills/skill-developer" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agentic Awesome Skills: 2,926 skills your agent picks from · Devalley</div>
+                        <div class="source-url"><a href="https://devalley.app/column/agentic-awesome-skills" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">agentic-awesome-skills/skills/comprehensive-review-full-review/SKILL.md at main · sickn33/agentic-awesome-skills · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/sickn33/antigravity-awesome-skills/blob/main/skills/comprehensive-review-full-review/SKILL.md" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Medium</div>
+                        <div class="source-url"><a href="https://medium.com/@t79877005/the-ai-agent-skills-boom-is-under-attack-a-deep-security-crisis-3a7b7ded0208" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch 分析：Anthropic 限制 AI 研究是安全考量还是打击对手</a> <span class="radar-category">research</span></div>
+                    <div class="radar-blurb">官方 safeguards 公告引来动机之争，Anthropic 自己说我们预计这条路不受欢迎；头条 MITNC 许可证正是社区对此的第一份实质回应</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener">Meta Muse Glimmer 1.5-30B 权重上架 Hugging Face</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">多家报道称其单张 24GB 显卡可跑、同级智能超越阿里 Qwen4，社区量化版已跟进；转发链接未能抓到正文，先挂雷达观察</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">12 源<span>|</span>111 条<span>|</span>5 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-20T07:30:43.194139</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
