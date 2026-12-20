@@ -1,0 +1,1159 @@
+<!-- ai-daily-final-sha256:ca6ae76d95a093c68a8bdcbc15e7f51ea89f5b174864ad5e12e6d99f97ba0e71 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-21 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-21</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-21<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">实验室未经独立验证的数学声索再添一案，社区对 Anthropic 的反制从许可证延伸到网络层，工具侧三个增量都在把编码 agent 与开发工具的内存和启动开销往小里做。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-c42d35410246">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">industry</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">OpenAI 称已证明 BSD 猜想秩部分，未经独立验证</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 声称一个未公开姓名的内部模型给出了 BSD 猜想中“秩”部分的证明，成果以 900 页手稿加 Lean 语言计算证明的形式，提交进 OpenAI 的在线数学成果库。科学家 Dan Roberts 在 X 上以一条语气随意的帖子公布此事，成果提交时间是 12 月 19 日（CellCog 记录），Sam Altman 随后转发（X 时间线帖记录，美西时间 17 时 23 分）。结果尚未经独立验证，Clay 数学研究所也未公开受理。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>BSD 猜想是七个千禧年难题之一，悬置约 60 年，该奖设立 25 年来只有庞加莱猜想被正式解决。这次若被验证，就是三个月内第三个被宣称借未公开前沿模型攻克的千禧年难题，此前 2026 年 9 月有 OpenAI 的 Navier-Stokes 声索，11 月有 Anthropic 数学家 Levent Alpöge 借 Claude 的黎曼猜想声索，数学家普遍认为前两项站得住脚。The Verge 在导语里的判断是，AI 的连串突破已让数学家疲于跟进。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一份署名 OpenAI 未具名内部模型的 900 页数学手稿，正在等待全球数学家的检验。OpenAI 科学家 Dan Roberts 在 X 上发了一条语气随意的帖子，称公司已在其在线数学成果库里提交一份“千禧年更新”，宣布解决了 BSD 猜想。分析文章（CellCog）记录成果提交时间是 12 月 19 日；X 上的时间线帖显示，Sam Altman 随后转发了这条帖子，转发发生在美西时间 17 时 23 分。</p>
+<p>BSD 猜想全称 Birch and Swinnerton-Dyer 猜想，是七个千禧年难题之一，悬置至今约 60 年，关心的是一类描述椭圆曲线的方程有多少个解。CellCog 的分析文章把这次声明的口径说得更精确，真正给出的是猜想中关于“秩”的部分的证明，秩可以粗略理解为衡量这类方程解有多丰富的一个指标。手稿还附有一份用 Lean 语言写成的计算证明。Lean 是一种用来写证明的编程语言，机器能逐行核对证明是否成立，读的人不必跟着每一步数学推理走。</p>
+<p>这份结果未经独立验证。管理千禧年奖的 Clay 数学研究所也没有公开受理这项声明。按该所规则，候选解答必须公开发表，并经受全球数学界至少两年的审查，才够资格竞争每个难题 100 万美元的奖金。研究所主席 Martin Bridson 此前对 BBC News 说，这些规则“制定于前 AI 时代”，用 AI 工具解题的人能否领奖，目前没有明确答案。</p>
+<p>如果声明最终被验证，这将是三个月里第三个被宣称借未公开前沿模型攻克的千禧年难题。2026 年 9 月，OpenAI 宣称解决了关于流体运动的 Navier-Stokes 问题；11 月，Anthropic 数学家 Levent Alpöge 借助 Claude 宣称解决黎曼猜想。The Verge 接触过的数学家以及公开发声者的普遍判断是，前两项结果站得住脚。千禧年奖设立 25 年来，七个难题里只有庞加莱猜想被正式解决，俄罗斯数学家 Grigori Perelman 在 2000 年代初解出这道题，随后拒绝了那笔 100 万美元奖金。</p>
+<p>这次的发布相当安静，没有新闻稿，也没有详细的说明文章，数学家基本要靠自己消化结果，与 OpenAI 上一次千禧年声明的大张旗鼓形成对照。数学界的不满在积聚。The Verge 的报道说，数学家和其他科学家把实验室批量涌出的 AI 生成研究称为 AI slop（AI 垃圾），核验和解读的负担落到了整个科学共同体头上。这些成果如何产生、花了多少钱，外界无从核对，给前人工作的署功也不透明。Anthropic 本周也用类似方式放出了一批生物学“发现”。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现，OpenAI 首次公开声称内部模型证明 BSD 猜想秩部分，900 页手稿、Lean 形式化证明、Clay 规则语境与三个月内第三次同类声索的脉络均为本次新增量。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">BSD 猜想</span><span class="tag">千禧年难题</span><span class="tag">Lean</span><span class="tag">Clay 数学研究所</span><span class="tag">AI for Math</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">KHAOS on X: "OpenAI 1. OpenAI publishes preprint and Lean formalization for the Birch and Swinnerton-Dyer rank co…"</div>
+                        <div class="source-url"><a href="https://x.com/Chaosai0/status/2134460889277386920" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Claims a Birch and Swinnerton-Dyer Proof | CellCog</div>
+                        <div class="source-url"><a href="https://cellcog.ai/blog/openai-birch-swinnerton-dyer-proof" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Claims AI Proof of Birch-Swinnerton-Dyer Conjecture</div>
+                        <div class="source-url"><a href="https://hoodline.com/2026/12/openai-says-its-ai-cracked-another-million-dollar-math-problem-experts-urge-caution" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Birch and Swinnerton-Dyer 'Solved Before 2045?' Odds Jump 38 Points on Kalshi After OpenAI's Math Claim</div>
+                        <div class="source-url"><a href="https://tech-insider.org/birch-swinnerton-dyer-solved-before-2045-kalshi-odds" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI faces verification crisis over Millennium Prize… — SCAND.Ai</div>
+                        <div class="source-url"><a href="https://scand.ai/scandal/openai-millennium-prize-verification-crisis" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9f36cf31ef72">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 7.3/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50976255" target="_blank" rel="noopener">Anthropic 屏蔽仓库爆红 HN，只剩 Removed</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Hacker News 帖子 Block Anthropic traffic from your websites 在 12 月 20 日 20 时 37 分（北京时间）提交，截至 12 月 21 日发稿 1338 分，把 GitHub 仓库 LEXUGE/robotic 推上首页。仓库收录 Anthropic 的注册 ASN 与已公布爬虫、服务地址，提供 nftables 规则集和 Cloudflare WAF 规则，供站长在网络层挡掉 Anthropic 流量。截至 12 月 21 日发稿，仓库只剩一个写着 Removed 的 8 字节 README，唯一提交名为 removed。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这批规则让站长可以按 ASN 和地址段在网络层拦下 Anthropic 的抓取，社区反制手段也由许可证层扩展到网络层，12 月 20 日社区发布的 MITNC-1.0 管授权条款，这个仓库瞄准流量入口。不过工具上线当天内容就只剩一个写着 Removed 的 README，仓库方没有留下说明，想从仓库取用的人已经拿不到完整规则。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一个教站长封锁 Anthropic 流量的 GitHub 仓库登上了 Hacker News 首页。帖子 Block Anthropic traffic from your websites 由 ashbreaker 在 12 月 20 日 20 时 37 分（北京时间）提交，截至 12 月 21 日发稿拿到 1338 分，指向仓库 LEXUGE/robotic。仓库描述为 Block known Anthropic source networks，收录 Anthropic 的注册 ASN 与已公布的爬虫、服务地址，配合 nftables 或 Cloudflare 使用，创建于 12 月 20 日 19 时 23 分（北京时间），截至 12 月 21 日发稿有 589 星 39 fork，没有许可证。</p>
+<p>AI Weekly 报道仓库内容是一套 nftables 规则集加 Cloudflare WAF 规则，用来屏蔽 Anthropic 的注册 ASN 和已公布爬虫地址。本报抓取的 README 快照称列表供网络过滤工具使用、含 IP 段，欢迎贡献以跟上 Anthropic 新部署的网段。截至 12 月 21 日发稿，仓库只剩一个 8 字节的 README，内容一词 Removed，唯一提交名为 removed（12 月 20 日 12 时 36 分 UTC），没有留下任何说明，HN 热评里已有用户追问仓库为何在登上首页后消失。</p>
+<p>评论区对要不要挡 AI 立场分裂。自称 ai-drop 作者的 catab 借势推广自己的 GPL 封锁工具，博主 rikschennink 在琢磨只放出半篇文章、把关键内容藏进“我是人类”按钮；donmb 明确表示希望 AI 能检索到自己的内容，aosaigh 则说自己的生意经不起被 AI 无视。整件事与 12 月 20 日头条里的社区许可证 MITNC-1.0 同属一波反制，这一次从许可证文本走到了网络层。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未见匹配。社区对 Anthropic 的反制在本报版面上首次从许可证层延伸到网络层，仓库上线、冲上 HN 首页、内容清空集中在同一天，事件整体属首次报道；项目本体只是一套规则集列表。</div>
+            <div class="tags-row"><span class="tag">Anthropic</span><span class="tag">AI 爬虫</span><span class="tag">网络层封锁</span><span class="tag">Hacker News</span><span class="tag">社区反制</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50976255" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://github.com/LEXUGE/robotic" target="_blank" rel="noopener">Original article <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">LEXUGE ships 'robotic' to block Anthropic networks via nftables | AI Weekly</div>
+                        <div class="source-url"><a href="https://aiweekly.co/alerts/developer-ships-robotic-nftables-and-cloudflare-rules-to-block-anthropic" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - jqueryscript/anthropic-claude-timeline: A public timeline of major Anthropic Claude model releases, product updates, and developer platform milestones. · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/jqueryscript/anthropic-claude-timeline" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - LEXUGE/robotic: Block known Anthropic source networks · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/LEXUGE/robotic" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">别再折腾换 IP 了：想降低 Claude 封禁风险，先把这几笔账算明白|大陆|ip|代码|key|白名单_网易订阅</div>
+                        <div class="source-url"><a href="https://www.163.com/dy/article/LDM1UMOH0511D0T2.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">用了三年AI工具，我的Claude账号一个月被封了四次——问题出在你根本没想到的地方 - 知乎</div>
+                        <div class="source-url"><a href="https://zhuanlan.zhihu.com/p/2028107640425706610" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-f33d1256eee4">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">tools</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">jcode 发布 v1.11.7，编码代理多会话内存开销减半</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>jcode 是一个用 Rust 编写、在终端（命令行窗口）里运行的编码代理工具，也就是常说的 agent harness，好比包在大模型外面的一层驾驶舱，让模型能真正改文件、跑命令。12 月 19 日它发布了 v1.11.7，主要增量有两块，一是内存账单，项目自报 10 个无界面自动运行的会话总共只占 62.02 MiB，每多开一个会话的中位开销从 1.41 MiB 降到 0.67 MiB；二是新增视频输入 jcode run --video，模型可以请求视频里的帧和音频。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>并行开多个编码代理时，内存和启动延迟是最直接的成本。按项目自报的数字，每加一个会话只要 0.67 MiB，开十个会话的内存占用接近只开一个；从启动到接受首次输入只要 19.1 毫秒（同页对比 pi 为 596.4 毫秒、Codex CLI 为 905.8 毫秒），等待感会小很多。这些数字目前没有独立评测佐证，而这批开发者工具更新的共同方向，正是把编码 agent 的内存和启动开销往小里做。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>jcode 是一个用 Rust 写成的编码代理 harness，运行在终端（命令行窗口）里。harness 指包在模型外面的那层驾驶舱，让模型真正动手改文件、跑命令。这个项目已经跑了将近一年，仓库 2026 年 1 月 5 日创建，至今 13,981 次提交、23.0k stars，这次进入 GitHub Trending 视野的是 12 月 19 日发布的 v1.11.7。</p>
+<p><img alt="jcode 性能演示" src="https://github.com/1jehuang/jcode/releases/download/readme-assets/jcode-performance-demo-2026-10-30fps.webp" /></p>
+<p>这版最引人注意的增量是一份内存账单。项目自报，12 月 20 日的测试里，10 个 headless 会话（不显示界面、脚本自动驱动）总共占 62.02 MiB 内存，每多开一个会话的中位开销从 1.41 MiB 降到 0.67 MiB。README 里 10 月 21 日的启动对比（同为项目自报）显示，jcode 从启动到接受首次输入只要 19.1 毫秒，同类工具 pi 要 596.4 毫秒，Codex CLI 要 905.8 毫秒。长期卖点还有 Swarm 多代理协作，同仓库的多个代理共享一个服务端，A 改了 B 读过的文件时服务端会通知 B；另有 self-dev 模式，代理能改自身源码、重新编译再热重载。视频输入也是新加的，jcode run --video 配合 GPT-6.3 Astra（需 OpenAI API key）可请求帧和音频。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重未出现该仓库，无旧闻重叠。仓库 2026-01-05 创建、已积累 13,981 次提交，属于成熟项目的版本更新；v1.11.7 带来新的自报内存基准与视频输入，增量扎实，判为显著更新。</div>
+            <div class="tags-row"><span class="tag">开源工具</span><span class="tag">编码代理</span><span class="tag">多代理协作</span><span class="tag">性能基准</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">jcode: High performance coding agent harness written in Rust, built</div>
+                        <div class="source-url"><a href="https://capylaunch.com/news/tools/jcode" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">jcode Rust Agent Harness — Swarm & Memory 2026 | explainx.ai Blog | explainx.ai</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/jcode-agent-harness-swarm-memory-performance-july-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">jcode Review 2026: Rust Coding-Agent Harness for Multi-Session Agent Workflows</div>
+                        <div class="source-url"><a href="https://vibecodinghub.org/tools/jcode" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">jcode and the Coding Agent Harness Wars - Developers Digest</div>
+                        <div class="source-url"><a href="https://www.developersdigest.tech/blog/jcode-coding-agent-harness" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">jcode: Rust Coding Agent for Multi-Agent Workflows</div>
+                        <div class="source-url"><a href="https://lucaberton.com/blog/jcode-rust-coding-agent-harness-multi-agent" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-7a514111cc7b">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">community</span><span class="score-tag">评分 7.1/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50980549" target="_blank" rel="noopener">Bun 1.5 开放 AOT 编译器，官方称内存最多降 40%</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>JavaScript 运行时 Bun 发布 1.5 版，首次向所有开发者开放生产级 AOT 编译器，启用方式为 Bun 官方博客给出的 bun compile 命令。AOT 指提前编译，在程序运行前把 JavaScript 或 TypeScript 代码编成机器码。Bun 官方称应用内存占用最多可降 40%，启动更快。这套编译器此前只在 Claude Code 背后的公司内部使用（The New Stack 口径），研发超过一年（创始人 Jarred Sumner 表述）。The New Stack 12 月 20 日报道了这次开放，开发者可用 npm install bun 安装新版。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>省内存对边缘设备、Serverless 函数这类内存受限环境直接有用，The New Stack 认为这会让 Bun 在这类场景更有吸引力。此前只有公司内部和 Claude Code 用得上这套编译器，现在任何 JavaScript 或 TypeScript 项目都能用它编译成独立可执行文件，官方称部分工作负载的表现可与 Go、Rust 竞争。对 JavaScript 开发者来说，好处是不用换语言也能拿到编译型语言式的部署形态。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Bun 1.5 发布，把一套此前仅限内部使用的生产级 AOT 编译器开放给了所有开发者，此前用它的正是 Claude Code 背后的公司（The New Stack 口径）。The New Stack 12 月 20 日报道，这是 Bun 项目第一次对外提供可直接上生产的 AOT 编译器，启用方式为官方博客口径的 bun compile 命令。创始人 Jarred Sumner 说：“我们做这套 AOT 编译器已经超过一年，内存上的节省是实打实的，很高兴终于能让社区上手试试。”</p>
+<p>AOT 的思路是在程序运行前就把 JavaScript 或 TypeScript 代码预先编译成机器码，省去运行时边跑边翻译的开销。Bun 官方称，应用内存占用最多可降 40%，启动也更快，部分工作负载的表现已能与 Go、Rust 正面竞争。官方博客也承认，预热后的 JIT 在长时运行负载上仍可能更快，编译版 Express 比 JIT 版慢 11%。</p>
+<p><img alt="把 TypeScript 应用编译为原生可执行文件" src="https://cdn.thenewstack.io/media/2026/12/c1079a66-buncompile.png" /></p>
+<p>Bun 1.5 可通过 npm install bun 安装，新版本还加入 WebAssembly 模块支持。Bun 团队计划未来几个月开源更多内部工具。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现。Bun 项目首次对外发布生产级 AOT 编译器并开放给所有开发者，属于全新发布事件，无旧闻重叠。</div>
+            <div class="tags-row"><span class="tag">Bun</span><span class="tag">AOT 编译器</span><span class="tag">JavaScript 运行时</span><span class="tag">开发者工具</span><span class="tag">Claude Code</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50980549" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://thenewstack.io/bun-javascript-aot-compiler/" target="_blank" rel="noopener">Original article <span class="domain">thenewstack.io</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-7a514111cc7b" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Bun 1.5: AOT Compiler Cuts Claude Code Memory 40% | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/bun-1-5-ahead-of-time-compiler-claude-code-40-percent-less-memory-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What's new in Bun 1.5? AOT compiler, lint/fmt and Vitest</div>
+                        <div class="source-url"><a href="https://buikhuongduy.com/en/blog/bun-1-5" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Bun 1.5 ships AOT compiler; Claude Code drops 40% memory, CPU | AI Weekly</div>
+                        <div class="source-url"><a href="https://aiweekly.co/alerts/bun-15-ships-aot-compiler-claude-code-drops-40-memory-cpu" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Bun 1.5: the compiler behind Claude Code's 40% memory cut opens to everyone - The New Stack</div>
+                        <div class="source-url"><a href="https://thenewstack.io/bun-javascript-aot-compiler" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Bun 1.5 | Bun Blog</div>
+                        <div class="source-url"><a href="https://bun.com/blog/bun-v1.5" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-f333460f88ce">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">开源会议笔记 Anarlog 2.0 原生重写，冷启动缩到四分之一秒</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>开源会议笔记应用 Anarlog 发布 2.0 大版本，开发团队是 Fastrepl，前身叫 Hyprnote，目标是做 Granola 的 MIT 许可开源替代。新版用原生 Rust 界面框架 GPUI 重写桌面端，替换原来的 Tauri 加系统 WebView 外壳。项目自报的 macOS 数据显示，打开 5000 条笔记列表的冷启动从 4404.8 毫秒降到 248.7 毫秒，空闲内存从 985.1 MiB 降到 52.2 MiB。12 月 18 日发布的 desktop_v2.0.20 还把命令行工具与本地 MCP 服务器合进同一个可执行文件。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这轮更新做了两件事。桌面应用的资源占用降了一个量级，四分之一秒的冷启动加 52 MiB 出头的空闲内存，让它作为常驻应用对机器的压力小了很多。会议库也有了给 AI agent 用的标准入口，新加入的 CLI 与本地 MCP 服务器合一文件让 AI agent 经标准输入输出检索本地会议记录，全程不开端口、不向云端传数据。对在意录音去向的用户，音频与转写默认留在本机，比把会议托管在云端的 Granola 与 Otter 多一层控制权。它没有 SOC 2 等合规认证，企业选型时要留意这个短板。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>打开 5000 条笔记列表要等四秒多，空闲时吃掉近 1 GB 内存，这是本地优先会议笔记 Anarlog 在 macOS 上重写前的老毛病。项目由 Fastrepl 团队维护，前身叫 Hyprnote，定位是 Granola 的 MIT 许可开源替代，仓库 2024 年 12 月就已创建。</p>
+<p>重头戏是用原生 Rust 界面框架 GPUI 重写桌面端，替换掉原来 Tauri 加系统 WebView 的外壳。项目自报的口径是 macOS 上打开 5000 条笔记列表，冷启动从 4404.8 毫秒降到 248.7 毫秒，空闲内存从 985.1 MiB 降到 52.2 MiB。</p>
+<p><img alt="Anarlog 2.0 演示界面，含会议议程、实时转写与摘要" src="https://github.com/fastrepl/anarlog/raw/main/assets/readme/anarlog-2.0-demo.gif" /></p>
+<p>12 月 18 日发布的 desktop_v2.0.20 带来一个新入口。anarlog 可执行文件现在既是命令行工具，也是本地 MCP 服务器，MCP 是 AI agent 调用外部工具的标准协议。agent 经 stdio（程序间最基础的标准输入输出通道）检索本机会议库，不开端口、不上传数据，Mac App Store 版不含此功能。</p>
+<p>隐私是它的核心卖点。应用不派 bot 进会，音频直接从设备采集，笔记与转写落在本地 SQLite 数据库里。摘要与问答走 BYOK 路线，用户可以填自己的 API Key，或接 Ollama 这类 OpenAI 兼容的本地模型服务。转写分两层，Soniqo 与 Apple Speech 的实时转写只支持部分 Apple Silicon Mac，Whisper 覆盖更广但按批次处理。可选的 Anarlog Cloud 运行于美国。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2024-12-09 创建，前身 Hyprnote，历史查重未命中过往日报。本次增量为 2.0 原生 Rust/GPUI 重写与 desktop_v2.0.20（2026-12-18）的 CLI 加本地 MCP 服务器合一可执行文件，属成熟项目的显著版本更新，项目已有约两年历史。</div>
+            <div class="tags-row"><span class="tag">开源</span><span class="tag">本地优先</span><span class="tag">AI 会议笔记</span><span class="tag">Rust</span><span class="tag">MCP</span><span class="tag">AI agent</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">The Silicon Theory on Instagram: "A $1.5B meeting app just met a $0 open-source challenger that renamed itself twice. Meet Anarlog (fa…"</div>
+                        <div class="source-url"><a href="https://www.instagram.com/reel/DhIzMwCMXYf" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Hyprnote: Local Meeting Notes, Open Source, Mac — A Buyer's Guide (2026) | Basil</div>
+                        <div class="source-url"><a href="https://basilai.app/articles/2026-11-24-hyprnote-local-meeting-notes-open-source-mac.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">봇 없이 회의를 기록하는 로컬 우선 AI 노트, Anarlog(구 Hyprnote) v2.0.6 해부 — GPUI 네이티브 앱·전사/인텔리전스 분리·데이터 경계·MIT+엔터프라이즈 라이선스·로컬 MCP 제안 패턴과 박스 실측 – MoricWorld</div>
+                        <div class="source-url"><a href="https://blog.123qwe.co.kr/fastrepl-anarlog-2-0-6-local-first-ai-meeting-notepad-hyprnote-gpui-transcription-intelligence-split-data-boundary-mit-enterprise-local-mcp-proposals-box-smoke-deep-dive-2026-12" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">anarlog Review: Open Source Local-First Meeting Notetaker</div>
+                        <div class="source-url"><a href="https://hysenlabs.com/projects/fastrepl-anarlog" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Privacy Policy — Anarlog</div>
+                        <div class="source-url"><a href="https://anarlog.so/privacy" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOXZZX3R3T1RtWHhKV2N0YTZ3VzB0djVDc1ZNYS1GSTFRRjZDQndQWTI5NUFiUFlkbU1Bd1g2bjl4RE83ZHB3U1kyUEZuMlZrLVIzLVI2eEFuU1N5Vmx1X3RWOFNpVU5LWmNpRjRmNHQ0a3c1cnhDNDFyUm96T05ydm1HSDdiMm5XR1FYdG5wZFZNSXlBcVFjcUVidmNXRDQ5R00zYWJKWnlweEZkYjdJNWx4V2FEM3FBUndNZG9qd2RiZTlBNlk5U2RMRnc5QjBMY2ZHU1hPa1BBYVB6V21COEdvRl9ta2g1bi1FTjk3blFSWC1uVlF2Tw?oc=5" target="_blank" rel="noopener">Musk 预告 Grok 4.9 约一个月后登场</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">只有预告没有硬指标，『所有迹象都表明它会很能打』的说法一月见分晓，Anthropic 被点名需要当心</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://huggingface.co/papers/2612.29449" target="_blank" rel="noopener">AMoMo 世界运动模型论文把未来当查询</a> <span class="radar-category">research</span></div>
+                    <div class="radar-blurb">单图加语言指令预测 3D 运动的世界模型论文，属具身方向观察项，先挂雷达</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">10 源<span>|</span>100 条<span>|</span>5 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-21T07:44:33.509284</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
