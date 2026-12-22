@@ -1,0 +1,1410 @@
+<!-- ai-daily-final-sha256:54e2dbcf236d178634aa77c70b4d081f53eb8cc21c6e3c97c5268c2334f79e29 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-23 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-23</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-23<span>|</span>由 <strong>editor-main-20261223</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">前沿模型的使用条件本身成了今天的主新闻，Mistral 用开放科学团队对冲封闭化，Anthropic 给 Opus 5.6 加默认数据保留，OpenAI 把最新模型装进金融工作流，工程侧的智能体则带着学习循环和移动端进入生产环境</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-7d546a78b2a2">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">community</span><span class="score-tag">评分 9.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=51008586" target="_blank" rel="noopener">Mistral 组建贝尔实验室式科学团队，用便宜的开源推理换科学界入场券</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Mistral 宣布成立科学研究团队 Mistral Discovery，约十二名科学家，对标贝尔实验室，已低调运行数月。团队一边与 CNRS、CERN、ASML 等科研机构和公司合作研究物理与数学难题，一边公布自家小模型 Mistral 5 Flash 与 Nano 在数学物理基准上的成绩与成本，主打便宜到一台笔记本就能跑的开放前沿推理。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>公告直指的现实是，科学家能否用上最好的 AI 模型、能问什么问题，正由少数公司决定。Mistral 的应对是把科研界变成自己人，模型开放权重、价格压到学术硬件可跑，方法与数据公开可复现，科学家还能参与决定模型怎么造。若官方数字属实，开放权重阵营在最难的数学物理推理上与顶级封闭模型差距在快速收窄，官方口径下满分成本相差 50 倍以上，实验室和研究者选模型的账会因此改写。对照本周 Anthropic 因研究限制引发讨论，两条行业路线同周公开，科学界能拿到什么条件，成了接下来的看点。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>科学家越来越难保证用上自己参与训练出来的模型，Mistral 把这个现状当成新计划的理由。12 月 22 日，Mistral 官宣成立研究团队 Mistral Discovery，把领域科学家、AI 研究员和工程师编成一支对标贝尔实验室精神的队伍，用开放、主权的前沿模型推动科学发现。团队已低调运作数月，官方称现有约十二名科学家，明年将显著扩张，背后是 Mistral 全部的研究、工程与算力资源。</p>
+<p>公告给团队两项使命，一是与 Mistral 内外的科学家共同开展高野心研究，二是用最难的科学问题塑造下一代开放模型与工具。出发点的表述相当直白，近几个月数学、生物学和计算机科学的进展惊人，做出这些贡献的科学家却无法保证用上相关模型，能不能用、能问什么，都由少数公司把关。公告把开放获取称为科学主权的一部分，还写下一句主张，「错得越便宜，就越敢冒险」。</p>
+<p>方法上的差异体现在三处。团队想为物理世界造新的计算仪器，覆盖从量子物质到宏观分子与材料的仿真，应用指向清洁能源、化学工程和药物发现。推理能力则追求人人可用，开放且便宜，快到学术硬件甚至一台笔记本就能运行。开放本身被当作底线，方法论、数据集与思考轨迹都会公开，Mistral Large 4 的完整训练报告已经放出。招聘同步开启，寻找会挑战模型、改进模型并参与决定下一步造什么的科学家。</p>
+<p>成绩部分全部来自官方口径，独立复核尚未跟进。官方称过去三个月里，Mistral 5 Flash 和 Nano 在 CritPt、RiemannBench、BrokenArXiv 和总榜 MathArena 上从落后走到开放权重阵营领先位置，在 CritPt 与 RiemannBench 上超过 Claude Fable 5.1，体积比开放权重竞品 Kimi K3.1 小 7 倍。成本数字更激进，今年国际数学奥林匹克，Flash 与 Claude Fable 5 同样拿到 42/42 满分，Flash 花费低于 1 美元，对照 Claude 的 51 美元，Nano 用约 2 美元越过 29 分金牌线。12 月 5 日举行的 Putnam 数学竞赛，两个模型各解出 12 题中的 11 题。Nano 还在一台学生笔记本上以不到 3 美元给出 4 道 Erdős 问题的解。官方说明所有测试在无网络、无工具的沙箱环境进行，由独立前沿模型判卷，并做了训练数据污染排除。</p>
+<p>合作网络已经铺开。团队与巴黎综合理工学院连发两篇预印本，提出能更好预测材料与原子气体动力学性质的新神经网络架构，瞄准量子模拟器所需。CERN 方向已签署意向书，计划用数十亿次模拟 LHC 碰撞训练专用物理模型，服务粒子物理和下一代探测器设计。ASML 项目则由应用科学团队完成，构建基于材料属性预测压力与速度场的 transformer，压低计算成本。CNRS、INRIA、Samsung 也在合作名单上，AI for Engineering 团队另发布了毫米级精度预测汽车碰撞变形的物理基础模型 Crashtral。团队还展示了一个贴近科研现场的例子，一位统计物理博士生用 Mistral 5 Flash 加 vibe-cli，从一篇随机流体动力学论文和同事的 CUDA 实现出发，做出自带快速傅里叶变换的实时 WebGPU 可视化，数十万粒子实时演化。</p>
+<p>对照这一周 Anthropic 因研究限制引发的讨论，两条路线同周摆上桌面，一家收紧研究者的模型使用条件，一家把科学家请进模型建设。HN 上这条公告当天拿到 1169 分，是当天社区热度最高的条目。热情之外需要保留审慎，上文所有基准与成本数字都是官方自报口径，独立复核尚未跟上，暂时只能按厂商标称对待。Mistral 自己把目标写成人类科学家与「人工共同科学家」的真正共创，这个说法能否兑现，接下来一年见分晓。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Mistral Discovery 团队与开放科学计划为本轮新增量，此前未见报道；同批给出合作框架（CNRS、INRIA、CERN、ASML、Samsung、巴黎综合理工学院）、两篇量子物质预印本、CERN 意向书、官方口径的基准与成本数据、开放数学数据集承诺与招聘计划，增量信息完整。</div>
+            <div class="tags-row"><span class="tag">Mistral</span><span class="tag">AI for Science</span><span class="tag">开放权重</span><span class="tag">科学推理</span><span class="tag">基准测试</span><span class="tag">CERN</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=51008586" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Original article <span class="domain">mistral.ai</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral unveils Discovery, its bid to get science past the AI bouncer · Digg</div>
+                        <div class="source-url"><a href="https://digg.com/ai/msakzlc4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Discovery: Open Science Research Team | Mistral</div>
+                        <div class="source-url"><a href="https://mistral.ai/news/mistral-discovery" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Discovery Launches as Open AI Science Research Team</div>
+                        <div class="source-url"><a href="https://emergent.sh/news/mistral-discovery-launches-open-ai-science-research-team" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Layton Gott on X: "Mistral is coming straight for Anthropic... yesterday Anthropic blocked LLM pretraining research on …"</div>
+                        <div class="source-url"><a href="https://x.com/Layton_Gott/status/2135424683889549565" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral Discovery: Open Science Team, $3 Erdős Claim | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://www.explainx.ai/blog/mistral-discovery-open-science-research-team-mistral-5-critpt-riemannbench-erdos-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-ef8ae093fedf">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=51009951" target="_blank" rel="noopener">Opus 5.6 默认开启数据保留，消费套餐不变</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Anthropic 官方 changelog（12 月 22 日更新）明确，自助 Claude Platform 客户使用 Opus 5.6 时默认伴随数据保留，数据由 Anthropic 或云厂商存储 30 天后删除，有限例外除外，消费级套餐（Free、Pro、Max、Ultra，含 Claude Code）无任何变化。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>隐私与安全的取舍这次写进了官方文档。默认 30 天留存为的是识别跨会话攻击，有严格合规要求的企业可走 ZDR 或 EFS 两条路径，EFS 下客户自持加密，Anthropic 与云厂商人员都接触不到输入输出。没有账户团队的自助客户需要主动申请 ZDR 才能豁免，这一步容易被忽略。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Anthropic 在 Claude 官方 changelog 里更新了一篇 Opus 5.6 与数据保留的说明，12 月 22 日的版本澄清了政策影响的人群并补充了细节。对自助 Claude Platform 客户，Opus 5.6 以数据保留为默认条件提供，数据由 Anthropic 或云厂商存储 30 天后删除，有限例外除外。Hacker News 上的讨论帖把这一点概括为「默认要求数据保留」，601 分的热度说明开发者对这条通道的隐私条件相当在意。</p>
+<p>消费端不在改动范围内。changelog 明确写出，Claude Free、Pro、Max、Ultra 套餐以及 Claude Code 的数据保留政策没有任何变化。企业客户有两条合规路径，一条是申请零数据保留（ZDR），ZDR 面向企业客户，目前没有账户团队的公司可经 Verification Portal 提交申请，另一条是采用 Enterprise Frontier Safeguards（EFS）。EFS 由客户自己加密并存储数据，Anthropic 的自动化系统监测滥用，Anthropic 与云厂商人员都无法访问输入输出。官方建议客户着手部署 EFS，但使用 Opus 5.6 并不强制。</p>
+<p>官方把留存数据的理由放在安全上。跨会话展开的复杂攻击常常在单条请求里看不出危害，需要留存才能识别并拦截。Anthropic 同时重申，未经明确许可不会用商业客户数据训练模型。changelog 没有提及此前模型能否零保留，这层对比暂无官方依据。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>官方在 12 月 22 日更新政策说明，明确 Opus 5.6 数据保留的适用范围与 ZDR、EFS 两条合规路径，属于对已发布模型的实质性政策更新，而非常规文档润色。</div>
+            <div class="tags-row"><span class="tag">Anthropic</span><span class="tag">Claude</span><span class="tag">数据保留</span><span class="tag">隐私合规</span><span class="tag">政策</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=51009951" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">Original article <span class="domain">claude.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Opus 5.6 Data Retention: Who Must Act | CellCog</div>
+                        <div class="source-url"><a href="https://cellcog.ai/blog/claude-opus-5-6-data-retention" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Opus 5.6默认强制数据保留 | 热门动态 | HyperAI超神经</div>
+                        <div class="source-url"><a href="https://hyper.ai/cn/stories/6a1342767d7bab84f8d379a35257278c" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Opus 5.6 and Sonnet 5.6 are smarter at the same price, and European teams have three conditions to clear first</div>
+                        <div class="source-url"><a href="https://www.i-scoop.eu/claude-opus-5-6-sonnet-5-6" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude 零数据留存向客户开放 | remio</div>
+                        <div class="source-url"><a href="https://www.remio.ai/zh/articles/claude-zero-data-retention-expands-to-customers" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">别再相信大厂的 ZDR 承诺：一次 API 调用里，你的 Prompt 到底在哪被记下来了</div>
+                        <div class="source-url"><a href="https://yage.ai/share/zdr-promise-vs-architecture-20261017.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-76905f12ff29">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=50999634" target="_blank" rel="noopener">Simon Willison 实测 Claude 5.6，反制许可证已进入约 11000 个仓库</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Claude Sonnet 5.6 与 Claude Opus 5.6 于 12 月 21 日发布，定价与前代持平，附带 2 倍用量额度，订阅用户假期内有一次免费重置。Simon Willison 发布当天完成多组实测，effort 五档（low、medium、high、xhigh、max）全部得到实测，Sonnet 5.6 同步下放为消费级 Claude 产品的免费层默认模型。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Willison 认为 Sonnet 5.6 可能是当前最强的免费可用模型，免费用户能碰到的能力上限被推高一档。政策与反制也在同步演进，MITNC-1.0 已进入约 11000 个仓库，许可证层面的对抗从条款设计走到了规模扩散。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Claude Sonnet 5.6 与 Claude Opus 5.6 于 12 月 21 日发布，Simon Willison 赶在旧金山机场候机的空档，用 Claude iPhone 应用做了几组实测，按他的说法，这大概是圣诞前最后一批模型发布。</p>
+<p>价格面没有变化，两款模型定价与前代持平。发布附带 2 倍用量额度，订阅用户在假期期间还能获得一次免费重置。Anthropic 自报的基准成绩把新模型排在 GPT-6.3 Astra 与 Gemini 4 Neon 之前，至于实际体验，Willison 决定亲手验证。</p>
+<p>第一组测试用 Opus 5.6 的 medium effort 档把旧金山机场航站楼做成巨型机甲行走动画，模型认真对待了「物理要可信」这句要求，还主动加上质心可视化模式。第二组把 effort 拉到 max，要求生成一条最像 AI 垃圾的视频，Claude 连续计算了 50 分钟。Willison 提到它对比 GPT-6.3 Astra 有两项先天劣势，Astra 能调图像生成模型做素材，也有音频输入可以回听自己的音效，Claude 只能靠代码生成一切。他随后记下一个有代表性的细节，Opus 5.6 把生成的声音渲染成图像，想借视觉通道估算响度是否达标。</p>
+<p>鹈鹕骑自行车的 SVG 测试覆盖了 Sonnet 5.6 与 Opus 5.6 的全部五档 effort，即 low、medium、high、xhigh、max。Anthropic 的 Alex Albert 也跟进了一版，给模型配上 Blender 工具做出视频。</p>
+<p><img alt="Sonnet 5.6 在 max 档生成的鹈鹕骑自行车插画" src="https://static.simonwillison.net/static/2026/sonnet-max.webp" /></p>
+<p>Sonnet 5.6 已被 Anthropic 下放为消费级 Claude 产品的免费层默认模型，Willison 判断它可能是当前最强的免费可用模型。Anthropic 联合创始人 Sam McCandlish 限制预训练研究的政策本报昨天已详报，这里不再展开。反制端的 MITNC-1.0 许可证本报 12 月 20 日已详解条款设计，本条的增量是采纳规模，据文中引述已出现在约 11000 个仓库中。他还观察到三大实验室 12 月已全部出牌，并预计 DeepSeek 可能在圣诞前后再放出新模型。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Willison 在发布 48 小时内完成的首发实测，五档 effort 公开测试、同价加量、免费层下放以及约 11000 个仓库的许可证扩散规模都是包内原文的当日新增信息，超出常规迭代幅度。</div>
+            <div class="tags-row"><span class="tag">Anthropic</span><span class="tag">Claude 5.6</span><span class="tag">Simon Willison</span><span class="tag">模型实测</span><span class="tag">MITNC-1.0</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=50999634" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">Original article <span class="domain">simonwillison.net</span></a>
+<a class="ext-link" href="https://news.ycombinator.com/item?id=raw-76905f12ff29" target="_blank" rel="noopener">Coverage <span class="domain">news.ycombinator.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Anthropic Releases Opus 5.6 and Sonnet 5.6 at Same Prices</div>
+                        <div class="source-url"><a href="https://emergent.sh/news/anthropic-releases-opus-sonnet-5-6-same-price" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Дата выхода Claude Sonnet 5.6: цена, API и Opus 5.6</div>
+                        <div class="source-url"><a href="https://qcode.cc/ru/claude-sonnet-5-6-release-date" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Claude Opus 5.6 and Sonnet 5.6 | Release date and API status - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/modelflare_dev/claude-opus-56-and-sonnet-56-release-date-and-api-status-893" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">“糟糕”、“反人类”，又有一批人与Anthropic决裂-36氪</div>
+                        <div class="source-url"><a href="https://www.36kr.com/p/4121597104034056" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Anthropic 限制 Claude 预训练研究，开发者发起 Declaude 退订与开源协议反制 | 智脑时代 ZGEO</div>
+                        <div class="source-url"><a href="https://www.zgeo.com.cn/news/anthropic-claude-pretraining-restriction-declaude-open-source" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-1e960c35a766">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">tools</span><span class="score-tag">评分 8.1/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/" target="_blank" rel="noopener">GitHub 的 Qubot 学会在请求间隙自我改进</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>GitHub 工程博客披露内部数据分析 agent Qubot 的新机制，在用户请求之间运行两套自动化学习循环。夜间循环分四个阶段，从查询历史构建可按意图检索的例子库，离线评测显示困难题准确率上升约 20 个百分点，响应时间无明显变化。每周循环由仓库级 Copilot 自动任务分析 Qubot 会话日志，找出重复失败模式并以拉取请求形式提交修复，上线以来持续合并改进。官方将此定位为迈向自我改进 agent 的第一步。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多数 agent 的能力停在部署那一刻，改进依赖人工调优或重新训练。Qubot 把学习放进两次请求之间的空档，夜间整理真实查询，每周复盘自身失误，所有沉淀的知识都要过质量三关，防止噪声挤占上下文。这套路径附带完整的工程细节与对照数字，留得住日志和历史的团队都能参照搭建，为自我改进 agent 提供了一个可复制的起点。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>一次回答结束之后，agent 有没有办法趁机变强？GitHub 的工程团队给出了一个已经跑起来的答案。他们内部的 Qubot 是个基于 Copilot 的数据分析 agent，帮员工自助查询 GitHub 的数据仓库。今年早些时候那一版靠一层精选上下文让回答更准更快，三倍的提速出自上一季的官方实验口径。新的麻烦在于，最有价值的上下文散落在目录之外，藏在 Hubbers 每天手写的查询和 Qubot 自己的会话日志里，同一类错误在日志里反复出现。每次回答前都去翻几个月的历史记录，时间和成本都扛不住，团队干脆让它在两次请求之间自己学，建了两套自动化循环。</p>
+<p>第一套循环每晚运行，把查询历史整理成 Qubot 能检索的例子库，整个夜间作业分四个阶段。它先从两个查询引擎拉取滚动窗口内的原始记录。整形筛选只放行成功运行、由人发起、带有 join 或窗口函数等分析结构的 ad hoc 查询，Airflow 这类编排工具生成的产物出局。剩下的查询文本被折成指纹，只差日期、limit、字面量、注释或格式的版本归成同一条，每个指纹只留一个代表，免得高频模式淹没整座库。打分环节综合多用户多天的采纳度、时间衰减、分析丰富度和成本惩罚，还给单个用户与单个 schema 设多样性上限。这背后的假设很朴素，一条被多人在多天里反复运行的查询，多半编码了一种重要的问法。</p>
+<p><img alt="夜间查询库自动作业示意" src="https://blog.github.com/media/blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/nightly-query-library-pipeline.png" /></p>
+<p>过了筛选的查询会由 agent 写出业务意图描述，说明它回答的是什么业务问题。Qubot 之后按意图匹配相似问题，检索时省去对着 SQL 文本硬搜的功夫，描述按引擎、指纹、提示词版本和模型缓存，不用每晚花 token 重新生成。结果写进按日分区的表，应答时随时可查。这套机制的效果有对照数字，团队用离线评测框架跑了简单、中等、困难三档题库，与关闭查询库的基线对照，开启之后困难题的准确率上升约 20 个百分点，响应时间没有明显变化。找到一条相似的历史查询，Qubot 就知道该用哪些表、怎么把它们连起来，有时稍作修改就能复用整条查询。</p>
+<p>第二套循环每周运行，盯的是 Qubot 自己的会话记录。每次对话都会存下一份完整日志，推理过程与工具调用全在里面，连失败的查询和用户的纠正也没落下。团队早就怀疑这是关于 Qubot 短板的最丰富信号，只是单条日志的价值接近零，人工读完一周的日志相当于一份全职工作，价值只在聚合层面出现，这件事天然适合交给自动化。仓库级的 Copilot 自动任务每周分析这些会话，寻找重复出现的失败模式，对照仓库现状后开出一条拉取请求，修的对象覆盖技能说明、agent 指令和数据目录。博客给了两个实例。一次是数据目录里的表路径早已过期，Qubot 每个会话都反复碰壁又最终绕过去，用户毫无察觉，自动化定位到过期的文档并提交 PR 更正条目。另一次是 KQL 指南假定列类型跨数据库一致，类型不一致时首次查询就会失败，PR 更新了这条指南，让 Qubot 第一次就绕开差异。</p>
+<p>两套循环产出的每条知识都要过三关，它得能切实改变 Qubot 未来的行为，也要适用于一类任务，只对单个例子有效的不算，还得提供 Qubot 原本不知道的新信息。任何一关不过就按噪声处理，噪声会浪费 token，挤占更有用的上下文，甚至把 agent 带偏。团队要的始终是让 Qubot 下次做得更好的教训，上下文攒得多不等于有用。</p>
+<p>GitHub 把这套机制定位为走向自我改进 agent 的第一步。本报昨天那篇写的是 GitHub 员工把 Copilot 技能串成个人工作流，本文的主角是 agent 自身的学习机制，两条线不重叠。这个路径不挑场景，留得住日志和查询历史的团队都能照着搭一套，让自己的服务在两次被调用之间悄悄变强。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Qubot 第一季的精选上下文层属于既有报道，本次披露的增量是两套全新的请求间学习机制，四阶段夜间查询库构建里的指纹归一与按意图检索都是具体可复现的工程设计，每周会话复盘自动提拉取请求同样首见，并附官方对照数字，属于机制与数据都有实质新增的更新。</div>
+            <div class="tags-row"><span class="tag">GitHub</span><span class="tag">Qubot</span><span class="tag">AI Agent</span><span class="tag">自我改进</span><span class="tag">上下文工程</span></div>
+            <div class="links-row"><a class="ext-link" href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/" target="_blank" rel="noopener">Source <span class="domain">blog.github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">实测Qoder新功能QBot：从被动到主动，才是下一代Agent该卷的能力_新浪财经_新浪网</div>
+                        <div class="source-url"><a href="https://finance.sina.com.cn/wm/2026-12-02/doc-inkauhky9246750.shtml" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-aeb6ccc70b9b">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">ChatGPT 金融版随 Astra 升级，筛选器与金融数据合作落地</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenAI 为 ChatGPT for Financial Services 推出更新。新增 Company Screeners，可按年度营收增速、营业利润率等条件筛选公司，并追问增长驱动因素，结论附底层披露引用。金融搜索基于 ChatGPT 网页搜索同源基础设施重建，模型在检索前先处理并摘要文档，GPT-6.3 Astra 针对该索引做了检索训练。数据侧新增 LSEG I/B/E/S 一致预期与 Grata Intelligence 私有公司数据。OpenAI 官方称本次更新带来更强的金融推理与判断能力（官方口径）。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这条动态的价值在节奏。Astra 发布于本月早些时候，功能与数据合作数日内跟进，前沿实验室正把最新模型直接装进行业工作流。对金融从业者，筛选器把初筛候选公司从手工查表改为对话式检索，重建的搜索索引也照顾到财报脚注里的关键细节，一致预期与私有公司数据进入同一界面后，研究链路被进一步压缩。对其他行业的团队，这也是观察垂直产品化路径的一个样本。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>GPT-6.3 Astra 模型于本月早些时候发布，本报 12 月 14 日已有详报。OpenAI 今天把重心放在落地，为 ChatGPT for Financial Services 推出一轮更新，增量集中在金融功能与数据合作。</p>
+<p>新工具 Company Screeners 让投资者按投资条件快速圈出候选公司，例如筛选年度营收增速超过 10% 且营业利润率为正的上市软件公司，再追问增长由什么驱动，结论附带底层财务披露的引用。金融搜索在 ChatGPT 网页搜索同源的基础设施上重建，模型会在用户检索前先处理并摘要金融文档，让长篇财报和脚注里的细节更容易被找到，GPT-6.3 Astra 也针对这个索引做了检索训练。OpenAI 称，在 FrontierFinance 与 Vals AI Finance Agent v2.1 两个外部基准上，新索引在全部五档推理强度下都带来提分。</p>
+<p>数据侧新增 LSEG I/B/E/S 一致预期与 Grata Intelligence 私有公司数据，此前产品已接入 Daloopa、PitchBook、Crunchbase、Nasdaq 等来源。合作机构包括 BBVA、Evercore、Millennium、Cantor Fitzgerald 与 a16z。Evercore 首席信息官 Sandeep Saini 说：“在 Evercore，我们相信金融服务需要的不只是强大的技术，还需要围绕金融专业人士工作方式打造的工具。我们正与 OpenAI 合作，帮助他们的模型成为团队更自然的延伸。”产品当天起面向金融机构开放，现有 ChatGPT Enterprise 客户可通过账户团队申请开通。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本次为既有金融产品在模型发布后的功能扩展与数据扩容，新增筛选器、重建金融搜索索引并接入 LSEG 与 Grata 两类新数据集，功能与合作增量明确，与 12 月 14 日已详报的模型发布内容不重复，判定 significant_update。</div>
+            <div class="tags-row"><span class="tag">OpenAI</span><span class="tag">ChatGPT</span><span class="tag">金融行业</span><span class="tag">产品更新</span><span class="tag">数据合作</span></div>
+            <div class="links-row"><a class="ext-link" href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">Source <span class="domain">openai.com</span></a>
+<a class="ext-link" href="https://openai.com/index/chatgpt-for-financial-services/" target="_blank" rel="noopener">Coverage <span class="domain">openai.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT for Financial Services adds GPT-6.3 Astra and Company Screeners</div>
+                        <div class="source-url"><a href="https://www.datastudios.org/post/chatgpt-for-financial-services-gpt-6-3-astra-company-screeners-lseg-grata" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Brings GPT-6.3 Astra and Financial Search to ChatGPT – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/openai-brings-gpt-6-3-astra-and-financial-search-to-chatgpt" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">OpenAI Updates ChatGPT for Financial Services With GPT-6.3 Astra</div>
+                        <div class="source-url"><a href="https://letsdatascience.com/news/openai-updates-chatgpt-for-financial-services-with-gpt-63-as-e74bb323" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Benefits and Drawbacks of Incorporating ChatGPT in Financial Audits | Current Issues in Auditing | American Accounting Association</div>
+                        <div class="source-url"><a href="https://publications.aaahq.org/cia/article/20/2/C1/13399/Benefits-and-Drawbacks-of-Incorporating-ChatGPT-in" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Can You Trust ChatGPT for Financial Advice? Risks & Solut...</div>
+                        <div class="source-url"><a href="https://agentiveaiq.com/blog/can-you-trust-chatgpt-for-financial-advice-not-really" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-8100670d07e3">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">tools</span><span class="score-tag">评分 7.7/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" target="_blank" rel="noopener">Devin 手机端正式上架，编码智能体走出桌面</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Devin 的 iPhone 和 iPad 应用结束自 9 月 28 日开始的候补测试，正式登陆 App Store。开发者可在手机上发起编码会话，Devin 需要人工介入时推送通知，待决策事项集中在 Needs 区并附上 PR，Devin 能对 PR 做分析和审查，完成后合并代码。应用支持实时语音会话，Devin 在云端运行，关闭应用后任务继续。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>编码 agent 的瓶颈正在从写代码转移到等待人工决策，移动端把这段等待时间接了回来。推送通知和语音会话让开发者不必守在电脑前，审查合并 PR 这类关键动作随时可以完成。对 Cognition 来说，这一步把 Devin 从桌面工具推向全天候协作者的位置。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Cognition 的 AI 编码智能体 Devin 正式登陆 App Store，推出 iPhone 和 iPad 应用，结束这款应用自 9 月 28 日开始的候补测试。移动端工作流就此跑通，开发者在手机上发起编码会话，Devin 需要人工介入时会推送通知到设备，待决策事项集中在应用内的 Needs 区并附上对应 PR，Devin 能对 PR 做分析和审查，完成后直接合并代码。</p>
+<p><img alt="Devin 移动端应用宣传截图，图片来源 Cognition" src="https://techcrunch.com/wp-content/uploads/2026/12/IMG_0533.jpg" /></p>
+<p>这款应用在云端运行，关闭应用后任务照常推进。实时语音会话覆盖通勤、步行等免手场景，开发者边走边就能和 Devin 对话。应用免费下载，内购 Devin Pro 每月 25.99 美元，Max 每月 259.99 美元，价格比官网直购略高，TechCrunch 推断与 App Store 抽成有关。Cognition 还透露，公司的 Android 应用由 Devin 的 bot 构建，已随 iOS 在 Google Play 开放测试。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Devin iOS/iPad 应用从 9 月 28 日开始的候补 beta 转为正式上架，属于同一产品向新平台的实质性扩展，新增推送通知、Needs 决策区和实时语音会话等移动端能力，并首次公布应用内订阅价格。</div>
+            <div class="tags-row"><span class="tag">Devin</span><span class="tag">Cognition</span><span class="tag">AI 编码智能体</span><span class="tag">移动端</span><span class="tag">App Store</span></div>
+            <div class="links-row"><a class="ext-link" href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" target="_blank" rel="noopener">Source <span class="domain">techcrunch.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cognition launches Devin AI coding agent on iPhone and iPad | PiQ Markets</div>
+                        <div class="source-url"><a href="https://piqmarkets.com/story/cognition-launches-devin-ai-coding-agent-on-iphone-and-ipad" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cognition Launches Devin App for iPhone and iPad</div>
+                        <div class="source-url"><a href="https://emergent.sh/news/cognition-launches-devin-app-iphone-ipad" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Devin iPhone App: Review and Merge PRs From Your Phone | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/cognition-devin-iphone-ipad-app-store-bots-needs-pull-requests-voice-pro-max-pricing-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">What vulnerabilities are found in Devin AI apps? | Security</div>
+                        <div class="source-url"><a href="https://vibeappscanner.com/question/vulnerabilities-found-devin" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Devin AI Security Risks: What You Need to Know</div>
+                        <div class="source-url"><a href="https://vibeappscanner.com/risks/devin" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-75276da2c87a">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 7.7/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">NVIDIA 开源 NOCA 计算机操作 agent 框架</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>NVIDIA 开源计算机操作 agent 框架 NOCA，首个正式版 v0.0.1 于 12 月 16 日发布，README 随后补齐首张自跑基准表，并附 arXiv 论文 2612.29645 与签名校验的 ghcr.io/nvidia/noca 容器镜像。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>计算机操作 agent 的研究一直缺一个把安全控制与可复现评测放在一起的运行环境。NOCA 把 agent 关进 OpenShell 沙箱，把模型凭据挡在沙箱外，工具审批、执行事件和屏幕操作都会被记录下来供事后检查，研究者可以更换规划与执行模型对比成功率。对做 agent 安全和评测的团队来说，这是一套能直接复用的基建。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>NVIDIA 在 GitHub 上开源了 NOCA（NVIDIA Open Computer Agent），一套面向研究者的计算机操作 agent 工具包，由 Go 编写的 CLI 和基于 Pydantic AI 的 Python agent 组成，采用 Apache-2.0 许可。它的核心设计是把 agent 与被操作的机器隔开，CLI 用 Multipass 或 SSH 准备一台隔离的目标虚拟机，再创建 OpenShell 沙箱来运行 agent，agent 经 HTTPS 工具服务控制目标机的屏幕、浏览器和终端，模型凭据由 CLI 路由器挡在沙箱外，工具审批与操作录制回放都可配置。</p>
+<p><img alt="NOCA 架构，agent 沙箱与目标虚拟机分离" src="https://github.com/NVIDIA/NOCA/raw/main/docs/architecture.svg" /></p>
+<p>仓库附带了首张自跑基准表，OSWorld 1.0 用 Claude Opus 5.5 跑出 88.1% 完全成功，含部分得分 90.8%；OSWorld 2.1 完全成功 44.4%，含部分得分 83.0%；WebArena-Verified 在 812 个任务中跑了 678 个，通过率 76.4%；MyPCBench 上 Claude Opus 4.8 得 63.6%，GPT-5.6-sol 得 60.3%。这些成绩均为项目自跑口径。</p>
+<p>首个正式版 v0.0.1 于 12 月 16 日发布，仓库 2026 年 7 月创建，累计 134 次提交，配套 arXiv 论文 2612.29645 与带签名的 ghcr.io/nvidia/noca 容器镜像，NOCA traces 数据集目前访问受限。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库 2026 年 7 月创建但一直没有正式版本，12 月 16 日的 v0.0.1 是首个正式发布，首张自跑基准表与论文引用在 12 月 22 日补进 README，作为公开开源动作属于首次。</div>
+            <div class="tags-row"><span class="tag">NVIDIA</span><span class="tag">NOCA</span><span class="tag">计算机操作agent</span><span class="tag">开源框架</span><span class="tag">评测基准</span><span class="tag">agent安全</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">英伟达开源NOCA框架！AI智能体操作电脑终于有‘安全带’了？_审批_审计_Agent</div>
+                        <div class="source-url"><a href="https://www.sohu.com/a/1117914427_122066679" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NVIDIA NOCA 是什麼？輝達開源電腦操作 AI 代理框架解析（2026）- AI.com.tw</div>
+                        <div class="source-url"><a href="https://ai.com.tw/nvidia-noca" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NVIDIA 开源 Computer-Use 智能体安全研究框架 NOCA：提出模型外五大确定性控制机制 — AICoder</div>
+                        <div class="source-url"><a href="https://aicoder.com/zh/news/news-20261220-nvidia-noca-open-computer-agent-five-controls" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Five Controls That Help Keep Computer-Use Agents Within Scope | Research</div>
+                        <div class="source-url"><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NVIDIA NOCA Deep Dive: NOCA vs Skydive, Real Bugs and Security Limits</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=Izmpt24oHNA" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-52fa28a560e8">
+            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.4/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">Google 完整披露数据中心供应链 AI 平台架构</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google 开发者博客完整公开了数据中心供应链 AI 平台的内部架构，用 ADK 加 Remote MCP 把 ERP、物流伙伴、传感器等 100 多个数据源收进一个受治理的语义层。单一入口配两级 IAM 访问边界，走 concept-first 语义路由，底层是架设在 Spanner、BigQuery 与 Gemini agent search 之上的 Remote MCP 服务层，运营团队与 IDE 编码 agent 从同一入口取数和调用工具。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>超大规模云厂商少有地把自己内部供应链 agent 平台的架构摊开给外界看，企业要复制多源数据统一加 agent 决策时，多了一份带治理细节（两级 IAM、审计、human-in-the-loop）的参照。不过效果数字均为厂商自述，缺货率降 15% 出自测试车队口径，尚无独立验证。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>数据中心供应链的 AI 平台长什么样，Google 的开发者博客给出了一份完整答案。这套平台面对的是 100 多个彼此割裂的数据源，涵盖 ERP 系统、物流伙伴接口、传感器馈送，底层数据图再由 SAP、Oracle 与自建 IoT 数据持续更新，过去靠静态仪表盘和人工交叉核对表格的活，现在交给能查询、能执行动作的 agent。</p>
+<p><img alt="数据中心供应链 AI 平台架构图" src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/diagram_1_architecture_hydrogen_1600w.original.jpg" /></p>
+<p>平台的骨架是一个统一入口。入口处设两级 IAM 访问边界，请求经 concept-first 语义路由找到对应的数据概念，落到架设在 Spanner、BigQuery 与 Gemini agent search 之上的 Remote MCP 服务层。同一个入口既给供应链运营团队用，也开放给 IDE 里的编码 agent 调用，工具的模式描述、发现与鉴权都由 MCP 标准化。</p>
+<p>平台按环节拆出专用 agent。采购 agent 负责供应商询价与合同合规，物流 agent 跟踪集装箱并计算碳足迹，晶圆厂运营等其余 agent 各管一段，共用同一套 MCP 工具注册表，能在同一对话线程里交接任务。预测性延误检测把历史运输数据与实时交通、天气、港口拥堵信号合在一起，提前数天标出风险组件，并给出换供应商或空运关键模块的建议。取消产线货运这类高风险动作必须人工显式审批，每次工具调用都留有审计记录。</p>
+<p>效果数字是 Google 的自述口径。官方称组件分配 agent 在测试车队范围的数据中心建设中把缺货率降低了 15%，平台已投入多个大型数据中心项目，周期时间与库存准确率也有可见改善。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Google 官方工程博客首次完整披露该平台架构，两级 IAM 入口边界、concept-first 语义路由、Remote MCP 服务层与运营加编码 agent 共用入口均为首次公开的细节，并附官方量化结果，非旧闻重述。</div>
+            <div class="tags-row"><span class="tag">Google</span><span class="tag">ADK</span><span class="tag">MCP</span><span class="tag">AI Agent</span><span class="tag">供应链</span><span class="tag">企业落地</span></div>
+            <div class="links-row"><a class="ext-link" href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/" target="_blank" rel="noopener">Source <span class="domain">developers.googleblog.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google ADK Tutorial: Building an MCP Server Logistics Agent | DataCamp</div>
+                        <div class="source-url"><a href="https://www.datacamp.com/ko/tutorial/google-adk-mcp-tutorial" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini Enterprise Agent Platform 深度研究：Google 的企业 AI Agent 全栈平台</div>
+                        <div class="source-url"><a href="https://wujiaming88.github.io/2026/04/27/gemini-enterprise-agent-platform.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">企业级 AI Agent 开发平台横向选型：6 个主流方案的工程视角对比（2026）_人工智能_Vteam画简科技-MCP技术社区</div>
+                        <div class="source-url"><a href="https://mcp.csdn.net/6a2e1876662f9a54cb7e8b14.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">AI Coding Agent 的安全问题已经进了供应链 • Lora</div>
+                        <div class="source-url"><a href="https://lora-sys.github.io/loraSys/blog/coding-agent-supply-chain-security" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ADK 2.0：从 Agent 框架到"图编排 + Task 协议"</div>
+                        <div class="source-url"><a href="https://zhuanlan.zhihu.com/p/2111162295854416363" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-46def5ec6933">
+            <div class="article-meta"><span class="rank-badge ">#9</span><span class="category-tag">tools</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">网站逆向工具 RAE 更新，支持 OpenCode 2</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>v0.18.0 于 12 月 21 日发布，最直接的增量是对 OpenCode 2 的支持，运行速度也有提升，报错机制同时改进，失败时会说明原因。仓库 README 在 12 月 22 日同步更新。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>网站没有公开 API 是个老问题，常见解法是手写爬虫，再对着请求反复调试。这个工具把分析工作交给 AI 编程助手，浏览器录制或 agent 模式负责理解站点的网络请求与页面结构，产出的 Python 客户端带类型定义，可以直接接进现有工程。对需要稳定数据接口的开发者来说，省下的正是最耗时的那一段。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>想用的网站只有页面，没有公开 API，开发者常见的办法是手写爬虫，再对着请求反复调试。开源项目 reverse-api-engineer（简称 RAE）把这件事交给 AI 编程助手来做。它在 Claude Code、Codex、Cursor 和 OpenCode 里运行，通过浏览器录制或 agent 模式分析站点的网络请求与页面结构，最后生成带类型定义、可以直接调用的 Python 客户端代码。</p>
+<p>这个仓库 2025 年 12 月创建，开发至今约一年，不是横空出世的新项目。v0.18.0 于 12 月 21 日发布，是一次常规版本迭代，最直接的增量是对 OpenCode 2 的支持，运行速度也有提升，报错机制同时改进，失败时会说明原因，排查站点分析不再靠猜。</p>
+<p><img alt="Agent 模式把 Steam 图表页转成 API 客户端" src="https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/rae-agent-steam.gif" /></p>
+<p>项目通过 PyPI 分发，要求 Python 3.11 以上，采用 MIT 许可。README 展示了两种形态，Agent 模式的示例把 Steam 图表页转成 API 客户端，RAE Desktop 则录制了一次 Airbnb 搜索并直接运行生成的客户端。经常和没有 API 的站点打交道的开发者，可以把它当成省掉手工调试的一件趁手工具。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>仓库创建于 2025 年 12 月 23 日，最近一次推送在 12 月 22 日，开发约一年，不是新项目。v0.18.0 发布于 12 月 21 日，新增 OpenCode 2 支持、更快的运行速度和会说明失败原因的报错机制，属于成熟工具的实质版本增量，对现有用户有直接价值。</div>
+            <div class="tags-row"><span class="tag">开发者工具</span><span class="tag">开源项目</span><span class="tag">AI Agent</span><span class="tag">API</span><span class="tag">Python</span></div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Reverse API Engineer Skill for Claude Code</div>
+                        <div class="source-url"><a href="https://skillselion.com/skills/kalil0321/reverse-api-engineer" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - kalil0321/reverse-api-engineer: Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">GitHub - kalil0321/reverse-api-engineer: Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. · GitHub</div>
+                        <div class="source-url"><a href="https://github.com/nottelabs/reverse-api-engineer" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">How to Reverse-Engineer a Hidden API for Scraping (XHR Method, 2026)</div>
+                        <div class="source-url"><a href="https://webscraping.cc/blog/reverse-engineer-hidden-api" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">API Reverse Engineering | MrScraper</div>
+                        <div class="source-url"><a href="https://mrscraper.com/glossary/api-reverse-engineering" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmQzBHdzVPY2ZRcFNJd1BvdlNGMVFER1lUblNoN1Fvak1NS1pEcF9YSkwwcEgtcEc4UHJSU3NkcXI5TXU0VG5Dd2xqSFF1RlVzVzdUOA?oc=5" target="_blank" rel="noopener">Mistral Discovery 公告页（另一数据源入口）</a> <span class="radar-category">research</span></div>
+                    <div class="radar-blurb">与本报头条同一公告的另一入口，观察后续合作论文与开放数据集的实际产出节奏。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://github.com/MengTo/Skills" target="_blank" rel="noopener">MengTo/Skills 技能合集仓库</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">设计工程师把常用 agent 技能打包成合集再上热榜，观察技能包生态是否走向平台化分发。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">17 源<span>|</span>129 条<span>|</span>9 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-23T07:43:05.317687</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
