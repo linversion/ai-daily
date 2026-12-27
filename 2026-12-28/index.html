@@ -1,0 +1,1477 @@
+<!-- ai-daily-final-sha256:7a6f9f65ae2c0e8f076219608a14177312d300b7489c86f8961826d8e694ae3f -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 | 2026-12-28 — AI 内容机会日报</title>
+<style>
+/* ═══════════ CSS Reset & Base ═══════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-page: #F7F7F5;
+    --bg-paper: #FFFFFF;
+    --text-main: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --text-light: #999999;
+    --accent: #D93025;
+    --accent-soft: #FFF0EE;
+    --border-divider: #E5E5E5;
+    --border-strong: #111111;
+    --tag-bg: #F5F5F5;
+    --score-high: #0F7B4E;
+    --score-mid: #D97706;
+    --link-underline: #CCCCCC;
+    --hover-accent: #B82020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Serif SC', "PingFang SC", "Microsoft YaHei", serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    padding: 80px 60px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--text-main);
+}
+
+/* ═══════════ Header ═══════════ */
+.header {
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.header .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.header .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+}
+
+.header .meta-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.header .meta-line span {
+    margin: 0 12px;
+    color: var(--border-divider);
+}
+
+.header .trend-callout {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ═══════════ Article Cards ═══════════ */
+.articles-section {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.article-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.article-body { margin: 16px 0; }
+.article-body img {
+    display: block; max-width: 100%; height: auto;
+    margin: 14px auto; border-radius: 8px;
+    cursor: zoom-in;
+}
+.img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+}
+.img-lightbox img {
+    max-width: 96vw; max-height: 96vh; width: auto; height: auto;
+    border-radius: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.article-body summary {
+    cursor: pointer; color: var(--accent); font: 600 13px 'Inter', sans-serif;
+}
+.article-body[open] summary { margin-bottom: 14px; }
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.rank-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: var(--text-main);
+    color: #FFF;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+}
+
+.rank-badge.headline {
+    background: var(--accent);
+}
+
+.category-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.score-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--score-high);
+}
+
+.newness-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    background: #F0F9F4;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.article-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.article-card .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #FAFAFA;
+    border-left: 2px solid var(--border-divider);
+    border-radius: 0 4px 4px 0;
+}
+
+.article-card .what-box {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-body);
+}
+
+.article-card .what-box strong {
+    color: var(--accent);
+}
+
+.article-card .why-box {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #FFFDF5;
+    border: 1px solid #F0EABD;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.article-card .body-md {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.article-card .body-md p {
+    margin-bottom: 16px;
+}
+
+.article-card .body-md a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: all 0.2s;
+}
+
+.article-card .body-md a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.article-card .body-md strong {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.article-card .body-md code {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 13px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--accent);
+}
+
+.article-card .body-md ul, .article-card .body-md ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.article-card .body-md li {
+    margin-bottom: 8px;
+}
+
+/* ═══════════ Tags ═══════════ */
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    background: #F0F0F0;
+    color: #666;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════ Verification Sources ═══════════ */
+.sources-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-divider);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.sources-box .sources-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    background: #FAFAFA;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.sources-box .source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F5F5F5;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.sources-box .source-row:last-child {
+    border-bottom: none;
+}
+
+.sources-box .source-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sources-box .source-info .source-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.sources-box .source-info .source-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sources-box .source-info .source-url a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.sources-box .source-info .source-url a:hover {
+    text-decoration: underline;
+}
+
+.sources-box .source-info .source-purpose {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.sources-box .source-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.official { background: #E8F5E9; color: #2E7D32; }
+.badge.media { background: #E3F2FD; color: #1565C0; }
+.badge.community { background: #FFF3E0; color: #E65100; }
+.badge.secondary { background: #F3E5F5; color: #7B1FA2; }
+.badge.noise { background: #FFEBEE; color: #C62828; }
+
+.badge.newness { background: #E8F5E9; color: #2E7D32; }
+.badge.background { background: #E3F2FD; color: #1565C0; }
+.badge.contrarian { background: #FFF3E0; color: #E65100; }
+.badge.content { background: #F3E5F5; color: #7B1FA2; }
+
+/* ═══════════ History Check ═══════════ */
+.history-note {
+    margin: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.history-note .label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.history-note .verdict-not-seen { color: var(--score-high); }
+.history-note .verdict-seen-before { color: var(--score-mid); }
+
+/* ═══════════ Confirmed Event Aggregation ═══════════ */
+.event-aggregation {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #E7DDB4;
+    border-radius: 6px;
+    background: #FFFDF5;
+}
+
+.event-head {
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.event-sources { display: grid; gap: 8px; }
+
+.event-source {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.event-role {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #F0EABD;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-domain { color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 10px; }
+.event-source:hover .event-title { color: var(--accent); }
+
+/* ═══════════ Links ═══════════ */
+.links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-divider);
+    border-radius: 4px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ext-link:hover {
+    border-color: var(--text-main);
+    background: #FAFAFA;
+}
+
+.ext-link .domain { color: var(--text-light); font-size: 10px; }
+
+/* ═══════════ Radar Scan ═══════════ */
+.radar-section {
+    margin-bottom: 50px;
+}
+
+.radar-header {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #A3A3A3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-divider);
+}
+
+.radar-card {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #FAFAFA;
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.radar-card:hover {
+    border-color: #BBBBBB;
+    background: #F5F5F5;
+}
+
+.radar-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.radar-card .radar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.radar-card .radar-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.4;
+}
+
+.radar-card .radar-title a {
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+}
+
+.radar-card .radar-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.radar-card .radar-category {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.radar-card .radar-blurb {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.radar-empty {
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-divider);
+    border-radius: 4px;
+}
+
+/* ═══════════ Pick of the Day ═══════════ */
+.pick-section {
+    margin-bottom: 50px;
+}
+
+.pick-card {
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    position: relative;
+}
+
+.pick-card::before {
+    content: "★ 今日最佳选题";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: #F59E0B;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 3px;
+}
+
+.pick-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.pick-card .pick-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.pick-card .pick-outline {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pick-card .pick-outline li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.pick-card .pick-outline li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+.pick-card .pick-closing {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #F0EABD;
+}
+
+/* ═══════════ Footer ═══════════ */
+.footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-divider);
+    text-align: center;
+}
+
+.footer .stats {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.footer .stats span {
+    margin: 0 16px;
+}
+
+.footer .generated {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+/* ═══════════ Responsive ═══════════ */
+@media (max-width: 700px) {
+    body { padding: 0; background: var(--bg-paper); }
+    .container { padding: 32px 20px; box-shadow: none; }
+    .header h1 { font-size: 28px; }
+    .article-card h2 { font-size: 18px; }
+    .pick-card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+    <h1>AI 日报 | 2026-12-28</h1>
+    <div class="subtitle">AI 内容机会日报</div>
+    <div class="divider"></div>
+    <div class="meta-line">2026-12-28<span>|</span>由 <strong>local-memory-agent</strong> 生成</div>
+    <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
+      <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
+    </div>
+    <div class="trend-callout">编码智能体生态在模型能力之外快速补齐工程配套：Google 把演示经验固化成技能库、学界为多轮需求变更做基准、社区补会话管理工具、DeepMind 给模型上安全护栏；模型侧开源阵营（腾讯、NVIDIA）以更低激活成本和循环架构继续加码。</div>
+</header>
+
+<!-- ═══════ TOP ARTICLES ═══════ -->
+<section class="articles-section">
+    <div class="section-label">今日最值得关注</div>
+    <div class="article-card" data-id="raw-8ce43c5a1e76">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 8.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">Google 开源四个 Agent 技能包，演示经验随装随用</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Google Gemini 团队开源 DemoLab 仓库，首次以独立技能库形式放出四个官方 Agent 技能，覆盖深度调研、前端设计、滚动视差网站和研究配图，安装入口覆盖 Vercel、Context7、Antigravity、Claude Code、Cursor、OpenAI Codex 六条渠道。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>设计规范和调研流程这类隐性经验固化成技能包之后，装一次就能反复用，省掉每条提示词重写一遍的重复劳动。这批技能出自 Gemini 团队做模型演示的内部实践，盲测数字也给得具体，其他团队可以直接对照采用。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>用编码 Agent 做前端的人多半遇过这种事，每开一个新任务，都得在提示词里重新教一遍设计规范。间距怎么留、首屏放什么，写少了效果出不来，写多了每条提示词都被撑爆。Google Gemini 团队刚开源的 DemoLab 仓库把这笔重复劳动省掉了，他们做模型演示时反复验证过的做法被打包成四个技能，装上就能用。</p>
+<p>四个技能各有分工。deep-research 管深度调研，派出并行子智能体独立搜索、核对一手来源，最后汇总成带引用的报告。gemini-frontend-design 沉淀前端设计规范，从首屏格式、布局、配色、字体到动效都给了方向，专为 Gemini 4 模型调校。nano-banana-parallax 借 Nano Banana 3 的原生图像透明度做滚动驱动的 4K 多层 2.5D 视差网站，质检交给 Node.js 加 sharp 的 RGBA 管线和 Playwright 像素对比。research-visuals 是 deep-research 的搭档，把核实过的证据转成图表、示意图和插图，表格保持原生格式。</p>
+<p>数字给得不含糊。deep-research 经过数百次盲测，担任评审的 Gemini 4 模型在超过 90% 的比较中更偏好带技能的输出。gemini-frontend-design 对比无技能基线拿到 67% 的用户偏好率，对比流行的第三方前端设计技能是 75%。research-visuals 在 40 个主题的多模态 AI 评审里，80 次定向对比赢下 78 次，胜率 97.5%，同时 DeepSearchQA 子集准确率保持满分，遇到明确的纯文字提示时一张图都不输出。</p>
+<p>安装几乎没有门槛。单装一个技能，用 npx skills add google-gemini/demolab --skill deep-research 这样的命令就行，整套插件也能一次装齐。Vercel 和 Context7 的 skills CLI 之外，Antigravity、Claude Code、Cursor、OpenAI Codex 的插件市场全部打通，主流编码 Agent 都能接上。README 还指向姊妹仓库 gemini-skills，那边覆盖 Gemini API、Live API 和官方 SDK。</p>
+<p>这批技能原本是 Gemini 团队内部做演示攒下的经验，这次以独立仓库形式对外发布，等于把内部手艺摆到了台面上。仓库采用 Apache 2.0 许可，README 同时声明这不是 Google 官方支持产品，也不参与谷歌的开源漏洞奖励计划。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次以独立仓库形式对外发布 Gemini 团队的 4 个官方技能：deep-research（并行子智能体深度调研）、gemini-frontend-design（前端设计规范）、nano-banana-parallax（基于 Nano Banana 3 原生透明通道的 4K 多层 2.5D 视差站）、research-visuals（研究配图），并同时打通 6 种以上 Agent 平台的分发渠道。</div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini DemoLab：Google 团队公开的四个 Agent Skills，覆盖深度研究、前端设计、视差页面和研究配图 - 涂阿燃的网络日志</div>
+                        <div class="source-url"><a href="https://2aran.com/articles/research/topics/gemini-demolab" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini demolab: 4 reusable agent skills for coding agents</div>
+                        <div class="source-url"><a href="https://xerj.org/science/gemini-demolab-agent-skills" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">🧪 Gemini DemoLab: 조사 보고서를 차트와 스크롤 스토리로 바꾸는 네 가지 스킬</div>
+                        <div class="source-url"><a href="https://fornewchallenge.tistory.com/entry/%F0%9F%A7%AA-Gemini-DemoLab-%EC%A1%B0%EC%82%AC-%EB%B3%B4%EA%B3%A0%EC%84%9C%EB%A5%BC-%EC%B0%A8%ED%8A%B8%EC%99%80-%EC%8A%A4%ED%81%AC%EB%A1%A4-%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%8A%94-%EB%84%A4-%EA%B0%80%EC%A7%80-%EC%8A%A4%ED%82%AC" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Gemini DemoLab：面向 AI 编程代理的技能与演示构建工具集 - 开源榜</div>
+                        <div class="source-url"><a href="https://kaiyuanbang.cn/zh-cn/repo/google-gemini-demolab.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">demolab | 阿超</div>
+                        <div class="source-url"><a href="https://vampireachao.github.io/2026/12/25/demolab" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-a81714e8522e">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">tools</span><span class="score-tag">评分 7.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5yTHNrM3JwOGJiOW5qc3FUMEg0UElUNVhGVmJsaE5YaGxDWmsyYTZjaTNRWThwTzljTmlCRE1SVEhoY1ZCNldobGVsSngtZWVLdURWYzJOS3V6aDVVZ2RtVlRKdnRNVXp4RFJ0dV9UNVk5em80YzhWb19OVThmZw?oc=5" target="_blank" rel="noopener">Musk 自报 Grok 4.8 冲到第六名，所有分数都没在公开榜核实过</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Elon Musk 周六晚在 X 上贴出 Grok 4.8 的早期基准测试图，自报这个未发布模型在 Artificial Analysis 智能指数上得 56.8 分，而当前版本 Grok 4.7 只有 34.4 分，图上排名从第 26 位升至第 6 位。截至周日早上，Grok 4.8 尚未出现在 Artificial Analysis 公开榜单上，Musk 承诺圣诞节后不久至少放出 beta 版。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Grok 4.8 迎来一次幅度很大的自报跳升，只是所有数字全部出自 Musk 本人，公开榜上查无此模型，第三方暂时无从核对。参照系本身也有问题，Musk 拿来对比的 Neon 2 泄露数字已被 X 社区标记为捏造，他那句可能需要 3.6T 才追得平 Neon 2 的话，参照的正是这份数据。模型实际有多强，要等圣诞节后不久上线的 beta 版在公开榜跑出独立成绩。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>周六晚，Elon Musk 在 X 上贴出一张 Grok 4.8 的早期基准测试图。图里这个还没发布的新模型在 Artificial Analysis 智能指数上拿了 56.8 分，而当前可用的 Grok 4.7 只有 34.4 分。按这张图算，Grok 在头部模型里的座次会从第 26 位直接跳到第 6 位。他在图旁写道：“These are the last AA benchmarks, but we've made many improvements since then”，意思是这些是最后一批 AA 基准数据，之后又改进了很多。</p>
+<p>Artificial Analysis 是一家给 AI 模型跑分排名的公司，它的智能指数把九项测试合成一个分数，考办公文书、编程、科学和通识，也统计模型编造事实的频率。56.8 这个成绩离头部还有距离。图中对比显示，Claude Opus 5.6 拿了 65.2，Claude Fable 5.2 和 GPT-6.3 Astra 分别得 61.9 和 61.5，Gemini 4 Neon 与 Claude Sonnet 5.6 各有 59.4 和 59.3。Musk 在回复 Epic Games CEO Tim Sweeney 时说，Grok 4.8 已经在多项基准上压过 Gemini 4 Neon，Tesla North 猜他原话里的 bearing 应为 beating；但如果 Neon 2 的数字属实，恐怕要靠 3.6T 的模型才追得平。问题在于，Neon 2 那组数字出自一份所谓泄露，X 社区已经用 Community Note 把它标记为捏造。</p>
+<p>这张图还顺带解释了周四那次换模。原定的 1.7T 版本早期只跑出 32.6 分，比 Grok 4.7 还低，当时一部分测试尚未完成；周四换成 1.8T 后，同一阶段拿到 38.1 分。几家转载媒体引述 Musk 的说法，把这版 1.8T 称为循环（looped）架构模型，这些都属于二手转述。另有一个 500B 的小模型得 46.7 分，同样高过 Grok 4.7，Musk 夸它非常棒而且速度极快，没有说会不会发布。至于平安夜开始训练的 3.6T，他回应说训练才刚开始几天，但这个模型会明显强于 1.8T。</p>
+<p>所有这些数字全部出自 Musk 本人。截至周日早上，Artificial Analysis 的公开榜单上还没有 Grok 4.8，56.8 分没有经过任何第三方核对。公布分数的前一天，有人在 X 上猜最终成绩会在 49 上下，训练最后阶段顺利能到 55，Musk 当时回复说希望差不多就在这些数字附近，如今公布的 56.8 还要更高。他承诺圣诞节后不久至少放出 beta 版，到时候这个分数能不能在公开榜上站住，很快会有答案。</p>
+<p>Grok 同时也是特斯拉车机里的助手，装了最新软件的车主可以让它启动 FSD（Supervised）。4.8 什么时候进车，Musk 没有提。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次披露 Grok 4.8 的具体基准分数（56.8）及与各竞品的逐项排名对比；首次公开 1.7T 早期版本仅得 32.6、换成 1.8T 后同阶段得 38.1、500B 小模型得 46.7、3.6T 模型于平安夜启动训练等内部训练细节；并提到马斯克承诺圣诞节后不久推出 beta 版。</div>
+            <div class="event-aggregation"><div class="event-head">事件聚合 · 2 个来源 · 已合并 1 条候选</div><div class="event-sources"><a class="event-source" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5yTHNrM3JwOGJiOW5qc3FUMEg0UElUNVhGVmJsaE5YaGxDWmsyYTZjaTNRWThwTzljTmlCRE1SVEhoY1ZCNldobGVsSngtZWVLdURWYzJOS3V6aDVVZ2RtVlRKdnRNVXp4RFJ0dV9UNVk5em80YzhWb19OVThmZw?oc=5" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">How Grok 4.8 Compares to Claude, GPT and Gemini, According to Musk - Tesla North</span><span class="event-domain">news.google.com</span></a><a class="event-source" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxPdUpEQzNyNndjV2VUWGY1dFN4ejZPWUlmRjY2N0R1cmFPQWJkbHNjdTZmSTNOM2NQQ3RVa1ZjV0JlT0tya0FWem96UmdzUWdkRkdsQ2xkVGpsdmozNXVSN3UzMUd0Nldwd0VVSENaTGg2c3NFZFpveTZXU2NqOWJWTFVHN2Z0ZDFOODR4ZnlKWkM3b0JheFZ3SGFEOFFadjUxRXQ5ajh4Sy1veVNvTGtVemF3blc0TzcycGhad0JCU2o3M19YWGdsM1pZYlFQdXB6T2RUYXE4cWZoaFpRaFJsbmF0eFBld9IB6wFBVV95cUxNNjFaekRSLUVaMVlLUkpWdlpUcGdPWUdRQjdoSFFDR3pmc216TDB3LW56a2gwTUt5em4zM0JXN0NjZThCS3N2LXpkMTk2bHlIYVlVWlFaTGZ3S1lUclhxeEhEMHprcE4wUldNclVFaDRzQzdNaFNGTWl0REtiTHFXQ0JDVGc2NVFiRndWb0xNWWpCQUJpOWxDd2RyT3FZRkdNR1BELXRQUk5oaUd2cUwyaXRtUHVlQUNSTzRTbVdJVGgxbnA0X3djYXBpQUMzUUhleUZhejYyWG0wOGtCQTB6TDlVNW4xM0YyZ1Rv?oc=5" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Elon Musk reveals Grok 4.8 upgrade and new 3.6T AI model, says training will take around 20 days - Livemint</span><span class="event-domain">news.google.com</span></a></div></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">马斯克Grok 4.8改走循环架构：1.8T参数告别盲堆规模</div>
+                        <div class="source-url"><a href="https://news.qiniu.com/articles/grok-4-8-looped-model-architecture-analysis" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Grok 4.8 Just Changed: The 1.8T Loop Transformer - 4SAPI Blog</div>
+                        <div class="source-url"><a href="https://blog.4sapi.com/blog/grok-4-8-1-8t-looped-transformer" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Grok 4.8 Swapped Days Before Beta?! 1.8T Looped Model + The Big Catch 🤯</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=eIXXRtwvVyw" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Grok 4.8 Is Now a 1.8T Looped Model — Beta After Christmas, But No Price or Scores #Grok</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=X3pkEWYbOxo" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Musk says Grok 4.8 moves to a bigger looped model, beta after Christmas · Unicorn API</div>
+                        <div class="source-url"><a href="https://unicornapi.net/blog/musk-says-grok-4-8-moves-to-bigger-looped-model-beta-after-christmas" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-05a1999bb9e3">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">tools</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/tencent/Hy4.1-flash" target="_blank" rel="noopener">腾讯开源 Hy4.1 flash，总参数 220B 只激活 12B</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>腾讯在 Hugging Face、ModelScope 和 AtomGit 三平台开放 Hy4.1 flash 权重，HF 页面标注发布日为 2026 年 12 月 24 日，同时放出 INT4 量化版，许可证为 Tencent Hy License。模型总参数 220B（含 63.5B Engram 参数），每个 token 只激活约 12B，原生接受图文输入，上下文窗口 1M tokens。相对 Hy4 引入三项架构改动，即 IndexPool 稀疏注意力与滑动窗口注意力按 1 比 3 交错的混合注意力、在低维潜空间计算的 LatentMoE（512 个路由专家激活 16 个外加 1 个共享专家）、以多头哈希查找实现的 N-gram Engram 嵌入，另内置 0.85B 的 DFly2.1 drafter 做长上下文投机解码。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这笔账划算与否取决于激活参数。220B 的容量配上每 token 12B 的激活，推理开销落在 12B 模型量级，1M 上下文又把长文档场景一并覆盖。开源权重加 INT4 版，vLLM 和 SGLang 都有支持，自部署的工程门槛不高，API 定价与 Hy4 flash 持平。能力面上，后训练增益集中在知识工作、前端生成和 computer use，OSWorld 2.1 成功率 74.9%。同时要留意 base 版 few-shot 分数普遍低于 Hy4 Base，官方也提醒评分可能失真，选型前最好拿自己的任务实测。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>腾讯把 Hy4.1 flash 的权重开放出来了，Hugging Face、ModelScope 和 AtomGit 三平台都能下载，INT4 量化版一并放出，许可证为 Tencent Hy License，HF 页面标注的发布日期是 2026 年 12 月 24 日。这是 Hy 系列迄今性价比最高的版本，总参数 220B，其中 Engram 占 63.5B，每个 token 只激活约 12B（文本 11.3B 加视觉 0.43B），原生接受图文输入，上下文窗口 1M tokens。</p>
+<p>相对 Hy4，这次动了三处架构。注意力换成混合方案，IndexPool 稀疏注意力与滑动窗口注意力按 1 比 3 交错排布，42 层主干里 12 层走稀疏、30 层走滑动窗口，层间信息流交给 iHC（identity Hyper-Connections）维护。MoE 部分升级为 LatentMoE，512 个路由专家每个 token 只激活 16 个，外加 1 个共享专家，路由计算挪进低维潜空间。主干外挂了一套 Engram 的 N-gram 嵌入，用多头哈希查找把 bigram 和 trigram 表示补进来。推理侧还内置了 0.85B 的 drafter DFly2.1，复用主模型的 KV cache 和稀疏索引，把长上下文投机解码的额外开销压到低位常数。</p>
+<p>代价在 base 版评测里看得见。few-shot 成绩普遍低于 Hy4 Base，MMLU 88.7 对 91.6，SimpleQA 37.5 对 57.2，C-Eval 92.0 对 95.0，MBPP-plus 73.7 也落后于 DeepSeek-V4-Pro-Base 的 79.1，整个定位是拿成本换性能。官方在模型卡里提醒，base 模型在 mid-training 阶段接触过大量合成指令数据，few-shot 评测中偶尔不按预期答案格式作答，分数可能受影响，看这组数字时要留出余量。</p>
+<p>后训练把差距补回来不少。这次把 WorkBuddy Harness 引入 RL 循环，办公任务训练数据随之扩充，WorkIndex 评测里幻灯片编辑、文档处理和表格处理明显强于 Hy4 flash，单 prompt 生成可用前端的能力也优于 Hy4 flash，SVG、2D 动画、Code2Img 和视觉设计几项则超过了更大的 Hy4。Computer use 在 WorkBuddy 中可用，OSWorld 2.1 任务成功率 74.9%，比 Hy4 flash 高出 6.8 分，网页导航、表单填写、文件整理这类日常任务合适，多应用协调和专业工作流仍在改进。</p>
+<p>自部署的路径是现成的。推理推荐 vLLM 或 SGLang，官方在 Docker 的 vllm/vllm-openai 仓库下提供了 tag 为 hy41-flash 的预构建镜像，支持 DFly2.1 投机解码 7 tokens，显存吃紧可以选 INT4 版。价格这次没有动，Hy4.1 flash 定价与 Hy4 flash 持平，旗舰 Hy4 同步更新，官方称减少了 overthinking，token 效率有所提升。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>模型卡明确宣布本次在 Hugging Face、ModelScope、AtomGit 三平台首次开放 Hy4.1 flash 与 Hy4.1 flash-INT4 权重（页面标注发布日 2026-12-24），相对 Hy4 引入三项架构变更：稀疏注意力 IndexPool 与滑动窗口注意力按 1:3 交错、LatentMoE（512 路由专家激活 16 个 + 1 共享专家，在低维潜空间计算）、N-gram Engram 嵌入（多头哈希查找 bigram/trigram）；同时新增 0.85B 的 DFly2.1 内置 drafter 支持长上下文投机解码，官方并给出 vllm/vllm-openai:hy41-flash 预构建镜像（7 tokens 投机解码）。</div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/tencent/Hy4.1-flash" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">腾讯 Hy4.1 Flash 开源：220B MoE、12B 激活，和 Hy4 Flash 差在哪</div>
+                        <div class="source-url"><a href="https://www.sandbase.ai/blog/zh-CN/tencent-hy4-1-flash-open-source-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Tencent Hy4.1 Flash 评测与 API 定价：220B/12B 开源 MoE、Agent Arena 实测与接入 | AI Code With</div>
+                        <div class="source-url"><a href="https://aicodewith.ai/zh/blog/tencent-hy4-1-flash-review-api-pricing" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">腾讯混元 Hy4.1 Flash 价格与显存实测：$0.07/$0.28 API、215GB Q4 本地部署 | AI Tool CN</div>
+                        <div class="source-url"><a href="https://aitoolcn.com/models/hy4-1-flash" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">腾讯 Hy4.1 Flash 开源：220B 只激活 12B、1M 上下文，前端生成真能打吗？_AI Agent_2KMnO₄-开源宁波（NBopen）开发者社区</div>
+                        <div class="source-url"><a href="https://nbopen.csdn.net/6b2de3b1b5cb672fa32119f2.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">腾讯 Hy4 不只是模型发布：开源权重、Computer Use 和产品协同 | U7's Blog🍋</div>
+                        <div class="source-url"><a href="https://u7-u7.github.io/posts/tencent-hy4-open-weights-computer-use.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-342bb1d3aef5">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">tools</span><span class="score-tag">评分 7.5/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener">老工程师退出 AI 讨论，Willison 担心行业失去最该听的声音</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Simon Willison 于 2026 年 12 月 27 日在博客发布链接帖 Endings and Beginnings，推荐 Flask 作者 Armin Ronacher 谈智能体工程现状与下一步的年终长文，并表态认同其中关于资深工程师退出讨论的担忧。他评价这篇有很多值得思考的内容，还引述了 Ronacher 的多段文字，内容涉及社区将受冲击以及先行公司身后的门正在关上。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这场讨论的分歧点在于老一代工程师的两种选择。Ronacher 在被引述的文字里承认，许多社区把 AI 带来的变化看成生存威胁，风险判断没有错，但他也看到变化里与他们当年争取的价值观一致的部分，于是选择继续写作、留在讨论里，哪怕前同事觉得他迷失了方向。Willison 表态站在这边，担心的恰是反方向的选择，最有经验和声量来指引行业的资深工程师正在退出。Python、Rust、JavaScript 的生态都在波及范围内，这些人缺席，行业就少了校准方向的参照。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>2026 年 12 月 27 日，Simon Willison 在自己的博客发了一条链接帖，标题沿用原文的 Endings and Beginnings，指向 Flask 作者 Armin Ronacher 的年终长文，主题是智能体工程的现状与下一步。Willison 的评语只有一句，这篇有很多值得思考的内容。接着他亮出自己的态度，认同 Ronacher 的担忧，那些选择退出这个新世界的人，声音和经验恰恰最能为所有人指引正确的方向。</p>
+<p>Willison 引述的文字里有 Ronacher 的自述。许多曾与他共事、受他影响的人做了相反的选择，在前同事眼里他已经迷失方向，他写的部分内容在他们看来会显得可笑。他仍然坚持写下去，理由是这项技术即将给他视为归属的社区带来痛苦冲击，无论 Python、Rust 还是 JavaScript 都躲不开。</p>
+<p>另一段引文把话题拉回开源的历史。开源与自由软件社区为自由许可软件打的那场仗很重要，而且他们赢了，如今环境已经完全不同，大模型用公开的信息训练，先行的公司却把身后的门关上了。Ronacher 认为，许多社区把这种变化看成生存威胁，他们对风险的判断并没有错，不过正在发生的很多事情，与他们当初争取的价值观其实一致。正因为存在道德层面的挑战，劳动力也可能面临彻底重组，他希望正在退出的人重新加入这场讨论。</p>
+<p>Willison 把这条帖子归入 open-source、llms 等标签，抓取时没有采集到评论数据，但这条推荐本身已经是这场讨论里分量很重的一次表态。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本次新增量只是一篇短评和一段引用，并非新工具或新版本发布；实质内容来自 Armin Ronacher 的年终回顾原文，Simon Willison 补充了「最需要发声的人恰恰是已经退出的人」这一观点。</div>
+            <div class="links-row"><a class="ext-link" href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener">Source <span class="domain">simonwillison.net</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">EP495 - AI 寫程式越強，瓶頸越是你？Flask 作者：先別急著蓋軟體工廠｜Armin Ronacher AI Engineer Code Summit 2026 演講重點</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=S3OMrsFvAuw" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Armin Ronacher - pyweb.dev wiki</div>
+                        <div class="source-url"><a href="https://pyweb.dev/wiki/armin-ronacher" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">A Language For Agents | Armin Ronacher's Thoughts and Writings</div>
+                        <div class="source-url"><a href="https://lucumr.pocoo.org/2026/2/9/a-language-for-agents" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Agentic Engineering: The good, the bad, the ugly</div>
+                        <div class="source-url"><a href="https://blog.devgenius.io/agentic-engineering-the-good-the-bad-the-ugly-900d50cb66f0" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Avoiding Common Pitfalls in Open-Source Agentic Framework Implementation: Lessons from a Real-World Case Study - SuperAGI</div>
+                        <div class="source-url"><a href="https://web.superagi.com/avoiding-common-pitfalls-in-open-source-agentic-framework-implementation-lessons-from-a-real-world-case-study" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-eb87a0b57f84">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNbnd0aXY3Vmg5QnBNR2doQlpYUVZWQlFjQXVLdlVURFJxQzJZSDJGQjR5dFR3OF9LZDhsMG9aeF81elIteWIyNFZ3OF9LSDdOMHphNTFFZ25rRmJhVjM0Ukt5NHltU0pMQ0FPdWk2U3ZCUTlFYWpOQzJYcGhCcXNMNVd1djQxbUE?oc=5" target="_blank" rel="noopener">Mistral Vibe 沙箱遭入侵，代码和密钥可能被复制</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Mistral AI 在 12 月 24 日邮件通知部分 Vibe 用户，有身份不明的入侵者进入了 2026 年 11 月 3 日和 4 日创建的部分云端沙箱。邮件列出的可能泄露内容包括 GitHub 项目源代码、上传到 Vibe 的文件与文档、AI 会话内容与历史，以及工作区里存放的密码、API Key、Token 等机密。Mistral 表示已切断入侵者访问并加固基础设施，同时承认无法精确确认每个沙箱里被复制了什么。ActuIA 与 Cyberattaque.org 在 12 月 27 日报道了这封邮件。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>凡是把代码和凭据交给云端编码代理的人，都该把这封邮件当成一次提醒。Vibe 的沙箱按设计持有能写 GitHub 的 Token，而会话结束后沙箱即被删除，用户没有机会回去核对少了什么，能做的只有往前处置，换掉凭据、留意账号异常、复查 11 月 3 日以来的 GitHub 变更。这也是 Black October 之后又一起 AI 开发平台入侵事件，攻击者盯上的正是能访问模型的存储密钥。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>你的 AI 工作区里到底存了什么？12 月 24 日，部分 Mistral Vibe 用户收到的一封邮件把这个问题变得非常具体。邮件通报，有身份不明的入侵者进入了他们在 2026 年 11 月 3 日和 4 日创建的云端工作区。这类工作区叫沙箱，是云上临时的隔离环境，Vibe 的智能体在里面运行代码、处理文件。Cyberattaque.org 拿到了这封邮件，它和 ActuIA 在 12 月 27 日同一天报道了这件事。</p>
+<p>Mistral 在邮件里说，调查确认了少数 Vibe 沙箱遭到未授权访问，公司已经切断入侵者的访问并加固了基础设施。受影响范围划得比较清楚，这两个日期之前或之后创建的沙箱不受影响，11 月 4 日之后共享给 Vibe 的内容也不受影响。Mistral 同时承认，它无法精确确认每个沙箱里当时有哪些数据被复制，用户只能自己动手查。</p>
+<p>按邮件列出的清单，沙箱里可能存放过四类东西，GitHub 上托管的项目源代码，上传到 Vibe 的文件和文档，与 AI 的会话内容及其历史（其中可能含个人或职业信息），以及工作区里存着的密码、API Key、Token 等机密。Mistral 给的建议是撤销并更换所有可能放进过沙箱的凭据，同时留意相关账号有没有异常活动。</p>
+<p>有一枚凭据是产品设计放进去的。在浏览器版编码代理 Vibe Code Web 里，沙箱持有一枚 GitHub Token，由 Mistral 应用代表用户签发，智能体用它克隆仓库、推送分支，再替用户开 PR。这枚 Token 只能碰用户授权过的仓库，绕不过分支保护和必需的代码评审。两家报道都没有说入侵者拿到了这种 Token。用户可以在 GitHub 设置里撤销对 Mistral 应用的授权，但已经推上去的分支和提交不会消失，ActuIA 建议收到通知的人复查 11 月 3 日以来的变更。</p>
+<p>自查还有一道坎。Vibe Code Web 的单次会话最长 24 小时，会话一结束沙箱就删除，收到通知的人没办法重新打开工作区看看里面有什么。会话历史保留多久取决于套餐，GitHub 上的提交倒是一直都在。官方文档早有提醒，把沙箱当自动化构建任务对待，只放测试凭据或最小权限凭据，别把生产密钥交给沙箱。</p>
+<p>时间线上有一个容易误读的地方。邮件 12 月 24 日发出，距离最后一个受影响沙箱创建过去了约 50 天。GDPR 第 33 和 34 条规定的 72 小时通报时限，从组织知情的时刻起算，事件发生的时间不算数。报道没有说明 Mistral 何时检测到入侵，50 天本身并不能证明它迟报。</p>
+<p>安全公司 Wiz 把 10 月那波 AI 开发平台连环入侵称为 Black October，截至 10 月 30 日，当月至少有 9 家平台披露事故，包括 Fireworks AI、Railway 和 Lightning AI，攻击者主要盯着能访问 AI 模型的存储密钥。Wiz 研究的两个案例里，被盗密钥在报告的入侵发生 30 分钟内就被人拿去测试，其中一把在 13 小时内被用于约 170 万次 AI 调用。Cyberattaque.org 说，目前没有技术证据把 Mistral 这次入侵和那波攻击关联起来。</p>
+<p>另外还有一则未经证实的消息。据 Cybernews 报道，一个自称与 TeamPCP 有关的黑客团体声称，在一次与 TanStack 有关的攻击中窃取了约 450 个 Mistral 内部仓库。这个说法没有得到 Mistral 证实，它至今确认的只有 Vibe 沙箱入侵这一起。Mistral 今年 5 月还出过一次供应链事故，被篡改的软件包对外发布了几个小时。截至 12 月 27 日，它的安全公告页还没有列出这次 Vibe 入侵。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次公开报道 Mistral Vibe 沙箱入侵事件本身：Mistral 于 12 月 24 日向受影响用户发出邮件，Cyberattaque.org 与 ActuIA 于 12 月 27 日同步报道；文中还首次并列了 Wiz「Black October」中至少 9 家 AI 开发平台（Fireworks AI、Railway、Lightning AI 等）10 月披露的事故、被盗密钥 30 分钟内被测试、单把密钥 13 小时内被用于约 170 万次 AI 调用，以及自称「TeamPCP」的组织声称窃取约 450 个 Mistral 内部仓库的说法。</div>
+            <div class="links-row"><a class="ext-link" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNbnd0aXY3Vmg5QnBNR2doQlpYUVZWQlFjQXVLdlVURFJxQzJZSDJGQjR5dFR3OF9LZDhsMG9aeF81elIteWIyNFZ3OF9LSDdOMHphNTFFZ25rRmJhVjM0Ukt5NHltU0pMQ0FPdWk2U3ZCUTlFYWpOQzJYcGhCcXNMNVd1djQxbUE?oc=5" target="_blank" rel="noopener">Source <span class="domain">news.google.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Vibe Sandbox Breach May Have Exposed Mistral AI Users’ Code | TMC Insight</div>
+                        <div class="source-url"><a href="https://insight.tmcnet.com/insight/vibe-sandbox-breach-may-have-exposed-mistral-ai-users-code-f230ec" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral AI Confirms Security Incident: Intruder Reached Vibe Coding Sandboxes | CyberPeople</div>
+                        <div class="source-url"><a href="https://cyberpeople.tech/blog/mistral-ai-confirms-security-incident-intruder-reached-vibe-coding-sandboxes" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral AI Vibe Breach May Have Exposed Code — CASRAI</div>
+                        <div class="source-url"><a href="https://casrai.org/news/mistral-vibe-sandbox-intrusion-source-code-november-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Mistral warns Vibe users of an intrusion into workspaces created November 3–4 | Superpower Daily</div>
+                        <div class="source-url"><a href="https://superpowerdaily.com/posts/mistral-warns-vibe-users-of-an-intrusion-into-workspaces-created-november-3-4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-5169a99ac7af">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">tools</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">old_news</span></div>
+            <h2><a href="https://github.com/agegr/pi-web" target="_blank" rel="noopener">终端里找不回上次的智能体会话？pi-web 把它们搬进浏览器</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>编码智能体 pi 的本地网页界面 pi-web 登上 GitHub Trending。它复用 pi 在 ~/.pi/agent 的配置与会话文件，在浏览器里浏览、恢复和管理历史会话，同时提供 macOS 和 Windows 桌面应用以及 npm、Docker 分发。素材中没有新版本发布说明，仓库已有 9.5k stars 和 1,771 次提交，属于成熟项目再次上榜。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>在终端里用编码智能体，隔天想接着改代码，上次的会话往往已经找不回来。pi-web 把会话管理这一层搬到浏览器，按项目分组浏览，随时恢复，从任意消息开分支，再配上 Git diff 查看和文件预览。对每天同时开好几个智能体会话的人来说，这类工具直接决定找回上下文要花多少时间。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>用 pi 这类终端编码智能体干活，最扫兴的时刻常常在第二天。想接着昨天的对话改代码，终端历史早被冲掉，会话文件躺在 ~/.pi/agent 目录里，翻起来很费劲。pi-web 就是冲着这个场景来的，它是开源编码智能体 pi 的本地网页界面，复用 pi 的同一套配置与会话文件，在浏览器里把会话完整管起来。</p>
+<p>打开页面，历史会话按项目分组排列，可以恢复、重命名、导出或删除，每个会话还标出运行状态、上下文用量、成本和压缩信息。想换个思路重试，可以从早前某条消息另开一个独立会话，也可以在当前会话里开分支；在输入框输入 # 还能引用另一个会话的内容当作上下文。项目文件这边支持浏览和上传文件、查看 Git diff，源码、Markdown、图片、PDF 等格式都能直接预览并自动刷新。模型、API Key、插件和 skills 的配置也搬进了网页。</p>
+<p><img alt="Pi Web 的会话界面，含结构化 Markdown、工具调用与项目导航" src="https://raw.githubusercontent.com/agegr/pi-web/main/docs/screenshot2.png" /></p>
+<p>上手门槛不高。桌面版覆盖 macOS 13.5 以上和 Windows 10/11，命令行用户跑一条 npx @agegr/pi-web@latest 就能启动，默认监听本机 30141 端口，每个发布版本在 ghcr.io 上有对应的 Docker 镜像。有一点必须当心，远程访问的文档写得直白，能打开 Pi Web 的人就能借 agent 在你的机器上执行命令，跨公网使用要设置密码，并搭配 HTTPS 反向代理、VPN 或桌面版的 Phone Access from Anywhere（beta）。</p>
+<p>仓库里没有附新版本说明，已有的 9.5k stars、1.4k forks 和 1,771 次提交看得出打磨时间很长，这次属于成熟项目再次登上 GitHub Trending，想用的可以直接从 npm 或桌面版起步。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>素材中未给出任何新版本发布说明；仓库已有 1,771 次提交、9.5k stars、1.4k forks，并且早已具备多平台桌面应用、npm 全局 CLI（@agegr/pi-web）、ghcr.io Docker 镜像、六语言界面与完整贡献者文档，说明这是一个成熟项目的再次上榜，而非近期首次发布，本次没有可识别的新增内容。</div>
+            <div class="links-row"><a class="ext-link" href="https://github.com/agegr/pi-web" target="_blank" rel="noopener">Source <span class="domain">github.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">pi-web-ui · GitHub Topics · GitHub</div>
+                        <div class="source-url"><a href="https://api@github.com/topics/pi-web-ui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Pi Web by Federico Jaramillo Martinez – Productapp</div>
+                        <div class="source-url"><a href="https://www.productapp.com/products/jmfederico-pi-web" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">pi-web-ui — pi agent extension — Termo</div>
+                        <div class="source-url"><a href="https://termo.ai/packages/pi-web-ui" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Pi Web Review: Browser UI for the Pi Coding Agent</div>
+                        <div class="source-url"><a href="https://hysenlabs.com/projects/agegr-pi-web" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">@jmfederico/pi-web · Packages · Pi</div>
+                        <div class="source-url"><a href="https://pi.dev/packages/@jmfederico/pi-web" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-7ae5d5093d75">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">谷歌为 Gemini 上专门护栏，禁止用它破解主流加密</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>谷歌 DeepMind 于 12 月 27 日宣布，为最新 Gemini 模型上线专门针对密码分析的防护措施，正在 Carbon 和 Neon 上分批推出，同时更新生成式 AI 禁止使用政策，明确禁止用模型降低广泛使用密码学的安全性。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这是 DeepMind 首次为密码分析这个双重用途场景单独立规矩，此前 Gemini 的限制已覆盖网络攻击和 CBRN 等风险。公告同时把防守和科研的正当用途写清楚，安全团队迁移后量子加密、加固软件不受影响，误拒问题也被官方承认并列为待改进项。对用 AI 助手做安全工作的人，这条边界划定有直接参考价值。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>谷歌 DeepMind 在 12 月 27 日发布公告，为最新的 Gemini 模型上线专门针对密码分析的防护措施，正在 Carbon 和 Neon 两个模型上分批推出。密码分析指研究如何攻击密码方案、找出薄弱点的学科，公告判断相关进展正在被 AI 加速，一些广泛使用的密码方案面对使用 AI 或量子计算机的攻击者，可能不像过去认为的那么安全。</p>
+<p>政策层面，DeepMind 正在更新生成式 AI 禁止使用政策，把用模型降低广泛使用密码学的安全性写成明确的禁止条款。这份更新有清晰的时间线，12 月 2 日美国国家安全局、网络安全和基础设施安全局与国家网络主任办公室联合发布公告，敦促各行业加速向后量子加密迁移，也就是换用被认为能抵御量子计算机攻击的新一代加密标准，DeepMind 与另外 7 家实验室和互联网公司共同做出了支持承诺，护栏更新紧随其后。</p>
+<p>落到具体护栏，核心是阻止用 Gemini 破解广泛使用的密码方案；禁令同时覆盖两类相邻行为，一是削弱密码学赖以成立的困难性假设，即「这些问题极难计算」的数学前提，二是以影响密码学的方式缩短计算复杂度类之间的差距。DeepMind 强调已尽量控制对正常工作的影响，官方预计护栏只波及极少数非常具体的请求，安全防御人员仍可用它把代码迁移到后量子加密、借助密码库加固软件，重写系统组件来加强安全、执行防御性安全运营也照旧；学术用途保留，密码学教学和数学证明的生成与检查不受影响，公告举的例子是用 AlphaProof Code 形式化验证 Signal 协议。官方也承认这类双重用途护栏偶尔会误伤正常请求，正在持续改进以减少误判。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次公开宣布针对密码分析这一双重用途场景的专门防护措施：新增对 Gemini Carbon 与 Neon 两个最新模型的护栏，并明确把“降低广泛使用密码学的安全性”写入 Generative AI Prohibited Use Policy 禁止条款；此前只有针对网络攻击和 CBRN 的通用限制。</div>
+            <div class="links-row"><a class="ext-link" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Source <span class="domain">deepmind.google</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Cryptanalysis Safeguards Roll Out to Gemini Carbon and Neon | TMC Insight</div>
+                        <div class="source-url"><a href="https://insight.tmcnet.com/insight/cryptanalysis-safeguards-roll-out-to-gemini-carbon-and-neon-12cd8d" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google locked down Gemini against breaking cryptography the same day SHA-512 lost two more steps</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=bT23B-xw9OE" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google DeepMind adds cryptanalysis safeguards to Gemini Carbon, Neon | MLQ.ai</div>
+                        <div class="source-url"><a href="https://mlq.ai/news/google-deepmind-adds-cryptanalysis-safeguards-to-gemini-carbon-neon" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google Adds Gemini Safeguards to Stop AI Being Used to Break Encryption - Arageek</div>
+                        <div class="source-url"><a href="https://www.arageek.com/en/google-adds-safeguards-to-stop-gemini-being-used-to-break-widely-used-encryption" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Google DeepMind Starts Cryptanalysis Safeguards on Gemini Carbon and Neon: 16 outlets compared | NewsCord</div>
+                        <div class="source-url"><a href="https://newscord.org/article/google-deepmind-starts-cryptanalysis-safeguards-on-gemini-carbon-and-neon--Story_20261227_Googlesaysitsaddingg21809cd8" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-f7e09e7efffc">
+            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">research</span><span class="score-tag">评分 6.9/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener">编码智能体终测全过，新基准发现近半产品早被改坏</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Hugging Face Papers 上线了一个针对编码智能体的多轮评测基准 3DGameAgentBench，12 月 25 日发布，arXiv 编号 2612.41291。它追踪 65 个浏览器端 3D 游戏，评测跟着 529 条用户请求走完整个开发过程。用户在对话里追加或撤销早期需求，智能体每轮交付一个新版本，基准则根据请求历史决定每个版本该测什么、测的时候该期待什么，再把选中的测试跨版本重放，找出回归第一次出现的位置。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>多轮对话式开发里，最后一轮测试全过仍可能藏着回归。用户中途提的需求，可能在后面某轮被悄悄改坏。只测最新请求会漏掉这种情况，把历史测试全跑一遍又会误伤用户主动要求的变更。3DGameAgentBench 处理的就是这段中间地带，25 个 agent 配置里，前两名的座次在加入早期需求测试后互换。对做智能体产品的团队，这是一个可以直接引用的回归评测基准。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>让编码智能体照着自然语言描述做出可玩的 3D 游戏，如今已经可行，麻烦出在需求不断变化的多轮过程里。12 月 25 日发布在 Hugging Face Papers 的 3DGameAgentBench（arXiv 编号 2612.41291）专门测这件事，基准跟着 65 个浏览器端 3D 游戏、529 条用户请求走完整个开发过程。</p>
+<p>它的设计把请求历史当作测试清单的来源。用户中途会追加或撤销需求，智能体每轮交付一个新版本，基准根据请求历史决定每个 build 该测哪些行为、该期待什么结果，再把选中的测试跨 build 重放，定位回归首次出现的时间点，也确认用户要求的变更是否保持到交付。</p>
+<p>结果最有说服力。1,525 个 build 同时接受早期和最终轮测试，53 个通过全部最后一轮测试，其中 25 个至少挂掉一个早期测试，约占 47%。25 个 agent 配置里，加入这类测试后前两名名次互换。另一项针对规则变更的研究覆盖 19 次变更、76 次运行，72 次在新规则生效时达标，并且此后直到交付的每次检查都保持达标。做智能体产品的团队，以后讨论回归时多了一个可以直接引用的基准。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次提出以“请求历史决定测试集合”为核心的编码智能体评测方法，并给出规模化的实证结果：25 个 agent 配置、1,525 个 build、19 次规则变更的 76 次运行；同时发现加入“早期需求仍生效”测试后，排名前两位的配置名次互换，且在通过全部最终轮测试的 53 个 build 中有 25 个（约 47%）至少失败一个早期测试。</div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
+<a class="ext-link" href="https://huggingface.co/papers" target="_blank" rel="noopener">Coverage <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">https://www.ozercemkelahmet.com/articles/3dgameagentbench-changing-requirements-coding-agents.md</div>
+                        <div class="source-url"><a href="https://www.ozercemkelahmet.com/articles/3dgameagentbench-changing-requirements-coding-agents.md" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">3DGameAgentBench 评估动态游戏开发中的编码代理 - Blockchain.News</div>
+                        <div class="source-url"><a href="https://blockchain.news/news/3dgameagentbench-coding-agents-game-development-zh" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">3DGameAgentBench Evaluates Coding Agents in Dynamic Game Development - Blockchain.News</div>
+                        <div class="source-url"><a href="https://blockchain.news/news/3dgameagentbench-coding-agents-game-development" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">3DGameAgentBench finds nearly half of coding-agent builds that pass final-turn tests break earlier game rules · AI Polix</div>
+                        <div class="source-url"><a href="https://aipolix.com/en-us/news/3dgameagentbench-coding-agents-changing-game-requirements" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">3DGameAgentBench: Multi-Turn Coding Agent Regressions - Developers Digest</div>
+                        <div class="source-url"><a href="https://www.developersdigest.tech/blog/3dgameagentbench-multi-turn-coding-agent-regressions-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-a2d6a5f9d091">
+            <div class="article-meta"><span class="rank-badge ">#9</span><span class="category-tag">tools</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener">英伟达开源 4B 循环模型 Dory2.0，循环次数就是算力旋钮</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>英伟达 Nemotron Labs 发布 4B 循环式语言模型 Dory2.0 的 BF16 GGUF 导出，首次以 GGUF 格式开放，llama.cpp 用户可在本地运行。模型采用 Gated DeltaProduct 与注意力混合架构，一个 24 层共享循环块按请求循环执行 1 到 4 次，次数推理时可调，单个检查点由此覆盖不同算力预算，上下文最长 256K，许可为 OpenMDW-1.1。发布不到一周，Hugging Face 页面显示下载量 122,439、点赞 450。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>循环次数让同一份 4B 权重有了档位，1 圈省算力，4 圈换精度，AIME25 从 74.8 升到 94.6，SWE-bench Verified 从 47.1 升到 65.5。圈数增加时输出 token 反而减少，2、3、4 圈分别少 34%、42%、44%，2 圈时 13 个基准中 10 个的单任务解决成本下降。对自部署用户来说，精度与成本的取舍可以按请求现场调整，GGUF 导出加 llama.cpp 支持让这笔账在本地就能算。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>英伟达 Nemotron Labs 在 12 月 22 日发布了 Dory2.0-4B 循环式语言模型的 BF16 GGUF 导出，这是该模型首次以 GGUF 格式对外提供，llama.cpp 用户可以直接在本地跑起来。模型采用 Gated DeltaProduct 与注意力混合的架构，核心是一个 24 层的共享循环块，同一个请求可以循环执行 1 到 4 次，次数在推理时随时可调，上下文最长支持 256K。</p>
+<p>这笔账不难算。每多转一圈，模型就为每个 token 多花一份计算，精度跟着上升，AIME25 从 1 圈的 74.8 涨到 4 圈的 94.6，SWE-bench Verified 从 47.1 涨到 65.5。成本那一头还有个意外收获，圈数开得越多，模型生成的输出 token 反而越少，2、3、4 圈分别比 1 圈少 34%、42%、44%，数学和智能体任务接近减半；显存方面，末轮 KV 缓存让注意力部分的占用始终停在 1 圈的水平，不随圈数增长。</p>
+<p>想在本地跑，条件已经齐了。llama.cpp 的支持在 ggml-org/llama.cpp#32766 提供，Apple Silicon 的 Metal 构建有文档，循环次数和 KV 缓存模式用 --override-kv 参数设置；vLLM 的官方支持还在评审，想先试可以拉 dory2-rebase-20261103 分支。官方建议把 2 圈设为默认，兼顾成本与精度，1 圈用在最省算力的场合，4 圈留给精度优先的智能体任务。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本次增量是该 4B 循环模型首次以 GGUF 格式对外提供，并配套 llama.cpp 支持（ggml-org/llama.cpp#32766、Apple Silicon Metal 构建）与 --override-kv dory2.num_loops / dory2.recurrent_kv_cache_mode 参数；同时给出 vLLM 分支 dory2-rebase-20261103 的按请求循环数、末轮 KV 缓存与自推测解码支持，以及完整的循环档位基准（AIME25 74.8→94.6、SWE-bench Verified 47.1→65.5）。</div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">[NVIDIA] What makes Dory2.0-4B so crazy? A deep dive into the loop-based LLM that approaches 35B-class performance with 4B weights｜ゆいまる‐IT界隈以外でAIを使いまくる2005年生まれ</div>
+                        <div class="source-url"><a href="https://note.com/humble_bobcat51/n/n42aedfa9a3a9?hl=en" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Nemotron Dory2.0 4B GGUF on Your Own Device: A 7.68 GiB Looped Model and a KV Cache Fixed at 24 KiB per Token - DEV Community</div>
+                        <div class="source-url"><a href="https://dev.to/ginigen_ai_010d9180cbbdb1/nemotron-dory20-4b-gguf-on-your-own-device-a-768-gib-looped-model-and-a-kv-cache-fixed-at-24-kib-56g4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF · Hugging Face</div>
+                        <div class="source-url"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">NVIDIA Nemotron Labs Dory 2.0 4B：4 次循环将 AIME 提升至 94.6</div>
+                        <div class="source-url"><a href="https://www.orcarouter.ai/zh-CN/blog/nemotron-labs-dory-2-0-4b-quiet-release" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Dory2.0-4B发布！在AIME上击败Qwen3.6-35B-A3B，四档思考任挑，输出token反降44%_新浪财经_新浪网</div>
+                        <div class="source-url"><a href="https://finance.sina.com.cn/wm/2026-12-24/doc-inkfffwe7395100.shtml" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-793a3add1ea3">
+            <div class="article-meta"><span class="rank-badge ">#10</span><span class="category-tag">tools</span><span class="score-tag">评分 6.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">Telegram开源TinyASR，30多MB识别75种语言</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Telegram 团队开源 TinyASR，一套零依赖的多线程 Rust 语音识别库配 75 种语言的 INT4 量化模型（含 float32 检查点），单模型 gzip 后约 30 到 38 MiB，在手机、桌面和浏览器（WebAssembly）本地离线跑语音转文字，GitHub 仓库为 dkaraush/tinyasr，附在线 Web Demo 和完整基准页。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>30 多 MiB 的模型覆盖 75 种语言，还给出对标 Apple Speech 和 Google MLKit 的完整基准，俄语 FLEURS 5.1/1.4 优于 Apple 的 10.8/3.0，印地语 10.4/3.9 远优于 Apple 的 26.1/10.0，中文简体 10.0 接近 Apple 的 9.2。速度上 Galaxy Z Fold7 约 39 倍实时，Apple Silicon M5 Pro 四线程约 120 倍，Chrome 的 WebAssembly SIMD128 也有约 60 倍，浏览器里全本地转写成为可行选项，离线、隐私和成本敏感的场景可以直接拿来自部署。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Telegram 团队开源了 TinyASR，一套轻量级语音识别库加 75 种语言的 INT4 量化模型。Hugging Face 页面上线不久，下载量还是 0，点赞已经有 582。每个模型 gzip 后约 30 到 38 MiB，加载进内存约 46 MB，INT4 权重保持量化状态，手机、桌面和浏览器（WebAssembly）都能离线完成语音转文字。速度在 Galaxy Z Fold7 上约 39 倍实时，Apple Silicon M5 Pro 四线程可到约 120 倍，塞进 Chrome 靠 WebAssembly SIMD128 也有约 60 倍。</p>
+<p>基准拿 FLEURS 对标 Apple Speech 和 Google MLKit，俄语和印地语明显占优，中文简体接近 Apple，英语略逊。输出开箱即用，标点、大小写、词级时间戳、分段、流式转写和 Silero VAD 都内置，另有一个 4 MiB 的 tinylid 负责 78 种语言的语种识别。集成前要注意许可证是 GPL-3.0，把模型打包进 App 分发就必须开源应用源码，商用前先把这笔账算清楚。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>HuggingFace 页面显示 downloads 为 0、likes 已达 582，说明模型卡是新近上线并迅速获得关注；本次一次性放出 75 语言的 INT4 量化模型 + float32 检查点、Rust/C API/WebAssembly 实现、在线 Web Demo、完整基准页，以及配套的 tinylid 语种识别（78 语言，约 4 MiB）和 tinypar 段落切分（700 KB）。</div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Telegram TinyASR: 30-38 MiB INT4 ASR for 75 languages</div>
+                        <div class="source-url"><a href="https://xerj.org/science/telegram-tinyasr-speech-recognition" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">TinyASR by TelegramMessenger | Mixpeek Model Hub</div>
+                        <div class="source-url"><a href="https://mixpeek.com/model/TelegramMessenger/TinyASR" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Hugging Face Daily Digest Dec 23, 2026 — bitwidth.ai</div>
+                        <div class="source-url"><a href="https://bitwidth.ai/articles/hugging-face-daily-digest-dec-23-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ═══════ RADAR SCAN ═══════ -->
+        <section class="radar-section">
+            <div class="radar-header">📡 雷达扫描</div>
+            <div class="radar-card">
+                <div class="radar-rank">#1</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" target="_blank" rel="noopener">Google 称为 Gemini 加装密码分析护栏</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">同一官方公告的媒体转述版，观察后续各家媒体对拦截机制的实际解读。</div>
+                </div>
+            </div>
+            <div class="radar-card">
+                <div class="radar-rank">#2</div>
+                <div class="radar-info">
+                    <div class="radar-title"><a href="https://news.ycombinator.com/item?id=51074534" target="_blank" rel="noopener">DeepMind 为 Gemini 上线专门密码分析防护</a> <span class="radar-category">community</span></div>
+                    <div class="radar-blurb">官方公告的原始 RSS 条目，观察政策落地后的红队测试与滥用案例。</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════ PICK OF THE DAY ═══════ -->
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="stats">11 源<span>|</span>105 条<span>|</span>10 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2026-12-28T07:35:29.692980</div>
+</footer>
+
+</div>
+<script>
+(function () {
+    function closeLightbox(overlay, escHandler) {
+        overlay.remove();
+        document.removeEventListener('keydown', escHandler);
+    }
+    function openLightbox(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        var big = document.createElement('img');
+        big.src = src;
+        big.alt = alt || '';
+        overlay.appendChild(big);
+        var escHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox(overlay, escHandler);
+        };
+        overlay.addEventListener('click', function () { closeLightbox(overlay, escHandler); });
+        document.addEventListener('keydown', escHandler);
+        document.body.appendChild(overlay);
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target;
+        if (img && img.tagName === 'IMG' && img.closest && img.closest('.article-body')) {
+            e.preventDefault();
+            openLightbox(img.src, img.alt);
+        }
+    });
+})();
+</script>
+</body>
+</html>
