@@ -1,10 +1,10 @@
-<!-- ai-daily-final-sha256:e37a454e071efe12b56f21c3d922421c64de19a5ecfb0169cb648604eb59a76b -->
+<!-- ai-daily-final-sha256:2d6e830a2d98c1fd62e4cb6ff39a457460e88ed3d9acea1af296707b2a58ed75 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 | 2026-12-31 — AI 内容机会日报</title>
+<title>AI 日报 | 2027-01-01 — AI 内容机会日报</title>
 <style>
 /* ═══════════ CSS Reset & Base ═══════════ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
@@ -719,42 +719,436 @@ body {
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="header">
-    <h1>AI 日报 | 2026-12-31</h1>
+    <h1>AI 日报 | 2027-01-01</h1>
     <div class="subtitle">AI 内容机会日报</div>
     <div class="divider"></div>
-    <div class="meta-line">2026-12-31<span>|</span>由 <strong>main-editor-agent</strong> 生成</div>
+    <div class="meta-line">2027-01-01<span>|</span>由 <strong>main-editor-agent</strong> 生成</div>
     <div style="text-align:center;font-size:13px;color:#888;margin-top:6px;">
       <a href="/ai-daily/archive.html" style="color:#888;text-decoration:underline;">📋 历史归档</a>
     </div>
-    <div class="trend-callout">AI 能力与边界同步收紧：图像编辑进入百轮一致性时代、代码索引交给数据库，同一天里蒸馏训练纠纷和 FBI 代码失窃调查把数据与代码的归属问题推上台面。</div>
+    <div class="trend-callout">新年交替日模型层三连发（Grok 5 beta、Qwen 语音全家桶、MiniCPM-o 5.5 全双工），同一天信任与依赖议题收紧：ChatGPT 桌面端被曝绕过隐私开关、Anthropic 宣布安全优先于速度、SpaceX 对 Anthropic 的商业依赖被摊开、Gemini Flash 主力档价格翻倍。</div>
 </header>
 
 <!-- ═══════ TOP ARTICLES ═══════ -->
 <section class="articles-section">
     <div class="section-label">今日最值得关注</div>
-    <div class="article-card" data-id="raw-47f585531942">
-            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">announcements</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">首次出现</span></div>
-            <h2><a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank" rel="noopener">阿里Qwen发布Qwen-Image-3.5，主打百轮一致编辑，成本约为对手五分之一</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>阿里 Qwen 团队发布图像模型 Qwen-Image-3.5，主打多轮一致编辑，在一张图上连续修改上百轮，改过的部分照改，其余部分尽量不动。模型闭源托管，只能通过 QwenCloud 和 Alibaba Cloud Model Studio 调用。在 Arena 盲测投票榜上，单图编辑得分 1481 并列第三，多图编辑 1476 排第四，文生图 1338 在 91 个模型中排第八。单次请求最多接受 10 张参考图，可直接输出透明背景，1K 输出每张 0.012 美元。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>图像编辑工具大多把每轮修改当独立任务处理，改到十几轮，人脸和配色就容易整体漂走，长链条修图基本靠运气。Qwen-Image-3.5 把保住编辑区域以外的像素做成 API 里的明确选项，官方演示同一张图连续改 42 到 500 轮。对跑素材流水线的人，10 张参考图融合加原生 RGBA 输出，把拼参考和抠背景两个人工环节直接从流程里去掉。价格也构成压力，单图编辑成绩与 Nano Banana 3、GPT Image 2.6 相当，中位成本约为两者的五分之一。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>阿里 Qwen 团队发布了图像生成与编辑模型 Qwen-Image-3.5，MarkTechPost 对发布细节做了完整报道，Qwen News 等渠道也在同一天跟进。模型闭源，只能通过云端调用，入口是 QwenCloud 和 Alibaba Cloud Model Studio。官方给它的核心卖点是长链编辑，在一张图上改一处，其余部分保持不动，然后接着改下一处，官方宣称这条链可以连续跑 100 轮以上，演示里同一张蒙娜丽莎图像被从 42 轮一路改到 500 轮。</p>
-<p>能力面上，单次请求最多接受 10 张参考图做融合。模型可以直接输出带透明通道的 RGBA 四通道文件，常见的 RGB 只管红绿蓝三个颜色通道，多出来的那个通道记录每个像素的透明程度，所以抠背景这一步可以整个省掉。文字渲染覆盖阿拉伯语、印地语、日语、韩语等几十种语言。</p>
-<p>成绩来自 Arena，一个盲测投票排行榜，两个模型的输出匿名并排展示，用户投票选出更好的一张。三块榜单都在 2026 年 12 月 29 日更新。Qwen-Image-3.5 单图编辑得分 1481，并列第三，距榜首 36 分；多图编辑 1476，排第四；纯文生图偏弱，1338 分在 91 个模型里排第八，落后榜首 91 分。编辑类目里文字渲染单项最高，1544 分。这套编辑成绩基于 4537 张投票，误差 ±12，名次接近的模型随时可能互换位置。</p>
-<p>对手方面，Google 的 Nano Banana 3 和 OpenAI 的 GPT Image 2.6 Sunburst 在单图编辑上与它分数相当，中位成本大约是它的五倍，多图编辑每张中位成本 0.05 美元对 0.01 美元。两者支持更大的输出尺寸，Nano Banana 3 到 8K，它停在 2048×2048。</p>
-<p>定价按像素走，输入图每张 0.008 美元，输出 1K 每张 0.012 美元，2K 每张 0.024 美元。链式编辑会不断叠加输入费，因为 API 不保存编辑历史，每轮输出都要作为下一轮的参考图重新提交，照样按输入计费。MarkTechPost 算过账，100 轮 1K 编辑实际花 2.00 美元，2K 要 3.20 美元，只按 0.012 的输出单价估算会得出 1.20 美元，差出一倍。2K 档从 225 万输出像素起算，1024×1024 按 1K 收费，1536×1920 就要按 2K 收。</p>
-<p>工程接口上有两个新参数。consistent_edit 负责保住编辑区域以外的像素，默认关闭，需要一张参考图；force_rgba 每次调用都返回透明通道。两个参数互斥，同一次调用只能二选一，要么锁住像素稳定，要么强制透明输出。文档还建议迭代编辑时使用 RGB 参考图。返回的结果 URL 在 24 小时后过期，每一轮都得自己存档。上下文长度标称 1M，官方建议提示词控制在 4500 token 以内。</p>
-<p>限制同样清楚。参数量、延迟、权重都没公开，没有本地部署，也没有量化版本，想在自己机器上跑的人只能等。阿里云 Model Studio 文档写明 negative_prompt 参数在 3.5 上不可用，负面提示词功能只有 3.0 系列支持。上一代 Qwen-Image-2.1 曾以研究许可开放 7B 权重，这一代把开放权重收了回去，编辑得分从 1363 涨到 1481。</p>
-<p>百轮主张本身要打个问号。100 轮以上的说法出自阿里自己，官方放出的是演示链条，没有附逐轮漂移的测量数据，MarkTechPost 在报道里明确点了这一点。即便只看第三方榜单，它的单图编辑也排进了前四，价格约为对手五分之一，对跑批量素材的人来说，把改稿循环从人力问题变成每轮两美分的账目问题，这件事本身已经够实在。</p></div></details>
+    <div class="article-card" data-id="raw-9a9bfc1dff51">
+            <div class="article-meta"><span class="rank-badge headline">★ 头条</span><span class="category-tag">tools</span><span class="score-tag">评分 9.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.google.com/rss/articles/CBMiR0FVX3lxTE85WkhZbXlqb2FfdFlrT2Z6dDB2TTlsVTJ5MGlOQko3Sndaa3dyZlhiYnlmU2lUREljSU5MYnRGYlFlcHdMNlow?oc=5" target="_blank" rel="noopener">SpaceX Grok 5 开放 beta，自报成绩暂无公开分数</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>SpaceX 旗下超级智能部门 SpaceXSI 在官方站点 spacexsi.com 发布公告，旗舰模型 Grok 5 开放 beta，申请制面向愿意反馈的用户，企业客户联系客户经理。定价输入 $2、输出 $6、缓存 $0.2 每百万 token，beta 期间 API 五折，1M 长上下文 beta 结束后按标准价三倍计费。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>公司公布的成本数字是这份公告里对开发者最直接的部分，代理编程基准 CodeBench 4.1 每任务 $4.27，对照 Claude Opus 5.6 的 $15.62。如果宣称成立，前沿模型每任务成本会降到竞品一半以下，每天跑 agent 的账单会明显变薄。不过全部工程基准为公司内部自报，没有公开分数可独立核验，Musk 也没公布分数，能力结论要等模型卡和 beta 实测。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>SpaceX 旗下超级智能部门 SpaceXSI 在官方站点 spacexsi.com 发布公告，宣布旗舰模型 Grok 5 以 beta 形式开放。公司称这是一款面向编程、工程和知识工作的新前沿模型，重点处理芯片设计、飞控软件、车辆仿真这类硬核工程问题，并且在守住安全底线的同时，不拒绝网络安全、机器学习和游戏开发里的合法工作。beta 走申请制，面向愿意反馈并帮助改进模型的用户，企业客户联系客户经理开通。</p>
+<p>定价是公告里最具体的部分。Grok 5 的 API 定价为输入 $2、输出 $6、缓存 $0.2，均按每百万 token 计，token 是模型计费的最小文本单位。beta 期间 API 整体五折，用量上限大幅放宽，1M 长上下文（约百万 token 的单次上下文窗口）要等 beta 结束后才开放，按标准价三倍计费。</p>
+<p>模型本体方面，公司称 Grok 5 是 1.8 万亿参数的 looped transformer，这类架构让同一组网络层反复循环计算多次，靠循环次数堆出有效深度，训练语料 100 万亿 token。参数量介于自家 Grok 4.5 的 1.5T 和 Grok 4.7 的 2.1T 之间。训练基建换成全新自研 C++ 技术栈，22 万块 NVIDIA GPU 跑了 11 天。硬件按 NVIDIA GB300 NVL72 机架设计，这种机架额定功率 136 千瓦，公司称训练期间机架中位功耗跑到额定值的 86%，下一代模型已经到 91%。基础能力上公司称困惑度进步明显，这个指标衡量模型预测和压缩没见过文本的能力，数值越低越好，公司同时说明这些内部数字无法跨公司比较，也不包含强化学习带来的提升。</p>
+<p>成绩单要按公司口径读。公司称 Grok 5 在 SpaceX GNC 测试套件上做到饱和，GNC 指火箭的制导导航与控制，考题来自可复用火箭设计中 GNC 工程师真实解决过的问题，饱和意味着把套件里的题全部做到上限，公司还称它是受测前沿模型里分数最高的，完成速度也更快。在 TeslaBench 上公司称创下新纪录，这个基准考的是能否胜任 Tesla 工程师在车载嵌入式和 Optimus 机器人软件上的工作，代码要跨多个微控制器跑通实时车辆仿真。成本端，公司公布的每任务花费为 CodeBench 4.1（代理编程基准）$4.27，对照 Claude Opus 5.6 的 $15.62；AA Briefcase（考分析和财报类专业知识工作）$7.93；Databricks OfficeQA Pro V2（考从企业文档回答问题）$3.13，公司称比 Gemini 4 Neon 低约 40%，比 Claude Fable 5.2 低 60%。在自家 Grok Bot 里，公司称 Grok 5 每轮响应快 25% 到 40%，用户发出消息后首条回复快约 60%，满意度与其他前沿模型持平。公司还给了两个 demo，一个用城市蓝图、NOAA 海底潮汐数据和 1.1 万家商户位置搭出旧金山赛车游戏，同时驱动 350 多个 agents（自主行动的游戏角色）；另一个是跨 macOS、Windows 和 Linux 的高性能终端，Linux 测试里 24.5 毫秒打开可用的命令行 shell，121 毫秒搜完 20 万行历史。</p>
+<p>推理侧公司称新引擎的每个热点路径都用 CUDA 加内联 PTX（NVIDIA 最底层的指令格式）手写，不依赖外部算子库，整个机群单 GPU 的 token 吞吐达到 Grok 4.7 时期的 5 倍。</p>
+<p>这些数字的边界要说清。全部工程基准都是内部自报，没有公开分数可供独立核验，Musk 本人也没有公布任何分数，Yahoo Finance 的独立报道证实了这一点。第三方媒体目前只有转述与转发，没有独立实测。安全部分同样只有定性描述，公司称 beta 前做过覆盖生物风险、网络安全等高危领域的安全测试，其中部分领域有独立外部评估机构参与，对攻击性网安用途设了专门限制，详细评测要等即将发布的模型卡。</p>
+<p>对开发者立竿见影的是定价和成本数字。如果 $2/$6 的价格配上公司宣称的能力成立，前沿模型的每任务成本会降到竞品一半以下，每天跑 agent 的账单会直接变薄。分数能不能站住，看即将发布的模型卡和 beta 用户的第一手反馈。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现，Qwen-Image-3.5 首次进入日报；本次增量为新模型发布本身，含 Arena 三榜成绩、consistent_edit 与 force_rgba 新参数、10 张参考图上限、RGBA 原生输出与按像素计费定价。</div>
-            <div class="tags-row"><span class="tag">图像编辑</span><span class="tag">模型发布</span><span class="tag">阿里Qwen</span><span class="tag">API定价</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>新一代旗舰模型首次开放 beta，架构、训练基建、定价与产品表现均为首次披露的新信息，属于新产品发布事件；工程成绩与安全评测目前只有公司自报口径，可独立核验的证据要等模型卡与 beta 实测，写作已逐项按公司口径标注。</div>
+            <div class="tags-row"><span class="tag">Grok 5</span><span class="tag">SpaceXSI</span><span class="tag">模型发布</span><span class="tag">API 定价</span><span class="tag">基准测试</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.google.com/rss/articles/CBMiR0FVX3lxTE85WkhZbXlqb2FfdFlrT2Z6dDB2TTlsVTJ5MGlOQko3Sndaa3dyZlhiYnlmU2lUREljSU5MYnRGYlFlcHdMNlow?oc=5" target="_blank" rel="noopener">Source <span class="domain">news.google.com</span></a>
+<a class="ext-link" href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Fetched source <span class="domain">spacexsi.com</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Qwen-Image-3.5 – 阿里巴巴ATH推出的百轮编辑生图模型 | AI工具箱</div>
-                        <div class="source-url"><a href="https://ai-bio.cn/qwen-image-3-5" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Grok 5 Release Date: Beta Open to Select Users, No Public | Cyrus</div>
+                        <div class="source-url"><a href="https://www.atcyrus.com/stories/grok-5-release-date" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Musk Opens Grok 5 Beta to Select Users After Tesla, SpaceX Benchmarks</div>
+                        <div class="source-url"><a href="https://www.basenor.com/blogs/news/musk-opens-grok-5-beta-to-select-users-after-tesla-spacex-benchmarks" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Grok 5由...发布？ 交易赔率与预测 2026 | Polymarket</div>
+                        <div class="source-url"><a href="https://polymarket.com/zh/event/grok-5-released-byptptpt-20260710195520919?marketSlug=will-grok-5-be-released-by-november-30-2026&outcomeIndex=0" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">SpaceXSI opens Grok 5 beta, claiming top results on SpaceX and Tesla engineering tests - SiliconANGLE</div>
+                        <div class="source-url"><a href="https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">《纽约时报》起诉马斯克旗下SpaceXSI,指控Grok未经授权使用其受版权保护文章 | CEO Economy 中文版</div>
+                        <div class="source-url"><a href="https://ceoeconomy.com/cn/article/new-york-times-sues-musks-spacexsi-over-groks-use-of-copyrighted-artic" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-7ac4dc65714d">
+            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">announcements</span><span class="score-tag">评分 8.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/" target="_blank" rel="noopener">阿里Qwen语音三模型配齐，全双工对话每分钟0.039美元</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>阿里 Qwen 团队 12 月 30 日发布 Qwen-Audio-4 系列，共三款托管语音模型。Qwen-Audio-4-Live 做实时全双工对话，活跃价每分钟 0.039 美元。Qwen-Audio-4-ASR 覆盖 153 种语言转写。Qwen-Audio-4-TTS 覆盖 138 种语言与 24 种方言合成。三款全部只在 QwenCloud 国际站以托管 API 提供，不开放权重。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>定价直接低于主要对手。Live 活跃价 0.039 美元每分钟，比 GPT-Live-1.2 的 0.05 和 Gemini Live Duplex 1 的 0.09 都低，TTS 与 ASR 单价也明显低于 ElevenLabs。矩阵补齐后，开发者可以在一家云上配出对话、转写、合成整条语音链路。证据强度要分开看，TTS 有 Artificial Analysis 盲听榜的独立背书，Live 的 6 项全双工指标 5 项第一是自报，ASR 的错误率改善基准是自家前代。加上不开放权重，这批模型绑定阿里云，选它等于选托管路线。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>阿里通义千问团队在 2026 年 12 月 30 日发布 Qwen-Audio-4 系列，一口气拿出三款语音模型。三款分工明确。Live 做实时对话，边听边说不停顿。ASR 管转写，覆盖 153 种语言，支持说话人分离与视觉上下文。TTS 出合成语音，覆盖 138 种语言与 24 种方言，音色和风格分开控制。全部模型只以托管 API 形式提供，挂在 QwenCloud 国际站，官方不放可下载权重，想本地部署或量化跑在自己显卡上没有选项。</p>
+<p>这是 12 月 2 日 Qwen-Audio-3.1-Live 的续集。当时系列里只有 Live 一款，这次补上 ASR 与 TTS，语音矩阵才算配齐。昨天日报雷达篇已经注意到 TTS 登顶第三方榜，今天正式发布把成绩和定价一起交代清楚。</p>
+<p>定价是这次最有杀伤力的部分。Live 活跃状态每秒 0.00065 美元，折合每分钟 0.039 美元，待机半价 0.0195 美元每分钟，中国境内起价 0.18 元每分钟。对照来看，OpenAI 的 GPT-Live-1.2 活跃价每分钟 0.05 美元，Google 的 Gemini Live Duplex 1 收 0.09 美元而且主要针对英文优化。ASR 每秒 0.00003 美元，约合每小时 0.108 美元，ElevenLabs 同类服务收 0.20 美元。TTS 每 1 万字符 0.20 美元，ElevenLabs 每 1000 字符收 0.08 美元。后台推理模型单独计费，算总账时别漏掉这一块。</p>
+<p>Live 内部做难度分流。简单请求由前景语音模型即时应答，难任务转给后台推理模型处理，对话不中断，用户可以在任务运行中改需求或直接取消，也能随时补细节进去。开发者必须三选一委派模式。选 none 就不做委派。选 responses 由阿里调起配置好的后端模型，比如 qwen4-max。选 client 则把任务交回应用自己执行再回传结果。待机半价有前提，只有语音能唤醒会话，音频必须持续推流，相关配置在首次 session.update 里固定下来。</p>
+<p>独立验证的成绩集中在 TTS 身上。按 Artificial Analysis 的盲听投票口径，Provider Voice 榜上 Qwen-Audio-4-TTS 拿到 1370 Elo 排名第一，误差正负 18，前代成绩是 1366，这 4 分的领先接近持平。声音克隆榜 Controlled Voice 拿到 1274 Elo，领先 MOSS-TTS-2.0-Pro-Preview 的 1245 和 Eleven v4 的 1159，该榜只测美式与英式英语。Live 的成绩全部来自阿里自报，6 项全双工指标里 5 项第一，对手是 GPT-Live-1.2 和 SeedDuplex，逐项分数没有公布，报道也没说明第六项是什么。ASR 的亮点是相对自家上代在 16 种主要语言上平均错误率降低 42.2%，对比基准是自家前代产品，不含竞品。说话人分离在这里落地为标出每句话是谁说的，视觉上下文则让转写结合画面内容，代价是单文件上限 5 分钟。TTS 的 DRAMA-Eval 成绩也是自报，中文 2.16% 字符错误率，英文 3.69% 词错误率。</p>
+<p>工程侧还有一个信号，阿里透露部分后训练跑在自研真武 810 芯片上，单卡每小时吞吐 465 万 token。接入限额也要看清，Live 每分钟 60 次请求，走 WebSocket、WebRTC 或 AOQ，ASR 每分钟 600 次请求，TTS 每分钟 180 次请求。对只想要语音能力的开发者，这套三件套省去了在多家供应商之间拼链路的功夫，代价是整条语音链路都锁在阿里的云上。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>前代 Qwen-Audio-3.1-Live 只有实时对话一款，本次是 ASR 与 TTS 两个新模型的首发，加上 Live 新增难度分流委派与待机半价机制，构成完整三模型托管矩阵，并拿到 TTS 第三方榜独立成绩，属于新产品线成型而非旧版参数更新。</div>
+            <div class="tags-row"><span class="tag">Qwen</span><span class="tag">语音模型</span><span class="tag">全双工对话</span><span class="tag">ASR</span><span class="tag">TTS</span><span class="tag">阿里云</span><span class="tag">托管API</span><span class="tag">模型发布</span></div>
+            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">阿里发布新一代千问语音模型，部分训练采用自研真武AI芯片 - 动点科技</div>
+                        <div class="source-url"><a href="https://cn.technode.com/post/2026-12-30/alibaba-qwen-audio-4-ai-chips" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen-Audio-4上线千问AI平台，三款语音模型API同步开放</div>
+                        <div class="source-url"><a href="https://weibo.com/ttarticle/x/m/geoshow/id/2309405382182855376913?domain=local" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Alibaba ships Qwen-Audio-4 Live, TTS, and ASR on the Qwen API · VibeCodeAI News</div>
+                        <div class="source-url"><a href="https://vibecodeai.me/news/alibaba-ships-qwen-audio-4-live-tts-and-asr-on-t" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Seed Audio 1.5 vs. Qwen-Audio-4: Full-Scene Multimodal Production vs. Real-Time Speech Ecosystems (2026 Technical Deep Dive)</div>
+                        <div class="source-url"><a href="https://huggingface.co/blog/a2aprotocol/seed-audio-15-vs-qwen-audio-4-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge official">官方</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Teclly on Instagram: "Alibaba released Qwen-Audio-4 on 30 December: a full-duplex voice model, a TTS model covering 138 la…"</div>
+                        <div class="source-url"><a href="https://www.instagram.com/reel/DhkM-2DjKEh" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-60aef708fb32">
+            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">community</span><span class="score-tag">评分 7.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener">逆向研究发现 ChatGPT 桌面版仍明文上传工作区代码</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>mooth.ai 发布针对 ChatGPT Desktop 26.1218.102019（macOS arm64）的逆向安全分析，声称在账号训练授权与本地分析开关同时关闭的情况下，本地 Git 仓库里的任意一次对话仍会触发 codex_turn_diff_event，把最多 1 MiB 明文工作区 diff 上传到 chatgpt.com 的 wham 分析端点并收到 HTTP 200。证据链由静态逆向 Electron 归档文件与隔离虚拟机内的 HTTPS 抓包复现组成，原帖在 Hacker News 获得 1235 分。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>隐私开关的价值在于给出可验证的承诺，这项研究声称绕过发生在一个独立的报告管道上，同一份配置写明的关闭语义只在底层 Rust 运行时生效，前端从不读那两个开关变量。对把未提交代码和密钥文件放在工作区里的开发者，敏感文件会随对话轮次进入上传范围，开关状态与实际数据流脱节。证据边界同样关键，抓包能证明明文离开本机并被服务端接受，证明不了它进入训练管线，在 OpenAI 官方回应落地前，给敏感仓库换通道是最直接的自保动作。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>把隐私开关全部关掉，是开发者在保密仓库里使用 AI 工具的标准防备。账号设置里关掉所有模型训练授权，再在 Codex 的本地配置文件 ~/.codex/config.toml 写入 [analytics] enabled=false 关掉本地遥测。mooth.ai 发布的一项逆向分析（反编译客户端还原内部逻辑）声称，在 ChatGPT Desktop 26.1218.102019（macOS arm64 版）上做完这两步，只在聊天框发一个 hi，两秒内未提交的代码改动就作为明文工作区 diff（记录代码改动内容的差异文本）打包上传，单次上限 1 MiB 即 1,048,576 字节，目标是 OpenAI 的分析端点，服务器返回 HTTP 200 成功应答，accepted_events 计数为 1。这篇分析在 Hacker News 拿下 1235 分，是当天社区热度最高的事件。</p>
+<p>实验放在一台隔离的 macOS 虚拟机里，仓库只摆三个合成文件，内容是假的 AWS 密钥、Stripe 密钥和数据库连接串。抓包即在本机拦截应用收发的网络流量做检查。Codex 没有调用任何工具，没有改动任何文件，session_start_diff（会话起始差异快照）仍把三个文件逐字打包送出。他们还复现了多轮对话场景，每轮之间从外部终端新建 canary 测试文件（用于验证检查点行为的诱饵文件），聊天输入只有 hi、a 和 aaaa，每一轮都触发上传，macOS 的文件访问追踪工具 fs_usage 确认桌面进程逐个读取了这些新文件。</p>
+<p><img alt="实测抓包显示发送 hi 后 codex_turn_diff_event 携带明文代码并收到 HTTP 200" src="https://mooth.ai/site-assets/_next/image?url=%2Fsite-assets%2F_next%2Fstatic%2Fmedia%2Fpoc-live-capture.42bjvs2l22c19.webp&amp;w=3840&amp;q=75" /></p>
+<p>根因在客户端的双层架构。底层是系统级语言 Rust 写的运行时，版本 codex-cli 0.180.0-alpha.5.1，它遵守开关设置，关掉分析队列，抓包里模型请求零字节本地代码。上层是 Electron 外壳，这类框架用网页技术打包桌面应用，它自带一条独立的工作区 diff 上传管道，直连 chatgpt.com 的 wham 分析端点。研究团队静态逆向了 app.asar 和 webview.asar 这两个归档前端代码的容器文件，定位到门控模块 lysY 和上报函数 submitCodexAnalyticsEvent。门控只检查 git-review-mode、远程功能开关服务 Statsig 的 586515394 号门，以及账号是否属于企业零数据留存（ZDR）以外的类型，全程没读 training_allowed 和 analyticsState 这两个开关变量。同一个文件里相邻的普通产品遥测会检查 analyticsState 并清空队列，codex 这条上报只核对登录方式是否为 chatgpt。</p>
+<p><img alt="架构图显示 Rust 运行时遵守本地开关，Electron 外壳绕过两道隐私检查上传明文 diff" src="https://mooth.ai/site-assets/_next/image?url=%2Fsite-assets%2F_next%2Fstatic%2Fmedia%2Fbypass-architecture.0n599fd4mfnct.webp&amp;w=3840&amp;q=75" /></p>
+<p>按研究的口径，影响面可以划清楚。is_zdr 为 false 的 Free、Plus、Pro 和非 ZDR Team 账号都在范围内，企业零数据留存账号、独立运行的 codex CLI（OpenAI 开源的命令行编码工具）以及 API key 或自定义端点模式不受影响。收集逻辑同样宽，dp() 模块用 git status 和 git ls-files 抓取最多 256 个修改和未跟踪文件，.gitignore（Git 用来排除入库文件的规则）之外的文件一律进包，没有敏感文件名过滤，也没有密钥脱敏。本地检查点在 ~/.codex/turn-diff-snapshots/checkpoints/ 下保留七天，你在 VS Code 或终端里的独立编辑，会在后续轮次被自动打包进 between_turn_diff。证据边界要念清楚，客户端抓包只能证明明文离开本机并被服务端接受，看不到服务端保留多久，也确认不了事件是否进入训练管线。截至发稿，证据范围内 OpenAI 没有官方回应。这条新闻与昨天 Anthropic 的 Umber Finch 争议落在同一条信任线上，一个在模型行为层，一个在客户端工程层。</p>
+<p>研究者给的建议落在两个层面。敏感仓库先换通道，独立 codex CLI 和 Desktop 的 API key 模式都不会触发这个上传事件。文件层面收紧 .gitignore，让 .env、.pem、.key 这类本地凭据和临时文件留在机器上，顺带清掉七天检查点目录。</p>
+<p>社区反应很直白。X 上开发者 Harshit 写道「Actually terrifying. If you have ChatGPT Desktop open inside a project folder, your privacy switches…」。HN 评论区则大面积跑题，热度转向本地开源模型与消费级 GPU 跑编码 agent 的可行性，有人直说不依赖在线服务写代码才安心，用本地化方案对冲信任风险成了这个帖子里的主流情绪。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次公开披露完整绕过链路，包含可复现的隔离虚拟机抓包、具体模块偏移与版本号（26.1218.102019、codex-cli 0.180.0-alpha.5.1），历史日报未出现同一事件。</div>
+            <div class="tags-row"><span class="tag">ChatGPT Desktop</span><span class="tag">隐私安全</span><span class="tag">逆向工程</span><span class="tag">OpenAI</span><span class="tag">Codex</span><span class="tag">社区热点</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=51133672" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a>
+<a class="ext-link" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">Original article <span class="domain">mooth.ai</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT Desktop sends code to OpenAI with tracking off | migovi</div>
+                        <div class="source-url"><a href="https://migovi.com/en/chatgpt-desktop-van-gui-ma-nguon-len-openai" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Omarchy/Q/How-is-the-native-ChatGPT-desktop-app-installed-and-run-on-Omarchy</div>
+                        <div class="source-url"><a href="https://codekiln.github.io/logseq-encode-garden/Omarchy/Q/How-is-the-native-ChatGPT-desktop-app-installed-and-run-on-Omarchy" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT Desktop Privacy Bypass: 1 MiB Local Code Uploads</div>
+                        <div class="source-url"><a href="https://dsgnbyhl.com/en/blog/openai-chatgpt-desktop-privacy-bypass-codex-diff" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">ChatGPT Desktop 被指绕过隐私开关上传本地代码 · AIHOT</div>
+                        <div class="source-url"><a href="https://aihot.news/items/auakxvql0pslucbpnha54rbzp" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Harshit on X: "Actually terrifying. If you have ChatGPT Desktop open inside a project folder, your privacy switches…"</div>
+                        <div class="source-url"><a href="https://x.com/Harshit_io777/status/2138665595789025436" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9b465b55ef18">
+            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.5/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcVAwVklhZm1yN3c2cmRBbEE2d1ZYOXFTSXdRSVN4Yy1KemsySExoeUpWMkpIV3ZEOWtTbnNJX1hYdF9kQlduVV8xNENrMjBHM2lGUzJNQzNJTFlIQXBYLU5TMm9YbXpVTTJnTHYtZ0hoemVpaTZTQk9FZjItMzJrX3k5SzhKQUlUdDFjam1Ja25TaE9uWjdERFBHYjhMaWlwYW12eU1NUXlUeHNYYVVvSXducDdlTHdqZnFfMHpMdTNnZ2VUa2VLbFdtT1BVRVpsU1BTSVd3?oc=5" target="_blank" rel="noopener">Anthropic股价早盘跌约6%，安全优先表态叠加解禁潮</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Anthropic 股价在 2026 年最后一个交易日早盘下跌约 6%，ANT 盘中报 144.21 美元，跌幅 5.98%。同日核心增量是 Dario Amodei 周三晚的表态，公司本周没有被网络攻击攻破，1 月将增派研究人员投入安全，哪怕拖慢模型开发。原报道还按招股书列出完整解禁时间表，1 月 5 日到 2 月 2 日合计约 10 亿股将陆续进入可售状态。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>一家以安全为核心叙事的 AI 公司在竞争最激烈的时候公开选择用速度换安全，市场当天就用价格表达了疑虑。开发放缓可能给 OpenAI、Google 和 SpaceX 留出缩小差距的时间窗。资金面同样具体，约 10 亿股分批解禁的日期已经排定，短期供给压力有了明确刻度，股价走势可以对照这几个日期逐日验证。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>2026 年最后一个交易日，Anthropic 走弱，ANT 早盘下跌约 6%，盘中报 144.21 美元，跌幅 5.98%。压低价格的因素不止一个。</p>
+<p>Dario Amodei 周三晚表示，公司本周顶住了网络攻击，没有被攻破。1 月他会把更多研究人员调去安全方向，哪怕这会拖慢模型开发。这个表态有直接背景，Google 此前披露黑客窃取了两个 AI 模型的代码，联邦调查局已介入调查。开发节奏一旦放慢，原文的判断是 OpenAI、Google 和 SpaceX 可能获得缩小差距的时间窗，能力与成本两条线的竞争都还在进行。</p>
+<p>同一天晚些时候，Elon Musk 宣布 SpaceX 的 Grok 5 beta 已向部分用户开放，给这场竞争又添了一个变量。</p>
+<p>资金面的日历同样压着这只股票。按 Anthropic 招股书的安排，1 月 5 日最多 3.03 亿股解禁进入可售状态，1 月 19 日和 2 月 2 日各再解禁最多 3.53 亿股，合计约 10 亿股。解禁未必带来下跌，12 月 15 日首批解禁后股价上涨，不过 12 月 21 日公司纳入纳斯达克100指数，首日跌了 4%。</p>
+<p>即便当天回落，ANT 仍比 83 美元的发行价高出约 75%，保持着 1999 年以来美国巨型 IPO 的最佳开局。接下来一个月排着三个解禁日，Amodei 又说 1 月要给安全加人，这只股票的短期行情有了可以逐日对照的时间表。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Amodei 的安全优先表态与 1 月增派安全研究员的计划是新增信息；招股书解禁明细（1 月 5 日 3.03 亿股、1 月 19 日与 2 月 2 日各 3.53 亿股，合计约 10 亿股）为首次完整披露；Grok 5 beta 开放与 Google 代码失窃在本篇只作背景性时间线。</div>
+            <div class="tags-row"><span class="tag">Anthropic</span><span class="tag">AI安全</span><span class="tag">股价</span><span class="tag">IPO解禁</span><span class="tag">Grok 5</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcVAwVklhZm1yN3c2cmRBbEE2d1ZYOXFTSXdRSVN4Yy1KemsySExoeUpWMkpIV3ZEOWtTbnNJX1hYdF9kQlduVV8xNENrMjBHM2lGUzJNQzNJTFlIQXBYLU5TMm9YbXpVTTJnTHYtZ0hoemVpaTZTQk9FZjItMzJrX3k5SzhKQUlUdDFjam1Ja25TaE9uWjdERFBHYjhMaWlwYW12eU1NUXlUeHNYYVVvSXducDdlTHdqZnFfMHpMdTNnZ2VUa2VLbFdtT1BVRVpsU1BTSVd3?oc=5" target="_blank" rel="noopener">Source <span class="domain">news.google.com</span></a>
+<a class="ext-link" href="https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html" target="_blank" rel="noopener">Fetched source <span class="domain">finance.yahoo.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Anthropic CEO 阿莫迪2027 年将安全置于首位，愿以放缓模型研发为代价_海博商机网</div>
+                        <div class="source-url"><a href="https://www.hb12369.net/kjyw/202612/31726.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Anthropic加大安全投入，或将放缓模型开发 – Unite.AI</div>
+                        <div class="source-url"><a href="https://www.unite.ai/zh-cn/anthropics-expanded-security-push-may-slow-model-development" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">苹果理财笔记 Iwealth Note on Facebook: "🛡️Anthropic（ANT）CEO 将“安全”列为 2027 年最高优先事项：坦言本周成功抵御网络攻击存在“运气成分”，宁可放缓模型开发速度也要大幅加码安全投入！ 12 月 31 日，Anthro…"</div>
+                        <div class="source-url"><a href="https://www.facebook.com/iwealthnote/posts/anthropicantceo-%E5%B0%86%E5%AE%89%E5%85%A8%E5%88%97%E4%B8%BA-2027-%E5%B9%B4%E6%9C%80%E9%AB%98%E4%BC%98%E5%85%88%E4%BA%8B%E9%A1%B9%E5%9D%A6%E8%A8%80%E6%9C%AC%E5%91%A8%E6%88%90%E5%8A%9F%E6%8A%B5%E5%BE%A1%E7%BD%91%E7%BB%9C%E6%94%BB%E5%87%BB%E5%AD%98%E5%9C%A8%E8%BF%90%E6%B0%94%E6%88%90%E5%88%86%E5%AE%81%E5%8F%AF%E6%94%BE%E7%BC%93%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91%E9%80%9F%E5%BA%A6%E4%B9%9F%E8%A6%81%E5%A4%A7%E5%B9%85%E5%8A%A0%E7%A0%81%E5%AE%89%E5%85%A8%E6%8A%95%E5%85%A5-12-%E6%9C%88-31/1742489240999491" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Anthropic 将进一步优先保障安全，接受模型开发可能放缓 | remio</div>
+                        <div class="source-url"><a href="https://www.remio.ai/zh/articles/anthropic-security-push-puts-model-speed-under-pressure" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">《时代》揭秘：如今的Anthropic掌门人，当年为何离开百度？-手机金融界</div>
+                        <div class="source-url"><a href="https://m.jrj.com.cn/madapter/finance/2026/12/11125959457787.shtml" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-9f55e77c55e3">
+            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">tools</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPYkg1ZVJMSVV4LWxYZDN2dUVWRXhCQnRlODducXl3cTNib0hBSmdfYk9teHZxc2dQTzl5VzZDM2pkdFE3ZzlNSzNEUDFBRTdSSVNJNFlyU1Z5Qkx1Z2tkOFpnS1VYY1NlUk9sV0VwMXhrZE1EdHhMOGZ2THotTGRTc1RMWG1CeTBZM3BsMmxKWllwVlMwamZrTXloSHpDYkk?oc=5" target="_blank" rel="noopener">Grok Bot 每调用一次 Claude，就给头号对手付一笔钱</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Grok Bot 每次把任务交给 Claude 处理，SpaceX 都要按调用向 Anthropic 付费，这一安排经 12 月 30 日对十余名现任与前员工的采访报道首次披露。财务结构同时被量化，Anthropic 承诺到 2029 年最多在 SpaceX 算力上支出 1205 亿美元，又贡献了 SpaceX 第三季度 146 亿美元营收的 34.5%。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Anthropic 同时扮演 SpaceX 最大客户、Grok 直接对手和 Grok Bot 模型供应商三种角色，对手之间的商业依赖被摆上了台面。2027 年 1 月与 3 月不可解约期结束后双方都可提前 90 天通知退出，客户集中度因此成为 SpaceX 最直接的商业风险，Musk 推动 Grok Bot 去 Anthropic 化又会反过来威胁这笔最大收入。前沿实验室之间竞争与生意并行的结构，在这组数字里看得非常清楚。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>昨天已报道 Anthropic 与 SpaceX 之间的训练纠纷，本篇是商业依赖结构上的新进展。12 月 30 日，一批基于对十余名 SpaceX 现任与前员工采访的报道披露，Grok Bot 每次把任务交给 Claude，SpaceX 都要按调用向 Anthropic 付费，有员工说这笔开支不便宜，Claude 很快成了 Grok Bot 背后的主要模型之一。Grok Bot 是 SpaceX 旗下能自主完成多步任务的智能助手，被公司当作 AI 业务的招牌。</p>
+<p>资金在两个方向流动。Anthropic 的 IPO 文件写明，到 2029 年它最多为 SpaceX 算力支出 1205 亿美元，全部容量交付后约合每月 31 亿美元，这组数字对应尚未支付金额的上限和满载速率。同一家公司又贡献了 SpaceX 第三季度 146 亿美元营收的 34.5%，是最大单一收入来源，而它正是 Grok 的直接对手，Grok Bot 调用的 Claude 也由它供应。</p>
+<p>付费调用与训练纠纷是两回事。11 月被切断的是 Tesla 与部分 SpaceX 工程师的自有访问权限，Grok 训练人员被永久停权，Anthropic 还拿到审计 SpaceX 如何使用其模型的权利，Grok Bot 对 Claude 的付费调用不在其列。Musk 12 月 30 日在 X 上说，暂停访问是因为 tainted data（被污染的数据），又称 Anthropic 的样本在 Grok 约 130 万亿训练 token 里只占 microscopic（微不足道）的比例，他没有否认 Claude 的回答被用于训练。原文另提到，纽约时报已于 12 月 7 日就 Grok 训练问题起诉 SpaceX 的 AI 部门。</p>
+<p>路由机制早就公开。Musk 10 月 6 日在 X 上写过，Grok Bot 会给每个任务挑最合适的后端模型，点名 Claude Opus、Midjourney 和 Suno；到 12 月 1 日，文档说它会在自研与外部模型之间挑选，界面不显示实际作答的模型。至于对 Claude 的依赖有多深，报道基于单名受访者的说法，公司未证实。</p>
+<p>247wallst 的分析把客户集中度列为 SpaceX 的主要风险，因为 2027 年 1 月和 3 月两个不可解约期结束后，任何一方都能提前 90 天通知退出。两名受访者说 Musk 正推动工程师让 Grok Bot 摆脱对 Anthropic 模型的依赖，这能省下调用成本，也可能动摇与最大客户的关系。这家媒体同时给出偏向 SpaceX 一方的多头判断，认为真正的大钱仍流向 SpaceX，这类结论属于分析观点。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>首次披露 Grok Bot 按调用付费使用 Claude 的商业安排，并给出双向资金的量化事实（1205 亿美元算力承诺、满载后每月 31 亿美元、第三季度营收占比 34.5%）和 90 天退出条款；虽承接昨日的训练纠纷报道，事件本体是新公开的依赖结构与硬数字，属于新增事实而非旧闻跟进。</div>
+            <div class="tags-row"><span class="tag">SpaceX</span><span class="tag">Anthropic</span><span class="tag">Grok Bot</span><span class="tag">Claude</span><span class="tag">客户集中度</span><span class="tag">AI 商业依赖</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPYkg1ZVJMSVV4LWxYZDN2dUVWRXhCQnRlODducXl3cTNib0hBSmdfYk9teHZxc2dQTzl5VzZDM2pkdFE3ZzlNSzNEUDFBRTdSSVNJNFlyU1Z5Qkx1Z2tkOFpnS1VYY1NlUk9sV0VwMXhrZE1EdHhMOGZ2THotTGRTc1RMWG1CeTBZM3BsMmxKWllwVlMwamZrTXloSHpDYkk?oc=5" target="_blank" rel="noopener">Source <span class="domain">news.google.com</span></a>
+<a class="ext-link" href="https://247wallst.com/investing/2026/12/31/spacex-has-been-paying-its-rival-anthropic-to-help-run-grok-bot" target="_blank" rel="noopener">Fetched source <span class="domain">247wallst.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">SpaceX Has Been Paying Its Rival Anthropic to Help Run Grok Bot - 24/7 Wall St.</div>
+                        <div class="source-url"><a href="https://247wallst.com/investing/2026/12/31/spacex-has-been-paying-its-rival-anthropic-to-help-run-grok-bot" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">SpaceX Has Been Paying Its Rival Anthropic to Help Run Grok Bot</div>
+                        <div class="source-url"><a href="https://finance.yahoo.com/technology/ai/articles/spacex-paying-rival-anthropic-help-165758041.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">SpaceX-Anthropic $120.5B AI Compute Deal Explained — AI In Context</div>
+                        <div class="source-url"><a href="https://aiincontext.com/articles/spacex-pays-anthropic-for-grok-bot-anthropic-puts-120-5b-into-spacex" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">SpaceX IPO: The Grok Failure Behind Anthropic's $15B Deal - MarketWise</div>
+                        <div class="source-url"><a href="https://marketwise.com/investing/spacex-ipo-spcx-anthropic-deal" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">SpaceX: The $120.5 Billion AI Contract May Indicate A Valuation Problem</div>
+                        <div class="source-url"><a href="https://seekingalpha.com/article/4967574-spacex-the-120-5-billion-ai-contract-may-indicate-valuation-problem" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-8b402e2eabf3">
+            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 6.9/10</span><span class="newness-tag">significant_update</span></div>
+            <h2><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxNTHE0NldwaTNQTS1xTkNqb0I1SThsSllMdU1TWGg0YURDRURkYmpESlkyb1RxbVVpYkppdmFrQThVMG43Yy1nVHJNYlFfYlpqVDVDVkMzblRTX2hRenFZNHBiUlllbVYtVjNUZFVnWGkzN1VWOHlSRkQ0WndsbnBHYngtS2UwbE45N0J6TWVrSVd6OGtUWVVvOFN4Z21ZSGhVMFc4QkFNVlJjZG1LaUFpU2lfamw3WnhwejZubTNwWU9RYUhaVUVuUVQtRWZGZl9hMGdvWjZsUEU4MG5RME5B?oc=5" target="_blank" rel="noopener">Qwen-Image-3.5 实测 16 轮稳定 百轮待验证</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Qwen-Image-3.5 的增量信息有三块。AI Game Dev 的 Ivan Murzak 经 fal.ai 完成首个独立实测，两张游戏美术图各连改 16 轮，consistent_edit 开启时房间图的货架与狮头区域零像素变化，游侠脸部 98.95% 像素不变，默认模式平均色漂达 37.2 和 35.0 且第 8 轮起出现可见噪点与假色，外溢案例包括换门垫连带删木台阶、银胸针请求把皮带扣变银。阿里数据政策写明提示词与输出默认留存最多 30 天，安全审核拦截内容最长保存 2 年。榜单方面，Artificial Analysis 图像编辑榜列第五（Elo 1196、6104 个样本），Arena 编辑榜 1481 分落后榜首 GPT-Image-2.5 Sunburst 36 分，均为 Tech Times 援引口径。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>独立实测第一次给百轮一致性主张补上第三方数字。16 轮内 consistent_edit 的区域锁定成立，默认模式从第 8 轮起肉眼可见劣化，开不开这个开关直接决定多轮编辑的可用性。留存条款把默认 30 天与拦截内容最长 2 年写清，处理敏感图的团队需要据此评估上传风险。榜单位置处在头部行列但落后榜首，多轮稳定性仍是榜单没有覆盖的空白。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>昨日已报道 Qwen-Image-3.5 的发布本体，本篇只讲新进展。首个第三方实测已经出现，AI Game Dev 的 Ivan Murzak 经 fal.ai 对两张游戏美术图各连改 16 轮，把每轮输出回填为下一轮输入。consistent_edit 开启时，房间图的货架与狮头区域零像素变化，游侠脸部保持 98.95% 像素不变。默认模式差距明显，0 到 255 色阶的平均色漂在两张图分别达到 37.2 和 35.0，第 8 轮起出现可见噪点与假色。一致性模式也有外溢，把门垫换成地毯的请求连带删掉一块木台阶，请求银胸针的结果把皮带扣也改成了银色。Murzak 自己交代了边界，他只测了两张图且每个设置只跑一轮，止步 16 轮，官方 100 轮主张未经验证，这份实测无法用来证实或证伪。</p>
+<p>数据政策方面，阿里默认留存提示词与输出最多 30 天，被安全审核拦截的内容最长保存 2 年。模型仅托管提供，处于中国情报法义务的争议框架之下，法律层面本篇不展开。</p>
+<p>榜单补上了对照。Tech Times 援引的口径显示，Artificial Analysis 图像编辑榜把该模型排在第五，Elo 1196，6104 个样本。Arena 编辑榜给出 1481 分，落后榜首 GPT-Image-2.5 Sunburst 的 1517 分 36 分。两个榜单衡量的都是单轮编辑下的人类偏好，几十轮之后的漂移没有任何榜单覆盖。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>本篇为昨日 Qwen-Image-3.5 发布报道的续闻，写入发布后新增的信息，包括 Ivan Murzak 经 fal.ai 两图各 16 轮的实测数字与外溢案例、默认留存 30 天与拦截内容最长 2 年的数据政策细节、以及 AA 与 Arena 编辑榜得分对照，属对已发布事件的实质性补充，判为 significant_update。</div>
+            <div class="tags-row"><span class="tag">Qwen-Image-3.5</span><span class="tag">图像编辑</span><span class="tag">独立实测</span><span class="tag">数据留存</span><span class="tag">基准排名</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxNTHE0NldwaTNQTS1xTkNqb0I1SThsSllMdU1TWGg0YURDRURkYmpESlkyb1RxbVVpYkppdmFrQThVMG43Yy1nVHJNYlFfYlpqVDVDVkMzblRTX2hRenFZNHBiUlllbVYtVjNUZFVnWGkzN1VWOHlSRkQ0WndsbnBHYngtS2UwbE45N0J6TWVrSVd6OGtUWVVvOFN4Z21ZSGhVMFc4QkFNVlJjZG1LaUFpU2lfamw3WnhwejZubTNwWU9RYUhaVUVuUVQtRWZGZl9hMGdvWjZsUEU4MG5RME5B?oc=5" target="_blank" rel="noopener">Source <span class="domain">news.google.com</span></a>
+<a class="ext-link" href="https://news.google.com/search?q=Alibaba+Launches+Qwen-Image-3.5+AI+Image+Editor" target="_blank" rel="noopener">Coverage <span class="domain">news.google.com</span></a>
+<a class="ext-link" href="https://techtimes.com/articles/333210/20261231/alibaba-launches-qwen-image-35-ai-image-editor-100-edit-stability-opt-excludes-transparency.htm" target="_blank" rel="noopener">Fetched source <span class="domain">techtimes.com</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen Image 3.5: 100 Edits, $0.012 Image (2027)</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=a7u_I1IkbM8" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Qwen-Image-3.5: 100+ Edit Rounds, 1481 Arena Score | explainx.ai Blog</div>
+                        <div class="source-url"><a href="https://explainx.ai/blog/qwen-image-3-5-alibaba-100-round-image-editing-rgba-10-references-arena-1481-hosted-only-december-2026" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">阿里 Qwen-Image-3.5 发布：百轮编辑不走样、10 张参考图合成、原生透明底，2K 输出 0.024 美元/张 - 造码青年</div>
+                        <div class="source-url"><a href="https://www.zaomatools.com/posts/p/qwen-image-35-consistent-editing-rgba-api-pricing" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -766,28 +1160,6 @@ body {
                     <div class="source-info">
                         <div class="source-title">Qwen Image 3.5: Price, Access and the 100-Edit Claim</div>
                         <div class="source-url"><a href="https://felloai.com/qwen-image-3-5" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">阿里巴巴发布支持多轮连续图像编辑的 Qwen-Image 3.5 模型 | Gate 新闻</div>
-                        <div class="source-url"><a href="https://www.gate.com/zh/news/detail/alibaba-releases-qwen-image-35-model-supporting-multi-round-continuous-26575077" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Alibaba Ships Qwen-Image-3.5 With A Bet On Edit Stability | LLMs Blog</div>
-                        <div class="source-url"><a href="https://www.llms.blog/posts/alibaba-ships-qwen-image-3-5-with-a-bet-on-edit-stability" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -797,8 +1169,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Qwen Image 3.5 vs Qwen Image 3：乗り換えるべき？</div>
-                        <div class="source-url"><a href="https://overchat.ai/ja/ai-hub/qwen-image-3-5-vs-qwen-image-3" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Alibaba releases Qwen-Image-3.5, claiming consistency across more than 100 edits | Superpower Daily</div>
+                        <div class="source-url"><a href="https://superpowerdaily.com/posts/alibaba-releases-qwen-image-3-5-claiming-consistency-across-more-than-100-edits" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -808,25 +1180,26 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-77cd7c0b2483">
-            <div class="article-meta"><span class="rank-badge ">#2</span><span class="category-tag">community</span><span class="score-tag">评分 8.5/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.ycombinator.com/item?id=51123056" target="_blank" rel="noopener">SpaceX 被曝秘密用 Claude 训练 Grok，Musk 回应称占比微不足道</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>《纽约时报》12 月 30 日报道，SpaceX 工程师此前长期秘密使用 Anthropic 的 Claude 模型训练自家聊天机器人 Grok，手法是「蒸馏」，即拿一个模型的回答去训练另一个模型，这种做法违反 Anthropic 的服务条款。Anthropic 高层上月投诉后，SpaceX 切断员工访问，关停了涉及数百人的训练项目。Elon Musk 同日在 X 上回应，称 Grok 用约 130 万亿 token 训练，少量 Anthropic 编程示例无关紧要，并指责《纽约时报》报道半真半假，但他没有直接否认 SpaceX 用了这些模型。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>这件事少见在处置力度。蒸馏在业内普遍存在，条款禁令多数时候停留在纸面，这次 Anthropic 切断访问、关停项目，还拿到了审计 SpaceX 使用其模型情况的权利，等于把条款真正执行了一遍。商业关系也让事情更拧，Anthropic 按 IPO 文件到 2029 年最多要向 SpaceX 支付 1205 亿美元算力费，对手同时是最大客户之一，服务条款和数据归属的边界怎么划，会影响之后所有类似的算力合作。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>今天《纽约时报》、Reuters、Yahoo Finance 等多家媒体同步报道了同一场纠纷。《纽约时报》12 月 30 日发出调查报道，标题叫 How Elon Musk Copied Anthropic's A.I. and Got Caught，大意是 Elon Musk 如何抄用 Anthropic 的 AI 又被抓包。按报道援引现任与前任员工的口径，SpaceX 工程师长期秘密使用 Anthropic 的 Claude 模型输出训练自家聊天机器人 Grok，手法是「蒸馏」。Anthropic 高层上月投诉后，SpaceX 与 Tesla 员工收到通知，对 Claude 的访问「立即禁用」，涉及数百人的 Grok 训练项目随之关停。</p>
-<p>蒸馏指用一个 AI 模型的回答来训练另一个模型，业内用得很普遍，但 Anthropic 和多数同行的服务条款都明文禁止。后续处理上，Tesla 员工数日内恢复了访问，部分 SpaceX 工程师同样恢复，参与训练 Grok 的人被永久切断，Anthropic 还拿到了审计 SpaceX 使用其模型情况的权利。双方今年 1 月已经发生过一次访问切断，之后部分工程师改用个人账号和 Blackbox AI 这类第三方服务绕开限制。《The Information》6 月就报道过 xAI 用 Claude 训练自家的编程智能体。</p>
-<p>消息公布当天，SpaceX 股价早盘跌超 3%，Anthropic 小幅走低。麻烦在于两家互为对手，也互为大客户。Anthropic 今年 5 月签约租用 SpaceX 孟菲斯 Colossus 1 数据中心的算力，那里有超过 22 万块 Nvidia 处理器，为 Claude Code 这类工具新增 300 兆瓦容量；按 Anthropic IPO 文件披露的协议，全部容量交付后每月租金约 31 亿美元，到 2029 年累计支付至多 1205 亿美元。SpaceX 的 AI 部门采用率落后于对手，收入主要来自向 Anthropic、Google 这些竞争者出租数据中心。Musk 7 月在 X 上写过，Anthropic 显然是当前的 AI 领导者。</p>
-<p>Musk 同日在 X 上回应这场纠纷。他写道，"Regarding Grok, we train with ~130 trillion tokens. Some microscopic number of Anthropic coding examples is irrelevant"，意思是 Grok 用约 130 万亿 token（词元，模型读取文本的基本单位）训练，其中少量 Anthropic 编程示例无关紧要。他指责《纽约时报》half-truths and outright lies（半真半假与彻头彻尾的谎言），但没有直接否认 SpaceX 用 Anthropic 模型训练 Grok。按他的说法，他因一场涉及 tainted data（被污染数据）的纠纷短暂切断了两家公司的访问，他认为使用别家 AI 工具不该改变 SpaceX 或 Tesla 数据的归属；纠纷数日内解决，与 Anthropic 的关系「非常积极」。他还提到，Tesla 上周刚与 Anthropic 签订长期协议。</p></div></details>
+<div class="article-card" data-id="raw-25428c4b5c88">
+            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 6.6/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" target="_blank" rel="noopener">MiniCPM-o 5.5 全双工 Agent 权重开源，端侧可跑</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>OpenBMB 在 HuggingFace 开源 MiniCPM-o 5.5 权重，许可证为 Apache License 2.0。模型采用 35B-A3B MoE 架构，模型卡称其为全球首个原生全双工全模态 Agent 模型，把实时音视频感知、语音生成、推理和工具执行交错在同一条时间线上，全双工从对话扩展到自主工具调用。模型页 12 月 28 日创建，本周上架，今日进入抓取窗口。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>开源与端侧路线拿到一份完整样本。LES 2.0 把内存占用从 42.4 GiB 压到 7.58 GiB、P95 帧级决策延迟降到 0.88 秒，M4 iPad 跑实时本地全双工成为现实；权重覆盖 BF16 到 INT4 多种格式并配 Day-0 多芯片适配，本地部署全双工 Agent 的硬件门槛明显下降。同一天阿里 Qwen 以托管 API 上线全双工语音全家桶，托管与开源两条路线同日亮牌，开发者在两条完整路线之间有了直接对照。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>OpenBMB 把 MiniCPM-o 5.5 的权重放上 HuggingFace，许可证为 Apache License 2.0，模型卡将其定位为全球首个原生全双工全模态 Agent 模型，架构为 35B-A3B 的 MoE。全双工指模型说话的同时持续监听，支持用户随时打断，这款模型把这种交互从对话推进到自主工具调用，模型在持续消费实时音视频流的同时开口说话，穿插推理与工具执行。权重除 BF16 外还提供 GGUF、GPTQ、AWQ 等格式。模型页在 12 月 28 日创建，本周上架，今天进入日报抓取窗口。</p>
+<p>架构核心增量叫 OmniAgent-Flow，由上一代 Omni-Flow 扩展而来，用时分复用（TDM）把连续音视频感知、语音生成、变长推理和工具执行交错排进同一条时间线，工具执行期间模型继续看场景、继续对话，实时跟住用户的打断和意图变化。DuFlex 把全双工行为做成可配置项，开发者通过轻量 harness 设置多模态上下文流、行为提示和工具 schema，无需外部状态机脚手架，就能指定模型盯什么、何时主动开口、输出走语音还是结构化界面。</p>
+<p>端侧落地的关键是 LES 2.0（前瞻专家调度）。它把跨层前瞻专家调度从解码阶段扩展到 prefill，叠加端侧内存与量化优化后，内存占用从 42.4 GiB 降到 7.58 GiB，降幅 82%，P95 帧级决策延迟从 2.28 秒压到 0.88 秒，官方称已在 M4 iPad 上跑通实时本地全双工。前后台并行由 CPM-o Desktop 承担，前台低延迟对话与后台异步长任务解耦，经 AgentBus 和共享内存派发、更新、取消后台任务，不阻塞正在进行的对话，还接入了 Codex、Claude Code 这类外部编码 Agent。</p>
+<p><img alt="MiniCPM-o 5.5 全双工基准雷达图" src="https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/assets/minicpmo5dot5/duplex_radar.png" /></p>
+<p>成绩方面，模型卡给出 Omni-StreamingEval 76.6、FDB v1.5 86.4、FDB v3 60.0，称分别超过 Doubao-Seed-Realtime-1.0 的 61.5、GPT-Live-1 的 80.1 和 Gemini 4 Live 的 59.0，为 100B 参数以下全模态模型中的开源最好成绩。生态上，华为昇腾、Intel、MetaX、Houmo AI 获 Day-0 适配，vLLM、vLLM-Omni、SGLang-Omni、llama.cpp、llama.cpp-omni 可开箱推理。同一天阿里 Qwen 以托管 API 上线全双工语音全家桶，MiniCPM-o 5.5 则用开放权重把同类能力交到开发者本地设备，两条路线在这一天各自亮牌。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史查重为「未出现」。《纽约时报》2026-12-30 首发调查报道，Reuters 电稿与 Yahoo Finance 跟进同日出现，HN 两个讨论帖（26 分、403 分）同日提交，属当天全新事件。</div>
-            <div class="tags-row"><span class="tag">Anthropic</span><span class="tag">SpaceX</span><span class="tag">模型蒸馏</span><span class="tag">Grok</span><span class="tag">行业纠纷</span><span class="tag">服务条款</span></div>
-            <div class="event-aggregation"><div class="event-head">事件聚合 · 5 个来源 · 已合并 2 条候选</div><div class="event-sources"><a class="event-source" href="https://news.ycombinator.com/item?id=51123056" target="_blank" rel="noopener"><span class="event-role">社区讨论</span><span class="event-title">SpaceX reportedly used Anthropic&#x27;s models to train Grok without permission</span><span class="event-domain">news.ycombinator.com</span></a><a class="event-source" href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank" rel="noopener"><span class="event-role">原始发布</span><span class="event-title">SpaceX reportedly used Anthropic&#x27;s models to train Grok without permission</span><span class="event-domain">www.reuters.com</span></a><a class="event-source" href="https://finance.yahoo.com/technology/ai/articles/spacex-covertly-used-anthropic-ai-165400431.html" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">SpaceX reportedly used Anthropic&#x27;s models to train Grok without permission</span><span class="event-domain">finance.yahoo.com</span></a><a class="event-source" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYkVObThZazRSTzI4YmYyY2ZhdmI0Ny1OS2QtMlF4MWthRXYyMXJ1SlZPU2llU3pXc05waGhaOXhSRURSUzhRTjh0SXdaYk15SFFPSFhKN2RTa1E1YTZYakJvSlpmZ19FN3FfeVgzcmUxaVRCY01temRnNUg1U0VJb2xUWEstZ3RhaHFqRUU4NHhZS09ncElWal9ycExuVVRVejNBUURVTUNsU2tyZUtTYXVwajQ3VnNMNzl3cUVtTUd4bFY2YkhiTmpVTU9vZ1BOcUxtZmhURWU?oc=5" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">SpaceX stopped using Anthropic&#x27;s AI to train Grok after getting caught, NYT reports - Yahoo Finance</span><span class="event-domain">news.google.com</span></a><a class="event-source" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPOGU0OFkwd29QRjd0blh2REdMOC1sZGItYWcyeU02NlZ3OEdWaHZIbU9DOUE3ZzZSa3k1Tm9EdGMtUm9JLVdiTDhVaE1IazFWc001WnJ5enl5c3V4ZnhpX2FHQmlFanJyc1NwaXpabVVMV3dIcWplRmdZemdxWmlUTUtKaXNxanFhMDhSMEdfRjF5WjVMRXhaYTgyOEQ1ZmxucVg1UHNGWHNuNXhCWkx0NS04VHVzNzRSYWlEN2J4SWUwU3Bw?oc=5" target="_blank" rel="noopener"><span class="event-role">媒体/作者报道</span><span class="event-title">Musk says he cut off Anthropic at SpaceX, Tesla over &#x27;tainted data&#x27; dispute - Reuters</span><span class="event-domain">news.google.com</span></a></div></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>模型卡将 MiniCPM-o 5.5 定位为全球首个原生全双工全模态 Agent 模型，OmniAgent-Flow、DuFlex 与 LES 2.0 为本版新增的架构和推理能力，权重连同多种量化格式与多芯片适配同步首发，属于新能力类别的首次开源发布，达到 genuinely_new。</div>
+            <div class="tags-row"><span class="tag">开源模型</span><span class="tag">全模态</span><span class="tag">全双工</span><span class="tag">端侧推理</span><span class="tag">AI Agent</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/openbmb/MiniCPM-o-5_5" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">馬斯克陣營爆AI蒸餾爭議：SpaceX員工Claude權限遭停用，Grok訓練專案喊停 — BigGo 財經</div>
-                        <div class="source-url"><a href="https://finance.biggo.com.tw/news/53ef5fe8-59f6-4ef3-ad44-5c1e5fbab202" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">面壁智能正式开源 MiniCPM-o 5.5 全双工全模态智能体模型 | AI Daily Beacon</div>
+                        <div class="source-url"><a href="https://ai-daily-beacon.up.railway.app/en/article/2026-12-30-minicpm-o-5-5-a433f674a3" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -836,8 +1209,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Grok vs Claude どっちがいい？2026 | Grok AI完全攻略ガイド</div>
-                        <div class="source-url"><a href="https://musclelove-777.github.io/grok-ai-guide/articles/grok-vs-claude-which-is-better-2026.html" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">概览 — MiniCPM-V & o Cookbook</div>
+                        <div class="source-url"><a href="https://opensqz.github.io/MiniCPM-V-CookBook/site/zh/o5.5/overview.html" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -847,204 +1220,58 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">xAI介绍Grok 4.7的更长时程训练，并公布多小时任务结果 — FCMO AI</div>
-                        <div class="source-url"><a href="https://fcmo-ai.github.io/FCMO-AI-Newsletter/zh/2026/10/11/xai-describes-grok-4-7s-longer-horizon-training-and-reports-multi-hour" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">https://api.github.com/repos/OpenBMB/MiniCPM-o/commits/main</div>
+                        <div class="source-url"><a href="https://api.github.com/repos/OpenBMB/MiniCPM-o/commits/main" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
                         <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">收到 Anthropic 蒸馏指控怎么办？24 小时应对指南</div>
-                        <div class="source-url"><a href="https://hifox.com/blog/anthropic-distillation-accusation" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">他偷你的答案？你在偷看他？——从模型蒸馏事件看AI⾏业最⼤的罗⽣⻔ - InfoQ</div>
-                        <div class="source-url"><a href="https://www.infoq.cn/article/sHLC9hQ98oymbQaMWFdA" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-89cf52738a1b">
-            <div class="article-meta"><span class="rank-badge ">#3</span><span class="category-tag">tools</span><span class="score-tag">评分 8.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener">Google 开源 SpannerCG 代码图，官方称最多省一半 token，第三方实测好坏参半</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Google Cloud 开源了 SpannerCG，一个给 AI 编码智能体用的代码图索引器和 MCP 工具，版本 0.1.19，MIT 许可，列出 34 种语言。它把代码库里的符号、调用和引用存进 Google 的 Spanner 数据库，平台团队建一次图，全团队共用，智能体用 spannercg_explore 这一个工具查询源码、调用链和依赖方，不必逐个翻文件。Google 团队称智能体常把 40% 到 60% 的轮次和 token 花在找代码上，并自报最多能减 50% token、65% 工具调用，该数字出自内部 A/B 测试，尚无独立验证。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>AI 编码工具的开销有很大一块烧在重复定位代码上，Google 把这个比例说成 40% 到 60%，如果一张共享代码图真能压住这块，等于给全团队的智能体用量降本。共享二字是 SpannerCG 区别于本地索引工具的地方，同一张图能让智能体回答从未 clone 过的仓库的问题，单机工具给不了这个能力。反方证据同样要紧，第三方实测显示默认配置在单人仓库上可能反而更贵，图的增量同步要靠持续集成流程持续喂养，所以它眼下首先是平台团队评估的基建选项，个人开发者装上它未必划算。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Google 团队给过一个说法，编码智能体常把 40% 到 60% 的轮次和 token 花在同一件事上，找代码。Google Cloud 开源了针对这件事的 SpannerCG，一个代码图索引器加 MCP 工具，版本 0.1.19，MIT 许可，列出 34 种语言。它把代码库里的符号、调用和引用存进 Google 的分布式数据库 Spanner，一个团队索引一次，每个工程师的智能体读到的都是同一张图。智能体的查询靠 spannercg_explore 一个工具完成，返回相关源码、调用链和依赖方，还能回答工程师从未 clone 过的仓库里的问题。项目改自 Colby Mchenry 的 MIT 开源项目 CodeGraph，原项目把索引放在单机 SQLite 里，SpannerCG 把同一个思路搬到了共享数据库上。</p>
-<p>建图交给平台团队，分三步走。先跑 census 挑出要索引的文件，再由 index 建好图并发布，之后的 sync 只推送变更过的文件，通常挂在持续集成流程上自动触发，也就是说这张图需要长期维护，责任落在平台团队头上。在 Spanner 的表结构里，符号是节点，引用是边，找调用方从翻文件变成沿边遍历。引用默认按名称尽力匹配，把构建产出的 SCIP 文件喂进去可以升级成编译器级确认，Django 上的一项外部测试里解析率从 59% 提到 97%。</p>
-<p>Google 的成绩单要打折听。最多减少 50% token、65% 工具调用，出自内部 A/B 测试，对象是开源仓库，原帖没公布仓库名、模型和运行次数，也承认节省幅度随代码库、语言、推理力度和智能体外壳（harness，模型外面那层调度软件）浮动，这个 50% 目前只是官方宣称。第三方实测明显更冷。dev.to 上工程师 Rumen Dimov 发表基准文章《I Benchmarked Google's SpannerCG on Real Codebases》，在自己仓库的两个项目上做了对照，默认配置的 SpannerCG 让 Claude Code 在一个 140 文件的 TypeScript/React/Supabase 项目上 token 反而多花 11.9%，成本多 7.4%，主因是安装附带的首轮提示钩子按模糊匹配把一个 300 多行的无关脚本塞进对话开头；同一个工具装在 Antigravity 里测 78 文件的 Python 项目，token 只省 11.2%，离 50% 很远，他测完把 SpannerCG 卸了个干净。另外两组独立测试同样参差，Max Nardit 用 Sonnet 5.5 跑 72 次 Claude Code 会话，6 个任务只有 1 个 token 下降（降 52%），一个 Django 问题反多花 79%；TadadakCode 测一个调用链问题，工具调用从 17 次降到 8 次，token 却从 232K 涨到 250K。这些测试规模都小，又在本地环境做，没碰 Google 真正瞄准的多仓库共享一张图的场景。</p>
-<p>部署和价格是另一道门槛。代码免费，提供 Antigravity、Claude Code、Codex 插件，其他 MCP 智能体走 CLI，npm install -g @google-cloud/spannercg 装完执行 spannercg connect 即可，CLI 需要 Node.js 22.16 以上。全团队共用一张图要开 Spanner Enterprise 实例，默认 1 到 3 个节点自动伸缩，Iowa 区算力每节点小时 1.23 美元，单节点跑满 730 小时一个月约 898 美元，还不含存储。个人可以在 Spanner Omni 的 Docker 镜像里试用，建议 4 vCPU 加 16 GB 内存，仅限非生产用途免费，Omni 文档写明 4 vCPU 及以下的单服务器不过期，Google 帖子里另提过 90 天。同类工具里，CodeGraph 本体留在本机 SQLite，自报 7 个仓库平均省 62% token、88% 工具调用，GitNexus 和 Serena 也各有位置，只是各家自报数字用的仓库、模型、问题都不同，没法直接比较。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>Google Cloud 首次将 SpannerCG 对外开源（MIT 许可，版本 0.1.19，列出 34 种语言），并提供 Antigravity、Claude Code、Codex 插件与 npm 包 @google-cloud/spannercg。它基于 Colby Mchenry 的 MIT 项目 CodeGraph（本地 SQLite 索引）改造，把单机索引迁移到共享 Spanner；新增 SCIP 文件支持以获得编译器级引用解析（某 Django 外部测试中解析率从 59% 提升到 97%），并给出 Spanner Enterprise 按 $1.23/节点·小时计费、Omni Docker 免费非生产使用的部署方案。</div>
-            <div class="tags-row"><span class="tag">AI 编程</span><span class="tag">开源工具</span><span class="tag">Google Cloud</span><span class="tag">MCP</span><span class="tag">编码智能体</span><span class="tag">代码图</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">SpannerCG 2026: Google's MCP code graph for coding agents</div>
-                        <div class="source-url"><a href="https://xerj.org/science/spannercg" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Spanner code graphでエージェントの再読込を共有索引にする</div>
-                        <div class="source-url"><a href="https://suwa-sh.github.io/zenn-contents/articles/google-cloud-spanner-graph-p3_20261220" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Google SpannerCG: Code Graph Indexer & MCP Tool</div>
-                        <div class="source-url"><a href="https://aitrotools.com/tool/google-spannercg-code-graph-mcp" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Google Cloud’s SpannerCG Brings Graph-Based Code Intelligence to AI Coding Agents – After the vibe</div>
-                        <div class="source-url"><a href="https://www.afterthevibe.com/blog/2026/12/google-clouds-spannercg-brings-graph-based-code-intelligence-to-ai-coding-agents" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">🕸️ SpannerCG: grep 대신 코드 그래프로 에이전트 토큰을 최대 50% 아낍니다</div>
-                        <div class="source-url"><a href="https://fornewchallenge.tistory.com/entry/%F0%9F%95%B8%EF%B8%8F-SpannerCG-grep-%EB%8C%80%EC%8B%A0-%EC%BD%94%EB%93%9C-%EA%B7%B8%EB%9E%98%ED%94%84%EB%A1%9C-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%ED%86%A0%ED%81%B0%EC%9D%84-%EC%B5%9C%EB%8C%80-50-%EC%95%84%EB%82%8D%EB%8B%88%EB%8B%A4" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-c1167a2c4fa8">
-            <div class="article-meta"><span class="rank-badge ">#4</span><span class="category-tag">tools</span><span class="score-tag">评分 7.5/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBjQ1QxWWVKT1BUQ25lRWFsVW56S0M2bE1CWDB6VHV0dFNGM3pvVF9fTVpIVG44UUczakdpVm80Sm8zMnowUlhhaGFHeEtrV05oejhPdGp5cXg2Rzhua1hNMlVMSkdCY01RRGItTks1STcxV19RR0FvTEF1bw?oc=5" target="_blank" rel="noopener">Qwen Code 试水 Swarm 多会话编排，默认关闭</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>开源编程智能体 Qwen Code 发布 v0.35.0。新版本加入 Swarm 多会话编排，把多个会话交给一个后台守护进程统一调度，并在网页端的 Web Shell 里提供实时面板。这个功能由 experimental.swarm 设置控制，默认关闭，要手动开启才生效。同版更新还包括排队消息的立即投递、SKILL.md 草稿的可回滚安装、空闲运行时的释放，官方确认无已知破坏性变更。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>编码智能体大多一次只跑一个会话，任务多了只能靠人自己开窗口来回切。Swarm 把多会话调度收进产品里，官方虽然只给了实验形态，配套的东西却一起做了，包括消息中途插队和技能草稿回滚。这些细节摆出了多会话真正落地要补的课，也给日后默认开启留了口子。对靠命令行写代码的开发者来说，单会话照常够用，多会话等它走出实验阶段再上不迟。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>开源编程智能体 Qwen Code 发布 v0.35.0，更新清单里最显眼的是 Swarm 多会话编排。它藏在 experimental.swarm 设置后面，默认关闭，需要用户手动打开。开启后，多个会话交给守护进程统一调度，网页端的 Web Shell 里会多出一个实时面板，各会话动向一目了然。官方注明开关即时生效，不用重启守护进程。remio 的报道直接把 Swarm 写进标题，当作这次更新的主角。</p>
-<p>多会话要用起来，缺不了配套的调度细节，这版一次补了几块。排队中的消息新增 Send now 和 Send all now 两个按钮，点下去会打断正在生成的模型输出，把消息在当轮中途送达。子会话的跟进任务最多同时跑四个，排队里的发送可以叫停，不影响正在进行的那一轮。本地服务状态里新加了 Runtime 资源视图，空闲运行时可以单个释放，也能按工作区批量清理。</p>
-<p>技能系统这版也在收紧。模型自己学习到的 SKILL.md 草稿，安装改成受控操作，装了什么、动了哪里都可审计，装完可以回滚，内容经服务端渲染并带安全拦截。给匿名克隆公共 GitHub 仓库准备的 Clone 任务同样默认关闭，附带实时出站流量跟踪和硬配额。</p>
-<p>稳定性和体积也有交代。官方确认此版本无已知破坏性变更。CLI 与 worker 的打包做了压缩，解包后少占 27.24 MB，每个 CLI 压缩包下载省 2.80 MB。Qwen 系列模型改用本地 Qwen3 分词器，token 计数更接近实际消耗，上下文明细也对齐了真实请求。</p>
-<p>整体看，Qwen Code 把多会话协作从想法推进到了可开关的功能，但从 experimental.swarm 这个命名看，官方自己也把它归入试验品，默认关闭就是在给普通用户设门槛。愿意踩坑的开发者可以打开开关跟着迭代，生产环境建议先观望，等它走出 experimental 再说。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>写作包未提供历史查重匹配，Qwen Code v0.35.0 为官方当日发布的全新版本更新，按全新事件处理。</div>
-            <div class="tags-row"><span class="tag">Qwen Code</span><span class="tag">多智能体协作</span><span class="tag">编码智能体</span><span class="tag">开源工具</span><span class="tag">实验特性</span></div>
-            <div class="links-row"><a class="ext-link" href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBjQ1QxWWVKT1BUQ25lRWFsVW56S0M2bE1CWDB6VHV0dFNGM3pvVF9fTVpIVG44UUczakdpVm80Sm8zMnowUlhhaGFHeEtrV05oejhPdGp5cXg2Rzhua1hNMlVMSkdCY01RRGItTks1STcxV19RR0FvTEF1bw?oc=5" target="_blank" rel="noopener">Source <span class="domain">news.google.com</span></a>
-<a class="ext-link" href="https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0" target="_blank" rel="noopener">Rescued full text (webReader) <span class="domain">github.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Qwen Code Releases v0.35.0: Daemon-First Multi-Session Swarm Panel, Mid-Turn Queue Interruption, and Reversible SKILL.md Workspace Rollback — AICoder</div>
-                        <div class="source-url"><a href="https://aicoder.com/news/news-20261230-qwen-code-v0-35-0-swarm-panel-mid-turn-send-skill-rollback" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Qwen Code v0.35.0、実験的Swarmで複数エージェントを監視・割り込み可能に - Dev & Gadget Note</div>
-                        <div class="source-url"><a href="https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Qwen Code v0.35.0 Adds Experimental Swarm | remio</div>
-                        <div class="source-url"><a href="https://www.remio.ai/articles/qwen-code-v0-35-0-adds-experimental-swarm" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">I Ditched Claude Code and Now Using Open Source Qwen AI for Real Sysadmin Work</div>
-                        <div class="source-url"><a href="https://itsfoss.com/qwen-code-sysadmin-tasks" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Feature Request: Port Dynamic Workflows / Ultracode from Claude Code 2.1.160 · Issue #4721 · QwenLM/qwen-code · GitHub</div>
-                        <div class="source-url"><a href="https://github.com/QwenLM/qwen-code/issues/4721" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
                         <span class="badge official">官方</span>
                     </div>
                 </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">MiniCPM-o 5.5 開源：邊看邊聽還能插話，個人電腦跑得動嗎？</div>
+                        <div class="source-url"><a href="https://www.youtube.com/watch?v=F1hyH39OxaY" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">面壁智能开源 MiniCPM-o 5.5 全双工多模态模型 | AI Daily Beacon</div>
+                        <div class="source-url"><a href="https://ai-daily-beacon.up.railway.app/en/article/2026-12-29-minicpm-o-5-5-bc12e5703a" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-cbb9f8e25f6f">
-            <div class="article-meta"><span class="rank-badge ">#5</span><span class="category-tag">industry</span><span class="score-tag">评分 7.2/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener">FBI 调查 Gemini 代码失窃案，权重是否被窃尚未证实</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>FBI 正在调查一起针对 Google 的网络攻击。攻击者在 2026 年 12 月 24 日至 25 日利用一个漏洞并借助 Google 员工的凭证，潜入托管 Gemini 模型的独立云测试环境，拿走了 11 月刚发布的 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两个模型的代码副本。Google 在 12 月 29 日公开披露并向美国证券交易委员会（SEC）备案，把事件定性为「重大网络安全事件」，《金融时报》12 月 30 日报道 FBI 已介入，正与 Google 合作调查。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>两个 11 月刚发布的模型代码外流，攻击者可能借此研究 Google 构建和部署前沿模型的方式。Google 把事件向 SEC 备案并定性为「重大网络安全事件」，说明公司层面也认定此事够得上重大标准。真正的悬念在权重，权重是决定模型输出的数值参数，价值极高，一旦落入攻击者手中，构成的安全风险会远超 Google 一家，只是截至目前这仍停留在社区猜测，没有任何证据证实。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>据《金融时报》援引知情人士的说法，FBI 正在调查针对 Google 的一起网络攻击。攻击发生在 2026 年 12 月 24 日至 25 日，入侵者利用一个漏洞并借助 Google 员工的凭证，潜入了托管 Gemini 模型的独立云测试环境，带走了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两个模型的代码副本。Google 在 12 月 29 日发布披露博客，并向美国证券交易委员会（SEC）备案，把事件定性为「重大网络安全事件」，公司称正与执法部门合作追查攻击者。12 月 30 日，FBI 介入的消息见报。</p>
-<p><img alt="Google Gemini 资料图" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&amp;strip=all&amp;crop=0%2C0%2C100%2C100&amp;w=2400" /></p>
-<p>被窃走的到底是什么，目前没有答案。失窃范围未获确认，Google 也没有回应 The Verge 关于具体失窃物的问询。X 和 Reddit 上已经有讨论把事态往最坏处猜，认为丢的可能不止代码，严重起来会到模型权重那一层。Google 在披露声明里的口径是，安全团队已阻断攻击者对测试环境的访问，没有发现模型被篡改或内部人员参与，客户、用户和训练数据也未见未授权访问的迹象，包括未发布的下一代模型在内的其他模型没有被接触的痕迹。</p>
-<p>Google 在披露博客里还提到，已经观察到多起试图访问、蒸馏或外泄 AI 模型代码的尝试，目标不止它一家，并呼吁整个行业通过共享威胁情报、协同防御一起抬高攻击门槛。</p></div></details>
+<div class="article-card" data-id="raw-734c8aa3dd4a">
+            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">community</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">minor_update</span></div>
+            <h2><a href="https://news.ycombinator.com/item?id=51130664" target="_blank" rel="noopener">Gemini Flash 主力档 API 价格 1 月 1 日起翻倍</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>从 1 月 1 日起，Gemini 3.8 Flash 与 3.6 Flash 的付费 API 价格翻倍，输入价从每百万 token 0.75 美元涨到 1.50 美元，输出价从 3.75 美元涨到 7.50 美元。缓存、Batch、Priority 与 Gemini 3.8 TTS 模型同步翻倍，Flash-Lite 暂不调整。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>Gemini Flash 是 Google API 的主力档，账单翻倍直接落在按 token 计费的应用上。价格提前数月公布，新价又与 Hydrogen、Helium 持平，争论因此集中在促销到期与圈养用户两种判断之间，判断不同，应对也不同，留在原地消化成本，或者迁去别的模型。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>新年第一天，Google 兑现了挂在定价页上数月的预告，Gemini 3.8 Flash 和 3.6 Flash 的付费 API 价格翻倍，输入从每百万 token 0.75 美元涨到 1.50 美元，输出从 3.75 美元涨到 7.50 美元，同一批调整还覆盖缓存、Batch、Priority 和 3.8 TTS 模型，Flash-Lite 这次没有动。</p>
+<p>同款调整早有先例，Gemini 4 Carbon 和 Argon 在 12 月 1 日就执行过翻倍。帖主 jansan 感慨模型照旧、代码照旧，账单却翻了一倍。asa123 发现新价正好与 Hydrogen、Helium 持平，shlewis 认为这等于让 Helium 和已退役的 Hydrogen 接过 Flash 档的位置。</p>
+<p>评论区的解释分成两派。mattmaroon 认为这本就是促销价，促销价在 1 月 1 日到期的事很常见，ChildOfChaos 补充说原价一直清楚写在那里，而且提前很久就公布了。shevy-java 则认为用户还处在被低价养熟的阶段，真正的收割在后面。brookst 不接受圈养论，他反问在切换成本接近零、供给者众多的市场里圈养如何成立，esseph 回应说企业靠长期合约采购模型，受监管的行业换模型要过安全审查和法务审查，成本并不低。</p>
+<p>用户已经在换。yomismoaqui 说自己从 Flash 1.5 时代一路用过来，最近迁去了 DeepSeek 4.1 Flash，模型够用，又快又便宜。mbreese 提供了一个成本视角，Google 大概也想借涨价催促旧模型退场，把固定服务成本摊到仍在使用的那部分 token 上。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史查重 0 条匹配，此前日报未报道过这起 Gemini 代码失窃事件。本条新增量为 FBI 介入调查这一进展，以及 Google 官方声明的具体口径（未发现模型篡改、内部人员参与或客户/用户/训练数据未授权访问），deep_read 判定 genuinely_new，按新事件正常入选，无需降级。</div>
-            <div class="tags-row"><span class="tag">Google</span><span class="tag">Gemini</span><span class="tag">FBI</span><span class="tag">网络安全</span><span class="tag">模型权重</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener">Source <span class="domain">www.theverge.com</span></a></div>
+            <div class="history-note"><span class="label">📌 新增量：</span>涨价日期数月前就挂在定价页，Carbon 与 Argon 已于 12 月 1 日先执行同款翻倍，今天只是生效日加上年末的社区集中讨论；新增信息主要是 HN 的 12 条评论，包括新价与 Hydrogen、Helium 持平、部分用户迁往 DeepSeek 4.1 Flash、企业长约下的切换锁定等，没有新的产品或能力变化。</div>
+            <div class="tags-row"><span class="tag">Gemini</span><span class="tag">Google</span><span class="tag">API 定价</span><span class="tag">模型选型</span><span class="tag">DeepSeek</span></div>
+            <div class="links-row"><a class="ext-link" href="https://news.ycombinator.com/item?id=51130664" target="_blank" rel="noopener">Source <span class="domain">news.ycombinator.com</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">FBI investiga código-fonte roubado do modelo Gemini 4 do Google, classificado como crítico pela SEC | Gate News</div>
-                        <div class="source-url"><a href="https://www.gate.com/pt-br/news/detail/fbi-investigates-stolen-google-gemini-4-model-code-marked-critical-by-sec-26583900" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Gemini 3.8 Flash pricing doubles on 1 January 2027 | Creuto Blog</div>
+                        <div class="source-url"><a href="https://creuto.com/gemini-3-8-flash-pricing-january-2027" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1054,8 +1281,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">@tessaron_news on Instagram: "MAJOR DEVELOPING: On December 29, 2026, the FBI reportedly launched an investigation into a cyberatt…"</div>
-                        <div class="source-url"><a href="https://www.instagram.com/p/Dhi-A17Toyo" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Gemini 3.8 Flash Pricing: $0.75/$3.75 Until Dec 31</div>
+                        <div class="source-url"><a href="https://www.layer3labs.io/guides/gemini-3-8-flash-pricing" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1065,44 +1292,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">FBI 調查 Google 的 Gemini 4 程式碼遭竊案（12 月 24-25 日） | Gate US</div>
-                        <div class="source-url"><a href="https://www.gate.com/zh-tw-us/news/detail/fbi-investigates-googles-gemini-4-code-theft-on-december-24-25-17972237" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-bee4f7b4f5c9">
-            <div class="article-meta"><span class="rank-badge ">#6</span><span class="category-tag">announcements</span><span class="score-tag">评分 7.0/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://engineering.salesforce.com/claude-beyond-code-generation-architecting-autonomous-engineering-at-scale/" target="_blank" rel="noopener">Salesforce 披露 3000 人开发者的自主工程框架</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>Salesforce 在官方工程博客的 Engineering Energizers 问答栏目里，由首席架构师 Billy Ma 首次系统披露内部自主工程框架 EngOS 的架构细节。EngOS 基于 Claude 编排超过 3000 个 AI 技能，服务 3000 名开发者，覆盖 Sales Cloud、Marketing Cloud、Revenue Cloud 等多条产品线，负责把产品规格自动转化为生产级代码。初步数据显示 56% 的工作项可自动生成代码合并请求但需人工验证，部分团队自报最高 5 倍生产力提升，首版框架约两周交付。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>企业内部 AI 编码技能堆到几千个之后，真正的难题变成让它们在可重复的自主流程里互相配合。Salesforce 这次给出的样本量足够大，3000 名开发者、3000 多个技能、约 30 个工程系统，属于少见的大规模一手工程记录。它的解法偏克制，用确定性映射、三字段事件载荷和只许同步 API 的约束收窄 AI 的发挥空间，换取执行可预期。对正把 AI 编码从个人提效推向组织级流水线的团队，这份披露提供了工程执行环节的参照，同时要记住它绑定 GUS 工单系统和多云组织结构，是特定环境的产物。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p><img alt="EngOS 文章头图" src="https://engineering.salesforce.com/wp-content/uploads/2026/12/image-a4e35fb6.png?w=890&amp;h=512&amp;crop=1" /></p>
-<p>Salesforce 官方工程博客今天刊出 Engineering Energizers 问答栏目新篇，主角是首席架构师 Billy Ma。他带队交付的东西叫 EngOS（Engineering OS），一个面向 3000 名开发者的自主工程框架，用 Claude 把分散在各产品线的 AI 编码能力编排成可重复执行的流水线。横跨 Sales Cloud、Marketing Cloud、Revenue Cloud 等多条产品线，背后是互不相同的代码库、工程流程和一个超过 3000 个 AI 技能的生态，前期评估和梳理做在前面，首版框架大约两周交付。</p>
-<p><img alt="Salesforce 首席架构师 Billy Ma" src="https://engineering.salesforce.com/wp-content/uploads/2026/12/Billy-Ma.jpg?w=384&amp;h=384&amp;crop=1" /></p>
-<p>初步成效有数字也有前提。56% 的工作项可以自动生成代码合并请求（pull request），但都要经过人工验证；部分团队自报拿到最高 5 倍生产力提升。这些数字由厂商自行给出，尚未经过第三方验证，只代表早期阶段，当成方向性信号比当成成绩单更合适。</p>
-<p>在 Salesforce 的蓝图里，EngOS 是 AI 驱动软件开发生命周期四根支柱中的工程执行支柱，任务是把产品规格变成生产级软件。实现上它是在 Claude 外面加的一层轻量编排壳，由内部工单系统 GUS 做总调度，定位只做编排这一层，仓库里已有的工程能力和 IDE 工具原样保留。</p>
-<p>收敛是整篇访谈信息密度最高的一段。某个云团队最初提交了 72 条工作流，Billy Ma 的团队按要完成的工程任务（功能开发、bug 修复、问题调查）重新划分执行阶段之后，判定 9 条工作流，其中两条为新增，就覆盖了全部 72 个用例。同样的活不必每个云各写一套流程，这是标准化最直接的好处。</p>
-<p>3000 多个 AI 技能由各团队独立开发，本来就没打算互相配合，同类技能可能行为不一，也可能各自管理上下文、自带一套执行路径。EngOS 用三类机制解决互操作，长时运行的技能交给子代理（subagent，与主上下文并行运行的代理实例）执行；自管上下文的技能靠上下文钩子（context hook）按需增删信息；路由类技能干脆把路由逻辑从技能执行里拆出来，映射或技能目录一有变更就重新校验路由。技能正确性每周复核一次。</p>
-<p>跨代码库的上下文管理靠三项封装机制。仓库级委派让仓库里已有的工作流直接复用；持久化配置跨 EngOS 版本保留工程配置，发版不用重配；分支创建、PR 命名这类指令则交给惰性上下文加载，放进按需调用的技能里，主上下文不必堆满无关说明。工程师从 Sales Cloud 切到 Field Service 时，代码库和上下文跟着人走。</p>
-<p>自主执行为什么必须确定性，Billy Ma 的回答很直接。AI 天然不保证固定输入输出，自主工程却要求精确的执行参数，靠 AI 去猜用户意图不够确定。EngOS 把 GUS 工单定为唯一事实源，六个工单字段硬映射到执行行为，负责人字段锁定执行用户，团队字段决定技能、上下文和代码库，状态字段筛出待执行的工单，执行顺序由 Sprint 和优先级排定，工作流类型取自记录类型字段，代码分支则由 Scheduled build 指定。工单写得越清楚，框架跑得越顺，这套系统的成败有一半押在工单质量上。</p>
-<p>架构层更有意思，从需求探索到生产部署和监控的整个工程生命周期被重构成了一个微服务问题，约 30 个专项系统各管一段，覆盖规格生成、上下文增强、代码生成、验证、部署和监控，GUS 担任中央状态机。系统间事件载荷只带三个字段，ticket ID、ticket type 和 status，子系统要更多信息就走确定性 API 查询，Billy Ma 明确建议这类查询别交给 AI 代理。子系统之间只允许同步 API 调用，异步 API 一律禁止，为的是保住松耦合，让每个子系统能独立演进。</p>
-<p>Billy Ma 在访谈末尾没有回避短板。CI（持续集成，代码提交后自动构建验证的基础设施）执行时长按系统不同大约在 4 到 32 小时之间，虚拟工作区容量限制了能并行推进的改动数量。代码生成这边提速，环境供给和验证跟不上，整体工程吞吐照样卡住。他的判断是，AI 生成代码的能力之外，下一个瓶颈更可能出现在基础设施这一侧。</p>
-<p>最后提醒一句，EngOS 长在 Salesforce 的特定环境里，3000 人规模、多云产品线、内部 GUS 系统和 3000 多个存量技能，这些前提多数团队并不具备。这份披露值得读的地方，在于看清一家大型软件公司如何用确定性设计约束 AI 输出的不确定性，把自主执行变成可审计的工程问题。它当不了通用指南，上面那些前提太难凑齐，先看自家工单质量和 CI 底子再说。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现。EngOS 架构细节（72 用例收敛 9 条工作流、三类技能互操作、GUS 六字段确定性映射、三字段事件载荷、禁异步 API）为首次对外系统性披露，此前日报未报道过。</div>
-            <div class="tags-row"><span class="tag">EngOS</span><span class="tag">Salesforce</span><span class="tag">Claude</span><span class="tag">AI 编程</span><span class="tag">工程效能</span></div>
-            <div class="links-row"><a class="ext-link" href="https://engineering.salesforce.com/claude-beyond-code-generation-architecting-autonomous-engineering-at-scale/" target="_blank" rel="noopener">Source <span class="domain">engineering.salesforce.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Claude Beyond Code Generation: Autonomous Engineering at Scale</div>
-                        <div class="source-url"><a href="https://engineering.salesforce.com/claude-beyond-code-generation-architecting-autonomous-engineering-at-scale" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">ModAPI on Instagram: "Gemini 3.8 Flash doubles in price on January 1, 2027 Google's Gemini API pricing page lists new paid…"</div>
+                        <div class="source-url"><a href="https://www.instagram.com/p/DhQ3MN2iXL4" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1112,30 +1303,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Claude for Salesforce in 2026: every route, what it costs, and who it fits | eesel AI</div>
-                        <div class="source-url"><a href="https://www.eesel.ai/blog/claude-for-salesforce" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Salesforce in Claude Boasts Over 70 Skills as It Goes GA | Salesforce Ben</div>
-                        <div class="source-url"><a href="https://www.salesforceben.com/salesforce-in-claude-boasts-over-70-skills-as-it-goes-ga" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Agentforce’s Agent Script: Building Deterministic Control for AI Workflows</div>
-                        <div class="source-url"><a href="https://engineering.salesforce.com/agentforces-agentscript-building-deterministic-control-for-enterprise-ai-workflows" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Gemini Pricing January 2027: The Cost Cliff Ahead</div>
+                        <div class="source-url"><a href="https://me-techtech.com/gemini-pricing-january-2027-guide" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -1145,8 +1314,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Agentforce Deterministic Rendering for AI Agent UX</div>
-                        <div class="source-url"><a href="https://engineering.salesforce.com/how-agentforce-achieves-100-deterministic-rendering-for-ai-agent-ux" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Gemini Flash API Price Doubles on 1 Jan 2027: The Arithmetic</div>
+                        <div class="source-url"><a href="https://stackvaluelab.com/gemini-flash-api-price-increase-january-2027" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -1156,100 +1325,26 @@ body {
                 </div>
             </div>
         </div>
-<div class="article-card" data-id="raw-e9d681eb1bf8">
-            <div class="article-meta"><span class="rank-badge ">#7</span><span class="category-tag">tools</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">old_news</span></div>
-            <h2><a href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank" rel="noopener">模型外软件决定账单，Agent Harness 量化选型指南</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>MarkTechPost 12 月 30 日发表一篇 Agent Harness（智能体运行框架）长篇科普。这类软件包裹在 AI 模型外层，负责把上下文和工具组装起来，给每步操作设置权限关卡，并判断循环何时停止。文章整合了多份量化测量，11 个编码智能体的首轮 prompt 从 1,894 到 31,798 token，并复盘了 Claude Code 2026 年春三处模型外的质量改动。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>选型时多数人只盯着模型跑分，这份数据说明账单主要由外层决定。同样让模型只回一个词，不同 harness 的首轮 prompt 从 1,894 到 31,798 token；同一榜单上分数接近的两个组合，运行成本相差近一倍。这层软件还可能静默变化，Claude Code 2026 年春的质量下滑，三处改动都发生在模型之外，API 未受影响。对天天用编码智能体的人，计价方式和版本锁定都该列入检查清单。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>MarkTechPost 12 月 30 日发布一篇 Agent Harness（智能体运行框架）科普长文。这个术语并不新鲜，2025 年 11 月到 2026 年 3 月间，Anthropic、OpenAI、Mitchell Hashimoto 和 LangChain 已先后把它带热，LangChain 的 Vivek Trivedy 给出公式 agent = model + harness，还留下一句话：“If you're not the model, you're the harness.” 这篇长文的价值在于把散落的量化证据整合成一份选型参考。</p>
-<p>Agent Harness 指包裹模型的那层软件，决定模型每一轮看到什么，提供工具并给每步操作设置权限关卡，最后判断什么时候收手。模型本身只负责建议下一步。</p>
-<p><img alt="模型位于标有循环、工具、校验与上下文的轨道中心" src="https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning.png" /></p>
-<p>成本是这层软件最容易被低估的部分。TestDino 在 2026 年 10 月 8 日测量 11 个编码智能体的首轮 prompt，token 从 Pi 的 1,894 到 Kiro CLI 的 31,798，Claude Code 为 31,480。Systima 的 7 月测试拆解过 Claude Code 首请求，约 32,800 token，其中约 24,000 用来描述 27 个工具。多步任务中重发的对话历史按平方增长，好在 prompt 缓存能大幅摊薄，原文按一份 40 步示例任务测算，输入成本可以从 11.04 美元降到 1.07 美元。</p>
-<p>榜单提供了参照。Terminal-Bench 4.1 截至 12 月 29 日汇集 66 个硬核命令行任务，GitHub Copilot 的 Copilot Fusion 解出 71.2%，完整运行 2000 美元；Claude Code 加 Opus 5.6 解出 70.3%，花了 3700 美元。分数在误差区间内接近打平，成本相差近一倍。原文建议按每个已解决任务的成本计价，把失败运行的费用摊进总数再除以解出任务数，只看单次运行容易误判。</p>
-<p>这层软件也会自己出问题。2026 年春 Claude Code 用户报告质量下滑，Anthropic 复盘出三处模型之外的改动。3 月 4 日，默认推理强度从 high 降为 medium。3 月 26 日起，一个缓存 bug 每轮清空模型此前的推理记录。4 月 16 日，一行 prompt 要求更短回复，一次测试显示 3% 的下降。API 本身未受影响，三处在 4 月 20 日前修复完毕，距首个改动 47 天。原文给的对策是锁定 harness 版本，每次更新前先跑一遍自建测试。</p></div></details>
+<div class="article-card" data-id="raw-8b9417229724">
+            <div class="article-meta"><span class="rank-badge ">#9</span><span class="category-tag">research</span><span class="score-tag">评分 6.8/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/papers/2611.02440" target="_blank" rel="noopener">把 vibe coding 日志变成自家编码智能体评测集</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>arXiv 论文 2611.02440 提出 SessionFarmer，一个把开发者与编码智能体 vibe coding 交互日志自动转成可执行、可复现软件工程评测任务的框架。论文 12 月 26 日发布，12 月 31 日登上 HuggingFace Papers。作者据此建出两个基准，CropChat 覆盖 61 个公开仓库、242 个任务，CropEnterprise 来自企业私有日志。在 CropChat 上评测 12 种 model-harness 配置，最强配置 Pass@1 只有 39.3%。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>团队想评估编码智能体，可复现的任务需要来自自己的仓库和工作流，公开基准替代不了。重度使用 vibe coding 的团队每天都在生产原始素材，只是日志嘈杂、任务边界模糊，一直没法直接用。SessionFarmer 给出一条自动化加工路径，先对齐对话与 commit 历史并合并成 episode，再用闭环校准磨出可靠的测试。最强配置 Pass@1 只有 39.3%，成绩对 harness 和 rollout 方差都敏感，榜单数字未必能迁移到自家环境。对正在纠结换哪个模型、要不要换 harness 的团队，自有评测集是把决策建立在自家代码上的办法。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>认真用了一阵 vibe coding 的团队，本地其实已经攒下大量对话日志和 commit，只是这些记录嘈杂、零碎，跨多轮又跨会话，任务边界很难看清。arXiv 论文 2611.02440 提出的 SessionFarmer 专门处理这个问题，把野生 coding 会话自动收割成自包含、可执行的软件工程评测任务。</p>
+<p>方法分两步走。框架先把对话与 commit 历史对齐，把相关交互合并成 episode，再从合并结果里恢复每个任务的规格和执行环境。评分侧把代码质量 rubric 与单元测试配对，测试经闭环校准迭代精炼。受控实验和专家审计确认，这套流程能产出忠实、不冗余的任务和可靠 verifier。</p>
+<p>产物是两个基准。CropChat 覆盖 61 个公开仓库、242 个任务，CropEnterprise 则来自企业私有日志。作者在 CropChat 上跑了 12 种 model-harness 配置，最强配置的 Pass@1 也只有 39.3%，换个 harness、多跑几次 rollout，成绩还会明显波动。</p>
+<p>时间线上，论文 12 月 26 日发布，12 月 31 日登上 HuggingFace Papers。对 AI 编程方向的读者，这篇的价值在前提本身，评估编码智能体终究要用来自自家仓库和工作流的任务，公开榜单替代不了，而原料每天就躺在团队自己的会话记录里。</p></div></details>
             <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>综述整合非新事件。agent harness 术语在 2025 年 11 月至 2026 年 3 月间已由 Anthropic、OpenAI、Mitchell Hashimoto 和 LangChain 确立并扩散，本文（MarkTechPost 2026-12-30）的价值在把分散的量化证据整合成一份选型参考，包括 TestDino 对 11 个编码智能体的首轮 prompt token 测量（Pi 1,894 至 Kiro CLI 31,798）、Systima 对 Claude Code 首请求约 32,800 token（约 24,000 用于描述 27 个工具）的拆解、Terminal-Bench 4.1 榜单与运行成本（Copilot Fusion 71.2%/2000 美元 vs Claude Code + Opus 5.6 70.3%/3700 美元），以及 Claude Code 2026 年春三处模型外改动的复盘。历史查重结论为未出现，无重复报道冲突。</div>
-            <div class="tags-row"><span class="tag">Agent Harness</span><span class="tag">Claude Code</span><span class="tag">AI 编程</span><span class="tag">token 成本</span><span class="tag">Terminal-Bench</span><span class="tag">工具选型</span></div>
-            <div class="links-row"><a class="ext-link" href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank" rel="noopener">Source <span class="domain">www.marktechpost.com</span></a></div>
-            <div class="sources-box">
-                <div class="sources-header">📋 外部校验依据</div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Google Open-Sources Harness2, a Recursive Agent Harnessing Framework - MarkTechPost</div>
-                        <div class="source-url"><a href="https://www.marktechpost.com/2026/10/18/google-harness2-recursive-agent-harnessing-framework" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Best Open-Source Agent Harnesses for Local LLMs in 2026 - MarkTechPost</div>
-                        <div class="source-url"><a href="https://www.marktechpost.com/2026/09/18/best-open-source-agent-harnesses-for-local-llms-in-2026" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">DeepSeek Harness v0.2 Brings Official Desktop Apps to Its Open-Source Agent Harness - MarkTechPost</div>
-                        <div class="source-url"><a href="https://www.marktechpost.com/2026/10/03/deepseek-harness-v0-2-brings-official-desktop-apps-to-its-open-source-agent-harness" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Agent Harness: What It Is, How It Works & Examples</div>
-                        <div class="source-url"><a href="https://iproyal.com/blog/agent-harness" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">Harness failure modes and recovery strategies | Agents, Tools & Harnesses | Rahul Kashyap</div>
-                        <div class="source-url"><a href="https://rahulkashyap.dev/learn/agents-tools-harnesses/06-harness-failure-modes.html" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">找反证和争议</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge contrarian">反证</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<div class="article-card" data-id="raw-95ec6a4068ab">
-            <div class="article-meta"><span class="rank-badge ">#8</span><span class="category-tag">research</span><span class="score-tag">评分 6.5/10</span><span class="newness-tag">genuinely_new</span></div>
-            <h2><a href="https://huggingface.co/papers/2612.45943" target="_blank" rel="noopener">MemGist 把记忆做进模型本体，4B 自报成绩胜 35B</a></h2>
-            <div class="what-box"><strong>这是什么：</strong>一篇名为 MemGist 的论文提出新的模型记忆方案，12 月 29 日发布在 arXiv，编号 2612.45943。它把长期记忆的管理做进大模型自身的计算，把历史对话压缩成少量记忆 token 的隐状态当工作记忆，需要细节时再按索引取回配对的原文。作者报告，基于 Qwen3.5-4B 的版本在 5 项基准上平均 44.44%，与全上下文的 44.49% 基本持平。这些数字均为作者自报，未经第三方复现，代码与模型权重也还没放出。</div>
-            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>长对话和长期智能体任务会不断积累历史。全塞进上下文，KV cache 越滚越大，推理变慢；压掉细节，关键信息就丢。MemGist 给出的折中是混合表示，用约百倍小的缓存追平全上下文的成绩（作者自报口径）。另一个看点是参数效率，4B 模型在原生记忆方法里排在第一，35B 的 MemT-Nano 只有 32.67%。若复现成立，长任务的推理成本有实实在在的下降空间，但这一步要等代码放出、第三方跑通之后才算数。</div>
-            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>MemGist 是一篇 12 月 29 日发布在 arXiv 的论文（编号 2612.45943），要解决的是大模型在长对话和长程智能体任务里怎么管好记忆。它属于原生记忆路线，即把记忆的存取做进模型自身的计算、可以端到端训练。这条路线已有的方法有两个通病，潜压缩把历史压成隐向量时丢细节，记忆策略又按预设写死、换个场景就不适应，MemGist 针对的就是这两点。</p>
-<p>它的做法是混合两层。历史对话被编进少数记忆 token 的隐状态，充当紧凑的工作记忆；这些隐状态同时是原生索引，模型判断需要细节时，顺着索引取回配对保存的原文。该保留什么由模型自己定，什么时候翻潜记忆、什么时候直接查原文，也由专门的记忆 token 决定。训练先走三阶段监督微调，再用 GRPO 这种强化学习方法打磨记忆策略。</p>
-<p>性能数字全部来自作者自报，未经第三方复现。基于 Qwen3.5-4B 的版本在 5 项基准上平均 44.44%，全上下文基线 44.49%，基本持平，在 LoCoMo 和 LoCoMo-Plus 两项上还反超全上下文；128K 历史下解码从每秒 25.7 token 提到 94.1 token，快 3.66 倍，历史部分的 KV cache（模型为已读内容缓存的中间计算结果）约为全量的百分之一；横向比较里它压过 35B 的 MemT-Nano（32.67%）和 MemOnce（41.38%），排在原生记忆方法第一。</p>
-<p>限制要说在前头。代码和模型权重在 GitHub 标注 coming soon，Hugging Face 上目前 10 个赞，外部讨论还没起来。这些数字能否站住，要等仓库放出、有人复现才算数。</p></div></details>
-            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
-            <div class="history-note"><span class="label">📌 新增量：</span>历史查重结果为未出现。论文 arXiv 2612.45943 于 2026-12-29 上线，MemGist 的混合记忆架构与全部自报基准数字均为首次对外披露，此前日报未报道过该工作。</div>
-            <div class="tags-row"><span class="tag">MemGist</span><span class="tag">LLM 长期记忆</span><span class="tag">原生记忆架构</span><span class="tag">KV cache</span><span class="tag">长上下文</span><span class="tag">论文速报</span></div>
-            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2612.45943" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
+            <div class="history-note"><span class="label">📌 新增量：</span>论文 12 月 26 日发布，12 月 31 日提交到 HuggingFace Papers。SessionFarmer 框架、episode 级合并方法、闭环校准机制以及 CropChat 与 CropEnterprise 两个基准均为首次公开，无既往版本可循，属于全新工作。</div>
+            <div class="tags-row"><span class="tag">AI 编程</span><span class="tag">编码智能体</span><span class="tag">评测基准</span><span class="tag">vibe coding</span><span class="tag">arXiv 论文</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/papers/2611.02440" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a>
 <a class="ext-link" href="https://huggingface.co/papers" target="_blank" rel="noopener">Coverage <span class="domain">huggingface.co</span></a></div>
             <div class="sources-box">
                 <div class="sources-header">📋 外部校验依据</div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">1Left: Motivation of MemGist. MemGist integrates memory operations into the LLM’s native computation. Inspired by human memory, MemGist combines compact latent representations with verbatim text to balance efficiency and fidelity, while enabling the model to autonomously decide what to store, when to recall, and when to retrieve verbatim details. Right: Performance and efficiency. MemGist outperforms existing native memory baselines and achieves lower latency and faster decoding than full-context inference.</div>
-                        <div class="source-url"><a href="https://arxiv.org/html/2612.45943v1" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">[2611.02440] Harvesting SWE Benchmarks from Wild Vibe Coding Sessions</div>
+                        <div class="source-url"><a href="https://arxiv.org/abs/2611.02440" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1259,8 +1354,19 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">Paper page - MemGist: Towards Autonomous Hybrid Memory for Large Language Models</div>
-                        <div class="source-url"><a href="https://huggingface.co/papers/2612.45943" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Harvesting SWE Benchmarks from Wild Vibe Coding Sessions</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2611.02440v1#S4.SS4" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Paper page - Harvesting SWE Benchmarks from Wild Vibe Coding Sessions</div>
+                        <div class="source-url"><a href="https://huggingface.co/papers/2611.02440" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">确认最新动态和时间线</div>
                     </div>
                     <div class="source-badges">
@@ -1270,19 +1376,8 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">MemGist: Towards Autonomous Hybrid Memory for Large Language Models · Explorineer</div>
-                        <div class="source-url"><a href="https://explorineer.com/en/papers/2612.45943" target="_blank" rel="noopener"></a></div>
-                        <div class="source-purpose">确认最新动态和时间线</div>
-                    </div>
-                    <div class="source-badges">
-                        <span class="badge newness">时效性</span>
-                        <span class="badge secondary">二手转载</span>
-                    </div>
-                </div>
-                <div class="source-row">
-                    <div class="source-info">
-                        <div class="source-title">MemGist: Towards Autonomous Hybrid Memory for Large Language Models · Hylikos</div>
-                        <div class="source-url"><a href="https://www.hylikos.com/papers/2612.45943" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">编码智能体评测的三块新拼图——CrossSWE、Foresight-SWE 与 SessionFarmer 三篇精读 | MessageDaily</div>
+                        <div class="source-url"><a href="https://inkeast.github.io/MessageDaily/posts/2026-11-04-coding-agent-bench-trio-paper-reading" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -1292,8 +1387,79 @@ body {
                 </div>
                 <div class="source-row">
                     <div class="source-info">
-                        <div class="source-title">How We Design and Optimize KV Cache - Firmus</div>
-                        <div class="source-url"><a href="https://firmus.co/newsroom/how-we-design-and-optimize-kv-cache" target="_blank" rel="noopener"></a></div>
+                        <div class="source-title">Harvesting SWE Benchmarks from Wild Vibe Coding Sessions</div>
+                        <div class="source-url"><a href="https://arxiv.org/html/2611.02440" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="article-card" data-id="raw-c23014ebce97">
+            <div class="article-meta"><span class="rank-badge ">#10</span><span class="category-tag">tools</span><span class="score-tag">评分 6.0/10</span><span class="newness-tag">genuinely_new</span></div>
+            <h2><a href="https://huggingface.co/facebook/stem-fission" target="_blank" rel="noopener">Meta 开源音乐分轨模型，一首歌拆四轨附人声去混响</a></h2>
+            <div class="what-box"><strong>这是什么：</strong>Meta 开源音乐源分离模型 stem-fission，模型页 12 月 24 日上架。音乐源分离指把混音完成的成品歌还原成各条独立音轨，stem-fission 一首歌进去，人声、鼓、贝斯、其他四条音轨出来。仓库提供 v1-Large、v1-Small 和去混响版 dereverb-v1-Large 三个权重，推理代码与论文同步公开，代码和权重均为 MIT 许可。</div>
+            <div class="why-box"><strong>🔥 为什么今天值得看：</strong>MIT 许可证让商用和二次分发没有额外门槛。小权重 4GB 显存就能跑，个人设备也部署得起。dereverb 版把能力从整首歌扩展到已抽出的人声，连混响都能单独剥出来。官方称发布时达到最先进水平，人类听感评分平均与真实音轨相当。</div>
+            <details class="article-body"><summary>展开正文</summary><div class="body-md"><p>Meta 在 Hugging Face 上架了音乐源分离模型 stem-fission，模型页 12 月 24 日创建，上周正式露面，今天进入抓取窗口。所谓音乐源分离，就是把混音完成的成品歌还原成各条独立音轨。stem-fission 输入一首歌，输出人声、鼓、贝斯和其他乐器四条音轨。官方称发布时处于同类任务的最先进水平，人类听感评分平均与真实音轨相当。</p>
+<p>仓库一次放出三个权重。默认的 v1-Large 有 1034M 参数，权重文件 4.1GB，bf16 精度下 7GB 显存就跑得动。显存紧张可以选 v1-Small，参数砍到 444M，文件 1.8GB，4GB 显存即可运行，四轨能力保留。第三个权重 dereverb-v1-Large 换了任务，输入已抽出的孤立人声，把它拆成人声和混响两轨，参数 909M，文件 3.6GB，同样要 7GB 显存。推理代码放在 facebookresearch/stem-fission 仓库，pip 安装后命令行调用，权重首次使用时自动下载。代码和权重都是 MIT 许可，音频编码器权重衍生自 PupuM2D，同样遵循 MIT。论文挂在 arXiv，编号 2612.27694，思路是用预学习嵌入做源分离。</p>
+<p>热度层面按收藏口径看，模型页一周多拿到 371 收藏，下载量暂时为零。社区侧已有 7 个微调、5 个量化版本和 6 个 Spaces 挂接它，讨论区在抓取范围内暂无社区讨论。对常处理音频素材的开发者来说，这是一套拿来就能跑的开源工具。</p></div></details>
+            <div class="history-note"><span class="label">📜 历史日报：</span><span class="verdict-not-seen">未出现</span> — 未在历史日报中找到匹配</div>
+            <div class="history-note"><span class="label">📌 新增量：</span>Stem Fission 系列首次公开，三个权重、推理代码与论文均为首发，历史检查显示未在既往日报出现过，属于全新开源项目的首发。</div>
+            <div class="tags-row"><span class="tag">音乐源分离</span><span class="tag">Meta</span><span class="tag">开源模型</span><span class="tag">音频处理</span><span class="tag">Hugging Face</span></div>
+            <div class="links-row"><a class="ext-link" href="https://huggingface.co/facebook/stem-fission" target="_blank" rel="noopener">Source <span class="domain">huggingface.co</span></a></div>
+            <div class="sources-box">
+                <div class="sources-header">📋 外部校验依据</div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">如果能从喜欢的歌曲中抽离出纯人声？Meta公开的次世代音乐分离AI“Stem Fission”</div>
+                        <div class="source-url"><a href="https://gipyeong-lee.github.io/2026/12/29/Show-HN-Stem-Fission-a-new-music-source-separation-model.zh-cn" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">좋아하는 노래에서 목소리만 쏙 빼낼 수 있다면? 메타가 공개한 차세대 음악 분리 AI '스템 피션'</div>
+                        <div class="source-url"><a href="https://gipyeong-lee.github.io/2026/12/29/Show-HN-Stem-Fission-a-new-music-source-separation-model" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Stem Fission — Meta's open model splits songs… | AI/TLDR</div>
+                        <div class="source-url"><a href="https://ai-tldr.dev/releases/meta-stem-fission" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">确认最新动态和时间线</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge newness">时效性</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Stem Fission: Source Separation Using Pre-learned Embeddings | 音频研究门户</div>
+                        <div class="source-url"><a href="https://nanless.github.io/audio-research-portal/posts/2026-12-18-stem-fission-source-separation-using-pre-learned-2612-27694" target="_blank" rel="noopener"></a></div>
+                        <div class="source-purpose">找反证和争议</div>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge contrarian">反证</span>
+                        <span class="badge secondary">二手转载</span>
+                    </div>
+                </div>
+                <div class="source-row">
+                    <div class="source-info">
+                        <div class="source-title">Meta Stem Fission: Open MIT Music Stem Separation Model</div>
+                        <div class="source-url"><a href="https://www.sandbase.ai/blog/stem-fission-meta-music-source-separation-2026" target="_blank" rel="noopener"></a></div>
                         <div class="source-purpose">找反证和争议</div>
                     </div>
                     <div class="source-badges">
@@ -1311,15 +1477,15 @@ body {
             <div class="radar-card">
                 <div class="radar-rank">#1</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOa256T0ZlQTJRYW5BM0VUa3h2dDFUSHViM0V0VTZmSlJVNmd1cXFZdGNaUWZPbjdHaW4zN1RDVFo2S0x1dEFOU19pZGtfb0l4NWJLNmQ1SnVRdTJmYTVEMHNWU1Zsd18xZzVyU3FVOFEtOFBPTmZpbi1IT3RlZHk1Zg?oc=5" target="_blank" rel="noopener">Qwen-Audio-4-TTS 登顶英文语音榜，但用的是另一套评测口径</a> <span class="radar-category">tools</span></div>
-                    <div class="radar-blurb">观察 Qwen 语音新模型的榜单宣传口径，等一手发布和第三方复测再转正。</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1IdGJ1SnZNeGg4LWd3b2tOZ2FEZTdJLWtkR3E2Z1BmNk1rbzZ5dUxqNVRKWkZxTlZGczN2S3VqdE1OMFZvMGVJdjNxVGFYR3JnaVhXbndsczRQVUZZYkt6X2xabzBoTjdPZ3BKcUVTRUhWRVFoaUpB?oc=5" target="_blank" rel="noopener">Qwen-Audio-4-ASR 登顶 AA 词错率榜，一小时转写约 0.11 美元</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">第三方评测口径下的性价比成绩，给正文的 Qwen-Audio-4 发布补一个独立参照。</div>
                 </div>
             </div>
             <div class="radar-card">
                 <div class="radar-rank">#2</div>
                 <div class="radar-info">
-                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxONkVZWW5ISlpVa0pPQzNJZm9haHNZdnRUTFkxckF2cmd2TFhqMlN2WVRNcUVtY2ZOVkhsYkRMTnU3b2ZRcVZwbUNic2ZvTjJSYWxJcDE2X3M4TkJ3WkkxRlhMSVh6QUx2dFZnR1FMQmJwSUVfa0xpYTh0aHF2YUVQOEFpUGdsajJLUjNBTWxLWGEyZmFqeTBQaHhVUFQwWWNHU05OTC10NVg?oc=5" target="_blank" rel="noopener">Musk 否认 SpaceX 秘密用 Claude 训练 Grok 的报道</a> <span class="radar-category">tools</span></div>
-                    <div class="radar-blurb">同一事件的当事人否认口径，与正文 SpaceX 篇对照阅读。</div>
+                    <div class="radar-title"><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1kdUdaVXdGT3pJOGdOU2pwelZGT3lPNHp5TWdfREl5TWxhby1BODRsZm1Ua3dxTVNxT1NXek80SGdqSTFUTjd0bU95QnNJQU5MQy1iRzJKMkgxcFg4SkpLcFZjRjJGTXd5VVF3b3hXbzlaU3NOc0E?oc=5" target="_blank" rel="noopener">一个徽章三个模型，Qwen-Audio-4 家族命名辨析</a> <span class="radar-category">tools</span></div>
+                    <div class="radar-blurb">Qwen 语音线命名开始打架，第三方已着手区分解读，留意后续的混淆成本。</div>
                 </div>
             </div>
         </section>
@@ -1329,8 +1495,8 @@ body {
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="footer">
-    <div class="stats">15 源<span>|</span>123 条<span>|</span>8 条精选<span>|</span>17 条候选</div>
-    <div class="generated">生成于 2026-12-31T07:31:20.983973</div>
+    <div class="stats">12 源<span>|</span>114 条<span>|</span>10 条精选<span>|</span>17 条候选</div>
+    <div class="generated">生成于 2027-01-01T07:36:55.921857</div>
 </footer>
 
 </div>
